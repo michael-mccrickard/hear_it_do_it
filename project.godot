@@ -1,0 +1,35 @@
+; Engine configuration file.
+; It's best edited using the editor UI and not directly,
+; since the parameters that go here are not all obvious.
+;
+; Format:
+;   [section] ; section goes between []
+;   param=value ; assign values to parameters
+
+config_version=5
+
+[application]
+
+config/name="Hear It, Do It (Prototype 1)"
+run/main_scene="res://scenes/town.tscn"
+config/features=PackedStringArray("4.7", "GL Compatibility")
+
+[autoload]
+
+Episode="*res://scripts/episode.gd"
+Ep1="*res://scenes/episodes/episode_1.tscn"
+Ep2="*res://scenes/episodes/episode_2.tscn"
+Ep3="*res://scenes/episodes/episode_3.tscn"
+Ep4="*res://scenes/episodes/episode_4.tscn"
+Dashboard="*res://scenes/dashboard.tscn"
+
+[display]
+
+window/size/viewport_width=1280
+window/size/viewport_height=720
+window/stretch/mode="canvas_items"
+
+[rendering]
+
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"

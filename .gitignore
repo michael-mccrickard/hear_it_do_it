@@ -1,0 +1,20 @@
+# Godot 4 cache and generated files
+.godot/
+/android/
+*.translation
+
+# Export output
+/build/
+/export/
+*.dmg
+*.app/
+*.zip
+
+# Files queued for deletion
+_to_delete/
+
+# OS / editor clutter
+.DS_Store
+Thumbs.db
+*.tmp
+*~

@@ -1,0 +1,63 @@
+[gd_resource type="Resource" script_class="NPC_Data" format=3 uid="uid://c0eq28hj4co8o"]
+
+[ext_resource type="Script" uid="uid://b87bfkrfvafab" path="res://Scripts/NPC_Data.gd" id="1_6neme"]
+
+[resource]
+script = ExtResource("1_6neme")
+bitmap_name_stem = "George_Sprites_"
+head_sprites = {
+"Amused": "res://BitmapsForSprites/Man1/Head/George_Sprites_Head_0014_Amused.png",
+"Angry": "res://BitmapsForSprites/Man1/Head/George_Sprites_Head_0013_Angry.png",
+"Happy": "res://BitmapsForSprites/Man1/Head/George_Sprites_Head_0012_Happy.png",
+"Laughing": "res://BitmapsForSprites/Man1/Head/George_Sprites_Head_0011_Laughing.png",
+"Mad": "res://BitmapsForSprites/Man1/Head/George_Sprites_Head_0010_Mad.png",
+"Mischief": "res://BitmapsForSprites/Man1/Head/George_Sprites_Head_0009_Mischief.png",
+"Neutral": "res://BitmapsForSprites/Man1/Head/George_Sprites_Head_0008_Neutral.png",
+"ProfileSilent": "res://BitmapsForSprites/Man1/Head/George_Sprites_Head_0015_ProfileSilent.png",
+"ProfileTalk": "res://BitmapsForSprites/Man1/Head/George_Sprites_Head_0016_ProfileTalk.png",
+"Sad": "res://BitmapsForSprites/Man1/Head/George_Sprites_Head_0002_Sad.png",
+"Sick": "res://BitmapsForSprites/Man1/Head/George_Sprites_Head_0007_Sick.png",
+"Startled": "res://BitmapsForSprites/Man1/Head/George_Sprites_Head_0006_Startled.png",
+"TalkHappy": "res://BitmapsForSprites/Man1/Head/George_Sprites_Head_0005_TalkHappy.png",
+"TalkMad": "res://BitmapsForSprites/Man1/Head/George_Sprites_Head_0004_TalkMad.png",
+"TalkNeutral": "res://BitmapsForSprites/Man1/Head/George_Sprites_Head_0003_TalkNeutral.png",
+"Tired": "res://BitmapsForSprites/Man1/Head/George_Sprites_Head_0001_Tired.png",
+"Worried": "res://BitmapsForSprites/Man1/Head/George_Sprites_Head_0000_Worried.png"
+}
+body_sprites = {
+"Accept": "res://BitmapsForSprites/Man1/Body/George_Sprites_Headless_0014_Accept.png",
+"ArmsCrossed": "res://BitmapsForSprites/Man1/Body/George_Sprites_Headless_0009_ArmsCrossed.png",
+"Distressed": "res://BitmapsForSprites/Man1/Body/George_Sprites_Headless_0006_Distressed.png",
+"Give": "res://BitmapsForSprites/Man1/Body/George_Sprites_Headless_0005_Give.png",
+"Handshake": "res://BitmapsForSprites/Man1/Body/George_Sprites_Headless_0011_Handshake.png",
+"Joy": "res://BitmapsForSprites/Man1/Body/George_Sprites_Headless_0003_Joy.png",
+"Neutral": "res://BitmapsForSprites/Man1/Body/George_Sprites_Headless_0008_Neutral.png",
+"Point": "res://BitmapsForSprites/Man1/Body/George_Sprites_Headless_0007_Point.png",
+"PointAtSelf": "res://BitmapsForSprites/Man1/Body/George_Sprites_Headless_0010_PointAtSelf.png",
+"Shrug": "res://BitmapsForSprites/Man1/Body/George_Sprites_Headless_0013_Shrug.png",
+"SideNeutral": "res://BitmapsForSprites/Man1/Body/George_Sprites_Headless_0000_SideNeutral.png",
+"SidePoint": "res://BitmapsForSprites/Man1/Body/George_Sprites_Headless_0001_SidePoint.png",
+"Sit": "res://BitmapsForSprites/Man1/Body/George_Sprites_Headless_0012_Sit.png",
+"Wave": "res://BitmapsForSprites/Man1/Body/George_Sprites_Headless_0004_Wave.png"
+}
+head_offsets = {
+"Accept": Vector2(-2, -64),
+"ArmsCrossed": Vector2(4, -68),
+"Distressed": Vector2(7, -61),
+"Give": Vector2(2, -65),
+"Handshake": Vector2(36, -49),
+"Joy": Vector2(1, -60),
+"Neutral": Vector2(2, -56),
+"Point": Vector2(4, -62),
+"PointAtSelf": Vector2(3, -62),
+"Shrug": Vector2(10, -62),
+"SideNeutral": Vector2(-11, -67),
+"SidePoint": Vector2(-3, -66),
+"Sit": Vector2(-31, -60),
+"Wave": Vector2(1, -63)
+}
+prop_offsets = {
+"Accept": Vector2(86, -10),
+"ArmsCrossed": Vector2(0, 0),
+"Give": Vector2(96, 0)
+}

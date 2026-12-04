@@ -1,0 +1,19 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/map_button.gd" id="1_mb"]
+[ext_resource type="Texture2D" path="res://art/ui/map_icon.png" id="2_icon"]
+
+[node name="MapButton" type="CanvasLayer"]
+layer = 5
+script = ExtResource("1_mb")
+
+[node name="Button" type="TextureButton" parent="."]
+offset_left = 16.0
+offset_top = 16.0
+offset_right = 88.0
+offset_bottom = 88.0
+focus_mode = 0
+tooltip_text = "Map (M)"
+texture_normal = ExtResource("2_icon")
+ignore_texture_size = true
+stretch_mode = 5

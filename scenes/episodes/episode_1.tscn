@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://dfmv7oglk0f4h"]
+
+[ext_resource type="Script" uid="uid://mnusk72mowe3" path="res://scripts/episodes/episode_1.gd" id="1_story"]
+
+[node name="Ep1" type="Node" unique_id=1479320597]
+script = ExtResource("1_story")
+orders_per_round = 2
+debug_commands = "EPISODE 1 debug keys
+1  carrying round 1, first crate
+2  carrying round 2, first crate
+3  the shopping act
+
+All episodes
+0  restart the current episode (opening card on the map)
+`  (or F1) toggle the debug line (map and produce store)
+Keypad numbers work too.
+
+(Other episode: Episode 2: 4 / 5 round 1 / 2, 6 search)"

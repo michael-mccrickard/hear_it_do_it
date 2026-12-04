@@ -1,0 +1,93 @@
+extends CanvasLayer
+## The player's answer buttons in the dialog spot (bottom center, above the
+## inventory bar): Sí / No (in L2, each plays the player's voice) or a
+## CONTINUE or RESTART button (in L1). Each place that needs them adds its own (they go
+## away with the place):
+##
+##   var dialog := Dialog.new(); add_child(dialog)
+##   if await dialog.ask_yes_no(): ...
+##   await dialog.ask_continue()
+class_name Dialog
+
+signal _answered(choice: String)
+
+## Center of the buttons (screen pixels).
+var center := Vector2(640, 570)
+## CONTINUE / RESTART's distance from the left edge of the screen.
+var continue_left := 25.0
+
+var _yes: Button
+var _no: Button
+var _continue: Button
+var _restart: Button
+
+
+func _ready() -> void:
+	layer = 6
+	visible = false
+	var l2: String = Episode.language  # the player's answers
+	var l1: String = Episode.l1()  # buttons for the learner
+	_yes = _make_button(UiText.t("dialog_yes", l2), Color(0.3, 0.62, 0.32), Vector2(170, 90))
+	_no = _make_button(UiText.t("dialog_no", l2), Color(0.78, 0.3, 0.27), Vector2(170, 90))
+	_continue = _make_button(UiText.t("dialog_continue", l1), Color(0.27, 0.45, 0.72), Vector2(320, 90))
+	_yes.position = center + Vector2(-_yes.size.x - 20, -_yes.size.y / 2.0)
+	_no.position = center + Vector2(20, -_no.size.y / 2.0)
+	# CONTINUE / RESTART: at the left edge of the screen, at the buttons' height.
+	_continue.position = Vector2(continue_left, center.y - _continue.size.y / 2.0)
+	# RESTART: the same button as CONTINUE, relabeled.
+	_restart = _make_button(UiText.t("dialog_restart", l1), Color(0.27, 0.45, 0.72), Vector2(320, 90))
+	_restart.position = _continue.position
+	_restart.pressed.connect(func(): _answered.emit("restart"))
+	_yes.pressed.connect(func(): _answered.emit("yes"))
+	_no.pressed.connect(func(): _answered.emit("no"))
+	_continue.pressed.connect(func(): _answered.emit("continue"))
+
+
+## Shows Sí / No, waits for one, plays the player's voice saying it.
+func ask_yes_no() -> bool:
+	_show([_yes, _no])
+	var yes: bool = (await _answered) == "yes"
+	visible = false
+	await Episode.play_line("y1" if yes else "y2", "you")
+	return yes
+
+
+## Shows CONTINUE and waits for it.
+func ask_continue() -> void:
+	_show([_continue])
+	await _answered
+	visible = false
+
+
+## Shows RESTART and waits for it.
+func ask_restart() -> void:
+	_show([_restart])
+	await _answered
+	visible = false
+
+
+func _show(buttons: Array) -> void:
+	for b in [_yes, _no, _continue, _restart]:
+		b.visible = b in buttons
+	visible = true
+
+
+func _make_button(text: String, color: Color, size: Vector2) -> Button:
+	var b := Button.new()
+	b.text = text
+	b.focus_mode = Control.FOCUS_NONE
+	b.size = size
+	b.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	b.add_theme_font_size_override("font_size", 40)
+	for state in ["normal", "hover", "pressed"]:
+		var sb := StyleBoxFlat.new()
+		sb.bg_color = color.lightened(0.15) if state == "hover" else (color.darkened(0.15) if state == "pressed" else color)
+		sb.set_corner_radius_all(18)
+		sb.border_color = Color(0.1, 0.1, 0.1)
+		sb.set_border_width_all(4)
+		b.add_theme_stylebox_override(state, sb)
+	b.add_theme_color_override("font_color", Color.WHITE)
+	b.add_theme_color_override("font_hover_color", Color.WHITE)
+	b.add_theme_color_override("font_pressed_color", Color.WHITE)
+	add_child(b)
+	return b

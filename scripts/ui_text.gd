@@ -1,0 +1,125 @@
+class_name UiText
+extends RefCounted
+## Every piece of on-screen text Godot draws, by id, in each language: one
+## table for the translator, as Phrases is for speech. (Text baked into art,
+## like the building signs, isn't here. Debug and dashboard status lines
+## aren't either: they're for development only.)
+##
+## Each caller picks the language. Text written to the learner (the opening
+## card, CONTINUE / RESTART, caption speaker names) is in L1:
+## UiText.t(id, Episode.l1()). Text that belongs to the story's world (the
+## order board, Sí / No, the lists, the order papers, Jorge's note) is in L2:
+## UiText.t(id, Episode.language).
+##
+## A new language is a new key in each entry. A missing one falls back to
+## English, then to the id itself, so a gap shows on screen instead of
+## breaking. "{l2}" in a string is replaced by the name of the language being
+## learned (pass it as `l2`), written in the string's language ("Spanish",
+## "inglés").
+
+const TEXT := {
+	# --- episode titles (dashboard menu) ---------------------------------------------
+	"ep1_title": {"en": "Rosa's Birthday", "es": "El cumpleaños de Rosa"},
+	"ep2_title": {"en": "Where's Canela?", "es": "¿Dónde está Canela?"},
+	"ep3_title": {"en": "The Cake Contest", "es": "El concurso de pasteles"},
+	"ep4_title": {"en": "The Post Office", "es": "Correos"},
+
+	# --- opening cards (L1) ------------------------------------------------------------
+	"intro_start": {"en": "START", "es": "EMPEZAR"},
+	"ep1_intro_title": {"en": "Congratulations!", "es": "¡Felicidades!"},
+	"ep1_intro_body": {
+		"en": "You've been hired to work at Jorge's Produce Stand.\nYou'll be packing and delivering orders.\nEveryone will speak to you in {l2}.",
+		"es": "Te contrataron para trabajar en el puesto de frutas de Jorge.\nVas a empacar y entregar pedidos.\nTodos te van a hablar en {l2}.",
+	},
+	"ep2_intro_title": {"en": "Welcome back!", "es": "¡Hola otra vez!"},
+	"ep2_intro_body": {
+		"en": "Today Jorge's Produce Stand has new fruit and vegetables...\nand a visitor.\nEveryone will speak to you in {l2}.",
+		"es": "Hoy el puesto de Jorge tiene frutas y verduras nuevas...\ny una visita.\nTodos te van a hablar en {l2}.",
+	},
+	"ep3_intro_title": {"en": "The Cake Contest", "es": "El concurso de pasteles"},
+	"ep3_intro_body": {
+		"en": "You arrive at Jorge's and find this note:",
+		"es": "Llegas al puesto de Jorge y encuentras esta nota:",
+	},
+	# Jorge's note on Episode 3's card: in L2, the first thing the player reads.
+	"ep3_intro_note": {
+		"es": "Hoy es el concurso de pasteles.\nPor favor, ve a la panadería ahora.\n\n—Jorge",
+		"en": "Today is the cake contest.\nPlease go to the bakery now.\n\n—Jorge",
+	},
+	"ep4_intro_title": {"en": "The Post Office", "es": "Correos"},
+	"ep4_intro_body": {
+		"en": "Julia at the clothing store needs your help today.",
+		"es": "Julia, de la tienda de ropa, necesita tu ayuda hoy.",
+	},
+
+	# --- language names, for "{l2}" and the dashboard ---------------------------------
+	"lang_es": {"en": "Spanish", "es": "español"},
+	"lang_en": {"en": "English", "es": "inglés"},
+	# The dashboard's language buttons, each in its learner's L1.
+	"learn_es": {"en": "Learn Spanish", "es": "Aprender español"},
+	"learn_en": {"en": "Learn English", "es": "Aprenda inglés"},
+
+	# --- dialog buttons ----------------------------------------------------------------
+	# Sí / No are the player's answers, in L2 (each plays the player's voice).
+	"dialog_yes": {"es": "Sí", "en": "Yes"},
+	"dialog_no": {"es": "No", "en": "No"},
+	# CONTINUE / RESTART are to the learner, in L1.
+	"dialog_continue": {"en": "CONTINUE", "es": "CONTINUAR"},
+	"dialog_restart": {"en": "RESTART", "es": "REINICIAR"},
+
+	# --- the stand's order board (L2) ---------------------------------------------------
+	"sign_welcome": {"es": "¡Bienvenidos a Frutas Jorge!", "en": "Welcome to Jorge's!"},
+	"sign_order": {"es": "Pedido #%d", "en": "Order #%d"},
+	"sign_customer": {"es": "Cliente: %s", "en": "Customer: %s"},
+	"shop_bakery": {"es": "Panadería", "en": "Bakery"},
+	"shop_clothing": {"es": "Tienda de ropa", "en": "Clothing store"},
+	"shop_beverage": {"es": "Tienda de bebidas", "en": "Beverage store"},
+
+	# --- Episode 1: the word beside each sketch on Jorge's list, by item (L2) -------------
+	"ep1_list_cake_chocolate": {"es": "chocolate", "en": "chocolate"},
+	"ep1_list_cake_strawberry": {"es": "fresa", "en": "strawberry"},
+	"ep1_list_cake_lemon": {"es": "limón", "en": "lemon"},
+	"ep1_list_dress_blue": {"es": "azul", "en": "blue"},
+	"ep1_list_dress_red": {"es": "rojo", "en": "red"},
+	"ep1_list_dress_yellow": {"es": "amarillo", "en": "yellow"},
+	"ep1_list_wine_white": {"es": "blanco", "en": "white"},
+	"ep1_list_wine_red": {"es": "tinto", "en": "red"},
+
+	# --- Episode 4: order papers and lists (L2) ------------------------------------------
+	"name_label": {"es": "Nombre:", "en": "Name:"},
+	# Countries by the customer's flag code.
+	"country_GT": {"es": "Guatemala", "en": "Guatemala"},
+	"country_CO": {"es": "Colombia", "en": "Colombia"},
+	"country_US": {"es": "Estados Unidos", "en": "the United States"},
+	"country_AR": {"es": "Argentina", "en": "Argentina"},
+	"country_ES": {"es": "España", "en": "Spain"},
+
+	# --- caption speaker names (L1; shown with "[no audio]" captions) ---------------------
+	"speaker_jorge": {"en": "Jorge", "es": "Jorge"},
+	"speaker_rosa": {"en": "Rosa", "es": "Rosa"},
+	"speaker_baker": {"en": "Gabriel", "es": "Gabriel"},
+	"speaker_dress_owner": {"en": "Julia", "es": "Julia"},
+	"speaker_wine_seller": {"en": "Carlos", "es": "Carlos"},
+	"speaker_you": {"en": "You", "es": "Tú"},
+}
+
+
+## The text for `id` in `lang` (falls back to English, then to the id).
+## "{l2}" becomes the name of language `l2` (the one being learned), in `lang`.
+static func t(id: String, lang: String, l2 := "") -> String:
+	var entry: Dictionary = TEXT.get(id, {})
+	var s: String = entry.get(lang, entry.get("en", id))
+	if l2 != "" and s.contains("{l2}"):
+		s = s.replace("{l2}", lang_name(l2, lang))
+	return s
+
+
+## The name of a language (`of`), written in another (`in_lang`).
+static func lang_name(of: String, in_lang: String) -> String:
+	var entry: Dictionary = TEXT.get("lang_" + of, {})
+	return entry.get(in_lang, entry.get("en", of))
+
+
+## Every id with no text yet in `lang` (for checking a new language).
+static func missing(lang: String) -> Array:
+	return TEXT.keys().filter(func(id): return not TEXT[id].has(lang))

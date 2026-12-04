@@ -1,0 +1,63 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" uid="uid://cqljogahlf5qg" path="res://scripts/dashboard.gd" id="1_dash"]
+
+[node name="Dashboard" type="CanvasLayer"]
+layer = 10
+script = ExtResource("1_dash")
+
+[node name="Bar" type="PanelContainer" parent="."]
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 44.0
+grow_horizontal = 2
+
+[node name="HBox" type="HBoxContainer" parent="Bar"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="EpisodeMenu" type="OptionButton" parent="Bar/HBox"]
+unique_name_in_owner = true
+layout_mode = 2
+focus_mode = 0
+
+[node name="EpisodeSeparator" type="VSeparator" parent="Bar/HBox"]
+layout_mode = 2
+
+[node name="LearnSpanishButton" type="Button" parent="Bar/HBox"]
+unique_name_in_owner = true
+layout_mode = 2
+focus_mode = 0
+toggle_mode = true
+text = "Learn Spanish"
+
+[node name="LearnEnglishButton" type="Button" parent="Bar/HBox"]
+unique_name_in_owner = true
+layout_mode = 2
+focus_mode = 0
+toggle_mode = true
+text = "Aprenda inglés"
+
+[node name="VSeparator" type="VSeparator" parent="Bar/HBox"]
+layout_mode = 2
+
+[node name="GenerateButton" type="Button" parent="Bar/HBox"]
+unique_name_in_owner = true
+layout_mode = 2
+focus_mode = 0
+text = "Generate"
+
+[node name="StatusLabel" type="Label" parent="Bar/HBox"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Recordings:"
+vertical_alignment = 1
+clip_text = true
+
+[node name="CloseButton" type="Button" parent="Bar/HBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(40, 0)
+layout_mode = 2
+focus_mode = 0
+text = "X"

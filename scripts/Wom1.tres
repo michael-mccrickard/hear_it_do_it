@@ -1,0 +1,65 @@
+[gd_resource type="Resource" script_class="NPC_Data" format=3 uid="uid://danvblnkbdxro"]
+
+[ext_resource type="Script" uid="uid://b87bfkrfvafab" path="res://Scripts/NPC_Data.gd" id="1_s6wmd"]
+
+[resource]
+script = ExtResource("1_s6wmd")
+bitmap_name_stem = "Virginia_Sprites_"
+head_sprites = {
+"Amused": "res://BitmapsForSprites/Wom1/Head/Virgina_Sprites_Head_0000_Amused.png",
+"Angry": "res://BitmapsForSprites/Wom1/Head/Virgina_Sprites_Head_0009_Angry.png",
+"Asleep": "res://BitmapsForSprites/Wom1/Head/Virgina_Sprites_Head_0002_Asleep.png",
+"Happy": "res://BitmapsForSprites/Wom1/Head/Virgina_Sprites_Head_0016_Happy.png",
+"Laughing": "res://BitmapsForSprites/Wom1/Head/Virgina_Sprites_Head_0010_Laughing.png",
+"Mad": "res://BitmapsForSprites/Wom1/Head/Virgina_Sprites_Head_0012_Mad.png",
+"Mischief": "res://BitmapsForSprites/Wom1/Head/Virgina_Sprites_Head_0011_Mischief.png",
+"Neutral": "res://BitmapsForSprites/Wom1/Head/Virgina_Sprites_Head_0005_Neutral.png",
+"ProfileSilent": "res://BitmapsForSprites/Wom1/Head/Virgina_Sprites_Head_0015_ProfileSilent.png",
+"ProfileTalk": "res://BitmapsForSprites/Wom1/Head/Virgina_Sprites_Head_0014_ProfileTalk.png",
+"Sad": "res://BitmapsForSprites/Wom1/Head/Virgina_Sprites_Head_0013_Sad.png",
+"Sick": "res://BitmapsForSprites/Wom1/Head/Virgina_Sprites_Head_0003_Sick.png",
+"TalkHappy": "res://BitmapsForSprites/Wom1/Head/Virgina_Sprites_Head_0008_TalkHappy.png",
+"TalkMad": "res://BitmapsForSprites/Wom1/Head/Virgina_Sprites_Head_0007_TalkMad.png",
+"TalkNeutral": "res://BitmapsForSprites/Wom1/Head/Virgina_Sprites_Head_0001_TalkNeutral.png",
+"Tired": "res://BitmapsForSprites/Wom1/Head/Virgina_Sprites_Head_0006_Tired.png",
+"Worried": "res://BitmapsForSprites/Wom1/Head/Virgina_Sprites_Head_0004_Worried.png"
+}
+body_sprites = {
+"Accept": "res://BitmapsForSprites/Wom1/Body/Virgina_Sprites_Headless_0016_Accept.png",
+"ArmsCrossed": "res://BitmapsForSprites/Wom1/Body/Virgina_Sprites_Headless_0015_ArmsCrossed.png",
+"Distressed": "res://BitmapsForSprites/Wom1/Body/Virgina_Sprites_Headless_0014_Distressed.png",
+"Give": "res://BitmapsForSprites/Wom1/Body/Virgina_Sprites_Headless_0013_Give.png",
+"Handshake": "res://BitmapsForSprites/Wom1/Body/Virgina_Sprites_Headless_0012_Handshake.png",
+"Joy": "res://BitmapsForSprites/Wom1/Body/Virgina_Sprites_Headless_0011_Joy.png",
+"Neutral": "res://BitmapsForSprites/Wom1/Body/Virgina_Sprites_Headless_0010_Neutral.png",
+"Point": "res://BitmapsForSprites/Wom1/Body/Virgina_Sprites_Headless_0009_Point.png",
+"PointAtSelf": "res://BitmapsForSprites/Wom1/Body/Virgina_Sprites_Headless_0005_PointAtSelf.png",
+"PointDown": "res://BitmapsForSprites/Wom1/Body/Virgina_Sprites_Headless_0008_PointDown.png",
+"Shrug": "res://BitmapsForSprites/Wom1/Body/Virgina_Sprites_Headless_0007_Shrug.png",
+"SideNeutral": "res://BitmapsForSprites/Wom1/Body/Virgina_Sprites_Headless_0001_SideNeutral.png",
+"SidePoint": "res://BitmapsForSprites/Wom1/Body/Virgina_Sprites_Headless_0000_SidePoint.png",
+"Sit": "res://BitmapsForSprites/Wom1/Body/Virgina_Sprites_Headless_0006_Sit.png",
+"Wave": "res://BitmapsForSprites/Wom1/Body/Virgina_Sprites_Headless_0004_Wave.png"
+}
+head_offsets = {
+"Accept": Vector2(12, -87),
+"ArmsCrossed": Vector2(12, -93),
+"Distressed": Vector2(9, -82),
+"Give": Vector2(10, -88),
+"Handshake": Vector2(-33, -62),
+"Joy": Vector2(4, -74),
+"Neutral": Vector2(8, -83),
+"Point": Vector2(11, -84),
+"PointAtSelf": Vector2(14, -77),
+"PointDown": Vector2(-10, -63),
+"Shrug": Vector2(-1, -68),
+"SideNeutral": Vector2(0, -84),
+"SidePoint": Vector2(0, -83),
+"Sit": Vector2(51, -68),
+"Wave": Vector2(9, -76)
+}
+prop_offsets = {
+"Accept": Vector2(-78, -38),
+"Give": Vector2(-80, -9),
+"Sit": Vector2(0, 0)
+}

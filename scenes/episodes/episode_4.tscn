@@ -1,0 +1,19 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/episodes/episode_4.gd" id="1_story"]
+
+[node name="Ep4" type="Node"]
+script = ExtResource("1_story")
+debug_commands = "EPISODE 4 debug keys
+Shift+1  on the map carrying the first box (money in hand)
+Shift+2  on the map with the four orders on the board
+Shift+3  at the post office with the four boxes
+Shift+4  everything mailed, on the map (Julia's note waiting)
+Shift+5  the wine asked for, on the map
+
+All episodes
+0  restart the current episode (opening card on the map)
+`  (or F1) toggle the debug line (map and produce store)
+Keypad numbers work too.
+
+(Other episodes: Episode 1: 1 / 2 / 3; Episode 2: 4 / 5 / 6; Episode 3: 7 / 8 / 9)"

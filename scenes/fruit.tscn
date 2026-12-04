@@ -1,0 +1,15 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/grabbable.gd" id="1_grb"]
+
+[sub_resource type="CircleShape2D" id="Circle_fruit"]
+radius = 15.0
+
+[node name="Fruit" type="Area2D"]
+script = ExtResource("1_grb")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture_filter = 1
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("Circle_fruit")

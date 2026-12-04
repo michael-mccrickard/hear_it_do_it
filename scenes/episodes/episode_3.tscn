@@ -1,0 +1,18 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/episodes/episode_3.gd" id="1_story"]
+
+[node name="Ep3" type="Node"]
+script = ExtResource("1_story")
+orders_per_round = 3
+debug_commands = "EPISODE 3 debug keys
+7  on the map, about to fetch the bakery's order
+8  on the map, about to fetch the clothing store's order (bakery's done)
+9  the contest (on the map, orders done)
+
+All episodes
+0  restart the current episode (opening card on the map)
+`  (or F1) toggle the debug line (map and produce store)
+Keypad numbers work too.
+
+(Other episodes: Episode 1: 1 / 2 / 3; Episode 2: 4 / 5 / 6)"
