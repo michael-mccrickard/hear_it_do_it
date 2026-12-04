@@ -146,7 +146,7 @@ func crate_contains(p: Vector2) -> bool:
 ## One pulse of the crate on the counter ("take this"). Awaitable.
 func pulse_crate() -> void:
 	if _crate:
-		await Episode.pulse_once(_crate)
+		await Fx.pulse_once(_crate)
 
 
 ## Hands the crate on the counter over (it's no longer the stage's). 

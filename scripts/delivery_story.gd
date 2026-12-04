@@ -81,14 +81,9 @@ var thanks_lines := {}
 
 # --- state ---------------------------------------------------------------------
 
-## Seconds of no action on the map before the help level steps up.
-var response_window_s := 8.0
-var max_help_level := 3
-
 var phase := Phase.PACKING
 var round_idx := 0
 var crate_idx := 0
-var help_level := 0
 
 ## Speakers the player has met (they introduce themselves only once).
 var met := {}
@@ -117,7 +112,7 @@ func reset() -> void:
 	phase = Phase.PACKING
 	round_idx = 0
 	crate_idx = 0
-	help_level = 0
+	help.level = 0
 	met = starting_met()
 	crate_packed = false
 	changed.emit()
@@ -206,14 +201,9 @@ func phase_name() -> String:
 ## The packed crate was picked up at the stand: it's carried until delivered.
 func start_delivery() -> void:
 	phase = Phase.DELIVERING
-	help_level = 0
+	help.level = 0
 	crate_packed = false
 	Episode.set_carried(current_crate()["fruit"])
-	changed.emit()
-
-
-func raise_help() -> void:
-	help_level = mini(help_level + 1, max_help_level)
 	changed.emit()
 
 
@@ -221,7 +211,7 @@ func raise_help() -> void:
 ## (map, then the produce store) to pack the next crate, start the next
 ## round, or (after the last round) start the episode's own act.
 func deliver_correct() -> void:
-	help_level = 0
+	help.level = 0
 	Episode.clear_carried()
 	crate_idx += 1
 	phase = Phase.PACKING

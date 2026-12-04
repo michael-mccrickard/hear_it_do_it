@@ -57,7 +57,7 @@ func _ready() -> void:
 	if not e4.boxes_in_bar().is_empty():
 		var icon := e4.box_icon(e4.boxes_in_bar()[0])
 		if icon:
-			Episode.pulse_once(icon, 0.15)
+			Fx.pulse_once(icon, 0.15)
 
 
 func _exit_tree() -> void:
@@ -143,4 +143,4 @@ func _mailed() -> void:
 	else:
 		var icon := e4.box_icon(e4.boxes_in_bar()[0])
 		if icon:
-			Episode.pulse_once(icon, 0.15)
+			Fx.pulse_once(icon, 0.15)

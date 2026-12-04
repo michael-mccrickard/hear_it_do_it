@@ -44,9 +44,9 @@ extends Node2D
 ## comes along on her leash. Any other shop then: the map's help
 ## level goes up.
 ##
-## Episode 4: the clothing store is Julia's order desk (order_desk.gd); the
-## bakery and the beverage store run the twist (wine_errand.gd: Julia and
-## Gabriel, the wine) and otherwise just say hello.
+## An episode can run a shop with its own act instead (Story.place_component):
+## Episode 4's clothing store is Julia's order desk (order_desk.gd), and its
+## bakery and beverage store run the twist (wine_errand.gd).
 ##
 ## Otherwise the shop is just a place to look.
 
@@ -96,7 +96,6 @@ enum Shopping { IDLE, BUSY }
 @onready var e1 := story as Episode1Story
 @onready var e2 := story as Episode2Story
 @onready var e3 := story as Episode3Story
-@onready var e4 := story as Episode4Story
 
 var _shopping := Shopping.IDLE
 ## Searching: true until the owner has answered about the dog (a No leaves
@@ -111,20 +110,11 @@ var _dialog: Dialog
 
 func _ready() -> void:
 	Episode.fit_place(self)
-	if e4 and shop_id == "clothing":
-		# Episode 4: Julia's orders (order_desk.gd runs the store).
+	var act := story.place_component(shop_id, self)
+	if act:
+		# The episode's own act runs the shop (Story.place_component).
 		story.set_hud_mode("left")
-		var desk := OrderDesk.new()
-		desk.shop = self
-		add_child(desk)
-		return
-	if e4 and shop_id in ["bakery", "beverage"]:
-		# Episode 4: the twist (wine_errand.gd); otherwise just hello.
-		_stock_shelves()
-		story.set_hud_mode("left")
-		var errand := WineErrand.new()
-		errand.shop = self
-		add_child(errand)
+		add_child(act)
 		return
 	_stock_shelves()
 	_shopping = Shopping.BUSY  # until the owner has said hello
@@ -561,14 +551,8 @@ var _hiding_cake: Node2D
 @export var hiding_canela_height := 150.0
 ## Seconds between Canela's nudges (a bark and a hop) until she's clicked.
 @export var hiding_canela_nudge_s := 4.0
-var _canela_pulse: Tween
-
-
 func _pulse_canela() -> void:
-	var base := _hiding_canela.scale
-	_canela_pulse = create_tween().set_loops().set_trans(Tween.TRANS_SINE)
-	_canela_pulse.tween_property(_hiding_canela, "scale", base * 1.12, 0.4)
-	_canela_pulse.tween_property(_hiding_canela, "scale", base, 0.4)
+	Fx.pulse_start(_hiding_canela, 0.12, 0.4)
 
 
 func _run_owner_away() -> void:
@@ -635,24 +619,17 @@ func _canela_bark() -> void:
 		p.finished.connect(p.queue_free)
 	else:
 		push_warning("Missing sound effect: " + path)
-	var y := _hiding_canela.position.y
-	var t := create_tween().set_trans(Tween.TRANS_SINE)
-	t.tween_property(_hiding_canela, "position:y", y - 18.0, 0.12).set_ease(Tween.EASE_OUT)
-	t.tween_property(_hiding_canela, "position:y", y, 0.14).set_ease(Tween.EASE_IN)
+	Fx.hop(_hiding_canela, 18.0)
 
 
 ## Canela hops and goes on her leash, the cake with her, into the inventory bar.
 func _take_canela() -> void:
 	_shopping = Shopping.BUSY
 	var s := _hiding_canela
-	if _canela_pulse:
-		_canela_pulse.kill()
+	if Fx.is_pulsing(s):
+		Fx.pulse_stop(s)
 		s.scale = Vector2.ONE * (hiding_canela_height / s.texture.get_height())
-	var y := s.position.y
-	var t := create_tween().set_trans(Tween.TRANS_SINE)
-	t.tween_property(s, "position:y", y - 24.0, 0.14).set_ease(Tween.EASE_OUT)
-	t.tween_property(s, "position:y", y, 0.16).set_ease(Tween.EASE_IN)
-	await t.finished
+	await Fx.hop(s, 24.0, 1, 0.14, 0.16)
 	var slot := e3.dog_slot_position() + Vector2(0, e3.hud_dog_height / 2.0)
 	Episode.lift_to_top(s, self)
 	Episode.lift_to_top(_hiding_cake, self)
@@ -717,11 +694,7 @@ func _say_as(clue: Array) -> void:
 # --- owner reactions ------------------------------------------------------------------
 
 func _hop(npc: Node2D) -> void:
-	var y := npc.position.y
-	var t := create_tween().set_trans(Tween.TRANS_SINE)
-	for i in 2:
-		t.tween_property(npc, "position:y", y - hop_height, 0.12).set_ease(Tween.EASE_OUT)
-		t.tween_property(npc, "position:y", y, 0.14).set_ease(Tween.EASE_IN)
+	Fx.hop(npc, hop_height, 2)
 
 
 ## Turns the owner around (flips the sprite) to face the delivered crate on
@@ -733,8 +706,4 @@ func _face_crate(npc: Node2D) -> void:
 
 ## Side-to-side tilt around the feet (the sprite's origin), a "no" shake.
 func _shake(npc: Node2D) -> void:
-	var t := create_tween().set_trans(Tween.TRANS_SINE)
-	for i in 3:
-		t.tween_property(npc, "rotation", 0.04, 0.09)
-		t.tween_property(npc, "rotation", -0.04, 0.18)
-	t.tween_property(npc, "rotation", 0.0, 0.09)
+	Fx.shake(npc, 0.04, 3, 0.09)

@@ -650,20 +650,7 @@ func take_carried() -> Vector2:
 
 ## A small "not here" shake of the carried crate.
 func shake_carried() -> void:
-	var t := create_tween().set_trans(Tween.TRANS_SINE)
-	for i in 2:
-		t.tween_property(_carry_root, "rotation", 0.08, 0.07)
-		t.tween_property(_carry_root, "rotation", -0.08, 0.14)
-	t.tween_property(_carry_root, "rotation", 0.0, 0.07)
-
-
-## One pulse of a Node2D or Control (scale up and back).
-func pulse_once(node: CanvasItem, amount := 0.15) -> void:
-	var base: Vector2 = node.scale
-	var t := create_tween().set_trans(Tween.TRANS_SINE)
-	t.tween_property(node, "scale", base * (1.0 + amount), 0.18).set_ease(Tween.EASE_OUT)
-	t.tween_property(node, "scale", base, 0.22).set_ease(Tween.EASE_IN)
-	await t.finished
+	Fx.shake(_carry_root, 0.08)
 
 
 ## Starts (or stops) the map button pulsing in the current scene.

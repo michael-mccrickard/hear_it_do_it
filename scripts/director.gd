@@ -67,7 +67,12 @@ var target_kind := ""  # the fruit the current line asks for
 ## Picked fruit still on its way to the crate (the first of a pair, or
 ## Episode 3's picks): the crate isn't finished until they've landed.
 var _in_flight := 0
-var help_level := 0
+## The packing ladder (window and max set from the exports in _ready).
+var _pack_help := HelpLadder.new()
+## Its level (logged on every row).
+var help_level: int:
+	get: return _pack_help.level
+	set(v): _pack_help.level = v
 
 var _token := 0            # bumps to cancel pending timeouts and point gestures
 var _audio_end_ms := -1    # ticks when the current line's audio finished; -1 while playing
@@ -75,7 +80,19 @@ var _last_ok := ""
 var _remaining := 1        # fruit still to come for the current request
 
 
+## Nobody at the stand, just the welcome sign (an episode whose story
+## happens elsewhere, as Episode 4's does).
+func close_stand() -> void:
+	_jorge.visible = false
+	_rosa.visible = false
+	order_sign.show_welcome()
+
+
 func _ready() -> void:
+	_pack_help.window_s = response_window_s
+	_pack_help.max_level = max_help_level
+	_self_help.window_s = response_window_s
+	_self_help.max_level = max_help_level
 	Episode.fit_place(get_parent())
 	story.set_hud_mode("top_right")
 	get_viewport().physics_object_picking = true
@@ -87,10 +104,10 @@ func _ready() -> void:
 	_rosa.tapped.connect(_on_vendor_tapped)
 	vendor = _jorge
 	_rosa.visible = false  # until she's needed (round 2, the party; Episode 2's cast below)
-	if Episode.story() is Episode4Story:
-		# Episode 4 happens at Julia's and the post office: the stand is closed.
-		_jorge.visible = false
-		order_sign.show_welcome()
+	var act := story.place_component("produce", self)
+	if act:
+		# The episode's own act runs the stand (Story.place_component).
+		add_child(act)
 		return
 	if story.runner() == "rosa" and (story.is_packing() or story.is_delivering()):
 		# Round 2: Jorge is out and Rosa runs the stand.
@@ -168,7 +185,8 @@ func _ask_until_correct(lid: String, kind: String, count := 1) -> void:
 		var result: String = await _attempt_resolved
 		if result == "correct":
 			return  # the last fruit of the request (_on_picked counts them)
-		help_level = mini(help_level + 1, max_help_level)
+		if result == "wrong":
+			_pack_help.raise()  # a timeout has already raised it
 		speak = true
 
 
@@ -375,12 +393,15 @@ func _point_at(target: Node, my_token: int) -> void:
 	target.hop()
 
 
+## The packing window: any _token bump (a pick, a new line) cancels it. On a
+## timeout the ladder steps up and the request loop says the line again.
 func _arm_timeout(my_token: int) -> void:
-	await get_tree().create_timer(response_window_s).timeout
-	if my_token != _token or state != State.WAITING:
-		return
+	_pack_help.arm(self, func(): return my_token == _token and state == State.WAITING, _pack_timeout)
+
+
+func _pack_timeout(_level: int) -> void:
 	state = State.REACTING
-	logger.log_event(pass_num, line_id, help_level, "timeout")
+	logger.log_event(pass_num, line_id, _pack_help.previous_level, "timeout")
 	_attempt_resolved.emit("timeout")
 
 
@@ -462,7 +483,7 @@ func _on_vendor_tapped() -> void:
 	logger.log_event(pass_num, line_id, help_level, "replay")
 	_token += 1
 	if replay_escalates:
-		help_level = mini(help_level + 1, max_help_level)
+		_pack_help.raise()
 	_speak_line()
 
 
@@ -774,17 +795,9 @@ func _introduce_canela() -> void:
 	_rosa.set_pose("waving")
 	await _say_as(_rosa, "rosa", e2.CANELA_LINE)
 	_play_effect(DOG_BARK)
-	_hop(_canela)
+	Fx.hop(_canela, 18.0, 2)
 	await get_tree().create_timer(0.5).timeout
 	_rosa.set_pose("waiting")
-
-
-func _hop(node: Node2D, height := 18.0) -> void:
-	var y := node.position.y
-	var t := create_tween().set_trans(Tween.TRANS_SINE)
-	for i in 2:
-		t.tween_property(node, "position:y", y - height, 0.12).set_ease(Tween.EASE_OUT)
-		t.tween_property(node, "position:y", y, 0.14).set_ease(Tween.EASE_IN)
 
 
 ## Canela gets up and trots off the left edge. Nobody says anything.
@@ -901,7 +914,7 @@ func _check_dog() -> bool:
 		_jorge.set_pose("beaming")  # the open happy face through the reunion
 		_rosa.set_pose("joy")
 		await _say_as(_rosa, "rosa", e2.FOUND_LINE)
-		_hop(_canela)
+		Fx.hop(_canela, 18.0, 2)
 		await get_tree().create_timer(0.3).timeout
 		await _say_as(_rosa, "rosa", "r1")
 		_rosa.set_pose("amused")
@@ -947,7 +960,7 @@ func _show_canela_end() -> void:
 # map button pulses. Leave halfway and the crate waits, as packed so far.
 # Any other time the stand is just empty: the map button pulses.
 
-var _self_help := 0
+var _self_help := HelpLadder.new()  # window and max set in _ready
 
 
 func _run_e3_stand() -> void:
@@ -966,7 +979,7 @@ func _run_e3_stand() -> void:
 		await stage.bring_crate()
 	else:
 		stage.make_packed_crate(e3.packed_list())
-	_self_help = 0
+	_self_help.level = 0
 	state = State.WAITING
 	_update_debug()
 	_arm_self_timeout()
@@ -979,12 +992,13 @@ func _on_self_picked(fruit: Area2D) -> void:
 	state = State.REACTING
 	var kind: String = fruit.kind
 	var right := e3.still_needed(kind) > 0
-	logger.log_event(1, "", _self_help, "pick", kind, str(right).to_lower(), "")
+	logger.log_event(1, "", _self_help.level, "pick", kind, str(right).to_lower(), "")
 	for f in stage.counter_fruit():
 		f.set_pulsing(false)
 	if not right:
 		await _shake_back(fruit)
-		await _raise_self_help()
+		_self_help.raise()
+		await _give_self_help(_self_help.level)
 		return
 	e3.pack(kind)
 	if not e3.order_complete():
@@ -1014,28 +1028,24 @@ func _on_self_picked(fruit: Area2D) -> void:
 
 ## A "no" wiggle where it was picked, then back to its spot on the rack.
 func _shake_back(fruit: Area2D) -> void:
-	var t := create_tween().set_trans(Tween.TRANS_SINE)
-	for i in 2:
-		t.tween_property(fruit, "rotation", 0.25, 0.07)
-		t.tween_property(fruit, "rotation", -0.25, 0.14)
-	t.tween_property(fruit, "rotation", 0.0, 0.07)
-	await t.finished
+	await Fx.shake(fruit, 0.25)
 	await fruit.return_home()
 
 
-func _raise_self_help() -> void:
-	_self_help = mini(_self_help + 1, max_help_level)
+## The cue for `level`: level 1 the order again, level 2 the items still
+## needed hop, level 3 they pulse. Then the window again.
+func _give_self_help(level: int) -> void:
 	_update_debug()
 	var needed: Array = []
 	for it in e3.current_order()["items"]:
 		if e3.still_needed(it[0]) > 0:
 			needed.append(it[0])
-	if _self_help >= 2:
+	if level >= 2:
 		for kind in needed:
 			var f = stage.find_on_counter(kind)
 			if f:
 				f.hop()
-	if _self_help >= 3:
+	if level >= 3:
 		for f in stage.counter_fruit():
 			f.set_pulsing(f.kind in needed)
 	await e3.play_list()
@@ -1047,11 +1057,12 @@ func _raise_self_help() -> void:
 func _arm_self_timeout() -> void:
 	_token += 1
 	var my := _token
-	await get_tree().create_timer(response_window_s).timeout
-	if my != _token or state != State.WAITING or not is_inside_tree():
-		return
+	_self_help.arm(self, func(): return my == _token and state == State.WAITING, _self_timeout)
+
+
+func _self_timeout(level: int) -> void:
 	state = State.REACTING
-	await _raise_self_help()
+	await _give_self_help(level)
 
 
 ## The playtest log's first row: which episode and its seed (the draws can

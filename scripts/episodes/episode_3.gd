@@ -480,7 +480,7 @@ func delivery_thanks_line() -> String:
 
 func give_list() -> void:
 	list_given = true
-	help_level = 0
+	help.level = 0
 	changed.emit()
 
 ## An item went into the crate.
@@ -500,7 +500,7 @@ func pay() -> void:
 
 func begin_contest() -> void:
 	contest_begun = true
-	help_level = 0
+	help.level = 0
 	changed.emit()
 
 func give_medal() -> void:
@@ -519,7 +519,7 @@ func steal_cake() -> void:
 
 func tell_trail() -> void:
 	trail_told = true
-	help_level = 0
+	help.level = 0
 	changed.emit()
 
 func carry_canela() -> void:
@@ -863,7 +863,7 @@ func _build_hud() -> void:
 	_medal.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 	_medal.gui_input.connect(func(e: InputEvent):
 		if e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_LEFT:
-			Episode.pulse_once(_medal, 0.12)
+			Fx.pulse_once(_medal, 0.12)
 			medal_tapped.emit()
 	)
 	_hud.add_child(_medal)

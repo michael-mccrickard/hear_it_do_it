@@ -1,7 +1,7 @@
 class_name OrderDesk
 extends Node2D
-## Episode 4 in the clothing store (added by shop.gd, which hands over the
-## shop). Rebuilds the store from its own art: the bare background
+## Episode 4 in the clothing store (Episode4Story.place_component makes it
+## and hands over the shop; shop.gd adds it). Rebuilds the store from its own art: the bare background
 ## (clothing_store_background.jpeg, no awning, no big counter), the shirt rack
 ## on the left, the dress rack on the right, Julia at the small counter in
 ## the middle with the box on it, and a bulletin board on the wall above her
@@ -101,8 +101,7 @@ var _parcel: Parcel
 var _board: Node2D
 var _board_papers := {}  # order index -> OrderPaper
 var _dialog: Dialog
-var _help_token := 0
-var _pulses: Array = []
+var _pulses: Array = []  # the items pulsing (help level 3)
 
 
 func _ready() -> void:
@@ -158,10 +157,12 @@ func _away() -> void:
 		var xf := _note_pin.get_global_transform()
 		from = Rect2(xf.origin, e4.note_rect.size * xf.get_scale().x)
 		_note_pin.visible = false
+	# Read as soon as it leaves the board, so leaving mid-note still finds
+	# Julia at the bakery.
+	e4.read_note()
 	await e4.show_note(from)
 	await get_tree().create_timer(0.3).timeout
 	await _read_note()
-	e4.read_note()
 	_busy = false
 	Episode.pulse_map_button(true)
 
@@ -452,7 +453,7 @@ func _on_paper_speaker() -> void:
 func _on_item_speaker(n: int) -> void:
 	if e4.active < 0 or e4.order_complete(e4.active) or not is_inside_tree():
 		return
-	_help_token += 1
+	e4.help.cancel()
 	await e4.play_item(e4.active, n)
 	if is_inside_tree() and not _busy and not _reading:
 		_arm_help()
@@ -508,7 +509,7 @@ func _pick(item: Sprite2D) -> void:
 	var i := e4.active
 	var k: String = item.get_meta("item_key")
 	if e4.needed(i, k) <= 0:
-		_shake_item(item)
+		Fx.shake(item, 0.12)
 		_busy = true
 		await shop._say("r3", "neutral")
 		e4.raise_help()
@@ -545,7 +546,7 @@ func _pick(item: Sprite2D) -> void:
 ## you to mail it and hands over the money; later ones go to the bar.
 func _box_done(i: int) -> void:
 	_busy = true
-	_help_token += 1
+	e4.help.cancel()
 	_stop_pulses()
 	if not _parcel.closed:
 		await get_tree().create_timer(0.2).timeout
@@ -593,19 +594,20 @@ func _send_to_bar(i: int) -> void:
 # --- help -------------------------------------------------------------------------------
 
 func _arm_help() -> void:
-	_help_token += 1
-	var token := _help_token
-	await get_tree().create_timer(e4.response_window_s).timeout
-	if token != _help_token or not is_inside_tree() or _busy or _reading or e4.active < 0 or e4.order_complete(e4.active):
-		return
-	e4.raise_help()
-	await _give_help()
+	e4.help.arm(self, _still_stuck, _give_help)
 
 
-## The cue for the current help level: level 1 the rest of the order, level 2
-## those items hop as well, level 3 they pulse (until one is picked).
-func _give_help() -> void:
-	if e4.active < 0 or e4.help_level < 1:
+func _still_stuck() -> bool:
+	return not _busy and not _reading and e4.active >= 0 and not e4.order_complete(e4.active)
+
+
+## The cue for `level` (the ladder's current level if not given): level 1 the
+## rest of the order, level 2 those items hop as well, level 3 they pulse
+## (until one is picked).
+func _give_help(level := -1) -> void:
+	if level < 0:
+		level = e4.help.level
+	if e4.active < 0 or level < 1:
 		return
 	_busy = true
 	var want := e4.needed_keys(e4.active)
@@ -614,46 +616,21 @@ func _give_help() -> void:
 		for it in group.get_children():
 			if it.get_meta("item_key", "") in want:
 				targets.append(it)
-	if e4.help_level >= 2:
+	if level >= 2:
 		for it in targets:
-			_hop_item(it)
-	if e4.help_level >= 3:
+			Fx.hop(it, 14.0)
+	if level >= 3:
 		_stop_pulses()
 		for it in targets:
-			_pulse_item(it)
+			Fx.pulse_start(it, 0.15, 0.4)
+			_pulses.append(it)
 	await _read_then_arm(true)
 
 
-func _hop_item(it: Node2D) -> void:
-	var y := it.position.y
-	var t := create_tween().set_trans(Tween.TRANS_SINE)
-	t.tween_property(it, "position:y", y - 14.0, 0.12).set_ease(Tween.EASE_OUT)
-	t.tween_property(it, "position:y", y, 0.14).set_ease(Tween.EASE_IN)
-
-
-func _pulse_item(it: Node2D) -> void:
-	var base := it.scale
-	it.set_meta("base_scale", base)
-	var t := create_tween().set_loops().set_trans(Tween.TRANS_SINE)
-	t.tween_property(it, "scale", base * 1.15, 0.4)
-	t.tween_property(it, "scale", base, 0.4)
-	_pulses.append([t, it])
-
-
 func _stop_pulses() -> void:
-	for p in _pulses:
-		p[0].kill()
-		if is_instance_valid(p[1]):
-			p[1].scale = p[1].get_meta("base_scale", p[1].scale)
+	for it in _pulses:
+		Fx.pulse_stop(it)
 	_pulses.clear()
-
-
-func _shake_item(it: Node2D) -> void:
-	var t := create_tween().set_trans(Tween.TRANS_SINE)
-	for n in 2:
-		t.tween_property(it, "rotation", 0.12, 0.07)
-		t.tween_property(it, "rotation", -0.12, 0.14)
-	t.tween_property(it, "rotation", 0.0, 0.07)
 
 
 func _exit_tree() -> void:

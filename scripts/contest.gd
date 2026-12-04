@@ -74,14 +74,15 @@ var _canela: Sprite2D
 var _empty_plate: Sprite2D  # where the gold cake was, while it's gone
 var _dialog: Dialog
 var _busy := true
-var _token := 0
-var _help := 0
+var _help := HelpLadder.new()  # window and max set from the exports in _ready
 var _dimmed := {}
 ## Gabriel: click him to be asked again (after a No) or to hear where she went.
 var _gabriel_open := false
 
 
 func _ready() -> void:
+	_help.window_s = response_window_s
+	_help.max_level = max_help_level
 	if e3 == null:
 		return  # another episode: the park is Episode 2's
 	e3.set_hud_mode("park")
@@ -302,14 +303,6 @@ func _rosa_says(clip: String) -> bool:
 	return ok
 
 
-func _hop(node: Node2D, height := 20.0) -> void:
-	var y := node.position.y
-	var t := create_tween().set_trans(Tween.TRANS_SINE)
-	for i in 2:
-		t.tween_property(node, "position:y", y - height, 0.12).set_ease(Tween.EASE_OUT)
-		t.tween_property(node, "position:y", y, 0.14).set_ease(Tween.EASE_IN)
-
-
 func _play_effect(path: String) -> void:
 	if not ResourceLoader.exists(path):
 		return
@@ -329,7 +322,7 @@ func _next_medal() -> void:
 		await _twist()
 		return
 	_busy = true
-	_help = 0
+	_help.level = 0
 	_clear_help()
 	var m: Dictionary = e3.current_medal()
 	if not e3.medal_in_hand:
@@ -363,7 +356,7 @@ func _say_description(with_place: bool) -> void:
 func _replay() -> void:
 	if _busy or not e3.medal_in_hand:
 		return
-	_token += 1
+	_help.cancel()
 	_busy = true
 	await _say_description(true)
 	_busy = false
@@ -381,7 +374,7 @@ func _fly_medal_in() -> void:
 	t.tween_property(node, "position", dest, 0.6)
 	t.tween_property(node, "scale", Vector2.ONE, 0.6)
 	await t.finished
-	Episode.pulse_once(node, 0.2)
+	Fx.pulse_once(node, 0.2)
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -408,7 +401,7 @@ func _sprite_hit(s: Sprite2D, pos: Vector2) -> bool:
 
 func _try_cake(id: int) -> void:
 	_busy = true
-	_token += 1
+	_help.cancel()
 	Episode.stop_voice()
 	var m: Dictionary = e3.current_medal()
 	var c: ContestCake = _cakes[id]
@@ -423,12 +416,7 @@ func _try_cake(id: int) -> void:
 		return
 	# Wrong: the medal shakes over the cake and goes back to the bar.
 	c.shake()
-	var shake := create_tween().set_trans(Tween.TRANS_SINE)
-	for i in 2:
-		shake.tween_property(node, "rotation", 0.25, 0.07)
-		shake.tween_property(node, "rotation", -0.25, 0.14)
-	shake.tween_property(node, "rotation", 0.0, 0.07)
-	await shake.finished
+	await Fx.shake(node, 0.25)
 	var back := create_tween().set_parallel().set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN_OUT)
 	back.tween_property(node, "position", home, 0.4)
 	back.tween_property(node, "scale", Vector2.ONE, 0.4)
@@ -439,7 +427,8 @@ func _try_cake(id: int) -> void:
 	_rosa.set_pose("asking")
 	await _rosa_says(fail)
 	_rosa.set_pose("waiting")
-	_raise_help(fail)
+	_help.raise()
+	_show_help(_help.level, fail)
 	_busy = false
 	_arm_timeout()
 
@@ -449,7 +438,7 @@ func _right_cake(c: ContestCake, m: Dictionary) -> void:
 	e3.pin_medal()  # the medal leaves the bar...
 	c.pin_medal(m["metal"])  # ...and hangs on the cake
 	_clear_help()
-	Episode.pulse_once(c, 0.12)
+	Fx.pulse_once(c, 0.12)
 	_rosa.set_pose("pleased")
 	await _rosa_says(m["praise"])
 	await get_tree().create_timer(0.3).timeout
@@ -457,7 +446,7 @@ func _right_cake(c: ContestCake, m: Dictionary) -> void:
 		# Third place for the baker: a moment of dismay first.
 		_set_face(baker, "distressed")
 		await get_tree().create_timer(0.9).timeout
-	_hop(_bakers[baker])
+	Fx.hop(_bakers[baker], 20.0, 2)
 	await _baker_says(baker, "r1", "happy", "happy")
 	await get_tree().create_timer(0.8).timeout
 	if not e3.all_medals_pinned():
@@ -470,15 +459,14 @@ func _right_cake(c: ContestCake, m: Dictionary) -> void:
 	_next_medal()
 
 
-## A wrong cake or a timeout: help +1 and the ladder (see the top).
-func _raise_help(clue: String) -> void:
-	_help = mini(_help + 1, max_help_level)
-	if _help >= 2:
+## The visual cues for `level` (see the top), with `clue` the clue just heard.
+func _show_help(level: int, clue: String) -> void:
+	if level >= 2:
 		for id in _cakes:
 			if e3.medal_on(id) == "" and not e3.matches_clue(id, clue) and not _dimmed.has(id):
 				_dimmed[id] = true
 				_cakes[id].set_dimmed(true)
-	if _help >= 3:
+	if level >= 3:
 		_cakes[e3.current_medal()["cake"]].set_pulsing(true)
 
 
@@ -493,13 +481,13 @@ func _clear_help() -> void:
 ## No click for response_window_s: help +1 and the description again. At
 ## level 2 the cakes failing the flavor clue fade back, then size, then topping.
 func _arm_timeout() -> void:
-	_token += 1
-	var my := _token
-	await get_tree().create_timer(response_window_s).timeout
-	if my != _token or _busy or not e3.medal_in_hand or not is_inside_tree():
-		return
+	_help.arm(self, func(): return not _busy and e3.medal_in_hand, _timeout_help)
+
+
+func _timeout_help(level: int) -> void:
 	var clues := e3.description(e3.current_medal()["cake"])
-	_raise_help(clues[clampi(_help - 1, 0, 2)])
+	# The clue the level before pointed to: flavor, flavor, size, then topping.
+	_show_help(level, clues[clampi(_help.previous_level - 1, 0, 2)])
 	_busy = true
 	await _say_description(true)
 	_busy = false
@@ -525,7 +513,7 @@ func _twist() -> void:
 	var to_cake := create_tween()
 	to_cake.tween_property(_canela, "position", Vector2(gold.position.x + 40, canela_position.y), 1.2)
 	await to_cake.finished
-	_hop(_canela, 26.0)
+	Fx.hop(_canela, 26.0, 2)
 	await get_tree().create_timer(0.3).timeout
 	# She takes it off the table (the plate stays) and runs off the left edge with it.
 	gold.visible = false
@@ -546,7 +534,7 @@ func _twist() -> void:
 	e3.steal_cake()
 	# Julia turns to look the way Canela went, and frets.
 	_bakers["dress_owner"].flip_h = true
-	_hop(_bakers["dress_owner"])
+	Fx.hop(_bakers["dress_owner"], 20.0, 2)
 	await _baker_says("dress_owner", e3.STOLEN_LINE, "distressed", "distressed")
 	await get_tree().create_timer(0.3).timeout
 	_rosa.set_pose("distressed")
@@ -572,7 +560,7 @@ func _show_empty_plate() -> void:
 func _ask_gabriel() -> void:
 	_busy = true
 	_gabriel_open = false
-	_hop(_bakers["baker"])
+	Fx.hop(_bakers["baker"], 20.0, 2)
 	await _baker_says("baker", e3.ASK_LINE)
 	if await _dialog.ask_yes_no():
 		await get_tree().create_timer(0.2).timeout
@@ -633,14 +621,14 @@ func _canela_returns() -> void:
 	_rosa.set_pose("joy")
 	await _rosa_says(e3.FOUND_LINE)
 	_play_effect(DOG_BARK)
-	_hop(_canela)
+	Fx.hop(_canela, 20.0, 2)
 	await get_tree().create_timer(0.4).timeout
 	await _baker_says("dress_owner", e3.BAD_DOG_LINE, "distressed", "happy")
 	await get_tree().create_timer(0.3).timeout
 	# Everyone laughs.
 	for who in _bakers:
 		_set_face(who, "happy")
-		_hop(_bakers[who], 14.0)
+		Fx.hop(_bakers[who], 14.0, 2)
 	_rosa.set_pose("amused")
 	await get_tree().create_timer(1.0).timeout
 	_offer_restart()

@@ -19,6 +19,17 @@ signal changed
 ## The episode's random numbers: use it (shuffled(), pick()) for every draw,
 ## never the global randi() / Array.shuffle(), so a seed replays a play.
 var rng := RandomNumberGenerator.new()
+## The help ladder that carries across scenes: the map's, and Episode 4's
+## order desk and payment. A wrong shop raises it (raise_help); the map
+## reads it on return. Each raise emits `changed`. Places whose help ends
+## with the scene (the stand, the contest) keep their own HelpLadder.
+var help := _make_help()
+
+
+func _make_help() -> HelpLadder:
+	var h := HelpLadder.new(8.0)
+	h.raised.connect(func(_level: int): changed.emit())
+	return h
 
 
 ## False while the episode is only its opening card (no START button).
@@ -81,11 +92,24 @@ func start() -> void:
 func places() -> Array:
 	return ["produce", "bakery", "clothing", "beverage"]
 
+## The episode's own act at a place, as a component: a node the place adds
+## as its child in place of running its default. `place_id` is the shop's
+## shop_id, or "produce" for the stand; `place` is the shop (shop.gd) or the
+## stand's director (director.gd), for the component to work with. null =
+## the place runs as usual. New acts are always components, never sections
+## in shop.gd or director.gd (Episode 4's are the model).
+func place_component(_place_id: String, _place: Node) -> Node:
+	return null
+
 ## Where the episode's HUD goes on the current screen: each place sets it on
 ## _ready ("top_right" at the stand, "left" in a shop, "inventory" on the map,
 ## "park" in the park).
 func set_hud_mode(_mode: String) -> void:
 	pass
+
+## One step up the help ladder (a wrong shop, a wrong answer).
+func raise_help() -> void:
+	help.raise()
 
 ## The town map's help ladder (see town.gd): whether it's running, the
 ## building it points at, and the [line, speaker] it replays.

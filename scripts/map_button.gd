@@ -8,7 +8,6 @@ const TOWN_SCENE := "res://scenes/town.tscn"
 @onready var _button: TextureButton = $Button
 
 var _tween: Tween
-var _pulse_tween: Tween
 
 
 func _ready() -> void:
@@ -30,18 +29,14 @@ func go_to_map() -> void:
 
 
 func set_pulsing(on: bool) -> void:
-	if _pulse_tween:
-		_pulse_tween.kill()
-		_pulse_tween = null
+	Fx.pulse_stop(_button)
 	_button.scale = Vector2.ONE
 	if on:
-		_pulse_tween = create_tween().set_loops().set_trans(Tween.TRANS_SINE)
-		_pulse_tween.tween_property(_button, "scale", Vector2.ONE * 1.2, 0.4)
-		_pulse_tween.tween_property(_button, "scale", Vector2.ONE, 0.4)
+		Fx.pulse_start(_button, 0.2, 0.4)
 
 
 func _hover(on: bool) -> void:
-	if _pulse_tween:
+	if Fx.is_pulsing(_button):
 		return
 	if _tween:
 		_tween.kill()

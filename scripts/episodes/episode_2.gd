@@ -284,7 +284,7 @@ func slip() -> void:
 
 func give_poster() -> void:
 	poster_given = true
-	help_level = 0
+	help.level = 0
 	last_clue = clue_from("produce")
 	changed.emit()
 
@@ -299,13 +299,13 @@ func fly_poster_in(from: Vector2) -> void:
 	t.tween_property(_poster, "position", dest, 0.7)
 	t.tween_property(_poster, "scale", Vector2.ONE, 0.7)
 	await t.finished
-	Episode.pulse_once(_poster, 0.2)
+	Fx.pulse_once(_poster, 0.2)
 
 
 ## The player reached the next stop on the trail.
 func follow_trail(place: String) -> void:
 	trail_idx += 1
-	help_level = 0
+	help.level = 0
 	if place != "park":
 		last_clue = clue_from(place)
 	changed.emit()
@@ -467,7 +467,7 @@ func poster_position() -> Vector2:
 
 ## Tapping the poster: on the map, the last clue; elsewhere, the description.
 func tap_poster() -> void:
-	Episode.pulse_once(_poster, 0.12)
+	Fx.pulse_once(_poster, 0.12)
 	if _hud_mode == "inventory" and help_active():
 		await Episode.play_line(last_clue[0], last_clue[1])
 		return

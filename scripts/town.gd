@@ -35,7 +35,6 @@ extends Node2D
 @onready var story: Story = Episode.story()
 @onready var ds := story as DeliveryStory
 
-var _token := 0  # bumps to cancel a pending timeout
 ## The pause (clicks already blocked) before the ruckus plays.
 @export var ruckus_delay_s := 0.5
 
@@ -63,8 +62,8 @@ func _ready() -> void:
 		await _play_ruckus(e2)
 	if not story.help_active():
 		return
-	_target().set_pulsing(ds.help_level >= 3)
-	if ds.help_level >= 1:
+	_target().set_pulsing(story.help.level >= 3)
+	if story.help.level >= 1:
 		await get_tree().create_timer(0.4).timeout
 		await _speak()
 	_arm_timeout()
@@ -120,10 +119,10 @@ func _on_chosen(b: TextureButton) -> void:
 		if b.place_id == "produce":
 			_replay()  # the stand is where the order came from: ask again
 			return
-		_token += 1
+		story.help.cancel()
 		Episode.go_to_shop(b.place_id)
 		return
-	_token += 1
+	story.help.cancel()
 	Episode.go_to(b.target_scene)
 
 
@@ -137,7 +136,7 @@ func _target() -> TextureButton:
 ## The help line ("Lleva esto a ...", "Se fue a ..."), with the level 2
 ## wiggle when it applies.
 func _speak() -> void:
-	if ds.help_level >= 2:
+	if story.help.level >= 2:
 		_target().wiggle()
 	var line: Array = story.help_line()
 	if line.size() < 2:
@@ -147,22 +146,21 @@ func _speak() -> void:
 
 ## Tapping to hear it again never raises the help level.
 func _replay() -> void:
-	_token += 1
+	story.help.cancel()
 	await _speak()
 	_arm_timeout()
 
 
+## The map's help window (the Story's ladder, so the level carries over from
+## the shops and back).
 func _arm_timeout() -> void:
-	if not is_inside_tree():
-		return  # left the map
-	_token += 1
-	var my_token := _token
-	await get_tree().create_timer(ds.response_window_s).timeout
-	if my_token != _token or not story.help_active() or not is_inside_tree():
-		return
-	ds.raise_help()
+	story.help.arm(self, story.help_active, _give_help)
+
+
+## The cue after a timeout: the level 3 pulse, then the line (with the level 2 wiggle).
+func _give_help(level: int) -> void:
 	_update_debug()
-	_target().set_pulsing(ds.help_level >= 3)
+	_target().set_pulsing(level >= 3)
 	await _speak()
 	_arm_timeout()
 
@@ -184,5 +182,5 @@ func _update_debug() -> void:
 	if e4:
 		s += " · orders %s · in bar %s" % [e4.orders.map(func(o): return o["status"]), e4.boxes_in_bar()]
 	if story.help_active():
-		s += " · help %d" % ds.help_level
+		s += " · help %d" % story.help.level
 	_debug.text = s

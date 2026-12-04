@@ -14,7 +14,6 @@ var hover_highlight := false
 
 var _sprite: Sprite2D
 var _base_scale: Vector2
-var _pulse_tween: Tween
 
 
 func _ready() -> void:
@@ -66,18 +65,12 @@ func return_home() -> void:
 
 ## One small hop: the "this one" cue at help level 2.
 func hop() -> void:
-	var t := create_tween().set_trans(Tween.TRANS_SINE)
-	t.tween_property(_sprite, "position:y", -hop_height / scale.y, 0.15).set_ease(Tween.EASE_OUT)
-	t.tween_property(_sprite, "position:y", 0.0, 0.2).set_ease(Tween.EASE_IN)
+	Fx.hop(_sprite, hop_height / scale.y, 1, 0.15, 0.2)
 
 
 ## Continuous pulse: the help level 3 cue.
 func set_pulsing(on: bool) -> void:
-	if _pulse_tween:
-		_pulse_tween.kill()
-		_pulse_tween = null
+	Fx.pulse_stop(_sprite)
 	_sprite.scale = _base_scale
 	if on:
-		_pulse_tween = create_tween().set_loops().set_trans(Tween.TRANS_SINE)
-		_pulse_tween.tween_property(_sprite, "scale", _base_scale * (1.0 + pulse_amount), 0.35)
-		_pulse_tween.tween_property(_sprite, "scale", _base_scale, 0.35)
+		Fx.pulse_start(_sprite, pulse_amount, 0.35)

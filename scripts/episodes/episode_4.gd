@@ -14,10 +14,10 @@ extends DeliveryStory
 ## Orders and prices are drawn fresh each play (rng_seed fixes them, for
 ## chasing a bug). Customers and countries are fixed.
 ##
-## Extends DeliveryStory only for the shared help ladder and state the map
-## uses (help_level, raise_help, response_window_s); Episode 4 has no stand
-## rounds. Registered as the autoload "Ep4". Also draws the display paper,
-## the boxes in the inventory bar and the money.
+## Extends DeliveryStory for the state the shops and the map read (phase,
+## who you've met, greetings); Episode 4 has no stand rounds. Registered as
+## the autoload "Ep4". Also draws the display paper, the boxes in the
+## inventory bar and the money.
 
 ## Emitted when a box in the inventory bar is tapped (the order's index).
 signal box_tapped(order_idx: int)
@@ -45,7 +45,7 @@ const CUSTOMERS := [
 	{"name": "Luis", "flag": "CO", "tier": "middle", "label": "e4_l2",
 		"face": {"skin": Color(0.72, 0.52, 0.38), "hair": Color(0.1, 0.08, 0.07), "style": "short", "extra": "mustache",
 			"shirt": Color(0.3, 0.55, 0.35), "bg": Color(0.98, 0.93, 0.8)}},
-	{"name": "Sofía", "flag": "US", "tier": "near",
+	{"name": "Sofía", "flag": "US", "tier": "middle",
 		"label": "e4_l3",
 		"face": {"skin": Color(0.96, 0.8, 0.68), "hair": Color(0.9, 0.75, 0.38), "style": "ponytail", "extra": "",
 			"shirt": Color(0.35, 0.45, 0.85), "bg": Color(0.9, 0.95, 0.88)}},
@@ -200,13 +200,19 @@ func _draw_orders() -> void:
 			four.append(_draw_items(false))
 		if four.filter(func(it): return it.any(func(p): return p["item"] == "dress")).size() >= 2:
 			break
+	# No two of the four share a price.
+	var used: Array = []
 	for i in 4:
-		orders.append(_new_order(four[i], i + 1))
+		orders.append(_new_order(four[i], i + 1, used))
+		used.append(orders.back()["price"])
 
 
-func _new_order(items: Array, customer: int) -> Dictionary:
+## An order for `customer`, its price drawn from their tier, skipping any in
+## `avoid` (every tier has more prices than customers, so one is always left).
+func _new_order(items: Array, customer: int, avoid: Array = []) -> Dictionary:
 	var tier: Array = TIERS[CUSTOMERS[customer]["tier"]]
-	return {"items": items, "price": rng.randi_range(tier[0], tier[1]), "packed": {}, "status": "waiting", "rack": []}
+	var prices: Array = range(tier[0], tier[1] + 1).filter(func(p): return not p in avoid)
+	return {"items": items, "price": pick(prices), "packed": {}, "status": "waiting", "rack": []}
 
 
 ## One order's phrases. The first order: two phrases, one item each. The
@@ -517,7 +523,7 @@ func ask_accepted() -> void:
 func start_order(i: int) -> void:
 	active = i
 	orders[i]["status"] = "packing"
-	help_level = 0
+	help.level = 0
 	changed.emit()
 
 func pack(i: int, k: String) -> void:
@@ -529,7 +535,7 @@ func finish_packing(i: int) -> void:
 	orders[i]["status"] = "packed"
 	if active == i:
 		active = -1
-	help_level = 0
+	help.level = 0
 	changed.emit()
 
 func agree_to_mail() -> void:
@@ -553,7 +559,7 @@ func mail(i: int) -> void:
 	orders[i]["status"] = "mailed"
 	if on_counter == i:
 		on_counter = -1
-	help_level = 0
+	help.level = 0
 	changed.emit()
 
 func finish() -> void:
@@ -587,7 +593,7 @@ func ask_wine() -> void:
 
 func buy_wine(kind: String) -> void:
 	wine_carried = kind
-	help_level = 0
+	help.level = 0
 	changed.emit()
 
 ## The wrong bottle goes back (Julia wanted red).
@@ -597,6 +603,33 @@ func return_wine() -> void:
 
 func wine_price_line() -> String:
 	return "e4_p%d" % wine_price
+
+
+# --- the places' acts -------------------------------------------------------------------
+
+## Julia's orders run the clothing store (OrderDesk); the twist runs the
+## bakery and the beverage store (WineErrand); the stand is closed.
+func place_component(place_id: String, place: Node) -> Node:
+	match place_id:
+		"clothing":
+			var desk := OrderDesk.new()
+			desk.shop = place
+			return desk
+		"bakery", "beverage":
+			var errand := WineErrand.new()
+			errand.shop = place
+			return errand
+		"produce":
+			return ClosedStand.new()
+	return null
+
+
+## The stand in Episode 4: closed (director.gd's close_stand).
+class ClosedStand:
+	extends Node
+
+	func _ready() -> void:
+		get_parent().close_stand()
 
 
 # --- map help ---------------------------------------------------------------------------
@@ -840,7 +873,7 @@ func _build_hud() -> void:
 	_card.visible = false
 	_card.show_speaker = false
 	_card.pressed.connect(func():
-		Episode.pulse_once(_card, 0.05)
+		Fx.pulse_once(_card, 0.05)
 		card_pressed.emit())
 	_layer.add_child(_card)
 	_list = OrderList.new()
@@ -859,7 +892,7 @@ func _build_hud() -> void:
 	_note.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 	_note.gui_input.connect(func(e: InputEvent):
 		if e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_LEFT:
-			Episode.pulse_once(_note, 0.04)
+			Fx.pulse_once(_note, 0.04)
 			note_tapped.emit())
 	_layer.add_child(_note)
 	_wine = TextureRect.new()
@@ -872,7 +905,7 @@ func _build_hud() -> void:
 	_wine.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 	_wine.gui_input.connect(func(e: InputEvent):
 		if e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_LEFT:
-			Episode.pulse_once(_wine, 0.1)
+			Fx.pulse_once(_wine, 0.1)
 			wine_tapped.emit())
 	_layer.add_child(_wine)
 	_money = TextureRect.new()
@@ -885,7 +918,7 @@ func _build_hud() -> void:
 	_money.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 	_money.gui_input.connect(func(e: InputEvent):
 		if e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_LEFT:
-			Episode.pulse_once(_money, 0.1)
+			Fx.pulse_once(_money, 0.1)
 			money_tapped.emit())
 	_layer.add_child(_money)
 	changed.connect(_update_hud)
@@ -1005,7 +1038,7 @@ func paper_order() -> int:
 ## One hop of the display paper's speaker (as the order plays).
 func hop_paper() -> void:
 	if _paper.visible:
-		Episode.pulse_once(_paper, 0.05)
+		Fx.pulse_once(_paper, 0.05)
 
 
 # --- the order card and the order list (clothing store, while a box is packed) ---------
@@ -1181,7 +1214,7 @@ func _update_list() -> void:
 func hop_list_item(n: int) -> void:
 	if _list == null or not _list.visible or n >= _list.cells.size():
 		return
-	Episode.pulse_once(_list.cells[n]["speaker"], 0.3)
+	Fx.pulse_once(_list.cells[n]["speaker"], 0.3)
 
 
 ## Each place says where the HUD goes: the display paper, the order card and

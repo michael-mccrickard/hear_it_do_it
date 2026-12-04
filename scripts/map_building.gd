@@ -19,8 +19,6 @@ signal chosen(building: TextureButton)
 @export var use_alpha_mask := true
 
 var _hover_tween: Tween
-var _pulse_tween: Tween
-var _wiggle_tween: Tween
 
 
 func _ready() -> void:
@@ -59,7 +57,7 @@ func _use_language_art() -> void:
 
 
 func _hover(on: bool) -> void:
-	if _pulse_tween:
+	if Fx.is_pulsing(self):
 		return  # the pulse owns the scale while it runs
 	if _hover_tween:
 		_hover_tween.kill()
@@ -69,25 +67,14 @@ func _hover(on: bool) -> void:
 
 ## Three quick side-to-side tilts: the help level 2 cue.
 func wiggle() -> void:
-	if _wiggle_tween:
-		_wiggle_tween.kill()
-	var a := deg_to_rad(wiggle_degrees)
-	_wiggle_tween = create_tween().set_trans(Tween.TRANS_SINE)
-	for i in 3:
-		_wiggle_tween.tween_property(self, "rotation", a, 0.08)
-		_wiggle_tween.tween_property(self, "rotation", -a, 0.16)
-	_wiggle_tween.tween_property(self, "rotation", 0.0, 0.08)
+	Fx.shake(self, deg_to_rad(wiggle_degrees), 3, 0.08)
 
 
 ## Continuous grow-and-shrink: the help level 3 cue.
 func set_pulsing(on: bool) -> void:
-	if _pulse_tween:
-		_pulse_tween.kill()
-		_pulse_tween = null
+	Fx.pulse_stop(self)
 	if _hover_tween:
 		_hover_tween.kill()
 	scale = Vector2.ONE
 	if on:
-		_pulse_tween = create_tween().set_loops().set_trans(Tween.TRANS_SINE)
-		_pulse_tween.tween_property(self, "scale", Vector2.ONE * pulse_scale, 0.4)
-		_pulse_tween.tween_property(self, "scale", Vector2.ONE, 0.4)
+		Fx.pulse_start(self, pulse_scale - 1.0, 0.4)

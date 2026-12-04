@@ -201,25 +201,11 @@ func set_dimmed(on: bool) -> void:
 
 
 ## Help level 3: the right cake pulses until it's clicked.
-var _pulse: Tween
-var _rest_scale := Vector2.ZERO
-
 func set_pulsing(on: bool) -> void:
-	if _rest_scale == Vector2.ZERO:
-		_rest_scale = scale
-	if _pulse:
-		_pulse.kill()
-		_pulse = null
-		scale = _rest_scale
+	Fx.pulse_stop(self)
 	if on:
-		_pulse = create_tween().set_loops().set_trans(Tween.TRANS_SINE)
-		_pulse.tween_property(self, "scale", _rest_scale * 1.1, 0.4)
-		_pulse.tween_property(self, "scale", _rest_scale, 0.4)
+		Fx.pulse_start(self, 0.1, 0.4)
 
 
 func shake() -> void:
-	var t := create_tween().set_trans(Tween.TRANS_SINE)
-	for i in 2:
-		t.tween_property(self, "rotation", 0.06, 0.07)
-		t.tween_property(self, "rotation", -0.06, 0.14)
-	t.tween_property(self, "rotation", 0.0, 0.07)
+	Fx.shake(self, 0.06)

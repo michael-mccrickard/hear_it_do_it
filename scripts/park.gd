@@ -62,7 +62,7 @@ func _ready() -> void:
 	t.one_shot = true
 	t.wait_time = description_delay_s
 	t.timeout.connect(func():
-		Episode.pulse_once(e2._poster, 0.12)
+		Fx.pulse_once(e2._poster, 0.12)
 		e2.play_description())
 	add_child(t)
 	t.start()

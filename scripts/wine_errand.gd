@@ -1,6 +1,7 @@
 class_name WineErrand
 extends Node2D
-## Episode 4's twist in the bakery and the beverage store (shop.gd adds it).
+## Episode 4's twist in the bakery and the beverage store
+## (Episode4Story.place_component makes it; shop.gd adds it).
 ##
 ## Bakery, once you've read Julia's note: Julia and Gabriel stand together
 ## behind the counter, facing each other, both happy. The first time: both
@@ -54,6 +55,7 @@ var _lovers := false
 
 
 func _ready() -> void:
+	shop._stock_shelves()
 	_dialog = Dialog.new()
 	_dialog.center = shop.answer_buttons_center
 	add_child(_dialog)
@@ -107,7 +109,7 @@ func _bakery() -> void:
 		return
 	_busy = false
 	if e4.wine_carried != "":
-		Episode.pulse_once(e4.wine_node(), 0.15)
+		Fx.pulse_once(e4.wine_node(), 0.15)
 	else:
 		Episode.pulse_map_button(true)
 
@@ -247,7 +249,7 @@ func _offer(item: Sprite2D) -> void:
 	_pay.start(e4.wine_price, e4.wine_price_line())
 	await _carlos_say([e4.wine_price_line()])
 	_busy = false
-	Episode.pulse_once(e4.money_node(), 0.15)
+	Fx.pulse_once(e4.money_node(), 0.15)
 	_pay.arm_help()
 
 

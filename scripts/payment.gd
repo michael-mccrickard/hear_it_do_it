@@ -12,9 +12,10 @@ extends Node
 ##     fade;
 ##   - too much: "Uy, es mucho." in place of the total, the bills fly back,
 ##     the count starts over and the help goes up.
-## Help, after response_window_s with the total still short: level 1 the
-## price again, level 2 the next useful bill (the largest that still fits)
-## hops (the money, if it isn't open yet), level 3 it pulses.
+## Help (Episode 4's ladder, e4.help), after its window with the total still
+## short: level 1 the price again, level 2 the next useful bill (the largest
+## that still fits) pulses once (the money, if it isn't open yet), level 3 it
+## pulses until a bill is clicked.
 
 const DENOMINATIONS := [10, 5, 1]
 const BILL_COLOR := {10: Color(0.55, 0.72, 0.95), 5: Color(0.96, 0.7, 0.42), 1: Color(0.6, 0.84, 0.52)}
@@ -43,11 +44,10 @@ var counting := false
 var _total := 0
 var _locked := false
 var _queue: Array = []
-var _help_token := 0
 var _layer: CanvasLayer
 var _piles: Array = []
 var _counter_bills: Array = []
-var _pulse: Tween
+var _pulsing: CanvasItem  # the level 3 cue's target (Fx.pulse_start)
 
 
 ## One bill, drawn in code: its color, a border and the numeral.
@@ -130,7 +130,7 @@ func start(p: int, line: String) -> void:
 ## Nothing to pay any more (the piles close; bills on the counter go).
 func stop() -> void:
 	active = false
-	_help_token += 1
+	e4.help.cancel()
 	_stop_pulse()
 	for p in _piles:
 		p.visible = false
@@ -163,7 +163,7 @@ func open_piles() -> void:
 func _on_bill(v: int) -> void:
 	if _locked or not active or blocked:
 		return
-	_help_token += 1
+	e4.help.cancel()
 	_stop_pulse()
 	_total += v
 	_fly_bill(v)
@@ -271,20 +271,23 @@ func _paid() -> void:
 
 # --- help ----------------------------------------------------------------------------------
 
+## Starts the help window (again). Called by the places too (WineErrand,
+## the post office) when they hand the payment back to the player.
 func arm_help() -> void:
-	_help_token += 1
-	var token := _help_token
-	await get_tree().create_timer(e4.response_window_s).timeout
-	if token != _help_token or not is_inside_tree() or blocked or counting or _locked or not active:
-		return
-	e4.raise_help()
-	await give_help()
+	e4.help.arm(self, _still_stuck, give_help)
 
 
-## Level 1: the price again. Level 2: the next useful bill hops (or the money,
+func _still_stuck() -> bool:
+	return active and not blocked and not counting and not _locked
+
+
+## The cue for `level` (the ladder's current level if not given). Level 1:
+## the price again. Level 2: the next useful bill pulses once (or the money,
 ## if it isn't open yet). Level 3: it pulses until a bill is clicked.
-func give_help() -> void:
-	if not active or e4.help_level < 1:
+func give_help(level := -1) -> void:
+	if level < 0:
+		level = e4.help.level
+	if not active or level < 1:
 		return
 	var target: Control = e4.money_node()
 	if piles_open():
@@ -293,10 +296,10 @@ func give_help() -> void:
 			if DENOMINATIONS[n] <= left:
 				target = _piles[n]
 				break
-	if e4.help_level >= 3:
+	if level >= 3:
 		_start_pulse(target)
-	elif e4.help_level >= 2:
-		Episode.pulse_once(target, 0.18)
+	elif level >= 2:
+		Fx.pulse_once(target, 0.18)
 	blocked = true
 	await _say([price_line])
 	blocked = false
@@ -305,16 +308,17 @@ func give_help() -> void:
 
 func _start_pulse(c: Control) -> void:
 	_stop_pulse()
-	_pulse = create_tween().set_loops().set_trans(Tween.TRANS_SINE)
-	_pulse.tween_property(c, "scale", Vector2.ONE * 1.15, 0.4)
-	_pulse.tween_property(c, "scale", Vector2.ONE, 0.4)
-	_pulse.set_meta("target", c)
+	_pulsing = c
+	Fx.pulse_start(c, 0.15, 0.4)
 
 
 func _stop_pulse() -> void:
-	if _pulse:
-		var c = _pulse.get_meta("target")
-		_pulse.kill()
-		_pulse = null
-		if is_instance_valid(c):
-			c.scale = Vector2.ONE
+	if _pulsing != null:
+		Fx.pulse_stop(_pulsing)
+		_pulsing = null
+
+
+## The pulse's tween belongs to its target, which can outlive this node (the
+## money in the bar), so it's stopped here when the place closes.
+func _exit_tree() -> void:
+	_stop_pulse()
