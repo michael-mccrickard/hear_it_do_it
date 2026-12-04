@@ -92,6 +92,9 @@ enum Shopping { IDLE, BUSY }
 @export var answer_buttons_center := Vector2(640, 570)
 
 ## The episode being played; e1 / e2 for the episode-specific parts.
+## The episode being played, as a DeliveryStory for the shop's own acts
+## (null in an episode that isn't one, like Episode 4, whose component runs
+## the shop instead).
 @onready var story := Episode.story() as DeliveryStory
 @onready var e1 := story as Episode1Story
 @onready var e2 := story as Episode2Story
@@ -110,10 +113,10 @@ var _dialog: Dialog
 
 func _ready() -> void:
 	Episode.fit_place(self)
-	var act := story.place_component(shop_id, self)
+	var act := Episode.story().place_component(shop_id, self)
 	if act:
 		# The episode's own act runs the shop (Story.place_component).
-		story.set_hud_mode("left")
+		Episode.story().set_hud_mode("left")
 		add_child(act)
 		return
 	_stock_shelves()

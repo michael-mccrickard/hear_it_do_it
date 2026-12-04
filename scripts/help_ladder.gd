@@ -12,7 +12,7 @@ extends RefCounted
 ## Who owns it decides how long the level lasts:
 ##   - a place makes its own (HelpLadder.new(6.0)) for help that ends with
 ##     the scene (the stand, the contest);
-##   - a Story keeps one (DeliveryStory.help) for help that carries across
+##   - a Story keeps one (Story.help) for help that carries across
 ##     scenes: a wrong shop raises it, and the map reads it on return.
 ## The place's cue and its "still stuck?" test are passed to arm() each time,
 ## not stored, so a ladder the Story keeps never holds on to a freed scene.

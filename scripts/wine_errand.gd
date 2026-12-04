@@ -36,7 +36,7 @@ var shop: Node2D
 @export var gabriel_flip := false
 ## Bakery: where the wine stands on the counter (bottom center) and its height.
 @export var wine_counter_position := Vector2(70, 470)
-@export var wine_counter_height := 110.0
+@export var wine_counter_height := 146.7  # 110 + a third
 ## Beverage store: where the paid bills land (design px, on the counter) and
 ## the piles' centers (screen).
 @export var bill_spot := Vector2(250, 440)

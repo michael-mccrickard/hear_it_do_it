@@ -561,9 +561,9 @@ func _box_done(i: int) -> void:
 			_busy = false  # click Julia to be asked again
 			return
 		e4.agree_to_mail()
+		e4.give_money(true)  # counts now, even if you leave before it flies over
 		await _send_to_bar(i)
 		await get_tree().create_timer(0.2).timeout
-		e4.give_money()
 		var from := _owner().global_position + Vector2(0, -220)
 		e4.fly_money_in(from)
 		await shop._say(e4.MONEY_LINE)
@@ -634,6 +634,7 @@ func _stop_pulses() -> void:
 
 
 func _exit_tree() -> void:
+	e4.land_money()
 	e4.hide_paper()
 	e4.hide_order_hud()
 	e4.hide_note()

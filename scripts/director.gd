@@ -47,6 +47,9 @@ signal _attempt_resolved(result: String)
 
 ## The episode being played. Episode-specific parts use e1 / e2 (null in
 ## the other episode).
+## The episode being played, as a DeliveryStory for the stand's rounds
+## (null in an episode that isn't one, like Episode 4, whose component
+## closes the stand).
 @onready var story := Episode.story() as DeliveryStory
 @onready var e1 := story as Episode1Story
 @onready var e2 := story as Episode2Story
@@ -94,7 +97,7 @@ func _ready() -> void:
 	_self_help.window_s = response_window_s
 	_self_help.max_level = max_help_level
 	Episode.fit_place(get_parent())
-	story.set_hud_mode("top_right")
+	Episode.story().set_hud_mode("top_right")
 	get_viewport().physics_object_picking = true
 	get_viewport().physics_object_picking_sort = true
 	get_viewport().physics_object_picking_first_only = true
@@ -104,7 +107,7 @@ func _ready() -> void:
 	_rosa.tapped.connect(_on_vendor_tapped)
 	vendor = _jorge
 	_rosa.visible = false  # until she's needed (round 2, the party; Episode 2's cast below)
-	var act := story.place_component("produce", self)
+	var act := Episode.story().place_component("produce", self)
 	if act:
 		# The episode's own act runs the stand (Story.place_component).
 		add_child(act)

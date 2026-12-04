@@ -33,7 +33,7 @@ extends Node2D
 @onready var _debug: Label = $HUD/DebugLabel
 
 @onready var story: Story = Episode.story()
-@onready var ds := story as DeliveryStory
+@onready var ds := story as DeliveryStory  # null in Episode 4 (no stand rounds)
 
 ## The pause (clicks already blocked) before the ruckus plays.
 @export var ruckus_delay_s := 0.5
@@ -166,21 +166,10 @@ func _give_help(level: int) -> void:
 
 
 func _update_debug() -> void:
-	if ds == null:
-		_debug.text = "episode %d (card only)" % Episode.episode_num
-		return
-	var s := "episode %d · seed %d · %s · round %d" % [Episode.episode_num, story.rng.seed, ds.phase_name(), ds.round_idx + 1]
-	var e1 := story as Episode1Story
-	var e2 := story as Episode2Story
-	if e1 and e1.is_shopping():
-		s += " · money %d · bag %s · checked %s" % [e1.money, e1.bag, e1.confirmed.keys()]
-	if e2 and e2.is_searching():
-		s += " · trail %d → %s · dog %s" % [e2.trail_idx, e2.search_target(), e2.dog_carried]
-	if ds.is_delivering():
-		s += " · crate %d → %s" % [ds.crate_idx + 1, ds.delivery_target()]
-	var e4 := story as Episode4Story
-	if e4:
-		s += " · orders %s · in bar %s" % [e4.orders.map(func(o): return o["status"]), e4.boxes_in_bar()]
+	var s := "episode %d · " % Episode.episode_num
+	if story.built():
+		s += "seed %d · " % story.rng.seed
+	s += story.debug_text()
 	if story.help_active():
 		s += " · help %d" % story.help.level
 	_debug.text = s

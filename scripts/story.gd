@@ -19,6 +19,10 @@ signal changed
 ## The episode's random numbers: use it (shuffled(), pick()) for every draw,
 ## never the global randi() / Array.shuffle(), so a seed replays a play.
 var rng := RandomNumberGenerator.new()
+## Reference only, not used by the game: the debug jump keys (handled in
+## Episode._unhandled_input), noted here so they're easy to look up in the
+## Inspector. Keep in step with that function if the keys change.
+@export_multiline var debug_commands := ""
 ## The help ladder that carries across scenes: the map's, and Episode 4's
 ## order desk and payment. A wrong shop raises it (raise_help); the map
 ## reads it on return. Each raise emits `changed`. Places whose help ends
@@ -100,6 +104,10 @@ func places() -> Array:
 ## in shop.gd or director.gd (Episode 4's are the model).
 func place_component(_place_id: String, _place: Node) -> Node:
 	return null
+
+## The episode's state for the map's debug line (after "episode n · seed s · ").
+func debug_text() -> String:
+	return "card only"
 
 ## Where the episode's HUD goes on the current screen: each place sets it on
 ## _ready ("top_right" at the stand, "left" in a shop, "inventory" on the map,

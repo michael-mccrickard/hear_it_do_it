@@ -1,5 +1,5 @@
 class_name Episode4Story
-extends DeliveryStory
+extends Story
 ## Episode 4, "Correos" (Episode 4 Story doc). The opening card sends you to
 ## Julia at the clothing store. She asks you to fill an order: its paper flies
 ## off her bulletin board to the display spot (the customer's picture, flag,
@@ -14,9 +14,9 @@ extends DeliveryStory
 ## Orders and prices are drawn fresh each play (rng_seed fixes them, for
 ## chasing a bug). Customers and countries are fixed.
 ##
-## Extends DeliveryStory for the state the shops and the map read (phase,
-## who you've met, greetings); Episode 4 has no stand rounds. Registered as
-## the autoload "Ep4". Also draws the display paper, the boxes in the
+## Extends Story, not DeliveryStory: there are no stand rounds, and its acts
+## are components the places add (place_component). Registered as the
+## autoload "Ep4". Also draws the display paper, the boxes in the
 ## inventory bar and the money.
 
 ## Emitted when a box in the inventory bar is tapped (the order's index).
@@ -87,7 +87,7 @@ const WINE_PRICE := [10, 20]
 const TOO_MUCH_LINE := "e4_x1"
 
 # The draws (orders and prices) use Story's rng; Story.rng_seed (on this
-# scene) fixes them, for chasing a bug. Reseeded by DeliveryStory.reset().
+# scene) fixes them, for chasing a bug. Reseeded by reset().
 ## The most items a box holds.
 @export var max_items := 5
 ## Shirts of each size on the rack at once (it's rebuilt around each order;
@@ -126,11 +126,6 @@ var wine_carried := ""
 var wine_price := 15
 
 
-func _init() -> void:
-	episode_number = 4
-	all_rounds = [{"runner": "", "crates": [{"shop": "clothing", "fruit": []}]}]
-
-
 func _ready() -> void:
 	_build_hud()
 	reset()
@@ -155,6 +150,9 @@ func speaker_lines() -> Dictionary:
 	var gabriel: Array = ["g1", GOOD_FRIENDS_LINE, THANKS_LOTS_LINE, CAFE_LINE]
 	return {"dress_owner": julia, "jorge": jorge, "wine_seller": carlos, "baker": gabriel, "you": ["y1", "y2"]}
 
+func built() -> bool:
+	return true
+
 func at_start() -> bool:
 	return not julia_asked
 
@@ -164,9 +162,6 @@ func start() -> void:
 
 func places() -> Array:
 	return ["produce", "bakery", "clothing", "beverage", "post_office"]
-
-func starting_met() -> Dictionary:
-	return {"baker": true, "dress_owner": true, "wine_seller": true, "jorge": true}
 
 func reset() -> void:
 	julia_asked = false
@@ -180,8 +175,8 @@ func reset() -> void:
 	note_read = false
 	wine_asked = false
 	wine_carried = ""
-	super()
-	phase = Phase.SHOPPING  # no stand rounds: keeps the stand and the shops out of their delivery code
+	help.level = 0
+	reseed()
 	_draw_orders()
 	wine_price = rng.randi_range(WINE_PRICE[0], WINE_PRICE[1])
 	changed.emit()
@@ -542,7 +537,11 @@ func agree_to_mail() -> void:
 	mail_agreed = true
 	changed.emit()
 
-func give_money() -> void:
+## Julia hands over the money. It counts from here, even if you leave at
+## once; with `in_hand` its icon waits (hidden) until fly_money_in().
+func give_money(in_hand := false) -> void:
+	if in_hand:
+		_money.set_meta("flying", true)
 	money_given = true
 	changed.emit()
 
@@ -564,7 +563,6 @@ func mail(i: int) -> void:
 
 func finish() -> void:
 	finished = true
-	phase = Phase.DONE
 	wine_carried = ""
 	changed.emit()
 
@@ -667,6 +665,10 @@ func help_line() -> Array:
 
 
 # --- debug ---------------------------------------------------------------------------------
+
+func debug_text() -> String:
+	return "orders %s · in bar %s" % [orders.map(func(o): return o["status"]), boxes_in_bar()]
+
 
 ## Shift+1: on the map carrying the first box, money in hand.
 func debug_carry_first() -> void:
@@ -778,6 +780,7 @@ var note_font_size := 38
 var wine_bar_x := 420.0
 var wine_bar_height := 84.0
 var _money: TextureRect
+var _money_tween: Tween
 
 
 ## A closed box in the inventory bar, with its label.
@@ -944,8 +947,9 @@ func _update_hud() -> void:
 		if wine_carried != "":
 			_wine.texture = Episode.item_texture(wine_carried)
 			_wine.position = wine_slot() - _wine.size / 2.0
-	_money.visible = money_given
-	_money.position = money_slot() - _money.size / 2.0
+	if not _money.has_meta("flying"):
+		_money.visible = money_given
+		_money.position = money_slot() - _money.size / 2.0
 	var shown: Array = boxes_in_bar().filter(func(i): return i != on_counter)
 	for i in _box_icons.keys():
 		if not i in shown:
@@ -996,11 +1000,23 @@ func fly_box_in(i: int, from: Vector2, from_scale := 1.6) -> void:
 
 ## The money flies from a screen point into the bar (call after give_money).
 func fly_money_in(from: Vector2) -> void:
-	var dest := _money.position
+	_money.set_meta("flying", true)
+	_money.visible = true
 	_money.position = from - _money.size / 2.0
-	var t := create_tween().set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN_OUT)
-	t.tween_property(_money, "position", dest, 0.6)
-	await t.finished
+	_money_tween = create_tween().set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN_OUT)
+	_money_tween.tween_property(_money, "position", money_slot() - _money.size / 2.0, 0.6)
+	await _money_tween.finished
+	land_money()
+
+
+## The money icon to its slot: its flight ended, or the place closed first.
+func land_money() -> void:
+	if _money_tween and _money_tween.is_valid():
+		_money_tween.kill()
+	_money_tween = null
+	if _money.has_meta("flying"):
+		_money.remove_meta("flying")
+	_update_hud()
 
 
 ## Shows order i's paper in the display spot, flying in from `from` (a screen

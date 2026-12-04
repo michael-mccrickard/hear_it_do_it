@@ -193,6 +193,13 @@ func all_confirmed() -> bool:
 	return true
 
 
+func debug_text() -> String:
+	var s := super()
+	if is_shopping():
+		s += " · money %d · bag %s · checked %s" % [money, bag, confirmed.keys()]
+	return s
+
+
 ## Debug: skip straight to the shopping act (the 3 key).
 func debug_start_shopping() -> void:
 	Episode.reset()

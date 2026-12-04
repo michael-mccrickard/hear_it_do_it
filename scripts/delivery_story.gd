@@ -41,10 +41,6 @@ var fixed_rounds: Array = []
 ## episode randomizes). Off: the fixed tables, as in the Story doc (for
 ## playtests that compare players on the same orders).
 @export var randomize_content := true
-## Reference only, not used by the game: the debug jump keys (handled in
-## Episode._unhandled_input), noted here so they're easy to look up in the
-## Inspector. Keep in step with that function if the keys change.
-@export_multiline var debug_commands := ""
 ## Item kinds on the rack (see Items); the rack is filled with them. Picked
 ## ones aren't replaced until the next visit.
 var counter_items: Array = []
@@ -194,6 +190,12 @@ func order_line(n: int) -> String:
 
 func phase_name() -> String:
 	return Phase.keys()[phase]
+
+func debug_text() -> String:
+	var s := "%s · round %d" % [phase_name(), round_idx + 1]
+	if is_delivering():
+		s += " · crate %d → %s" % [crate_idx + 1, delivery_target()]
+	return s
 
 
 # --- flow -------------------------------------------------------------------------

@@ -330,6 +330,13 @@ func find_canela() -> void:
 	changed.emit()
 
 
+func debug_text() -> String:
+	var s := super()
+	if is_searching():
+		s += " · trail %d → %s · dog %s" % [trail_idx, search_target(), dog_carried]
+	return s
+
+
 ## Debug: skip straight to the search, back at the stand (the 6 key).
 func debug_start_search() -> void:
 	Episode.reset()
