@@ -94,7 +94,12 @@ func start() -> void:
 
 ## The buildings on the town map in this episode (place ids).
 func places() -> Array:
-	return ["produce", "bakery", "clothing", "beverage"]
+	return MAP_PLACES
+
+## Every place on the map from the start, in every episode. An episode that
+## adds a new place partway (a café) returns MAP_PLACES plus it from
+## places() once it exists.
+const MAP_PLACES := ["produce", "post_office", "bakery", "beverage", "park", "clothing"]
 
 ## The episode's own act at a place, as a component: a node the place adds
 ## as its child in place of running its default. `place_id` is the shop's
@@ -104,6 +109,12 @@ func places() -> Array:
 ## in shop.gd or director.gd (Episode 4's are the model).
 func place_component(_place_id: String, _place: Node) -> Node:
 	return null
+
+## The episode's debug jumps: the number keys, 1 first (Episode handles the
+## keys; 0 always restarts). Each jump enters this episode itself
+## (Episode.debug_enter). Keep the scene's debug_commands note in step.
+func debug_jumps() -> Array[Callable]:
+	return []
 
 ## The episode's state for the map's debug line (after "episode n · seed s · ").
 func debug_text() -> String:

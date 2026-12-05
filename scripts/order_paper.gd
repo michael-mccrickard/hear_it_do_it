@@ -35,6 +35,11 @@ var _country: Label
 
 
 func _init() -> void:
+	# Two lines: the name (never translated), then the country in L1.
+	set_meta(HoverNames.META_TRANSLATE, func():
+		var flag: String = customer.get("flag", "")
+		var country := UiText.t("country_" + flag, Episode.l1()) if flag != "" else ""
+		return [customer.get("name", ""), country])
 	size = BASE_SIZE
 	custom_minimum_size = BASE_SIZE
 	mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND

@@ -455,3 +455,30 @@ static func text(lang: String, id: String) -> String:
 	if TEXT[lang].has(id):
 		return TEXT[lang][id]
 	return OrderPhrases.text(lang, id)
+
+
+# --- translations (captions) --------------------------------------------------------
+
+## Lines whose translation isn't simply the other language's TEXT, by the
+## language of the translation, then id. Checked first by translation().
+## For glosses ("bag of cherries (1/2 kilogram, about a pound)") and lines
+## where the two scripts say different things on purpose.
+const TRANSLATION := {
+	"en": {},
+	"es": {},
+}
+
+
+## A line's translation into `lang` (L1), for the caption a player clicks:
+## TRANSLATION, then the line's text in `lang`. Each language's track uses its
+## own currency (pesos in Spanish, dollars in English), so a price is
+## translated keeping the currency the player heard.
+static func translation(lang: String, id: String) -> String:
+	if TRANSLATION.get(lang, {}).has(id):
+		return TRANSLATION[lang][id]
+	var s := text(lang, id)
+	if lang == "en" and s.contains("dollars") and text("es", id).contains("pesos"):
+		s = s.replace("dollars", "pesos")
+	elif lang == "es" and s.contains("pesos") and text("en", id).contains("dollars"):
+		s = s.replace("pesos", "dólares")
+	return s

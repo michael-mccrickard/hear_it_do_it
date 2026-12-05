@@ -84,16 +84,23 @@ func _build_bar() -> void:
 	var layer := CanvasLayer.new()
 	layer.layer = 4  # under the map button (5), carried crate (6), HUDs (7), captions (8)
 	add_child(layer)
-	_bar = Panel.new()
-	_bar.position = Vector2(0, BAR_TOP)
-	_bar.size = Vector2(1280, BAR_HEIGHT)
-	_bar.mouse_filter = Control.MOUSE_FILTER_STOP  # clicks on the bar don't reach the place
+	_bar = make_bar_panel()
+	layer.add_child(_bar)
+
+
+## A plain strip of inventory bar (the bar itself, and the Dialog's cover
+## that hides the items while the answer buttons are up). Takes the clicks.
+func make_bar_panel() -> Panel:
+	var p := Panel.new()
+	p.position = Vector2(0, BAR_TOP)
+	p.size = Vector2(1280, BAR_HEIGHT)
+	p.mouse_filter = Control.MOUSE_FILTER_STOP  # clicks on the bar don't reach the place
 	var sb := StyleBoxFlat.new()
 	sb.bg_color = bar_color
 	sb.border_color = bar_edge_color
 	sb.border_width_top = bar_edge_width
-	_bar.add_theme_stylebox_override("panel", sb)
-	layer.add_child(_bar)
+	p.add_theme_stylebox_override("panel", sb)
+	return p
 
 
 var _flight: CanvasLayer
@@ -132,7 +139,11 @@ var caption_raised := false
 var caption_raise := 130.0
 
 var _player: AudioStreamPlayer
-var _caption: Label
+var _caption: Label  # the "[no audio]" fallback and show_note(), above the bar
+## The NPC captions along the top and their CC button (captions.gd).
+var captions: Captions
+## The mouseover popups (hover_names.gd).
+var hover: HoverNames
 var _serial := 0
 
 
@@ -156,6 +167,11 @@ func _ready() -> void:
 	_caption.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_caption.visible = false
 	layer.add_child(_caption)
+	captions = Captions.new()
+	add_child(captions)
+	language_changed.connect(captions.refresh)
+	hover = HoverNames.new()  # popups on mouseover (with captions on)
+	add_child(hover)
 	_build_bar()
 	_build_flight()
 	_update_title()
@@ -211,6 +227,35 @@ func set_episode(n: int) -> void:
 	go_to(TOWN_SCENE)
 
 
+## The end of an episode, on its last screen: CONTINUE to the next playable
+## episode's opening card, or RESTART (back to Episode 1) when this was the
+## last one. "Playable" is the Story's built(): an episode in EPISODES with
+## only its card isn't continued to, so nothing needs updating as episodes
+## are added.
+func end_episode(dialog: Dialog) -> void:
+	var next := next_episode()
+	if next > 0:
+		await dialog.ask_continue()
+		set_episode(next)
+	else:
+		await dialog.ask_restart()
+		restart_game()
+
+
+## The first playable episode after the current one, or 0 if there's none.
+func next_episode() -> int:
+	for n in EPISODES.keys():
+		if n > episode_num and story(n).built():
+			return n
+	return 0
+
+
+## RESTART: back to Episode 1's opening card. (Choosing an episode, or
+## restarting the current one, will come with episode navigation.)
+func restart_game() -> void:
+	set_episode(1)
+
+
 ## The last episode started is saved here and opens again next launch.
 const SETTINGS_PATH := "user://settings.cfg"
 
@@ -253,56 +298,38 @@ func reset() -> void:
 
 ## Debug jump keys, on every screen. Number keys (top row or keypad)
 ## rather than F keys, which macOS keeps for brightness, volume and so on.
-##   1 / 2: Episode 1, carrying round 1 / round 2's first crate
-##   3:     Episode 1, the shopping act
-##   4 / 5: Episode 2, carrying round 1 / round 2's first crate
-##   6:     Episode 2, the search (back at the stand, as it starts)
-##   7 / 8: Episode 3, on the map about to fetch the bakery's / the
-##          clothing store's order
-##   9:     Episode 3, the contest (on the map, orders done)
-##   0:     restart the current episode (opening card on the map)
-##   Shift+1: Episode 4, on the map carrying the first box (money in hand)
-##   Shift+2: Episode 4, on the map with the four orders on the board
-##   Shift+3: Episode 4, at the post office with the four boxes
-##   Shift+4: Episode 4, everything mailed, on the map (Julia's note waiting)
-##   Shift+5: Episode 4, the wine asked for, on the map
+##   1-9: the current episode's jumps, numbered from 1 in each episode
+##        (Story.debug_jumps; each episode's scene notes them in
+##        debug_commands). Pick the episode on the dashboard first.
+##   0:   restart the current episode (opening card on the map)
 ## The map and the produce store also toggle their debug line with ` (or F1).
 func _unhandled_input(event: InputEvent) -> void:
+	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
+		if _npc_click(event.position):
+			get_viewport().set_input_as_handled()
+		return
 	if not (event is InputEventKey and event.pressed and not event.echo):
 		return
 	var k: int = event.keycode
 	if k >= KEY_KP_0 and k <= KEY_KP_9:
 		k = KEY_0 + (k - KEY_KP_0)
-	if event.shift_pressed:
-		match k:
-			KEY_1, KEY_EXCLAM: Ep4.debug_carry_first()
-			KEY_2, KEY_AT: Ep4.debug_board()
-			KEY_3, KEY_NUMBERSIGN: Ep4.debug_four_boxes()
-			KEY_4, KEY_DOLLAR: Ep4.debug_note()
-			KEY_5, KEY_PERCENT: Ep4.debug_wine()
-			_:
-				return
+	if k == KEY_0:
+		reset()
+		go_to(TOWN_SCENE)
 		get_viewport().set_input_as_handled()
 		return
-	match k:
-		KEY_1: Ep1.debug_start_delivery(0)
-		KEY_2: Ep1.debug_start_delivery(1)
-		KEY_3: Ep1.debug_start_shopping()
-		KEY_4: Ep2.debug_start_delivery(0)
-		KEY_5: Ep2.debug_start_delivery(1)
-		KEY_6: Ep2.debug_start_search()
-		KEY_7: Ep3.debug_start_order(0)
-		KEY_8: Ep3.debug_start_order(1)
-		KEY_9: Ep3.debug_start_contest()
-		KEY_0:
-			reset()
-			go_to(TOWN_SCENE)
-		_:
-			return
+	# 1-9: the current episode's own jumps (Story.debug_jumps), 1 first.
+	if k < KEY_1 or k > KEY_9 or event.shift_pressed:
+		return
+	var jumps := story().debug_jumps()
+	var n := k - KEY_1
+	if n >= jumps.size():
+		return
 	get_viewport().set_input_as_handled()
+	jumps[n].call()
 
 
-## Debug jumps (number keys, above) go into an episode past its opening card.
+## Debug jumps (the current episode's number keys, above) go past its opening card.
 func debug_enter(n: int) -> void:
 	if episode_num != n:
 		episode_num = n
@@ -314,11 +341,22 @@ func debug_enter(n: int) -> void:
 
 func go_to(scene_path: String) -> void:
 	stop_voice()
+	clear_last_lines()
 	get_tree().change_scene_to_file(scene_path)
 
 
 func go_to_shop(shop_id: String) -> void:
 	go_to(SHOP_SCENES[shop_id])
+
+
+## For a place the current episode doesn't use (every place is on the map
+## in every episode): nobody's there. Arriving with a crate is a wrong stop
+## (help +1); either way the map button pulses.
+func unused_place() -> void:
+	var ds := story() as DeliveryStory
+	if ds and ds.is_delivering():
+		ds.raise_help()
+	pulse_map_button(true)
 
 
 func item_texture(item_id: String) -> Texture2D:
@@ -334,13 +372,19 @@ func play_line(clip_id: String, speaker: String) -> bool:
 	stop_voice()
 	_serial += 1
 	var serial := _serial
+	if speaker != "you":
+		captions.show_line(clip_id)
+		_last_line[speaker] = clip_id
 	var path := _clip_path(clip_id, speaker)
 	var stream: AudioStream = _load_clip(path) if path != "" else null
 	if stream:
 		_player.stream = stream
 		_player.play()
 		await _line_done
-		return serial == _serial
+		if serial == _serial:
+			captions.line_done()
+			return true
+		return false
 	var text: String = Phrases.text(language, clip_id)
 	if text == "":
 		text = clip_id
@@ -355,8 +399,78 @@ func play_line(clip_id: String, speaker: String) -> bool:
 	await _line_done
 	if serial == _serial:
 		_caption.visible = false
+		captions.line_done()
 		return true
 	return false
+
+
+## Each speaker's last line in this place (speaker → clip id), for an NPC
+## click with nothing else to do: replay_last(). Cleared on leaving a place.
+var _last_line := {}
+
+## The person (HoverNames "person_" id) → their speaker id.
+const PERSON_SPEAKER := {
+	"person_jorge": "jorge", "person_rosa": "rosa", "person_gabriel": "baker",
+	"person_julia": "dress_owner", "person_carlos": "wine_seller",
+}
+
+
+func clear_last_lines() -> void:
+	_last_line.clear()
+
+
+## True while a recording is playing.
+func is_speaking() -> bool:
+	return _player.playing
+
+
+## Replays a speaker's last line in this place, if nobody's speaking. It
+## stays out of the scripted lines' way: no stop_voice(), no new serial (a
+## sequence waiting between lines isn't cut off), and the help ladder never
+## hears of it. True if it played.
+func replay_last(speaker: String) -> bool:
+	if is_speaking():
+		return false
+	var id: String = _last_line.get(speaker, "")
+	if id == "":
+		return false
+	var path := _clip_path(id, speaker)
+	var stream: AudioStream = _load_clip(path) if path != "" else null
+	if stream == null:
+		return false
+	var serial := _serial
+	_player.stream = stream
+	_player.play()
+	captions.show_line(id)
+	_finish_replay(serial)
+	return true
+
+
+func _finish_replay(serial: int) -> void:
+	await _line_done
+	if serial == _serial:
+		captions.line_done()
+
+
+## A click on an NPC that the place didn't take (it has nothing for it):
+## replay what they last said here. NPCs with a TapArea (the stand's
+## vendors, Jorge at the post office, Rosa at the contest) are handled by
+## their places, since their taps arrive after this.
+func _npc_click(pos: Vector2) -> bool:
+	var n := hover.topmost_at(pos)
+	if n == null:
+		return false
+	var person := HoverNames.name_of(n)
+	if not PERSON_SPEAKER.has(person):
+		return false
+	var up: Node = n
+	for k in 4:
+		if up == null:
+			break
+		if up.get_node_or_null("TapArea"):
+			return false
+		up = up.get_parent()
+	return replay_last(PERSON_SPEAKER[person])
 
 
 ## A caption that stays up until the next line or stop_voice() (for notes like
@@ -382,6 +496,8 @@ func remaining_ms() -> int:
 func stop_voice() -> void:
 	_serial += 1
 	_caption.visible = false
+	if captions:
+		captions.line_done()
 	if _player.playing:
 		_player.stop()
 	_line_done.emit()
@@ -395,9 +511,14 @@ func _clip_path(clip_id: String, speaker: String) -> String:
 	return ""
 
 
+## The imported clip, or (not imported yet, or its import failed: the
+## .import says valid=false and load() gives null) the file read directly.
 func _load_clip(path: String) -> AudioStream:
 	if ResourceLoader.exists(path):
-		return load(path)
+		var stream: AudioStream = load(path)
+		if stream:
+			return stream
+		push_warning("Clip didn't import, reading the file instead (reimport it): " + path)
 	if path.ends_with(".mp3"):
 		var mp3 := AudioStreamMP3.new()
 		mp3.data = FileAccess.get_file_as_bytes(path)
@@ -429,6 +550,13 @@ var _intro_body: Label
 var _intro_start: Button
 var _intro_note: PanelContainer
 var _intro_note_label: Label
+var _intro_note_id := ""
+## The opening card's own CC button (only on a card with a note: Episode 3).
+## Separate from the main captions: it only allows the note's translation on
+## mouseover, and it's off each time the card opens (not saved).
+var intro_cc := false
+var _intro_cc_button: TextureButton
+var intro_cc_rect := Rect2(-26, -26, 64, 64)  # from the card's content corner
 var intro_note_size := 30
 var intro_note_paper := Color(1.0, 0.98, 0.8)
 
@@ -445,6 +573,10 @@ func show_intro() -> void:
 	var note := story().intro_note()  # a UiText id, in L2
 	_intro_note.visible = note != ""
 	_intro_note_label.text = UiText.t(note, language) if note != "" else ""
+	_intro_note_id = note
+	intro_cc = false
+	_intro_cc_button.visible = note != ""
+	captions.style_cc_button(_intro_cc_button, false)
 	_intro_start.visible = story().built()  # not built yet: the card is all there is
 	_intro.visible = true
 	_intro.modulate.a = 0.0
@@ -452,8 +584,17 @@ func show_intro() -> void:
 
 
 func hide_intro() -> void:
+	intro_cc = false
 	if _intro:
 		_intro.visible = false
+
+
+## Mouseover popups are allowed. While the opening card is up only its own
+## CC counts (the main captions don't); otherwise the main captions.
+func popups_on() -> bool:
+	if _intro != null and _intro.visible:
+		return intro_cc
+	return captions.on
 
 
 func _on_intro_start() -> void:
@@ -500,6 +641,16 @@ func _build_intro() -> void:
 	var box := VBoxContainer.new()
 	box.add_theme_constant_override("separation", 24)
 	card.add_child(box)
+	# Over the box, the card's own CC button in its upper-left corner.
+	var over := Control.new()
+	over.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	card.add_child(over)
+	_intro_cc_button = captions.make_cc_button(intro_cc_rect)
+	_intro_cc_button.visible = false
+	_intro_cc_button.pressed.connect(func():
+		intro_cc = not intro_cc
+		captions.style_cc_button(_intro_cc_button, intro_cc))
+	over.add_child(_intro_cc_button)
 
 	_intro_title = Label.new()
 	_intro_title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -530,6 +681,8 @@ func _build_intro() -> void:
 	ns.shadow_offset = Vector2(3, 4)
 	_intro_note.add_theme_stylebox_override("panel", ns)
 	_intro_note.rotation_degrees = -1.5
+	_intro_note.set_meta(HoverNames.META_TRANSLATE, func():
+		return UiText.t(_intro_note_id, l1()) if _intro_note_id != "" else "")
 	_intro_note.visible = false
 	box.add_child(_intro_note)
 	_intro_note_label = Label.new()

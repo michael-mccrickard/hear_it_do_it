@@ -45,7 +45,7 @@ centered = false
 [node name="OrderSign" type="Node2D" parent="." unique_id=1771989743]
 z_index = 1
 unique_name_in_owner = true
-position = Vector2(100, 58)
+position = Vector2(100, 108)
 script = ExtResource("13_sign")
 
 [node name="Vendor" type="Node2D" parent="." unique_id=2133557528]

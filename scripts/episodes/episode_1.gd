@@ -200,6 +200,11 @@ func debug_text() -> String:
 	return s
 
 
+## Keys 1 / 2: carrying round 1's / round 2's first crate. 3: the shopping act.
+func debug_jumps() -> Array[Callable]:
+	return [debug_start_delivery.bind(0), debug_start_delivery.bind(1), debug_start_shopping]
+
+
 ## Debug: skip straight to the shopping act (the 3 key).
 func debug_start_shopping() -> void:
 	Episode.reset()
@@ -341,6 +346,8 @@ func _build_hud() -> void:
 		word.add_theme_font_size_override("font_size", hud_label_font_size)
 		word.add_theme_color_override("font_color", hud_ink_color)
 		word.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		word.set_meta(HoverNames.META_TRANSLATE, func():
+			return UiText.t("ep1_list_" + shopping_list[shop], Episode.l1()))
 		paper.add_child(word)
 		_adjective_labels[shop] = word
 

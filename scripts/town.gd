@@ -1,8 +1,11 @@
 extends Node2D
 ## The town map: the game's starting screen.
 ##
-## Shows the buildings the current episode uses (Story.places(); Episode 2
-## adds the park, and the road below the crossroads gives way to it).
+## The same map in every episode: every place is on it from the start, in a
+## 3 x 3 grid (the middle row is free for places still to come). A place an
+## episode adds partway (Story.places()) is hidden until then. A place the
+## episode doesn't use opens empty (Episode.unused_place()).
+## Laid out in town.tscn: each building fills one cell, 427 x 240.
 ## Outside a delivery, clicking a building goes inside it.
 ## During a delivery the player is carrying a crate: clicking a shop takes
 ## the crate there.
@@ -24,11 +27,10 @@ extends Node2D
 ## At the very start of the episode the opening card (Episode.show_intro)
 ## covers the map; its START button goes straight to the produce store.
 ##
-## Debug: ` (or F1) shows the episode state. The jump keys (1-6, 0) are in
+## Debug: ` (or F1) shows the episode state. The jump keys (1-9, 0) are in
 ## Episode and work on every screen. Esc quits.
 
 @onready var _buildings: Node2D = $Buildings
-@onready var _ground: Node2D = $Ground
 @onready var _crate_button: TextureButton = $HUD/CrateButton
 @onready var _debug: Label = $HUD/DebugLabel
 
@@ -46,8 +48,6 @@ func _ready() -> void:
 	for b in _buildings.get_children():
 		b.visible = b.place_id in places
 		b.chosen.connect(_on_chosen)
-	_ground.road_below = not "park" in places
-	_ground.road_above = not "post_office" in places
 	_crate_button.visible = false  # the carried crate at the bottom does this now
 	Episode.carried_crate_clicked.connect(_on_crate_clicked)
 	var e4 := story as Episode4Story
@@ -115,12 +115,8 @@ func _on_crate_clicked() -> void:
 
 
 func _on_chosen(b: TextureButton) -> void:
-	if ds and ds.is_delivering():
-		if b.place_id == "produce":
-			_replay()  # the stand is where the order came from: ask again
-			return
-		story.help.cancel()
-		Episode.go_to_shop(b.place_id)
+	if ds and ds.is_delivering() and b.place_id == "produce":
+		_replay()  # the stand is where the order came from: ask again
 		return
 	story.help.cancel()
 	Episode.go_to(b.target_scene)

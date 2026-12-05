@@ -15,10 +15,14 @@ extends Node2D
 @onready var jorge: Node2D = $Jorge
 @onready var _box_spot: Marker2D = $BoxSpot
 @onready var _bill_spot: Marker2D = $BillSpot
+@onready var _counter: Sprite2D = $Counter
 
 ## Centers of the three piles of bills when the money is opened (screen).
 @export var pile_centers: Array[Vector2] = [Vector2(500, 548), Vector2(640, 548), Vector2(780, 548)]
 @export var bill_size := Vector2(104, 56)
+## Where the scale's display (BÁSCULA / SCALE) is in the counter art, in its
+## pixels: its translation shows on mouseover (with captions on).
+@export var scale_display_rect := Rect2(1190, 118, 295, 108)
 
 var _busy := true:
 	set(v):
@@ -33,11 +37,17 @@ var _pay: Payment
 
 func _ready() -> void:
 	Episode.fit_place(self)
+	_use_language_counter()
+	var display := Node2D.new()
+	display.set_meta(HoverNames.META_RECT, scale_display_rect)
+	display.set_meta(HoverNames.META_TRANSLATE, func(): return UiText.t("art_scale", Episode.l1()))
+	_counter.add_child(display)
 	get_viewport().physics_object_picking = true
 	get_viewport().physics_object_picking_first_only = true
 	Episode.story().set_hud_mode("left")
 	if e4 == null:
-		jorge.visible = false  # only Episode 4 has a post office
+		jorge.visible = false  # only Episode 4 uses the post office
+		Episode.unused_place()
 		return
 	_pay = Payment.new()
 	_pay.speaker = "jorge"
@@ -76,6 +86,14 @@ func _say(clips: Array, gap := 0.0) -> bool:
 	return ok
 
 
+## The counter art has a version per language (the scale's display reads
+## BÁSCULA or SCALE): the scene points at the _es file; this swaps in L2's.
+func _use_language_counter() -> void:
+	var want := "res://art/Buildings/post_office_counter_%s.png" % Episode.language
+	if ResourceLoader.exists(want) and _counter.texture.resource_path != want:
+		_counter.texture = load(want)
+
+
 # --- a box on the counter -----------------------------------------------------------
 
 func _on_box_tapped(i: int) -> void:
@@ -109,7 +127,10 @@ func _on_box_tapped(i: int) -> void:
 
 
 func _on_jorge() -> void:
-	if _busy or _pay.counting or _order < 0:
+	if _busy or _pay.counting:
+		return
+	if _order < 0:
+		Episode.replay_last("jorge")  # no box on the counter: what he last said
 		return
 	_busy = true
 	await _say([e4.price_line(_order)])

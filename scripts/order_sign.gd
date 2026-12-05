@@ -30,10 +30,16 @@ var _next_layer: Control
 var _fade: Tween
 
 
+## The message showing, for its translation on mouseover: [] (blank),
+## ["welcome"] or ["order", n, shop_id].
+var _message := []
+
+
 func _ready() -> void:
 	var board := Panel.new()
 	board.size = size
 	board.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	board.set_meta(HoverNames.META_TRANSLATE, _translation)
 	var sb := StyleBoxFlat.new()
 	sb.bg_color = board_color
 	sb.border_color = bezel_color
@@ -93,17 +99,20 @@ func _make_label(layer: Control, font_size: int, pos: Vector2) -> Label:
 
 ## Shows an order: "Pedido #n" over "Cliente: <shop name>".
 func show_order(n: int, shop_id: String) -> void:
+	_message = ["order", n, shop_id]
 	var lang: String = Episode.language
 	_switch_to(UiText.t("sign_order", lang) % n, UiText.t("sign_customer", lang) % UiText.t("shop_" + shop_id, lang))
 
 
 ## "Welcome to Jorge's!" in the current language.
 func show_welcome() -> void:
+	_message = ["welcome"]
 	_switch_to(UiText.t("sign_welcome", Episode.language), "")
 
 
 ## A blank board.
 func clear() -> void:
+	_message = []
 	_title.text = ""
 	_customer.text = ""
 
@@ -147,3 +156,14 @@ func _fit(l: Label, base_size: int) -> void:
 	while fs > 10 and font.get_string_size(l.text, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x > max_w:
 		fs -= 1
 	l.add_theme_font_size_override("font_size", fs)
+
+
+## The message showing, in L1 (the mouseover popup, with captions on).
+func _translation() -> String:
+	var lang := Episode.l1()
+	if _message.is_empty():
+		return ""
+	if _message[0] == "welcome":
+		return UiText.t("sign_welcome", lang)
+	return "%s\n%s" % [UiText.t("sign_order", lang) % _message[1],
+			UiText.t("sign_customer", lang) % UiText.t("shop_" + _message[2], lang)]

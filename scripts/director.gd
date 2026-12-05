@@ -41,7 +41,7 @@ enum State { STARTING, SPEAKING, WAITING, REACTING, PICKUP, DONE }
 @export var gift_positions := {
 	"bakery": Vector2(120, 462), "clothing": Vector2(250, 462), "beverage": Vector2(380, 462),
 }
-@export var gift_heights := {"bakery": 80.0, "clothing": 120.0, "beverage": 130.0}
+@export var gift_heights := {"bakery": 80.0, "clothing": 240.0, "beverage": 173.0}
 
 signal _attempt_resolved(result: String)
 
@@ -97,14 +97,16 @@ func _ready() -> void:
 	_self_help.window_s = response_window_s
 	_self_help.max_level = max_help_level
 	Episode.fit_place(get_parent())
+	Episode.captions.logged.connect(_log_caption)
+	Episode.hover.logged.connect(_log_caption)
 	Episode.story().set_hud_mode("top_right")
 	get_viewport().physics_object_picking = true
 	get_viewport().physics_object_picking_sort = true
 	get_viewport().physics_object_picking_first_only = true
 	stage.hover_highlight = hover_highlight
 	stage.fruit_picked.connect(_on_picked)
-	_jorge.tapped.connect(_on_vendor_tapped)
-	_rosa.tapped.connect(_on_vendor_tapped)
+	_jorge.tapped.connect(_on_vendor_tapped.bind("jorge"))
+	_rosa.tapped.connect(_on_vendor_tapped.bind("rosa"))
 	vendor = _jorge
 	_rosa.visible = false  # until she's needed (round 2, the party; Episode 2's cast below)
 	var act := Episode.story().place_component("produce", self)
@@ -477,11 +479,21 @@ func _landed() -> void:
 		await get_tree().process_frame
 
 
-func _on_vendor_tapped() -> void:
+func _on_vendor_tapped(who: String) -> void:
 	if e2 and story.is_searching() and e2.poster_given and state == State.DONE:
-		e2.play_description()  # tap Rosa (or Jorge) to hear what Canela looks like
+		if who == "rosa":
+			e2.play_description()  # tap Rosa to hear what Canela looks like
+		elif e2.trail_idx == 0 and not Episode.is_speaking():
+			# Jorge: where she went, if you haven't followed it yet.
+			_jorge.set_pose("sad_pointing")
+			var clue: Array = e2.clue_from("produce")
+			await _say_as(_jorge, clue[1], clue[0])
+			_jorge.set_pose("sad")
+		else:
+			Episode.replay_last("jorge")
 		return
 	if state != State.WAITING:
+		Episode.replay_last(who)  # nothing else to do: what they last said here
 		return
 	logger.log_event(pass_num, line_id, help_level, "replay")
 	_token += 1
@@ -528,8 +540,7 @@ func _run_shopping_stand() -> void:
 
 	if not Ep1.errand_given:
 		await _give_errand()
-		await get_tree().create_timer(line_gap_s).timeout
-		Episode.go_to(Episode.TOWN_SCENE)
+		Episode.pulse_map_button(true)  # off to the map when the player's ready
 		return
 
 	var reviewed := false
@@ -567,8 +578,7 @@ func _run_shopping_stand() -> void:
 		return
 	if not reviewed:
 		await _read_missing()
-	await get_tree().create_timer(line_gap_s).timeout
-	Episode.go_to(Episode.TOWN_SCENE)
+	Episode.pulse_map_button(true)  # off to the map when the player's ready
 
 
 func _give_errand() -> void:
@@ -681,17 +691,9 @@ func _run_party() -> void:
 	_offer_continue()
 
 
-## The button in the dialog spot at the end of an episode: CONTINUE, on to
-## the next episode's opening card, or RESTART on the last episode (this
-## episode's opening card again).
+## The end of the episode: CONTINUE or RESTART (Episode.end_episode).
 func _offer_continue() -> void:
-	var next: int = Episode.episode_num + 1
-	if Episode.EPISODES.has(next):
-		await _dialog().ask_continue()
-		Episode.set_episode(next)
-	else:
-		await _dialog().ask_restart()
-		Episode.set_episode(Episode.episode_num)
+	await Episode.end_episode(_dialog())
 
 
 var _dialog_node: Dialog
@@ -836,8 +838,7 @@ func _run_search_stand() -> void:
 			return  # found her: the episode ends here
 	else:
 		await _remind_search()
-	await get_tree().create_timer(line_gap_s).timeout
-	Episode.go_to(Episode.TOWN_SCENE)
+	Episode.pulse_map_button(true)  # off to the map when the player's ready
 
 
 ## "¿Canela? ¿Dónde está Canela?", Jorge's "Se fue a la tienda de bebidas.",
@@ -1078,3 +1079,10 @@ func _update_debug() -> void:
 	debug_label.text = "%s · pass %d · %s · help %d · %s · episode %s round %d" % [
 		Episode.language, pass_num, line_id, help_level, State.keys()[state],
 		story.phase_name(), story.round_idx + 1] + " · seed %d" % story.rng.seed
+
+
+## Caption toggles and translations (Episode.captions) go in the playtest log.
+## Mouseover popups too ("hover"; a translation's text has its commas swapped
+## for semicolons, for the CSV).
+func _log_caption(event: String, what: String) -> void:
+	logger.log_event(pass_num, what.replace(",", ";"), 0, event)

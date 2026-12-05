@@ -206,9 +206,6 @@ func speaker_lines() -> Dictionary:
 func start() -> void:
 	Episode.go_to(Episode.TOWN_SCENE)
 
-func places() -> Array:
-	return ["produce", "bakery", "clothing", "beverage", "park"]
-
 ## Everyone already knows you.
 func starting_met() -> Dictionary:
 	return {"baker": true, "dress_owner": true, "wine_seller": true}
@@ -533,7 +530,13 @@ func find_canela() -> void:
 	changed.emit()
 
 
-## Debug: on the map, about to fetch order `k` (the 7 / 8 keys: the
+## Keys 1 / 2: on the map, about to fetch the bakery's / the clothing
+## store's order. 3: the contest.
+func debug_jumps() -> Array[Callable]:
+	return [debug_start_order.bind(0), debug_start_order.bind(1), debug_start_contest]
+
+
+## Debug: on the map, about to fetch order `k` (the 1 / 2 keys: the
 ## bakery's, or the clothing store's with the bakery's delivered).
 func debug_start_order(k: int) -> void:
 	Episode.reset()
@@ -544,7 +547,7 @@ func debug_start_order(k: int) -> void:
 	Episode.go_to(Episode.TOWN_SCENE)
 
 
-## Debug: skip to the contest, on the map with the orders done (the 9 key).
+## Debug: skip to the contest, on the map with the orders done (the 3 key).
 func debug_start_contest() -> void:
 	Episode.reset()
 	Episode.debug_enter(3)

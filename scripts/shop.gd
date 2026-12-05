@@ -88,8 +88,6 @@ enum Shopping { IDLE, BUSY }
 ## While she's on this shop's trail, stock mess_item in the last slots (the
 ## lower rail), so the missing one is from there.
 @export var mess_item_last := false
-## Where the Sí / No buttons sit (center of the pair).
-@export var answer_buttons_center := Vector2(640, 570)
 
 ## The episode being played; e1 / e2 for the episode-specific parts.
 ## The episode being played, as a DeliveryStory for the shop's own acts
@@ -260,7 +258,6 @@ func _stock_shelves() -> void:
 
 func _build_answer_buttons() -> void:
 	_dialog = Dialog.new()
-	_dialog.center = answer_buttons_center
 	add_child(_dialog)
 
 
@@ -562,10 +559,9 @@ func _run_owner_away() -> void:
 	get_node(owner_path).visible = false
 	_shopping = Shopping.IDLE
 	if e3.is_done():
-		# The episode is over: RESTART, as at the park and the stand.
+		# The episode is over: CONTINUE or RESTART, as at the park.
 		_build_answer_buttons()
-		await _dialog.ask_restart()
-		Episode.set_episode(Episode.episode_num)
+		await Episode.end_episode(_dialog)
 		return
 	var hunting := e3.is_contest() and e3.stolen and e3.trail_told and not e3.canela_carried
 	if hunting and shop_id == e3.trail_shop:

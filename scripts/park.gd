@@ -37,9 +37,12 @@ var _busy := false
 func _ready() -> void:
 	Episode.fit_place(self)
 	if e2 == null:
+		if not Episode.story() is Episode3Story:
+			Episode.unused_place()
 		return  # Episode 3: the Contest node runs the park
 	e2.set_hud_mode("park")
 	if not e2.is_searching():
+		Episode.unused_place()  # nobody here until the search
 		return
 	if not e2.reached_park():
 		if e2.poster_given and e2.search_target() == "park":

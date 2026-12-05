@@ -6,13 +6,12 @@
 script = ExtResource("1_story")
 orders_per_round = 2
 debug_commands = "EPISODE 2 debug keys
-4  carrying round 1, first crate
-5  carrying round 2, first crate
-6  the search (back at the stand, as it starts)
+1  carrying round 1, first crate
+2  carrying round 2, first crate
+3  the search (back at the stand, as it starts)
 
 All episodes
 0  restart the current episode (opening card on the map)
 `  (or F1) toggle the debug line (map and produce store)
-Keypad numbers work too.
-
-(Other episode: Episode 1: 1 / 2 round 1 / 2, 3 shopping)"
+Keypad numbers work too. Each episode numbers its jumps from 1:
+pick the episode on the dashboard first."

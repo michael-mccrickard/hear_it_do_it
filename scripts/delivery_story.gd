@@ -328,7 +328,7 @@ func _rounds_done() -> void:
 	phase = Phase.DONE
 
 
-## Debug: skip straight to carrying a round's first crate (1 / 2 for Episode 1, 4 / 5 for Episode 2).
+## Debug: skip straight to carrying a round's first crate (keys 1 / 2 in Episodes 1 and 2).
 func debug_start_delivery(r: int) -> void:
 	Episode.reset()
 	Episode.debug_enter(episode_number)

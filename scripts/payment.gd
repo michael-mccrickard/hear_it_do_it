@@ -56,6 +56,9 @@ class Bill:
 	var value := 1
 	var color := Color.GREEN
 
+	func _init() -> void:
+		set_meta(HoverNames.META_ID, "name_bill")
+
 	func _draw() -> void:
 		var r := Rect2(Vector2.ZERO, size)
 		draw_rect(r, color)
@@ -75,6 +78,9 @@ class BillPile:
 	signal clicked
 	var value := 1
 	var color := Color.GREEN
+
+	func _init() -> void:
+		set_meta(HoverNames.META_ID, "name_bill")
 
 	func _draw() -> void:
 		var bw := size.x - 12

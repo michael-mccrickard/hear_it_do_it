@@ -47,7 +47,7 @@ func _use_language_art() -> void:
 			base = base.left(base.length() - suffix.length())
 	var want := "%s_%s.png" % [base, Episode.language]
 	if want == path or base == path.get_basename():
-		return  # already the L2 version, or art with no language versions (the post office)
+		return  # already the L2 version, or art with no language versions
 	if ResourceLoader.exists(want):
 		texture_normal = load(want)
 	elif FileAccess.file_exists(want):  # not imported by the editor yet

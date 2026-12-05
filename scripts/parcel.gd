@@ -21,6 +21,8 @@ var _front: Node2D
 
 
 func _init() -> void:
+	set_meta(HoverNames.META_ID, "name_box")
+	set_meta(HoverNames.META_RECT, Rect2(-box_size.x / 2.0, -box_size.y - 24.0, box_size.x, box_size.y + 24.0))
 	_back = Node2D.new()
 	_back.draw.connect(_draw_back)
 	add_child(_back)

@@ -25,6 +25,9 @@ func _unhandled_input(event: InputEvent) -> void:
 
 
 func go_to_map() -> void:
+	Episode.stop_voice()  # whoever was talking (a help line too): you know where you're going
+	Episode.captions.clear()
+	Episode.clear_last_lines()  # an NPC click replays only what was said in this place
 	get_tree().change_scene_to_file(TOWN_SCENE)
 
 

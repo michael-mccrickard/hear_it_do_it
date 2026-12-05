@@ -1,8 +1,9 @@
 extends CanvasLayer
-## The player's answer buttons in the dialog spot (bottom center, above the
-## inventory bar): Sí / No (in L2, each plays the player's voice) or a
-## CONTINUE or RESTART button (in L1). Each place that needs them adds its own (they go
-## away with the place):
+## The player's answer buttons, centered on the inventory bar: Sí / No (in
+## L2, each plays the player's voice) or a CONTINUE or RESTART button (in
+## L1). While they're up, a plain strip of bar covers the bar, so the
+## inventory items are hidden (and can't be clicked) until the answer.
+## Each place that needs them adds its own (they go away with the place):
 ##
 ##   var dialog := Dialog.new(); add_child(dialog)
 ##   if await dialog.ask_yes_no(): ...
@@ -11,11 +12,10 @@ class_name Dialog
 
 signal _answered(choice: String)
 
-## Center of the buttons (screen pixels).
-var center := Vector2(640, 570)
-## CONTINUE / RESTART's distance from the left edge of the screen.
-var continue_left := 25.0
+## Button height (the bar is Episode.BAR_HEIGHT tall).
+const BUTTON_HEIGHT := 76.0
 
+var _cover: Panel
 var _yes: Button
 var _no: Button
 var _continue: Button
@@ -23,20 +23,25 @@ var _restart: Button
 
 
 func _ready() -> void:
-	layer = 6
+	layer = 8  # over the bar (4), the carried crate (6) and the HUDs (7)
 	visible = false
+	_cover = Episode.make_bar_panel()
+	add_child(_cover)
 	var l2: String = Episode.language  # the player's answers
-	var l1: String = Episode.l1()  # buttons for the learner
-	_yes = _make_button(UiText.t("dialog_yes", l2), Color(0.3, 0.62, 0.32), Vector2(170, 90))
-	_no = _make_button(UiText.t("dialog_no", l2), Color(0.78, 0.3, 0.27), Vector2(170, 90))
-	_continue = _make_button(UiText.t("dialog_continue", l1), Color(0.27, 0.45, 0.72), Vector2(320, 90))
+	var center := Vector2(640, Episode.bar_center_y())
+	_yes = _make_button(UiText.t("dialog_yes", l2), Color(0.3, 0.62, 0.32), Vector2(170, BUTTON_HEIGHT))
+	_no = _make_button(UiText.t("dialog_no", l2), Color(0.78, 0.3, 0.27), Vector2(170, BUTTON_HEIGHT))
+	_yes.set_meta(HoverNames.META_TRANSLATE, func(): return UiText.t("dialog_yes", Episode.l1()))
+	_no.set_meta(HoverNames.META_TRANSLATE, func(): return UiText.t("dialog_no", Episode.l1()))
+	_continue = _make_button(UiText.t("dialog_continue", l2), Color(0.27, 0.45, 0.72), Vector2(320, BUTTON_HEIGHT))
 	_yes.position = center + Vector2(-_yes.size.x - 20, -_yes.size.y / 2.0)
 	_no.position = center + Vector2(20, -_no.size.y / 2.0)
-	# CONTINUE / RESTART: at the left edge of the screen, at the buttons' height.
-	_continue.position = Vector2(continue_left, center.y - _continue.size.y / 2.0)
+	_continue.position = center - _continue.size / 2.0
 	# RESTART: the same button as CONTINUE, relabeled.
-	_restart = _make_button(UiText.t("dialog_restart", l1), Color(0.27, 0.45, 0.72), Vector2(320, 90))
+	_restart = _make_button(UiText.t("dialog_restart", l2), Color(0.27, 0.45, 0.72), Vector2(320, BUTTON_HEIGHT))
 	_restart.position = _continue.position
+	_continue.set_meta(HoverNames.META_TRANSLATE, func(): return UiText.t("dialog_continue", Episode.l1()))
+	_restart.set_meta(HoverNames.META_TRANSLATE, func(): return UiText.t("dialog_restart", Episode.l1()))
 	_restart.pressed.connect(func(): _answered.emit("restart"))
 	_yes.pressed.connect(func(): _answered.emit("yes"))
 	_no.pressed.connect(func(): _answered.emit("no"))

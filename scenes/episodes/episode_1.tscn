@@ -13,6 +13,5 @@ debug_commands = "EPISODE 1 debug keys
 All episodes
 0  restart the current episode (opening card on the map)
 `  (or F1) toggle the debug line (map and produce store)
-Keypad numbers work too.
-
-(Other episode: Episode 2: 4 / 5 round 1 / 2, 6 search)"
+Keypad numbers work too. Each episode numbers its jumps from 1:
+pick the episode on the dashboard first."

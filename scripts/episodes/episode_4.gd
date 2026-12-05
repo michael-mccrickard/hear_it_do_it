@@ -160,9 +160,6 @@ func at_start() -> bool:
 func start() -> void:
 	Episode.go_to(Episode.TOWN_SCENE)
 
-func places() -> Array:
-	return ["produce", "bakery", "clothing", "beverage", "post_office"]
-
 func reset() -> void:
 	julia_asked = false
 	mail_agreed = false
@@ -670,7 +667,12 @@ func debug_text() -> String:
 	return "orders %s · in bar %s" % [orders.map(func(o): return o["status"]), boxes_in_bar()]
 
 
-## Shift+1: on the map carrying the first box, money in hand.
+## Keys 1-5, in story order (below).
+func debug_jumps() -> Array[Callable]:
+	return [debug_carry_first, debug_board, debug_four_boxes, debug_note, debug_wine]
+
+
+## Key 1: on the map carrying the first box, money in hand.
 func debug_carry_first() -> void:
 	Episode.reset()
 	Episode.debug_enter(4)
@@ -682,14 +684,14 @@ func debug_carry_first() -> void:
 	give_money()
 	Episode.go_to(Episode.TOWN_SCENE)
 
-## Shift+2: the four orders on the board (first one mailed), on the map.
+## Key 2: the four orders on the board (first one mailed), on the map.
 func debug_board() -> void:
 	debug_carry_first()
 	mail(0)
 	post_board()
 	Episode.go_to(Episode.TOWN_SCENE)
 
-## Shift+3: at the post office with the four boxes.
+## Key 3: at the post office with the four boxes.
 func debug_four_boxes() -> void:
 	debug_board()
 	for i in range(1, orders.size()):
@@ -698,7 +700,7 @@ func debug_four_boxes() -> void:
 		finish_packing(i)
 	Episode.go_to(Episode.POST_OFFICE_SCENE)
 
-## Shift+4: everything mailed, Julia gone: on the map, her note waiting.
+## Key 4: everything mailed, Julia gone: on the map, her note waiting.
 func debug_note() -> void:
 	debug_board()
 	for i in range(1, orders.size()):
@@ -709,7 +711,7 @@ func debug_note() -> void:
 	julia_away = true
 	Episode.go_to(Episode.TOWN_SCENE)
 
-## Shift+5: the note read and the wine asked for: on the map, off to Carlos's.
+## Key 5: the note read and the wine asked for: on the map, off to Carlos's.
 func debug_wine() -> void:
 	debug_note()
 	note_read = true
@@ -786,6 +788,10 @@ var _money_tween: Tween
 ## A closed box in the inventory bar, with its label.
 class BoxIcon:
 	extends Control
+
+	func _init() -> void:
+		set_meta(HoverNames.META_ID, "name_box")
+
 	var customer: Dictionary = {}
 
 	func _draw() -> void:
@@ -813,6 +819,10 @@ class BoxIcon:
 ## the phrase; each packed item adds its sketch, and a full cell gets a check.
 class OrderList:
 	extends Control
+
+	func _init() -> void:
+		set_meta(HoverNames.META_ID, "name_list")
+
 	var ink := Color(0.12, 0.16, 0.42)
 	var cells: Array = []  # [{speaker, sketch, check}]
 
@@ -843,6 +853,11 @@ class ListIcon:
 ## Julia's note: a sheet of paper with her message in L2 and her name.
 class NoteCard:
 	extends Control
+
+	func _init() -> void:
+		set_meta(HoverNames.META_TRANSLATE, func():
+			return Phrases.translation(Episode.l1(), Episode4Story.NOTE_LINE))
+
 	var text := ""
 	var signature := "Julia"
 	var font_size := 40
@@ -1156,6 +1171,10 @@ func _build_list(i: int) -> void:
 	var head := Label.new()
 	head.text = "%s %s" % [UiText.t("name_label", Episode.language), CUSTOMERS[i]["name"]]
 	head.position = Vector2(18, 8)
+	head.size = Vector2(list_rect.size.x - 36.0, list_header_font_size * 1.4)
+	var who: String = CUSTOMERS[i]["name"]
+	head.set_meta(HoverNames.META_TRANSLATE, func():
+		return "%s %s" % [UiText.t("name_label", Episode.l1()), who])
 	head.add_theme_font_size_override("font_size", list_header_font_size)
 	head.add_theme_color_override("font_color", list_ink)
 	head.mouse_filter = Control.MOUSE_FILTER_IGNORE

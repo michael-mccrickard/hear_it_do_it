@@ -25,7 +25,7 @@ extends Node2D
 ##   - Julia away, everything mailed: her note on the board flies out to the
 ##     middle of the screen and reads itself in her voice ("Estoy en la
 ##     panadería. Por favor, ven a verme allí."). Tap it to hear it again.
-##   - the episode over: RESTART.
+##   - the episode over: CONTINUE or RESTART (Episode.end_episode).
 ## Click Julia (or the display paper's speaker) to hear the order again.
 ## Help, after a wrong item or response_window_s with no click: level 1 the
 ## part of the order still to pack, level 2 those items hop, level 3 they pulse.
@@ -108,7 +108,6 @@ func _ready() -> void:
 	_rearrange()
 	_build_board()
 	_dialog = Dialog.new()
-	_dialog.center = shop.answer_buttons_center
 	add_child(_dialog)
 	e4.card_pressed.connect(_on_paper_speaker)
 	e4.list_item_pressed.connect(_on_item_speaker)
@@ -140,12 +139,11 @@ var _note_pin: Control
 
 
 ## Julia's gone: the shop is quiet until everything's mailed; then her note
-## flies off the board and reads itself. After the end: RESTART.
+## flies off the board and reads itself. After the end: CONTINUE or RESTART.
 func _away() -> void:
 	_busy = false
 	if e4.finished:
-		await _dialog.ask_restart()
-		Episode.set_episode(Episode.episode_num)
+		await Episode.end_episode(_dialog)
 		return
 	if not e4.note_waiting():
 		Episode.pulse_map_button(true)
@@ -353,8 +351,7 @@ func _show_parcel(i: int) -> void:
 func _after_hello() -> void:
 	if e4.finished:
 		_busy = false
-		await _dialog.ask_restart()
-		Episode.set_episode(Episode.episode_num)
+		await Episode.end_episode(_dialog)
 		return
 	if not e4.julia_asked:
 		await _ask_help()

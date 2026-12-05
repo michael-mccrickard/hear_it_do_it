@@ -6,7 +6,7 @@ extends RefCounted
 ## aren't either: they're for development only.)
 ##
 ## Each caller picks the language. Text written to the learner (the opening
-## card, CONTINUE / RESTART, caption speaker names) is in L1:
+## card, caption speaker names, the CC tooltip) is in L1:
 ## UiText.t(id, Episode.l1()). Text that belongs to the story's world (the
 ## order board, Sí / No, the lists, the order papers, Jorge's note) is in L2:
 ## UiText.t(id, Episode.language).
@@ -63,7 +63,7 @@ const TEXT := {
 	# Sí / No are the player's answers, in L2 (each plays the player's voice).
 	"dialog_yes": {"es": "Sí", "en": "Yes"},
 	"dialog_no": {"es": "No", "en": "No"},
-	# CONTINUE / RESTART are to the learner, in L1.
+	# CONTINUE / RESTART are in L2 too, translated on mouseover (with CC on).
 	"dialog_continue": {"en": "CONTINUE", "es": "CONTINUAR"},
 	"dialog_restart": {"en": "RESTART", "es": "REINICIAR"},
 
@@ -93,6 +93,52 @@ const TEXT := {
 	"country_US": {"es": "Estados Unidos", "en": "the United States"},
 	"country_AR": {"es": "Argentina", "en": "Argentina"},
 	"country_ES": {"es": "España", "en": "Spain"},
+
+	# --- names on mouseover (hover_names.gd): L2, and L1 too with captions on ------------
+	# Bare nouns: no colors, sizes or flavors (that's what the player listens for).
+	# Spanish with its article, for the gender. "person_" ids are proper names.
+	"person_jorge": {"es": "Jorge", "en": "Jorge"},
+	"person_rosa": {"es": "Rosa", "en": "Rosa"},
+	"person_gabriel": {"es": "Gabriel", "en": "Gabriel"},
+	"person_julia": {"es": "Julia", "en": "Julia"},
+	"person_carlos": {"es": "Carlos", "en": "Carlos"},
+	"name_produce_stand": {"es": "el puesto de frutas", "en": "produce stand"},
+	"name_bakery": {"es": "la panadería", "en": "bakery"},
+	"name_beverage_store": {"es": "la tienda de bebidas", "en": "beverage store"},
+	"name_clothing_store": {"es": "la tienda de ropa", "en": "clothing store"},
+	"name_park": {"es": "el parque", "en": "park"},
+	"name_post_office": {"es": "la oficina de correos", "en": "post office"},
+	"name_banana": {"es": "el plátano", "en": "banana"},
+	"name_apple": {"es": "la manzana", "en": "apple"},
+	"name_orange": {"es": "la naranja", "en": "orange"},
+	"name_cherry": {"es": "la cereza", "en": "cherry"},
+	"name_pear": {"es": "la pera", "en": "pear"},
+	"name_lemon": {"es": "el limón", "en": "lemon"},
+	"name_strawberry": {"es": "la fresa", "en": "strawberry"},
+	"name_grapes": {"es": "las uvas", "en": "grapes"},
+	"name_pepper": {"es": "el pimiento", "en": "pepper"},
+	"name_cherry_bag": {"es": "la bolsa de cerezas", "en": "bag of cherries (1/2 kilogram, about a pound)"},
+	"name_strawberry_box": {"es": "la caja de fresas", "en": "box of strawberries"},
+	"name_crate": {"es": "la caja", "en": "crate"},
+	"name_box": {"es": "la caja", "en": "box"},
+	"name_cake": {"es": "el pastel", "en": "cake"},
+	"name_plate": {"es": "el plato", "en": "plate"},
+	"name_table": {"es": "la mesa", "en": "table"},
+	"name_dress": {"es": "el vestido", "en": "dress"},
+	"name_shirt": {"es": "la camisa", "en": "shirt"},
+	"name_wine": {"es": "el vino", "en": "wine"},
+	"name_dog": {"es": "el perro", "en": "dog"},
+	"name_leash": {"es": "la correa", "en": "leash"},
+	"name_medal": {"es": "la medalla", "en": "medal"},
+	"name_money": {"es": "el dinero", "en": "money"},
+	"name_bill": {"es": "el billete", "en": "bill"},
+	"name_list": {"es": "la lista", "en": "list"},
+	"name_order": {"es": "el pedido", "en": "order"},
+	"name_note": {"es": "la nota", "en": "note"},
+	"name_poster": {"es": "el cartel", "en": "poster"},
+
+	# --- text baked into art, for its translation on mouseover ----------------------
+	"art_scale": {"es": "BÁSCULA", "en": "SCALE"},
 
 	# --- caption speaker names (L1; shown with "[no audio]" captions) ---------------------
 	"speaker_jorge": {"en": "Jorge", "es": "Jorge"},

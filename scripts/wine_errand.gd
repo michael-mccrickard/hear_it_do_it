@@ -10,7 +10,7 @@ extends Node2D
 ## vino tinto?" (Sí / No; No: "Está bien.", click her to be asked again).
 ## Click Julia later to hear the request again. Tap the bottle in the bar to
 ## hand it over: red, it goes on the counter, "¡Muchas gracias!" from both,
-## Gabriel "Vamos a abrir un café.", and the episode ends (RESTART); white,
+## Gabriel "Vamos a abrir un café.", and the episode ends (CONTINUE or RESTART); white,
 ## Julia "Uy, no." and the request again, and the bottle goes back.
 ## Before the note (or after the end) the bakery is as usual: "¡Hola!".
 ##
@@ -57,7 +57,6 @@ var _lovers := false
 func _ready() -> void:
 	shop._stock_shelves()
 	_dialog = Dialog.new()
-	_dialog.center = shop.answer_buttons_center
 	add_child(_dialog)
 	if shop.shop_id == "bakery":
 		await _bakery()
@@ -89,8 +88,7 @@ func _bakery() -> void:
 	await get_tree().create_timer(0.5).timeout
 	if e4.finished:
 		_busy = false
-		await _dialog.ask_restart()
-		Episode.set_episode(Episode.episode_num)
+		await Episode.end_episode(_dialog)
 		return
 	shop._hop(_julia)
 	await _julia_say("g1")
@@ -187,8 +185,7 @@ func _on_wine_tapped() -> void:
 		shop._hop(_owner())
 		await get_tree().create_timer(0.6).timeout
 		_busy = false
-		await _dialog.ask_restart()
-		Episode.set_episode(Episode.episode_num)
+		await Episode.end_episode(_dialog)
 		return
 	# White: not what she asked for. It goes back to Carlos's.
 	shop._shake(_julia)

@@ -6,7 +6,7 @@
 [ext_resource type="Texture2D" uid="uid://ca5wq84rkt4ry" path="res://art/man1/head/George_Sprites_Head_0008_Neutral.png" id="4_head"]
 [ext_resource type="PackedScene" path="res://scenes/map_button.tscn" id="5_map"]
 [ext_resource type="Texture2D" uid="uid://2hcwaplam4oh" path="res://art/Buildings/post_office_interior.png" id="6_int"]
-[ext_resource type="Texture2D" uid="uid://m46x6tknk55h" path="res://art/Buildings/post_office_counter.png" id="7_counter"]
+[ext_resource type="Texture2D" uid="uid://m46x6tknk55h" path="res://art/Buildings/post_office_counter_es.png" id="7_counter"]
 
 [sub_resource type="RectangleShape2D" id="Rect_tap"]
 size = Vector2(110, 240)
@@ -75,7 +75,7 @@ shape = SubResource("Rect_tap")
 z_index = 3
 texture_filter = 4
 position = Vector2(131, 338)
-scale = Vector2(0.44, 0.44)
+scale = Vector2(0.3024, 0.3024)
 texture = ExtResource("7_counter")
 centered = false
 

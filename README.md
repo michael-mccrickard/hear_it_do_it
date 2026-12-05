@@ -8,29 +8,19 @@ Open `project.godot` in Godot 4.7 and press F5. The game opens on the town map, 
 
 **Languages.** The game is built for English and Spanish speakers. L2 is the language being learned, the one every character speaks (`Episode.language`); L1 is the one the learner already knows (`Episode.l1()`), used for anything written to the learner, like the opening card. `Episode.l1()` (via `l1_for()`) is the only place that decides L1: with two languages it's the other one, and a third language would make it a setting there. Pick L2 with the two buttons on the dashboard (TAB, on any screen): **Learn Spanish** (default) and **Aprenda inglés**, each written in its learner's L1. Switching starts the episode over from the opening card.
 
-**Episodes.** The episode menu at the left of the dashboard starts any episode from its opening card (picking the current one restarts it). Episodes are listed in `EPISODES` in `episode.gd`; each one's title and card text are in `ui_text.gd` (`ep<n>_title`, `ep<n>_intro_title`, `ep<n>_intro_body`). Only episodes whose Story says `built()` get a START button. The last episode started (from the menu or a debug jump) is saved in `user://settings.cfg` and opens again next launch. Episodes share no game state: starting one resets everything, and only the language carries over.
+**Episodes.** The episode menu at the left of the dashboard starts any episode from its opening card (picking the current one restarts it). Episodes are listed in `EPISODES` in `episode.gd`; each one's title and card text are in `ui_text.gd` (`ep<n>_title`, `ep<n>_intro_title`, `ep<n>_intro_body`). Only episodes whose Story says `built()` get a START button. The last episode started (from the menu or a debug jump) is saved in `user://settings.cfg` and opens again next launch. Episodes share no game state: starting one resets everything, and only the language carries over. An episode's last screen shows CONTINUE, to the next episode whose Story is `built()` (a card-only episode is skipped), or RESTART, back to Episode 1's opening card, when there's none (`Episode.end_episode()`).
 
 **Randomization.** Every reset draws the episode's content anew from its own seeded random numbers (`Story.rng`; use `shuffled()` / `pick()`, never the global `randi()` or `Array.shuffle()`). Set `rng_seed` on an episode's autoload scene to replay one draw; the seed is printed to the Output panel at each reset, shown on the debug line (map and stand) and written as the first row of each playtest log. Episodes 1 and 2 draw their orders and the shops they go to (`_draw_rounds()`); Episode 1 also draws Jorge's birthday list, Episode 2 Canela's trail and the order of the dogs in the park; Episode 3 draws its order quantities, the contest's cakes and table order, and Canela's hiding place; Episode 4 draws its orders and prices. Turn `randomize_content` off on the Ep1 / Ep2 / Ep3 scene to play the Story doc's fixed tables (`ROUNDS`, `FIXED_TRAIL`, `LINEUP`), for playtests that compare players on the same orders. Every line a draw could need is in the episode's `speaker_lines()`, so the dashboard generates them all.
 
-**Debug jumps (any screen).** Number keys, top row or keypad (not F keys, which macOS takes for brightness, volume and so on). They're handled in `Episode._unhandled_input`, so they work on the map, at the stand, in a shop or at the park.
+**Debug jumps (any screen).** Number keys, top row or keypad (not F keys, which macOS takes for brightness, volume and so on). They're handled in `Episode._unhandled_input`, so they work on the map, at the stand, in a shop or at the park. Each episode numbers its own from 1 (`Story.debug_jumps()`), so pick the episode on the dashboard first; **0** restarts the current episode (opening card on the map).
 
-| Key | Jumps to |
-|---|---|
-| 1 | Episode 1, carrying round 1's first crate (on the map) |
-| 2 | Episode 1, carrying round 2's first crate |
-| 3 | Episode 1, the shopping act (at the stand) |
-| 4 | Episode 2, carrying round 1's first crate |
-| 5 | Episode 2, carrying round 2's first crate |
-| 6 | Episode 2, the search (back at the stand, as it starts) |
-| 7 | Episode 3, on the map about to fetch the bakery's order |
-| 8 | Episode 3, on the map about to fetch the clothing store's order |
-| 9 | Episode 3, the contest (on the map, orders done) |
-| 0 | Restart the current episode (opening card on the map) |
-| Shift+1 | Episode 4, on the map carrying the first box (money in hand) |
-| Shift+2 | Episode 4, on the map with the four orders on the board |
-| Shift+3 | Episode 4, at the post office with the four boxes |
-| Shift+4 | Episode 4, everything mailed, Julia gone: on the map (her note waiting) |
-| Shift+5 | Episode 4, the note read and the wine asked for: on the map |
+| Key | Episode 1 | Episode 2 | Episode 3 | Episode 4 |
+|---|---|---|---|---|
+| 1 | carrying round 1's first crate (map) | carrying round 1's first crate | on the map, about to fetch the bakery's order | on the map carrying the first box (money in hand) |
+| 2 | carrying round 2's first crate | carrying round 2's first crate | on the map, about to fetch the clothing store's order | on the map, the four orders on the board |
+| 3 | the shopping act (stand) | the search (back at the stand) | the contest (map, orders done) | at the post office with the four boxes |
+| 4 | | | | everything mailed, Julia gone: on the map (her note waiting) |
+| 5 | | | | the note read and the wine asked for: on the map |
 
 ` (backquote, or F1) toggles the debug line on the map and at the stand.
 
@@ -59,7 +49,9 @@ Open `project.godot` in Godot 4.7 and press F5. The game opens on the town map, 
 - **`scripts/contest_cake.gd`** (`class_name ContestCake`): builds one contest cake from layers (flavor base, big or small, topping fruit on top) and pins medals on it. Shared tuning (cake height, where the top surface is in the base art, topping size) is the static vars at its top.
 - **`scripts/items.gd`** (`class_name Items`): everything that can go on the counter and in a crate, by item id (banana, apple, orange, apple_green, pepper_red / green / yellow, and Episode 3's strawberry, cherry, lemon, pear), with its art and how to draw it.
 - **`scripts/ui_text.gd`** (`class_name UiText`): every piece of on-screen text Godot draws, by id, then language (`UiText.t(id, lang)`): episode titles, opening cards, Episode 3's note, the dialog buttons, the order board, Episode 1's list words, Episode 4's "Nombre:" and country names (by flag code), caption speaker names and the dashboard's language buttons. Callers pass L1 (`Episode.l1()`) for text to the learner, L2 (`Episode.language`) for text in the story's world. A missing language falls back to English, then the id; `UiText.missing(lang)` lists the gaps. Text baked into art (the building signs) isn't here. With `phrases.gd` (speech) it's everything a translator needs.
-- **`scripts/phrases.gd`** (`class_name Phrases`): every line's text in both languages, one bank shared by all episodes. Ids are global: a line reused by a later episode keeps its id (and its recordings), and a new line gets a new id.
+- **`scripts/phrases.gd`** (`class_name Phrases`): every line's text in both languages, one bank shared by all episodes. Ids are global: a line reused by a later episode keeps its id (and its recordings), and a new line gets a new id. `Phrases.translation(lang, id)` is a line's translation for the captions: the `TRANSLATION` overrides first, then the other language's text, keeping the currency the player heard (pesos stay pesos, dollars stay dollars).
+- **`scripts/captions.gd`** (`class_name Captions`, `Episode.captions`): the NPC captions along the top of the screen and the CC button beside the map button (see Captions).
+- **`scripts/hover_names.gd`** (`class_name HoverNames`, `Episode.hover`): the mouseover popups, with captions on: names of NPCs, things and buildings, and translations of text on screen (see Captions).
 
 The place scripts run whichever episode is playing (`Episode.story()`): packing and delivering are shared, and each episode's own act has its own section, used when the story is that episode (`e1` / `e2` in `director.gd` and `shop.gd`). `park.gd` is Episode 2's; in Episode 3 the park's Contest node (`contest.gd`) runs instead, and the shops use their `e3` section (owners away at the contest).
 
@@ -67,7 +59,7 @@ The place scripts run whichever episode is playing (`Episode.story()`): packing 
 
 | Place | Scene | Inside |
 |---|---|---|
-| Town map | `scenes/town.tscn` (main scene) | The four buildings around a crossroads; in Episode 2 also the park, bottom center (the road below the crossroads ends there: `road_below` on Ground) |
+| Town map | `scenes/town.tscn` (main scene) | Every place, the same in every episode, in a 3 x 3 grid on a plain ground: top row produce, post office, bakery; bottom row beverages, park, clothing; the middle row is free for places to come. A place an episode doesn't use opens empty (`Episode.unused_place()`; arriving there with a crate is a wrong stop). A place added partway (a café) is listed by that episode's `places()` once it exists. |
 | Park | `scenes/park.tscn` | Episode 2 only: four dogs on the grass. Placeholder grounds drawn in `park.gd` |
 | Produce store | `scenes/produce_store.tscn` | Jorge (George / Man1), Rosa (Wom1), the shelf fruit and crates. Background art `art/Buildings/produce_interior.png` |
 | Bakery | `scenes/bakery.tscn` | Gary; chocolate, strawberry and lemon cakes |
@@ -81,7 +73,7 @@ The produce store is drawn from `produce_interior.png` (Background/Interior, cov
 
 **Draw layers** (`scripts/layers.gd`, the `Layers` constants, set as `z_index` on each place's top-level nodes): BACKDROP 0 (Background), WALL 1 (the order board), VENDOR 2 (Jorge, Rosa, the shop owners), COUNTER 3 (the Front counter/rack art), FRONT 4 (the dogs; Rosa at the party), ITEMS 5 (shelf items, Stage's fruit and crates, gifts, Canela's mess). Above the place is the inventory bar (CanvasLayer 4). Anything moving into or out of the bar (picked-up and delivered crates, bought items, gifts out of the list, the list and money, dogs) rides Episode's flight layer (CanvasLayer 9) on the way: `Episode.lift_to_top(node, keeper)` and `Episode.set_down(node, parent, layer)`. To move an NPC to another layer, set its `z_index` (e.g. `Layers.FRONT`).
 
-Map layout: building positions and sizes are the TextureButton offsets in `town.tscn`. Roads, sidewalks and colors are exports on the **Ground** node (`town_ground.gd`). Each building's `place_id` and `target_scene` are exports on `map_building.gd`; only its opaque pixels are clickable. Building art comes in one file per language (`art/Buildings/Bakery_es.png`, `Bakery_en.png`, …): the scene points at the `_es` files and `map_building.gd` swaps in the L2 version when the map loads.
+Map layout: building positions and sizes are the TextureButton offsets in `town.tscn`. Each building fills one 427 x 240 cell. The ground is one plain color, an export on the **Ground** node (`town_ground.gd`). Each building's `place_id` and `target_scene` are exports on `map_building.gd`; only its opaque pixels are clickable. Building art comes in one file per language (`art/Buildings/Bakery_es.png`, `Bakery_en.png`, …): the scene points at the `_es` files and `map_building.gd` swaps in the L2 version when the map loads.
 
 ## Episode 1 flow
 
@@ -100,9 +92,9 @@ Orders are numbered through the day: round 1 is orders 1–3 (Jorge), round 2 or
 
 **Rosa in Episode 1** is hidden until round 2 (she runs the stand) and the party.
 
-**Are you ready? (both episodes).** Jorge's first hello ends "¿Todo listo?". Sí / No appear in the dialog spot: Sí starts the first order, No goes to the map (and the hello comes again on the next visit).
+**Are you ready? (both episodes).** Jorge's first hello ends "¿Todo listo?". Sí / No appear centered on the inventory bar (the items are covered until you answer): Sí starts the first order, No goes to the map (and the hello comes again on the next visit).
 
-**Dialog buttons** (`scripts/dialog.gd`, class `Dialog`): Sí / No (`ask_yes_no()`, plays the player's voice) and CONTINUE (`ask_continue()`, in L1), bottom center above the inventory bar. Each place adds its own (the shops, the stand). At the end of Episode 1 (the party, or coming back after it), CONTINUE goes to Episode 2's opening card.
+**Dialog buttons** (`scripts/dialog.gd`, class `Dialog`): Sí / No (`ask_yes_no()`, plays the player's voice) and CONTINUE / RESTART (`ask_continue()`, `ask_restart()`; in L2, translated on mouseover with CC on), bottom center above the inventory bar. Each place adds its own (the shops, the stand). At the end of Episode 1 (the party, or coming back after it), CONTINUE goes to Episode 2's opening card.
 
 **Plight poses.** Jorge's "¡Uy, no! ... no tengo regalo." (J9) and Rosa's "¿Dónde está Canela?" (K1) use the full `*_Distressed` sprites (pose `distressed`, no head). Once they've told you what they need, they go to neutral body with Jorge's Sad head (`sad`) / Rosa's Worried head (`worried`).
 
@@ -111,7 +103,7 @@ Orders are numbered through the day: round 1 is orders 1–3 (Jorge), round 2 or
 **Window title:** "Hear It, Do It -- Episode <n>", set by `Episode._update_title()` whenever the episode changes.
 
 **Delivery help.** A wrong shop or `Ep1.response_window_s` (8 s) on the map with no click raises the help level. Level 1 replays "Lleva esto a ..." when you're back on the map, level 2 also wiggles the right building, level 3 pulses it. Replays never raise it.
-5. **After round 2: shopping.** Jorge panics: "¡Uy, no! Hoy es el cumpleaños de Rosa y no tengo regalo." (J9, the first mention of the birthday), hands over 80 pesos and his list (J10), and reads it: a cake, a dress and a bottle of wine, each one drawn from what that shop sells (`_draw_content()` in `episode_1.gd`: chocolate, strawberry or lemon cake, J11 / J19 / J20; blue, red or yellow dress, J12 / J21 / J22; white or red wine, J13 / J23). The Story doc's chocolate / blue / white is `FIXED_LIST`, used with `randomize_content` off. Same sketches and prices whatever is drawn. Then it's off to the map.
+5. **After round 2: shopping.** Jorge panics: "¡Uy, no! Hoy es el cumpleaños de Rosa y no tengo regalo." (J9, the first mention of the birthday), hands over 80 pesos and his list (J10), and reads it: a cake, a dress and a bottle of wine, each one drawn from what that shop sells (`_draw_content()` in `episode_1.gd`: chocolate, strawberry or lemon cake, J11 / J19 / J20; blue, red or yellow dress, J12 / J21 / J22; white or red wine, J13 / J23). The Story doc's chocolate / blue / white is `FIXED_LIST`, used with `randomize_content` off. Same sketches and prices whatever is drawn. The map button pulses; you stay at the stand until you leave (also after he reads what's still missing).
 6. **Buying (shops).** The list and the money stay on screen: top right at Jorge's stand, on the left inside shops, and on the map they're put down in the inventory area at the bottom center, the list at half size (`set_hud_mode`; it slides and resizes as you change places). Each sketch has its adjective written beside it ("chocolate", "azul", "tinto"…: `ep1_list_<item>` in `ui_text.gd`). Tap a sketch to hear that item again; what you bought shows at the end of its row. In a shop, click an item: the owner asks "¿Quieres comprar el …?" and **Sí / No** buttons appear, each playing your voice. Sí gets the price ("Cuesta … pesos. ¿Lo quieres?") and a second Sí buys it; No gets "Está bien." One purchase per shop.
 7. **Checking (stand).** Click the produce store on the map. Each new purchase unloads onto the counter on its own. Jorge names each right one as it lands ("Un vestido azul.", J11–J13, and its list sketch hops), then says "¡Perfecto!", and it stays on the counter; a wrong one gets "¡Uy, no! Eso no está en la lista.", goes back to its shop, and the money comes back. With nothing new, he reads what's still missing.
 8. **The party.** When all three are right, Rosa appears, Jorge says "¡Feliz cumpleaños, Rosa!", she says "¡Gracias!", and the episode ends on both of them cheering.
@@ -123,7 +115,7 @@ First draft of the Episode 2 Story doc. Content and state are in `scripts/episod
 0. **Opening card (map).** "Welcome back! Today Jorge's Produce Stand has new fruit and vegetables... and a visitor." START goes to the produce store. The shop owners already know you (`starting_met`), so they only ever say "¡Hola!".
 1. **Round 1 (Jorge).** Jorge: "¡Hola! ¿Todo listo?" (H1); Rosa, beside him, introduces Canela: "Hola. Esta es Canela." (H2) and Canela hops. The counter holds a red and a green apple, a red, a green and a yellow pepper, and a banana (`COUNTER_ITEMS`); each request names the color ("Dame una manzana verde.", C1–C5). Three crates of two, each of the six items once, a pepper with an apple or the banana (drawn: `_draw_rounds()`), delivered as in Episode 1, except that the owner's thanks names what's in the crate, by noun and number but not color ("¡Gracias por la manzana y el pimiento!", "¡Gracias por las manzanas y el pimiento!": `THANKS_LINE` in `episode_2.gd`, ids `e2_th1`–`e2_th5`; this applies in both rounds).
 2. **Round 2 (Rosa).** Jorge is out; Rosa runs the stand (she waves and says "¡Hola!") with Canela in front of the counter. Each crate is a pair of one item and one item of another kind, three different pairs (drawn; "Dame dos pimientos rojos.", P1–P5 and Episode 1's J16 for bananas; a stall after the first of the pair replays the single line). Partway through round 2's last crate, Canela trots off the left edge; nobody says anything.
-3. **The search begins (stand).** Jorge is back. Rosa says all her lines first: "¿Canela? ¿Dónde está Canela?" (K1) with a shrug, then back to neutral for "Canela es pequeña. Es café. Tiene un collar rojo." (D1–D3) and "Toma. ¡Busca a Canela, por favor!" (K2), and the poster appears in the inventory bar: a dog sketch with no colors. After a pause (`jorge_clue_pause_s`, 1 s, on the Director) Jorge points: "Se fue a la tienda de bebidas." (V3). Then it's off to the map.
+3. **The search begins (stand).** Jorge is back. Rosa says all her lines first: "¿Canela? ¿Dónde está Canela?" (K1) with a shrug, then back to neutral for "Canela es pequeña. Es café. Tiene un collar rojo." (D1–D3) and "Toma. ¡Busca a Canela, por favor!" (K2), and the poster appears in the inventory bar: a dog sketch with no colors. After a pause (`jorge_clue_pause_s`, 1 s, on the Director) Jorge points: "Se fue a la tienda de bebidas." (V3). The map button pulses; you stay at the stand until you leave (here, after a wrong dog, and after the reminder alike: no jump to the map).
 4. **The trail (shops).** `trail` is the three shops in a random order, then the park (`FIXED_TRAIL`, beverage store → bakery → clothing store → park, with `randomize_content` off). Each "Se fue a …" is `GONE_TO_LINE` for the next stop, said by whoever is at the current one (`clue_from()`), so every owner and Jorge record every destination they can send you to. In a shop, after "¡Hola!", the owner asks "¿Buscas un perro?" with Sí / No. At the next stop on the trail, Sí gets the owner turning the other way to point out Canela's mess ("¡Mira mi vino!" / "¡Mira mi pastel!" / "¡Mira mi vestido!") and where she went; then, with a shake of the head, "¡Qué perro tan malo!" (`e2_m4`); click the owner afterwards to hear "Se fue a …" again) and where she went ("Se fue a la panadería." / "…a la tienda de ropa." / "…al parque."). At a stop already followed, Sí repeats where she went. Anywhere else: "No, no está aquí." and the help level goes up. No gets "Está bien."; click the owner to be asked again. The mess shows in every shop she's been through (`MESS_TEXTURE` in `shop.gd`, drawn on the left counter at `mess_position` / `mess_scale` on each shop node).
 5. **Map help.** The same ladder as delivering, pointing at the next stop and replaying the last "Se fue a …" (the poster replays it too). It stops once you reach the park.
 6. **The park.** Arriving by the trail, four dogs sit on the grass in a random order (`lineup`; `LINEUP` with `randomize_content` off): Canela, a brown dog with a blue collar, a big brown dog, a white dog. After `description_delay_s` (3 s, on the Park node) the poster plays Rosa's description. Click one and it comes along on its leash, beside the poster; click another to swap. Come here before the trail does and the park is empty (help level up).
@@ -152,7 +144,7 @@ Debug: 7 / 8 start on the map about to fetch the bakery's / the clothing store's
 
 Content and state are in `scripts/episodes/episode_4.gd` (autoload `Ep4`); the clothing store runs through `order_desk.gd`, the post office through `post_office.gd`, paying through `payment.gd`, and the twist's bakery and beverage store through `wine_errand.gd`. Lines are `e4_<code>` in `phrases.gd`, plus the generated order phrases (`e4_op_…`, `order_phrases.gd`). Orders and prices are random each play; customers and countries are fixed.
 
-0. **Opening card (map).** "Julia at the clothing store needs your help today." START closes it; the map's help points at the clothing store. The post office is the top-center building (the vertical road stops at the crossroads: `road_above` on Ground). The stand is closed and the bakery and beverage store just say hello.
+0. **Opening card (map).** "Julia at the clothing store needs your help today." START closes it; the map's help points at the clothing store. The post office is the top-center building. The stand is closed and the bakery and beverage store just say hello.
 1. **Julia (clothing store).** "¡Hola!", "¿Me ayudas con este pedido?" (A1), Sí / No. Sí: Ana's card (picture, flag, name, country) flies off the bulletin board down to the inventory bar (`card_bar_x`, `card_bar_scale`), and her order list pops up top right (`list_rect`): "Nombre: Ana" ("Name:" in English) and one numbered cell per phrase ("dos camisas rojas medianas" is one cell; at most three), each with a speaker that plays that phrase. The shirt rack is rebuilt for the order (`rack_for`: what it needs, its near-misses, random filler; 4 of each size, `rack_per_size`: large on the top bar at the back, medium on the middle bar, small on the lower bar), an empty box pops up on the counter and Julia reads the order as a list, phrase by phrase ("Tres vestidos azules. … Y una camisa roja pequeña."), `item_gap_s` (2 s) between phrases, each cell's speaker hopping as it's said. The rack takes clicks while she reads (her reading isn't interrupted by a right pick; a wrong one's "Uy, no." cuts it off). No: "Está bien."; click Julia to be asked again.
 2. **Packing.** Click shirts on the shirt rack or dresses on the dress rack (two bars of four, one of each of the 8 colors, tinted). A needed one flies into the box (the rack's copy stays: it's "replaced right away") and its phrase's cell on the list gets one more sketch of it (shirts drawn by size), with a check mark once the cell has them all; anything else shakes and Julia says "Uy, no." (help up). Help, after a wrong item or `response_window_s`: level 1 replays only what's still unpacked, as a list (with remaining quantities: "Una camisa…" when one of two is in), level 2 those items hop, level 3 they pulse. Click Julia or the card in the bar for the whole order, a cell's speaker for that phrase. Full: "¡Perfecto!" and the box closes (lid and label).
 3. **The first box.** "¿Puedes llevar la caja a la oficina de correos?" (A2), Sí / No; Sí: the box flies into the inventory bar with its label, then "Toma el dinero." (A3) and the money flies in. Tapping a box on the map replays A2.
@@ -166,7 +158,7 @@ Content and state are in `scripts/episodes/episode_4.gd` (autoload `Ep4`); the c
 
 Debug: Shift+1 to Shift+5 (see the table above).
 
-**Art:** `post_office.png` (one version, CORREOS, in both languages), `post_office_interior.png`, `post_office_counter.png`, `shirt.png` (white, tinted), `dress_white.png` (made from `dress_yellow.png`, tinted); the store: `clothing_store_background.jpeg` (no awning or counter), `clothing_shirt_rack.png` (three bars), `clothing_dress_rack.png` (two bars), `counter_small.png`. Still drawn in code: the box, the bills, the bulletin board, the order papers' faces and flags.
+**Art:** `post_office_es.png` / `post_office_en.png` (the map building), `post_office_interior.png`, `post_office_counter_es.png` / `post_office_counter_en.png` (the scale reads BÁSCULA / SCALE), `shirt.png` (white, tinted), `dress_white.png` (made from `dress_yellow.png`, tinted); the store: `clothing_store_background.jpeg` (no awning or counter), `clothing_shirt_rack.png` (three bars), `clothing_dress_rack.png` (two bars), `counter_small.png`. Still drawn in code: the box, the bills, the bulletin board, the order papers' faces and flags.
 
 ## How the pieces fit
 
@@ -182,6 +174,38 @@ Debug: Shift+1 to Shift+5 (see the table above).
 - **Map button** (`map_button.gd`) is in the `map_button` group; `Episode.pulse_map_button()` starts or stops its pulse.
 - **Shop** (`shop.gd`) handles the owner's first-visit hello, taking delivery when the carried crate is clicked, the "¡Hola!" on every later visit, and the Sí / No buying. **Town** (`town.gd`) handles map clicks and the delivery help.
 - **Shopping data** (list, prices, which line asks for which item) is at the top of `episode_1.gd`. The HUD's sizes are vars in its "shopping HUD" section; the list adjectives are `ep1_list_…` in `ui_text.gd`. Where checked presents stand at the stand is `gift_positions` / `gift_heights` on the Director; the Sí / No position is `answer_buttons_center` on each shop.
+
+## Captions
+
+Captions and translations are the learner's own crutch, not part of the help ladder. The **CC** button (top left, beside the map button; on the map it's alone) or **C** turns them on and off for the whole game; the setting is saved in `user://settings.cfg`.It stays on until the player turns it off. The map button (or **M**) stops whoever is talking (a help line too) and clears the caption. The button is `art/ui/TextOn.png` / `TextOff.png` (no tooltip).
+
+**Clicking an NPC** with nothing else to do (no help-ladder response or other reply right then) replays the last line they said in this place, with its caption if CC is on (`Episode.replay_last`). It never touches the help ladder, and it doesn't play over someone speaking or cut off a sequence. Each speaker's last line is forgotten on leaving a place (`Episode.go_to`, the map button). Shop owners, Julia and Gabriel in Ep4, the contest's bakers: `Episode._npc_click`, for clicks the place didn't take. The stand's Jorge and Rosa and the post office's Jorge (tap areas): their places call it.
+
+**The opening card's CC** (Episode 3's, the only card with a note): its own button in the card's upper-left corner. It only turns on the note's translation on mouseover, not the main captions, and it's off each time the card opens (not saved). While the card is up only its own CC counts, whatever the main captions (`Episode.popups_on()`).
+
+- **What's captioned:** NPC speech only: every line played through `Episode.play_line`, except the player's Sí / No (speaker `you`). Sound effects aren't. No speaker names.
+- **Where:** along the top, just right of the CC button, on a slightly translucent panel sized to the text (long lines wrap). It covers whatever is under it there; HUDs haven't been moved for it.
+- **When:** each line appears in L2 as it starts (turning captions on mid-line shows the line playing). It fades `hide_after_s` (6 s) after the line ends, but not while the mouse is on it. The next line replaces it.
+- **Translation:** click the caption for its translation into L1 (blue-tinted panel); click again for L2. The next line always arrives in L2. Text is `Phrases.translation()`; add a gloss or a corrected translation to `TRANSLATION` in `phrases.gd`.
+- **Clicks:** the panel takes clicks only on itself, and they don't touch the voice or the help ladder.
+- **Playtest log:** at the stand, `captions_on` / `captions_off` / `translate` / `untranslate` rows, with the line's id.
+- Layout, colors and timings are vars at the top of `captions.gd`. The old caption above the bar is still the `[no audio]` fallback (and `show_note`).
+
+**Mouseover popups** (`scripts/hover_names.gd`, `HoverNames`, `Episode.hover`): only while captions are on, since they're part of the same crutch. A small popup by the cursor, by what's under it:
+
+| Under the mouse | Popup |
+|---|---|
+| An NPC | the name (Jorge, Rosa, Gabriel, Julia, Carlos; never translated) |
+| Something you can see or carry | the word in L2 only ("la camisa"): the picture already says what it is. The cherry bag also gets its L1 gloss ("bag of cherries (1/2 kilogram, about a pound)") |
+| A building | L2 and L1 |
+| Text already on screen | its L1 translation only (blue): Jorge's note on Ep3's opening card, Julia's note (Ep4, on the board and in the middle of the screen), the stand's order board (whatever it says now), Ep1's list words, Ep4's "Nombre: …", the scale's BÁSCULA (post office counter art; the area is `scale_display_rect`, in art pixels, on the post office node) and the Sí / No and CONTINUE / RESTART buttons (all four in L2) |
+| An order card (Ep4) | the name (never translated), then the country in L1 |
+
+- **Words** are bare nouns, never colors, sizes or flavors (what the player listens for); Spanish ones carry their article. They're the `person_…` / `name_…` entries in `ui_text.gd`; ids in `WITH_L1` (buildings, the cherry bag) also show L1.
+- **Where a word comes from:** the texture's file name (`BY_STEM`, then `BY_PREFIX`), so sprites and building art need no setup in any scene. Something drawn in code gets a `name_id` meta (a UiText id; "" silences a sprite): the box (`Parcel`, with a `name_rect` meta for its area), the bills, Ep4's list and the boxes in the bar, Ep2's poster.
+- **Text on screen** gets a `translate` meta instead: a Callable returning the L1 text at that moment ("" for no popup), so it follows text that changes (the order board). It may return [top line, L1 line] instead (the order cards).
+- **What's under the mouse:** the topmost thing drawn there (canvas layer, then z, then draw order), at its opaque pixels. A sprite with no name (a counter, a background) covers what's behind it. GUI in layer 8 and up (the captions, the opening card, the dashboard) covers anything below its layer, so the only popups over the opening card are its note's, and over the dialog buttons the buttons' own.
+- **Playtest log:** a popup up for `log_after_s` (0.5 s) logs a `hover` row: the word's id, or `translate:` and the text (commas as semicolons).
 
 ## Audio
 

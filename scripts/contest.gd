@@ -641,12 +641,6 @@ func _show_end() -> void:
 	_offer_restart()
 
 
-## The last episode: RESTART (or CONTINUE, once there's an Episode 4).
+## The end of the episode: CONTINUE or RESTART (Episode.end_episode).
 func _offer_restart() -> void:
-	var next: int = Episode.episode_num + 1
-	if Episode.EPISODES.has(next):
-		await _dialog.ask_continue()
-		Episode.set_episode(next)
-	else:
-		await _dialog.ask_restart()
-		Episode.set_episode(Episode.episode_num)
+	await Episode.end_episode(_dialog)

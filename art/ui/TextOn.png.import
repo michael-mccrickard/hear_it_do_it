@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cvbawo10r8kkh"
-path="res://.godot/imported/post_office.png-d58d4208c3836c3e4d5f8b331908de3d.ctex"
+uid="uid://bayjemujsxqdu"
+path="res://.godot/imported/TextOn.png-d1e1aa02efdd105cab48ebcc1acc1626.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://art/Buildings/post_office.png"
-dest_files=["res://.godot/imported/post_office.png-d58d4208c3836c3e4d5f8b331908de3d.ctex"]
+source_file="res://art/ui/TextOn.png"
+dest_files=["res://.godot/imported/TextOn.png-d1e1aa02efdd105cab48ebcc1acc1626.ctex"]
 
 [params]
 

@@ -170,9 +170,6 @@ func _ready() -> void:
 func speaker_lines() -> Dictionary:
 	return with_thanks_lines(with_order_lines(SPEAKER_LINES))
 
-func places() -> Array:
-	return ["produce", "bakery", "clothing", "beverage", "park"]
-
 ## The shop owners know you from Episode 1, so they just say "¡Hola!".
 func starting_met() -> Dictionary:
 	return {"baker": true, "dress_owner": true, "wine_seller": true}
@@ -337,7 +334,12 @@ func debug_text() -> String:
 	return s
 
 
-## Debug: skip straight to the search, back at the stand (the 6 key).
+## Keys 1 / 2: carrying round 1's / round 2's first crate. 3: the search.
+func debug_jumps() -> Array[Callable]:
+	return [debug_start_delivery.bind(0), debug_start_delivery.bind(1), debug_start_search]
+
+
+## Debug: skip straight to the search, back at the stand (the 3 key).
 func debug_start_search() -> void:
 	Episode.reset()
 	Episode.debug_enter(2)
@@ -381,6 +383,7 @@ func _build_hud() -> void:
 	layer.add_child(_hud)
 
 	_poster = PanelContainer.new()
+	_poster.set_meta(HoverNames.META_ID, "name_poster")
 	var style := StyleBoxFlat.new()
 	style.bg_color = poster_paper_color
 	style.border_color = poster_border_color
