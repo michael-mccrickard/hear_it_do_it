@@ -151,7 +151,7 @@ func _ready() -> void:
 	if story.crate_packed:
 		# Left behind last time: it's on the counter from the moment you walk in.
 		stage.make_packed_crate(story.current_crate()["fruit"])
-		order_sign.show_order(story.order_number(story.round_idx, story.crate_idx), story.delivery_target())
+		order_sign.show_order(story.order_number(story.round_idx, story.crate_idx), story.delivery_target(), story.total_orders())
 	_update_debug()
 	await get_tree().create_timer(start_delay_s).timeout
 	_run_packing()
@@ -261,7 +261,7 @@ func _run_packing() -> void:
 	var c := story.crate_idx
 	var crate: Dictionary = story.current_crate()
 	var order := story.order_number(story.round_idx, c)
-	order_sign.show_order(order, crate["shop"])
+	order_sign.show_order(order, crate["shop"], story.total_orders())
 	await stage.bring_crate()
 	state = State.REACTING
 	# Neutral while announcing the order and where it goes.
@@ -514,7 +514,7 @@ func _pick_other(options: Array, last: String) -> String:
 func _run_carrying_at_stand() -> void:
 	state = State.DONE
 	_update_debug()
-	order_sign.show_order(story.order_number(story.round_idx, story.crate_idx), story.delivery_target())
+	order_sign.show_order(story.order_number(story.round_idx, story.crate_idx), story.delivery_target(), story.total_orders())
 	await get_tree().create_timer(start_delay_s).timeout
 	vendor.set_flipped(true)
 	vendor.set_pose("asking")
@@ -978,7 +978,7 @@ func _run_e3_stand() -> void:
 	logger.open(Episode.language)
 	_log_seed()
 	stage.setup_counter(story.counter_items)
-	order_sign.show_order(story.order_number(story.round_idx, story.crate_idx), story.delivery_target())
+	order_sign.show_order(story.order_number(story.round_idx, story.crate_idx), story.delivery_target(), story.total_orders())
 	if e3.packed.is_empty():
 		await stage.bring_crate()
 	else:

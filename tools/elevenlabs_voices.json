@@ -1,0 +1,28 @@
+{
+	"_defaults": {
+		"model_id": "eleven_multilingual_v2",
+		"output_format": "mp3_44100_128",
+		"send_language_code": true,
+		"voice_settings": {"stability": 0.5, "similarity_boost": 0.75, "style": 0.0, "use_speaker_boost": true}
+	},
+	"jorge": {
+		"es": {"voice_id": "PyiXdGfy8z7Qvqtx4ruL", "voice_name": "Brian"},
+		"en": {"voice_id": "FILL_jorge_en", "voice_name": ""}
+	},
+	"rosa": {
+		"es": {"voice_id": "FXGrCtY3PEyfqczBAlqm", "voice_name": "Jhenny"},
+		"en": {"voice_id": "FILL_rosa_en", "voice_name": ""}
+	},
+	"baker": {
+		"es": {"voice_id": "ALPVsXNxWz0MEE7UXVTx", "voice_name": "Alex"},
+		"en": {"voice_id": "FILL_gabriel_en", "voice_name": ""}
+	},
+	"dress_owner": {
+		"es": {"voice_id": "bhgqRDLyu59DnGyrLFoz", "voice_name": "Patricia"},
+		"en": {"voice_id": "FILL_julia_en", "voice_name": ""}
+	},
+	"wine_seller": {
+		"es": {"voice_id":"vFfadXv092ei40kxCwlq", "voice_name": "George"},
+		"en": {"voice_id": "FILL_carlos_en", "voice_name": ""}
+	}
+}

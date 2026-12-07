@@ -184,6 +184,13 @@ func order_number(r: int, c: int) -> int:
 		n += rounds[i]["crates"].size()
 	return n
 
+## How many orders (crates) the day has, across all its rounds.
+func total_orders() -> int:
+	var n := 0
+	for r in rounds:
+		n += r["crates"].size()
+	return n
+
 ## "Pedido número ..." line for an order number.
 func order_line(n: int) -> String:
 	return order_lines[n - 1]

@@ -449,6 +449,30 @@ const TEXT := {
 }
 
 
+# --- extra lines -------------------------------------------------------------------
+
+## Lines that are generated like any other (text in TEXT, a clip per language
+## in audio/<lang>/<speaker>/) but never played by the game directly: they're
+## material for something else, such as a voice mixed into a sound effect.
+## No episode's speaker_lines() lists them; the dashboard adds them for
+## generation and the recordings status, and its "Extra lines" button lists
+## them. Each: id, speaker, use (what it's for), and optionally output (the
+## file it ends up in; {lang} is the language) and source (where that file is
+## made). When a voice is regenerated, remake what it feeds.
+const EXTRA_LINES := [
+	# Episode 2: each owner's shout in the Ruckus heard on the way to their shop.
+	{"id": "e2_x1", "speaker": "baker", "use": "Episode 2 bakery ruckus",
+		"output": "res://audio/{lang}/effects/Ruckus_Bakery_{lang}.wav",
+		"source": "Logic: ~/hear_it_bin/sounds/Ruckus.logicx"},
+	{"id": "e2_x2", "speaker": "dress_owner", "use": "Episode 2 clothing store ruckus",
+		"output": "res://audio/{lang}/effects/Ruckus_Dress_{lang}.wav",
+		"source": "Logic: ~/hear_it_bin/sounds/Ruckus.logicx"},
+	{"id": "e2_x3", "speaker": "wine_seller", "use": "Episode 2 beverage store ruckus",
+		"output": "res://audio/{lang}/effects/Ruckus_Beverages_{lang}.wav",
+		"source": "Logic: ~/hear_it_bin/sounds/Ruckus.logicx"},
+]
+
+
 ## A line's text in a language: Phrases.TEXT, or one of Episode 4's generated
 ## order phrases (OrderPhrases). "" if there's no such line.
 static func text(lang: String, id: String) -> String:

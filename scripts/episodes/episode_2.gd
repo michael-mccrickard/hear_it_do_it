@@ -90,9 +90,8 @@ const NOT_HERE_LINE := "e2_s3"
 ## Rosa checking the dog you bring back.
 const WRONG_DOG_LINE := "e2_k3"
 const FOUND_LINE := "e2_k4"
-## Each owner's shout in the lost-dog sequence (for sound files to come; not
-## played yet).
-const SHOO_LINE := {"bakery": "e2_x1", "clothing": "e2_x2", "beverage": "e2_x3"}
+## Each owner's shout (e2_x1..3) is mixed into their Ruckus effect, not played
+## on its own: it's in Phrases.EXTRA_LINES, not SPEAKER_LINES.
 ## The commotion heard from the map on the way to each shop on the trail:
 ## audio/<L2>/effects/Ruckus_<name>_<L2>.wav.
 const RUCKUS_NAME := {"bakery": "Bakery", "beverage": "Beverages", "clothing": "Dress"}
@@ -122,9 +121,9 @@ const SPEAKER_LINES := {
 		"e2_p1", "e2_p2", "e2_p3", "e2_p4", "e2_p5", "j16", "t1", "t2", "t3", "e2_k1", "e2_d1", "e2_d2", "e2_d3", "e2_k2a", "e2_k2b",
 		"e2_k3", "e2_k4", "r1", "r2", "r3", "g1"],
 	# Each owner's "Se fue a ..." for every place she can go next from their shop.
-	"baker": ["g1", "s1", "e2_s2", "e2_s3", "s11", "e2_m1", "e2_m4", "e2_v2", "e2_v3", "e2_v4", "e2_x1"],
-	"dress_owner": ["g1", "s1", "e2_s2", "e2_s3", "s11", "e2_m2", "e2_m4", "e2_v1", "e2_v3", "e2_v4", "e2_x2"],
-	"wine_seller": ["g1", "s1", "e2_s2", "e2_s3", "s11", "e2_m3", "e2_m4", "e2_v1", "e2_v2", "e2_v4", "e2_x3"],
+	"baker": ["g1", "s1", "e2_s2", "e2_s3", "s11", "e2_m1", "e2_m4", "e2_v2", "e2_v3", "e2_v4"],
+	"dress_owner": ["g1", "s1", "e2_s2", "e2_s3", "s11", "e2_m2", "e2_m4", "e2_v1", "e2_v3", "e2_v4"],
+	"wine_seller": ["g1", "s1", "e2_s2", "e2_s3", "s11", "e2_m3", "e2_m4", "e2_v1", "e2_v2", "e2_v4"],
 	"you": ["y1", "y2"],
 }
 

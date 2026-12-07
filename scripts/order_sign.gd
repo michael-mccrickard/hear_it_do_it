@@ -1,7 +1,7 @@
 extends Node2D
 ## The digital order board on the produce store wall:
 ##     Pedido #1
-##     Cliente: Panadería
+##     Cliente: Panadería                 1 de 4
 ## show_welcome() puts up "Welcome to Jorge's!" (the board's first message on
 ## each visit); show_order() changes it. Each change is a smooth crossfade
 ## (crossfade_time). Text that's too wide for the board is drawn smaller.
@@ -15,6 +15,8 @@ extends Node2D
 @export var bezel_color := Color(0.32, 0.32, 0.34)
 @export var title_font_size := 34
 @export var customer_font_size := 23
+## The small "1 de 4" (order n of the day's total) in the bottom-right corner.
+@export var count_font_size := 16
 ## Faint horizontal lines over the text, for an LED-panel look.
 @export var scanlines := true
 ## Seconds for the crossfade from one message to the next.
@@ -22,10 +24,12 @@ extends Node2D
 
 var _title: Label
 var _customer: Label
+var _count: Label
 var _text_layer: Control
 ## The second set of labels the next message fades in on; the two swap.
 var _next_title: Label
 var _next_customer: Label
+var _next_count: Label
 var _next_layer: Control
 var _fade: Tween
 
@@ -54,10 +58,12 @@ func _ready() -> void:
 	_text_layer = _make_layer()
 	_title = _make_label(_text_layer, title_font_size, padding)
 	_customer = _make_label(_text_layer, customer_font_size, padding + Vector2(0, title_font_size * 1.3))
+	_count = _make_count_label(_text_layer)
 	_next_layer = _make_layer()
 	_next_layer.modulate.a = 0.0
 	_next_title = _make_label(_next_layer, title_font_size, padding)
 	_next_customer = _make_label(_next_layer, customer_font_size, padding + Vector2(0, title_font_size * 1.3))
+	_next_count = _make_count_label(_next_layer)
 
 	if scanlines:
 		var lines := Control.new()
@@ -97,11 +103,21 @@ func _make_label(layer: Control, font_size: int, pos: Vector2) -> Label:
 	return l
 
 
-## Shows an order: "Pedido #n" over "Cliente: <shop name>".
-func show_order(n: int, shop_id: String) -> void:
-	_message = ["order", n, shop_id]
+## The "n de total" label, right-aligned in the bottom-right corner.
+func _make_count_label(layer: Control) -> Label:
+	var l := _make_label(layer, count_font_size, Vector2.ZERO)
+	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	l.position = Vector2(padding.x, size.y - padding.y - count_font_size * 1.3)
+	return l
+
+
+## Shows an order: "Pedido #n" over "Cliente: <shop name>", with "n de total"
+## in the corner (left off when total is 0).
+func show_order(n: int, shop_id: String, total := 0) -> void:
+	_message = ["order", n, shop_id, total]
 	var lang: String = Episode.language
-	_switch_to(UiText.t("sign_order", lang) % n, UiText.t("sign_customer", lang) % UiText.t("shop_" + shop_id, lang))
+	var count: String = UiText.t("sign_count", lang) % [n, total] if total > 0 else ""
+	_switch_to(UiText.t("sign_order", lang) % n, UiText.t("sign_customer", lang) % UiText.t("shop_" + shop_id, lang), count)
 
 
 ## "Welcome to Jorge's!" in the current language.
@@ -115,10 +131,11 @@ func clear() -> void:
 	_message = []
 	_title.text = ""
 	_customer.text = ""
+	_count.text = ""
 
 
 ## Crossfades from the message showing to a new one.
-func _switch_to(title: String, customer: String) -> void:
+func _switch_to(title: String, customer: String, count := "") -> void:
 	if _fade:
 		_fade.kill()
 		# Finish the interrupted fade: whichever layer was coming in is current.
@@ -128,6 +145,7 @@ func _switch_to(title: String, customer: String) -> void:
 		_text_layer.modulate.a = 1.0
 	_next_title.text = title
 	_next_customer.text = customer
+	_next_count.text = count
 	_fit(_next_title, title_font_size)
 	_fit(_next_customer, customer_font_size)
 	_fade = create_tween().set_parallel().set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
@@ -146,6 +164,9 @@ func _swap_layers() -> void:
 	var c := _customer
 	_customer = _next_customer
 	_next_customer = c
+	var k := _count
+	_count = _next_count
+	_next_count = k
 
 
 ## Shrinks a label's font until its text fits the board's width.
@@ -165,5 +186,8 @@ func _translation() -> String:
 		return ""
 	if _message[0] == "welcome":
 		return UiText.t("sign_welcome", lang)
-	return "%s\n%s" % [UiText.t("sign_order", lang) % _message[1],
+	var s := "%s\n%s" % [UiText.t("sign_order", lang) % _message[1],
 			UiText.t("sign_customer", lang) % UiText.t("shop_" + _message[2], lang)]
+	if _message[3] > 0:
+		s += "\n" + UiText.t("sign_count", lang) % [_message[1], _message[3]]
+	return s

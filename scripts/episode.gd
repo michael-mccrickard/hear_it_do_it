@@ -139,6 +139,17 @@ var caption_raised := false
 var caption_raise := 130.0
 
 var _player: AudioStreamPlayer
+
+## Per-speaker voice level compensation, in dB, by L2 language, measured
+## against Rosa/Jorge (about -17.7 LUFS). Dec 7 2026 (es): Gabriel -19.7 LUFS,
+## Carlos's new voice -16.7. Speakers not listed play at 0 dB. Voice lines go
+## through the "Voice" bus, whose limiter catches any peaks a boost pushes
+## over full scale. Remeasure when a voice is replaced.
+const VOICE_GAIN_DB := {
+	"es": {"baker": 2.0, "wine_seller": -1.5},
+	"en": {},
+}
+const VOICE_BUS := "Voice"
 var _caption: Label  # the "[no audio]" fallback and show_note(), above the bar
 ## The NPC captions along the top and their CC button (captions.gd).
 var captions: Captions
@@ -150,6 +161,7 @@ var _serial := 0
 func _ready() -> void:
 	_load_last_episode()
 	_player = AudioStreamPlayer.new()
+	_player.bus = _voice_bus()
 	add_child(_player)
 	_player.finished.connect(func(): _line_done.emit())
 
@@ -378,13 +390,14 @@ func play_line(clip_id: String, speaker: String) -> bool:
 	var path := _clip_path(clip_id, speaker)
 	var stream: AudioStream = _load_clip(path) if path != "" else null
 	if stream:
-		_player.stream = stream
+		_set_voice(stream, speaker, clip_id, path)
 		_player.play()
 		await _line_done
 		if serial == _serial:
 			captions.line_done()
 			return true
 		return false
+	Dashboard.note_clip("(missing) res://audio/%s/%s/%s.mp3" % [language, speaker, clip_id])
 	var text: String = Phrases.text(language, clip_id)
 	if text == "":
 		text = clip_id
@@ -439,7 +452,7 @@ func replay_last(speaker: String) -> bool:
 	if stream == null:
 		return false
 	var serial := _serial
-	_player.stream = stream
+	_set_voice(stream, speaker, id, path)
 	_player.play()
 	captions.show_line(id)
 	_finish_replay(serial)
@@ -501,6 +514,32 @@ func stop_voice() -> void:
 	if _player.playing:
 		_player.stop()
 	_line_done.emit()
+
+
+## Loads a clip into the voice player at its speaker's compensation level.
+func _set_voice(stream: AudioStream, speaker: String, clip_id: String, path: String) -> void:
+	Dashboard.note_clip(path)
+	_player.stream = stream
+	_player.volume_db = voice_gain_db(speaker, clip_id)
+
+
+## The level compensation (dB) for a speaker's clip in the current language.
+func voice_gain_db(speaker: String, clip_id: String) -> float:
+	return float(VOICE_GAIN_DB.get(language, {}).get(speaker, 0.0))
+
+
+## The "Voice" bus (made here if the bus layout doesn't have it): into Master,
+## with a hard limiter so the boosted voices can't clip.
+func _voice_bus() -> String:
+	if AudioServer.get_bus_index(VOICE_BUS) == -1:
+		AudioServer.add_bus()
+		var i := AudioServer.bus_count - 1
+		AudioServer.set_bus_name(i, VOICE_BUS)
+		AudioServer.set_bus_send(i, "Master")
+		var lim := AudioEffectHardLimiter.new()
+		lim.ceiling_db = -1.0
+		AudioServer.add_bus_effect(i, lim)
+	return VOICE_BUS
 
 
 func _clip_path(clip_id: String, speaker: String) -> String:

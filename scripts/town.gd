@@ -85,6 +85,7 @@ func _play_ruckus(e2: Episode2Story) -> void:
 	blocker.add_child(shield)
 	add_child(blocker)
 	await get_tree().create_timer(ruckus_delay_s).timeout
+	Dashboard.note_clip(path)
 	var player := AudioStreamPlayer.new()
 	player.stream = load(path)
 	add_child(player)

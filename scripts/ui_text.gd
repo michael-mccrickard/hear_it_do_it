@@ -71,6 +71,7 @@ const TEXT := {
 	"sign_welcome": {"es": "¡Bienvenidos a Frutas Jorge!", "en": "Welcome to Jorge's!"},
 	"sign_order": {"es": "Pedido #%d", "en": "Order #%d"},
 	"sign_customer": {"es": "Cliente: %s", "en": "Customer: %s"},
+	"sign_count": {"es": "%d de %d", "en": "%d of %d"},
 	"shop_bakery": {"es": "Panadería", "en": "Bakery"},
 	"shop_clothing": {"es": "Tienda de ropa", "en": "Clothing store"},
 	"shop_beverage": {"es": "Tienda de bebidas", "en": "Beverage store"},

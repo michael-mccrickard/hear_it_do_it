@@ -1,0 +1,1026 @@
+[es/jorge/h1] Hola. Me llamo Jorge. ¿Todo listo?
+[es/jorge/o1] Pedido número uno.
+[es/jorge/o2] Pedido número dos.
+[es/jorge/o3] Pedido número tres.
+[es/jorge/j2] Para la panadería.
+[es/jorge/j3] Para la tienda de ropa.
+[es/jorge/j4] Para la tienda de bebidas.
+[es/jorge/t1] Lleva esto a la panadería.
+[es/jorge/t2] Lleva esto a la tienda de ropa.
+[es/jorge/t3] Lleva esto a la tienda de bebidas.
+[es/jorge/j5] Dame un plátano.
+[es/jorge/j6] Dame una manzana.
+[es/jorge/j7] Dame una naranja.
+[es/jorge/j9] ¡Uy, no! Hoy es el cumpleaños de Rosa y no tengo regalo.
+[es/jorge/j10] Toma. Para el cumpleaños.
+[es/jorge/j11] Un pastel de chocolate.
+[es/jorge/j12] Un vestido azul.
+[es/jorge/j13] Una botella de vino blanco.
+[es/jorge/j19] Un pastel de fresa.
+[es/jorge/j20] Un pastel de limón.
+[es/jorge/j21] Un vestido rojo.
+[es/jorge/j22] Un vestido amarillo.
+[es/jorge/j23] Una botella de vino tinto.
+[es/jorge/j14] ¡Uy, no! Eso no está en la lista.
+[es/jorge/j15] ¡Feliz cumpleaños, Rosa!
+[es/jorge/r1] ¡Gracias!
+[es/jorge/r2] ¡Perfecto!
+[es/jorge/r3] Uy, no.
+[es/rosa/h2] Hola. Me llamo Rosa. ¿Todo listo?
+[es/rosa/o4] Pedido número cuatro.
+[es/rosa/o5] Pedido número cinco.
+[es/rosa/o6] Pedido número seis.
+[es/rosa/j2] Para la panadería.
+[es/rosa/j3] Para la tienda de ropa.
+[es/rosa/j4] Para la tienda de bebidas.
+[es/rosa/t1] Lleva esto a la panadería.
+[es/rosa/t2] Lleva esto a la tienda de ropa.
+[es/rosa/t3] Lleva esto a la tienda de bebidas.
+[es/rosa/j5] Dame un plátano.
+[es/rosa/j6] Dame una manzana.
+[es/rosa/j7] Dame una naranja.
+[es/rosa/j16] Dame dos plátanos.
+[es/rosa/j17] Dame dos manzanas.
+[es/rosa/j18] Dame dos naranjas.
+[es/rosa/r1] ¡Gracias!
+[es/rosa/r2] ¡Perfecto!
+[es/rosa/r3] Uy, no.
+[es/rosa/o3] Pedido número tres.
+[es/baker/h3] Hola. Me llamo Gabriel.
+[es/baker/g1] ¡Hola!
+[es/baker/r1] ¡Gracias!
+[es/baker/s1] No, no es para mí.
+[es/baker/s2] ¿Quieres comprar el pastel de chocolate?
+[es/baker/s3] ¿Quieres comprar el pastel de fresa?
+[es/baker/s12] ¿Quieres comprar el pastel de limón?
+[es/baker/s8] Cuesta veinte pesos. ¿Lo quieres?
+[es/baker/s11] Está bien.
+[es/baker/th1] ¡Gracias por la manzana y la naranja!
+[es/baker/th2] ¡Gracias por el plátano y la manzana!
+[es/baker/th3] ¡Gracias por la naranja y el plátano!
+[es/baker/th4] ¡Gracias por las manzanas y la naranja!
+[es/baker/th5] ¡Gracias por los plátanos y la manzana!
+[es/baker/th6] ¡Gracias por las naranjas y el plátano!
+[es/baker/th7] ¡Gracias por las manzanas y el plátano!
+[es/baker/th8] ¡Gracias por los plátanos y la naranja!
+[es/baker/th9] ¡Gracias por las naranjas y la manzana!
+[es/dress_owner/h4] Hola. Me llamo Julia.
+[es/dress_owner/g1] ¡Hola!
+[es/dress_owner/r1] ¡Gracias!
+[es/dress_owner/s1] No, no es para mí.
+[es/dress_owner/s4] ¿Quieres comprar el vestido azul?
+[es/dress_owner/s5] ¿Quieres comprar el vestido rojo?
+[es/dress_owner/s13] ¿Quieres comprar el vestido amarillo?
+[es/dress_owner/s9] Cuesta cincuenta pesos. ¿Lo quieres?
+[es/dress_owner/s11] Está bien.
+[es/dress_owner/th1] ¡Gracias por la manzana y la naranja!
+[es/dress_owner/th2] ¡Gracias por el plátano y la manzana!
+[es/dress_owner/th3] ¡Gracias por la naranja y el plátano!
+[es/dress_owner/th4] ¡Gracias por las manzanas y la naranja!
+[es/dress_owner/th5] ¡Gracias por los plátanos y la manzana!
+[es/dress_owner/th6] ¡Gracias por las naranjas y el plátano!
+[es/dress_owner/th7] ¡Gracias por las manzanas y el plátano!
+[es/dress_owner/th8] ¡Gracias por los plátanos y la naranja!
+[es/dress_owner/th9] ¡Gracias por las naranjas y la manzana!
+[es/wine_seller/h5] Hola. Me llamo Carlos.
+[es/wine_seller/g1] ¡Hola!
+[es/wine_seller/r1] ¡Gracias!
+[es/wine_seller/s1] No, no es para mí.
+[es/wine_seller/s6] ¿Quieres comprar el vino blanco?
+[es/wine_seller/s7] ¿Quieres comprar el vino tinto?
+[es/wine_seller/s10] Cuesta diez pesos. ¿Lo quieres?
+[es/wine_seller/s11] Está bien.
+[es/wine_seller/th1] ¡Gracias por la manzana y la naranja!
+[es/wine_seller/th2] ¡Gracias por el plátano y la manzana!
+[es/wine_seller/th3] ¡Gracias por la naranja y el plátano!
+[es/wine_seller/th4] ¡Gracias por las manzanas y la naranja!
+[es/wine_seller/th5] ¡Gracias por los plátanos y la manzana!
+[es/wine_seller/th6] ¡Gracias por las naranjas y el plátano!
+[es/wine_seller/th7] ¡Gracias por las manzanas y el plátano!
+[es/wine_seller/th8] ¡Gracias por los plátanos y la naranja!
+[es/wine_seller/th9] ¡Gracias por las naranjas y la manzana!
+[es/you/y1] Sí.
+[es/you/y2] No.
+[es/jorge/e2_h1] ¡Hola! ¿Todo listo?
+[es/jorge/e2_c1] Dame una manzana roja.
+[es/jorge/e2_c2] Dame una manzana verde.
+[es/jorge/e2_c3] Dame un pimiento rojo.
+[es/jorge/e2_c4] Dame un pimiento verde.
+[es/jorge/e2_c5] Dame un pimiento amarillo.
+[es/jorge/e2_v1] Se fue a la panadería.
+[es/jorge/e2_v2] Se fue a la tienda de ropa.
+[es/jorge/e2_v3] Se fue a la tienda de bebidas.
+[es/rosa/e2_h2] Hola. Esta es Canela.
+[es/rosa/e2_c1] Dame una manzana roja.
+[es/rosa/e2_c2] Dame una manzana verde.
+[es/rosa/e2_c3] Dame un pimiento rojo.
+[es/rosa/e2_c4] Dame un pimiento verde.
+[es/rosa/e2_c5] Dame un pimiento amarillo.
+[es/rosa/e2_p1] Dame dos manzanas verdes.
+[es/rosa/e2_p2] Dame dos pimientos amarillos.
+[es/rosa/e2_p3] Dame dos pimientos rojos.
+[es/rosa/e2_p4] Dame dos manzanas rojas.
+[es/rosa/e2_p5] Dame dos pimientos verdes.
+[es/rosa/e2_k1] ¿Canela? ¿Dónde está Canela?
+[es/rosa/e2_d1] Canela es pequeña.
+[es/rosa/e2_d2] Es café.
+[es/rosa/e2_d3] Tiene un collar rojo.
+[es/rosa/e2_k2a] Toma.
+[es/rosa/e2_k2b] ¡Busca a Canela, por favor!
+[es/rosa/e2_k3] No, no es Canela.
+[es/rosa/e2_k4] ¡Canela!
+[es/rosa/g1] ¡Hola!
+[es/baker/e2_s2] ¿Buscas un perro?
+[es/baker/e2_s3] No, no está aquí.
+[es/baker/e2_m1] ¡Mira mi pastel!
+[es/baker/e2_m4] ¡Qué perro tan malo!
+[es/baker/e2_v2] Se fue a la tienda de ropa.
+[es/baker/e2_v3] Se fue a la tienda de bebidas.
+[es/baker/e2_v4] Se fue al parque.
+[es/baker/e2_th1] ¡Gracias por la manzana y el pimiento!
+[es/baker/e2_th2] ¡Gracias por el pimiento y el plátano!
+[es/baker/e2_th3] ¡Gracias por las manzanas y el pimiento!
+[es/baker/e2_th4] ¡Gracias por los pimientos y la manzana!
+[es/baker/e2_th5] ¡Gracias por los pimientos y el plátano!
+[es/baker/e2_th6] ¡Gracias por los plátanos y el pimiento!
+[es/dress_owner/e2_s2] ¿Buscas un perro?
+[es/dress_owner/e2_s3] No, no está aquí.
+[es/dress_owner/e2_m2] ¡Mira mi vestido!
+[es/dress_owner/e2_m4] ¡Qué perro tan malo!
+[es/dress_owner/e2_v1] Se fue a la panadería.
+[es/dress_owner/e2_v3] Se fue a la tienda de bebidas.
+[es/dress_owner/e2_v4] Se fue al parque.
+[es/dress_owner/e2_th1] ¡Gracias por la manzana y el pimiento!
+[es/dress_owner/e2_th2] ¡Gracias por el pimiento y el plátano!
+[es/dress_owner/e2_th3] ¡Gracias por las manzanas y el pimiento!
+[es/dress_owner/e2_th4] ¡Gracias por los pimientos y la manzana!
+[es/dress_owner/e2_th5] ¡Gracias por los pimientos y el plátano!
+[es/dress_owner/e2_th6] ¡Gracias por los plátanos y el pimiento!
+[es/wine_seller/e2_s2] ¿Buscas un perro?
+[es/wine_seller/e2_s3] No, no está aquí.
+[es/wine_seller/e2_m3] ¡Mira mi vino!
+[es/wine_seller/e2_m4] ¡Qué perro tan malo!
+[es/wine_seller/e2_v1] Se fue a la panadería.
+[es/wine_seller/e2_v2] Se fue a la tienda de ropa.
+[es/wine_seller/e2_v4] Se fue al parque.
+[es/wine_seller/e2_th1] ¡Gracias por la manzana y el pimiento!
+[es/wine_seller/e2_th2] ¡Gracias por el pimiento y el plátano!
+[es/wine_seller/e2_th3] ¡Gracias por las manzanas y el pimiento!
+[es/wine_seller/e2_th4] ¡Gracias por los pimientos y la manzana!
+[es/wine_seller/e2_th5] ¡Gracias por los pimientos y el plátano!
+[es/wine_seller/e2_th6] ¡Gracias por los plátanos y el pimiento!
+[es/rosa/e3_q0] ¡Mira! ¡Qué pasteles tan bonitos!
+[es/rosa/e3_l1] Tercer lugar.
+[es/rosa/e3_l2] Segundo lugar.
+[es/rosa/e3_l3] Primer lugar.
+[es/rosa/e3_b2] ¿Cuál pastel es?
+[es/rosa/e3_d9] El pastel es de chocolate.
+[es/rosa/e3_d10] El pastel es de fresa.
+[es/rosa/e3_d11] El pastel es de limón.
+[es/rosa/e3_d4] Es pequeño.
+[es/rosa/e3_d5] Es grande.
+[es/rosa/e3_d6] Tiene fresas.
+[es/rosa/e3_d7] Tiene cerezas.
+[es/rosa/e3_d8] Tiene limones.
+[es/rosa/e3_x1] No, ese no.
+[es/rosa/e3_q1] ¡Qué pastel tan bonito!
+[es/rosa/e3_q2] ¡Qué pastel tan grande!
+[es/rosa/e3_q3] ¡Qué pastel tan rico!
+[es/rosa/e3_k5] Por favor, trae a Canela de vuelta.
+[es/baker/e3_h1] ¡Hola otra vez!
+[es/baker/e3_c1] Estoy haciendo mi pastel para el concurso.
+[es/baker/e3_n1] Necesito dos limones y una caja de fresas.
+[es/baker/e3_tk1] ¡Gracias por los limones y las fresas!
+[es/baker/e3_g1] Ve a ver a Julia en la tienda de ropa.
+[es/baker/e3_s4] ¿Buscas a Canela?
+[es/baker/e2_v1] Se fue a la panadería.
+[es/baker/e3_n1_11] Necesito un limón y una caja de fresas.
+[es/baker/e3_n1_12] Necesito un limón y dos cajas de fresas.
+[es/baker/e3_n1_22] Necesito dos limones y dos cajas de fresas.
+[es/baker/e3_tk1_1] ¡Gracias por el limón y las fresas!
+[es/dress_owner/e3_h1] ¡Hola otra vez!
+[es/dress_owner/e3_c1] Estoy haciendo mi pastel para el concurso.
+[es/dress_owner/e3_n2] Necesito una bolsa de cerezas, una caja de fresas y un limón.
+[es/dress_owner/e3_tk2] ¡Gracias por las cerezas, las fresas y el limón!
+[es/dress_owner/e3_g2] Ve a ver a Carlos en la tienda de bebidas.
+[es/dress_owner/e3_w1] ¡Mira! ¡El pastel se fue!
+[es/dress_owner/e3_n2_112] Necesito una bolsa de cerezas, una caja de fresas y dos limones.
+[es/dress_owner/e3_n2_121] Necesito una bolsa de cerezas, dos cajas de fresas y un limón.
+[es/dress_owner/e3_n2_122] Necesito una bolsa de cerezas, dos cajas de fresas y dos limones.
+[es/dress_owner/e3_n2_211] Necesito dos bolsas de cerezas, una caja de fresas y un limón.
+[es/dress_owner/e3_n2_212] Necesito dos bolsas de cerezas, una caja de fresas y dos limones.
+[es/dress_owner/e3_n2_221] Necesito dos bolsas de cerezas, dos cajas de fresas y un limón.
+[es/dress_owner/e3_n2_222] Necesito dos bolsas de cerezas, dos cajas de fresas y dos limones.
+[es/dress_owner/e3_tk2_2] ¡Gracias por las cerezas, las fresas y los limones!
+[es/wine_seller/e3_h1] ¡Hola otra vez!
+[es/wine_seller/e3_c1] Estoy haciendo mi pastel para el concurso.
+[es/wine_seller/e3_n3] Necesito dos cajas de fresas, una pera y una bolsa de cerezas.
+[es/wine_seller/e3_tk3] ¡Gracias por las fresas, la pera y las cerezas!
+[es/wine_seller/e3_g3] Ve a ver a Rosa en el parque.
+[es/wine_seller/e3_n3_111] Necesito una caja de fresas, una pera y una bolsa de cerezas.
+[es/wine_seller/e3_n3_112] Necesito una caja de fresas, una pera y dos bolsas de cerezas.
+[es/wine_seller/e3_n3_121] Necesito una caja de fresas, dos peras y una bolsa de cerezas.
+[es/wine_seller/e3_n3_122] Necesito una caja de fresas, dos peras y dos bolsas de cerezas.
+[es/wine_seller/e3_n3_212] Necesito dos cajas de fresas, una pera y dos bolsas de cerezas.
+[es/wine_seller/e3_n3_221] Necesito dos cajas de fresas, dos peras y una bolsa de cerezas.
+[es/wine_seller/e3_n3_222] Necesito dos cajas de fresas, dos peras y dos bolsas de cerezas.
+[es/wine_seller/e3_tk3_2] ¡Gracias por las fresas, las peras y las cerezas!
+[es/dress_owner/r2] ¡Perfecto!
+[es/dress_owner/r3] Uy, no.
+[es/dress_owner/e4_a1] ¿Me ayudas con este pedido?
+[es/dress_owner/e4_a2] ¿Puedes llevar la caja a la oficina de correos?
+[es/dress_owner/e4_a3] Toma el dinero.
+[es/dress_owner/e4_a4] Tengo cuatro pedidos más.
+[es/dress_owner/e4_a6] Tengo que salir ahora. ¡Adiós!
+[es/dress_owner/e4_note] Estoy en la panadería. Por favor, ven a verme allí.
+[es/dress_owner/e4_j1] ¡Qué bueno verte!
+[es/dress_owner/e4_j2] Somos amigos.
+[es/dress_owner/e4_j4] ¿Puedes comprar una botella de vino tinto?
+[es/dress_owner/e4_j5] ¡Muchas gracias!
+[es/dress_owner/e4_op_shirt_1_orange_s] Una camisa anaranjada pequeña.
+[es/dress_owner/e4_op_shirt_1_orange_s_y] y una camisa anaranjada pequeña.
+[es/dress_owner/e4_op_shirt_1_orange_m] Una camisa anaranjada mediana.
+[es/dress_owner/e4_op_shirt_1_orange_m_y] y una camisa anaranjada mediana.
+[es/dress_owner/e4_op_shirt_1_orange_l] Una camisa anaranjada grande.
+[es/dress_owner/e4_op_shirt_1_orange_l_y] y una camisa anaranjada grande.
+[es/dress_owner/e4_op_shirt_1_purple_s] Una camisa morada pequeña.
+[es/dress_owner/e4_op_shirt_1_purple_s_y] y una camisa morada pequeña.
+[es/dress_owner/e4_op_shirt_1_purple_m] Una camisa morada mediana.
+[es/dress_owner/e4_op_shirt_1_purple_m_y] y una camisa morada mediana.
+[es/dress_owner/e4_op_shirt_1_purple_l] Una camisa morada grande.
+[es/dress_owner/e4_op_shirt_1_purple_l_y] y una camisa morada grande.
+[es/dress_owner/e4_op_shirt_1_black_s] Una camisa negra pequeña.
+[es/dress_owner/e4_op_shirt_1_black_s_y] y una camisa negra pequeña.
+[es/dress_owner/e4_op_shirt_1_black_m] Una camisa negra mediana.
+[es/dress_owner/e4_op_shirt_1_black_m_y] y una camisa negra mediana.
+[es/dress_owner/e4_op_shirt_1_black_l] Una camisa negra grande.
+[es/dress_owner/e4_op_shirt_1_black_l_y] y una camisa negra grande.
+[es/dress_owner/e4_op_shirt_1_white_s] Una camisa blanca pequeña.
+[es/dress_owner/e4_op_shirt_1_white_s_y] y una camisa blanca pequeña.
+[es/dress_owner/e4_op_shirt_1_white_m] Una camisa blanca mediana.
+[es/dress_owner/e4_op_shirt_1_white_m_y] y una camisa blanca mediana.
+[es/dress_owner/e4_op_shirt_1_white_l] Una camisa blanca grande.
+[es/dress_owner/e4_op_shirt_1_white_l_y] y una camisa blanca grande.
+[es/dress_owner/e4_op_shirt_1_gray_s] Una camisa gris pequeña.
+[es/dress_owner/e4_op_shirt_1_gray_s_y] y una camisa gris pequeña.
+[es/dress_owner/e4_op_shirt_1_gray_m] Una camisa gris mediana.
+[es/dress_owner/e4_op_shirt_1_gray_m_y] y una camisa gris mediana.
+[es/dress_owner/e4_op_shirt_1_gray_l] Una camisa gris grande.
+[es/dress_owner/e4_op_shirt_1_gray_l_y] y una camisa gris grande.
+[es/dress_owner/e4_op_shirt_1_blue_s] Una camisa azul pequeña.
+[es/dress_owner/e4_op_shirt_1_blue_s_y] y una camisa azul pequeña.
+[es/dress_owner/e4_op_shirt_1_blue_m] Una camisa azul mediana.
+[es/dress_owner/e4_op_shirt_1_blue_m_y] y una camisa azul mediana.
+[es/dress_owner/e4_op_shirt_1_blue_l] Una camisa azul grande.
+[es/dress_owner/e4_op_shirt_1_blue_l_y] y una camisa azul grande.
+[es/dress_owner/e4_op_shirt_1_red_s] Una camisa roja pequeña.
+[es/dress_owner/e4_op_shirt_1_red_s_y] y una camisa roja pequeña.
+[es/dress_owner/e4_op_shirt_1_red_m] Una camisa roja mediana.
+[es/dress_owner/e4_op_shirt_1_red_m_y] y una camisa roja mediana.
+[es/dress_owner/e4_op_shirt_1_red_l] Una camisa roja grande.
+[es/dress_owner/e4_op_shirt_1_red_l_y] y una camisa roja grande.
+[es/dress_owner/e4_op_shirt_1_yellow_s] Una camisa amarilla pequeña.
+[es/dress_owner/e4_op_shirt_1_yellow_s_y] y una camisa amarilla pequeña.
+[es/dress_owner/e4_op_shirt_1_yellow_m] Una camisa amarilla mediana.
+[es/dress_owner/e4_op_shirt_1_yellow_m_y] y una camisa amarilla mediana.
+[es/dress_owner/e4_op_shirt_1_yellow_l] Una camisa amarilla grande.
+[es/dress_owner/e4_op_shirt_1_yellow_l_y] y una camisa amarilla grande.
+[es/dress_owner/e4_op_shirt_2_orange_s] Dos camisas anaranjadas pequeñas.
+[es/dress_owner/e4_op_shirt_2_orange_s_y] y dos camisas anaranjadas pequeñas.
+[es/dress_owner/e4_op_shirt_2_orange_m] Dos camisas anaranjadas medianas.
+[es/dress_owner/e4_op_shirt_2_orange_m_y] y dos camisas anaranjadas medianas.
+[es/dress_owner/e4_op_shirt_2_orange_l] Dos camisas anaranjadas grandes.
+[es/dress_owner/e4_op_shirt_2_orange_l_y] y dos camisas anaranjadas grandes.
+[es/dress_owner/e4_op_shirt_2_purple_s] Dos camisas moradas pequeñas.
+[es/dress_owner/e4_op_shirt_2_purple_s_y] y dos camisas moradas pequeñas.
+[es/dress_owner/e4_op_shirt_2_purple_m] Dos camisas moradas medianas.
+[es/dress_owner/e4_op_shirt_2_purple_m_y] y dos camisas moradas medianas.
+[es/dress_owner/e4_op_shirt_2_purple_l] Dos camisas moradas grandes.
+[es/dress_owner/e4_op_shirt_2_purple_l_y] y dos camisas moradas grandes.
+[es/dress_owner/e4_op_shirt_2_black_s] Dos camisas negras pequeñas.
+[es/dress_owner/e4_op_shirt_2_black_s_y] y dos camisas negras pequeñas.
+[es/dress_owner/e4_op_shirt_2_black_m] Dos camisas negras medianas.
+[es/dress_owner/e4_op_shirt_2_black_m_y] y dos camisas negras medianas.
+[es/dress_owner/e4_op_shirt_2_black_l] Dos camisas negras grandes.
+[es/dress_owner/e4_op_shirt_2_black_l_y] y dos camisas negras grandes.
+[es/dress_owner/e4_op_shirt_2_white_s] Dos camisas blancas pequeñas.
+[es/dress_owner/e4_op_shirt_2_white_s_y] y dos camisas blancas pequeñas.
+[es/dress_owner/e4_op_shirt_2_white_m] Dos camisas blancas medianas.
+[es/dress_owner/e4_op_shirt_2_white_m_y] y dos camisas blancas medianas.
+[es/dress_owner/e4_op_shirt_2_white_l] Dos camisas blancas grandes.
+[es/dress_owner/e4_op_shirt_2_white_l_y] y dos camisas blancas grandes.
+[es/dress_owner/e4_op_shirt_2_gray_s] Dos camisas grises pequeñas.
+[es/dress_owner/e4_op_shirt_2_gray_s_y] y dos camisas grises pequeñas.
+[es/dress_owner/e4_op_shirt_2_gray_m] Dos camisas grises medianas.
+[es/dress_owner/e4_op_shirt_2_gray_m_y] y dos camisas grises medianas.
+[es/dress_owner/e4_op_shirt_2_gray_l] Dos camisas grises grandes.
+[es/dress_owner/e4_op_shirt_2_gray_l_y] y dos camisas grises grandes.
+[es/dress_owner/e4_op_shirt_2_blue_s] Dos camisas azules pequeñas.
+[es/dress_owner/e4_op_shirt_2_blue_s_y] y dos camisas azules pequeñas.
+[es/dress_owner/e4_op_shirt_2_blue_m] Dos camisas azules medianas.
+[es/dress_owner/e4_op_shirt_2_blue_m_y] y dos camisas azules medianas.
+[es/dress_owner/e4_op_shirt_2_blue_l] Dos camisas azules grandes.
+[es/dress_owner/e4_op_shirt_2_blue_l_y] y dos camisas azules grandes.
+[es/dress_owner/e4_op_shirt_2_red_s] Dos camisas rojas pequeñas.
+[es/dress_owner/e4_op_shirt_2_red_s_y] y dos camisas rojas pequeñas.
+[es/dress_owner/e4_op_shirt_2_red_m] Dos camisas rojas medianas.
+[es/dress_owner/e4_op_shirt_2_red_m_y] y dos camisas rojas medianas.
+[es/dress_owner/e4_op_shirt_2_red_l] Dos camisas rojas grandes.
+[es/dress_owner/e4_op_shirt_2_red_l_y] y dos camisas rojas grandes.
+[es/dress_owner/e4_op_shirt_2_yellow_s] Dos camisas amarillas pequeñas.
+[es/dress_owner/e4_op_shirt_2_yellow_s_y] y dos camisas amarillas pequeñas.
+[es/dress_owner/e4_op_shirt_2_yellow_m] Dos camisas amarillas medianas.
+[es/dress_owner/e4_op_shirt_2_yellow_m_y] y dos camisas amarillas medianas.
+[es/dress_owner/e4_op_shirt_2_yellow_l] Dos camisas amarillas grandes.
+[es/dress_owner/e4_op_shirt_2_yellow_l_y] y dos camisas amarillas grandes.
+[es/dress_owner/e4_op_shirt_3_orange_s] Tres camisas anaranjadas pequeñas.
+[es/dress_owner/e4_op_shirt_3_orange_s_y] y tres camisas anaranjadas pequeñas.
+[es/dress_owner/e4_op_shirt_3_orange_m] Tres camisas anaranjadas medianas.
+[es/dress_owner/e4_op_shirt_3_orange_m_y] y tres camisas anaranjadas medianas.
+[es/dress_owner/e4_op_shirt_3_orange_l] Tres camisas anaranjadas grandes.
+[es/dress_owner/e4_op_shirt_3_orange_l_y] y tres camisas anaranjadas grandes.
+[es/dress_owner/e4_op_shirt_3_purple_s] Tres camisas moradas pequeñas.
+[es/dress_owner/e4_op_shirt_3_purple_s_y] y tres camisas moradas pequeñas.
+[es/dress_owner/e4_op_shirt_3_purple_m] Tres camisas moradas medianas.
+[es/dress_owner/e4_op_shirt_3_purple_m_y] y tres camisas moradas medianas.
+[es/dress_owner/e4_op_shirt_3_purple_l] Tres camisas moradas grandes.
+[es/dress_owner/e4_op_shirt_3_purple_l_y] y tres camisas moradas grandes.
+[es/dress_owner/e4_op_shirt_3_black_s] Tres camisas negras pequeñas.
+[es/dress_owner/e4_op_shirt_3_black_s_y] y tres camisas negras pequeñas.
+[es/dress_owner/e4_op_shirt_3_black_m] Tres camisas negras medianas.
+[es/dress_owner/e4_op_shirt_3_black_m_y] y tres camisas negras medianas.
+[es/dress_owner/e4_op_shirt_3_black_l] Tres camisas negras grandes.
+[es/dress_owner/e4_op_shirt_3_black_l_y] y tres camisas negras grandes.
+[es/dress_owner/e4_op_shirt_3_white_s] Tres camisas blancas pequeñas.
+[es/dress_owner/e4_op_shirt_3_white_s_y] y tres camisas blancas pequeñas.
+[es/dress_owner/e4_op_shirt_3_white_m] Tres camisas blancas medianas.
+[es/dress_owner/e4_op_shirt_3_white_m_y] y tres camisas blancas medianas.
+[es/dress_owner/e4_op_shirt_3_white_l] Tres camisas blancas grandes.
+[es/dress_owner/e4_op_shirt_3_white_l_y] y tres camisas blancas grandes.
+[es/dress_owner/e4_op_shirt_3_gray_s] Tres camisas grises pequeñas.
+[es/dress_owner/e4_op_shirt_3_gray_s_y] y tres camisas grises pequeñas.
+[es/dress_owner/e4_op_shirt_3_gray_m] Tres camisas grises medianas.
+[es/dress_owner/e4_op_shirt_3_gray_m_y] y tres camisas grises medianas.
+[es/dress_owner/e4_op_shirt_3_gray_l] Tres camisas grises grandes.
+[es/dress_owner/e4_op_shirt_3_gray_l_y] y tres camisas grises grandes.
+[es/dress_owner/e4_op_shirt_3_blue_s] Tres camisas azules pequeñas.
+[es/dress_owner/e4_op_shirt_3_blue_s_y] y tres camisas azules pequeñas.
+[es/dress_owner/e4_op_shirt_3_blue_m] Tres camisas azules medianas.
+[es/dress_owner/e4_op_shirt_3_blue_m_y] y tres camisas azules medianas.
+[es/dress_owner/e4_op_shirt_3_blue_l] Tres camisas azules grandes.
+[es/dress_owner/e4_op_shirt_3_blue_l_y] y tres camisas azules grandes.
+[es/dress_owner/e4_op_shirt_3_red_s] Tres camisas rojas pequeñas.
+[es/dress_owner/e4_op_shirt_3_red_s_y] y tres camisas rojas pequeñas.
+[es/dress_owner/e4_op_shirt_3_red_m] Tres camisas rojas medianas.
+[es/dress_owner/e4_op_shirt_3_red_m_y] y tres camisas rojas medianas.
+[es/dress_owner/e4_op_shirt_3_red_l] Tres camisas rojas grandes.
+[es/dress_owner/e4_op_shirt_3_red_l_y] y tres camisas rojas grandes.
+[es/dress_owner/e4_op_shirt_3_yellow_s] Tres camisas amarillas pequeñas.
+[es/dress_owner/e4_op_shirt_3_yellow_s_y] y tres camisas amarillas pequeñas.
+[es/dress_owner/e4_op_shirt_3_yellow_m] Tres camisas amarillas medianas.
+[es/dress_owner/e4_op_shirt_3_yellow_m_y] y tres camisas amarillas medianas.
+[es/dress_owner/e4_op_shirt_3_yellow_l] Tres camisas amarillas grandes.
+[es/dress_owner/e4_op_shirt_3_yellow_l_y] y tres camisas amarillas grandes.
+[es/dress_owner/e4_op_dress_1_orange] Un vestido anaranjado.
+[es/dress_owner/e4_op_dress_1_orange_y] y un vestido anaranjado.
+[es/dress_owner/e4_op_dress_1_purple] Un vestido morado.
+[es/dress_owner/e4_op_dress_1_purple_y] y un vestido morado.
+[es/dress_owner/e4_op_dress_1_black] Un vestido negro.
+[es/dress_owner/e4_op_dress_1_black_y] y un vestido negro.
+[es/dress_owner/e4_op_dress_1_white] Un vestido blanco.
+[es/dress_owner/e4_op_dress_1_white_y] y un vestido blanco.
+[es/dress_owner/e4_op_dress_1_gray] Un vestido gris.
+[es/dress_owner/e4_op_dress_1_gray_y] y un vestido gris.
+[es/dress_owner/e4_op_dress_1_blue] Un vestido azul.
+[es/dress_owner/e4_op_dress_1_blue_y] y un vestido azul.
+[es/dress_owner/e4_op_dress_1_red] Un vestido rojo.
+[es/dress_owner/e4_op_dress_1_red_y] y un vestido rojo.
+[es/dress_owner/e4_op_dress_1_yellow] Un vestido amarillo.
+[es/dress_owner/e4_op_dress_1_yellow_y] y un vestido amarillo.
+[es/dress_owner/e4_op_dress_2_orange] Dos vestidos anaranjados.
+[es/dress_owner/e4_op_dress_2_orange_y] y dos vestidos anaranjados.
+[es/dress_owner/e4_op_dress_2_purple] Dos vestidos morados.
+[es/dress_owner/e4_op_dress_2_purple_y] y dos vestidos morados.
+[es/dress_owner/e4_op_dress_2_black] Dos vestidos negros.
+[es/dress_owner/e4_op_dress_2_black_y] y dos vestidos negros.
+[es/dress_owner/e4_op_dress_2_white] Dos vestidos blancos.
+[es/dress_owner/e4_op_dress_2_white_y] y dos vestidos blancos.
+[es/dress_owner/e4_op_dress_2_gray] Dos vestidos grises.
+[es/dress_owner/e4_op_dress_2_gray_y] y dos vestidos grises.
+[es/dress_owner/e4_op_dress_2_blue] Dos vestidos azules.
+[es/dress_owner/e4_op_dress_2_blue_y] y dos vestidos azules.
+[es/dress_owner/e4_op_dress_2_red] Dos vestidos rojos.
+[es/dress_owner/e4_op_dress_2_red_y] y dos vestidos rojos.
+[es/dress_owner/e4_op_dress_2_yellow] Dos vestidos amarillos.
+[es/dress_owner/e4_op_dress_2_yellow_y] y dos vestidos amarillos.
+[es/dress_owner/e4_op_dress_3_orange] Tres vestidos anaranjados.
+[es/dress_owner/e4_op_dress_3_orange_y] y tres vestidos anaranjados.
+[es/dress_owner/e4_op_dress_3_purple] Tres vestidos morados.
+[es/dress_owner/e4_op_dress_3_purple_y] y tres vestidos morados.
+[es/dress_owner/e4_op_dress_3_black] Tres vestidos negros.
+[es/dress_owner/e4_op_dress_3_black_y] y tres vestidos negros.
+[es/dress_owner/e4_op_dress_3_white] Tres vestidos blancos.
+[es/dress_owner/e4_op_dress_3_white_y] y tres vestidos blancos.
+[es/dress_owner/e4_op_dress_3_gray] Tres vestidos grises.
+[es/dress_owner/e4_op_dress_3_gray_y] y tres vestidos grises.
+[es/dress_owner/e4_op_dress_3_blue] Tres vestidos azules.
+[es/dress_owner/e4_op_dress_3_blue_y] y tres vestidos azules.
+[es/dress_owner/e4_op_dress_3_red] Tres vestidos rojos.
+[es/dress_owner/e4_op_dress_3_red_y] y tres vestidos rojos.
+[es/dress_owner/e4_op_dress_3_yellow] Tres vestidos amarillos.
+[es/dress_owner/e4_op_dress_3_yellow_y] y tres vestidos amarillos.
+[es/jorge/g1] ¡Hola!
+[es/jorge/e4_x1] Uy, es mucho.
+[es/jorge/e4_l1] Está bien. Una caja para Ana en Guatemala.
+[es/jorge/e4_l2] Está bien. Una caja para Luis en Colombia.
+[es/jorge/e4_l3] Está bien. Una caja para Sofía en Estados Unidos.
+[es/jorge/e4_l4] Está bien. Una caja para Tomás en Argentina.
+[es/jorge/e4_l5] Está bien. Una caja para Elena en España.
+[es/jorge/e4_p4] Cuatro pesos, por favor.
+[es/jorge/e4_p5] Cinco pesos, por favor.
+[es/jorge/e4_p6] Seis pesos, por favor.
+[es/jorge/e4_p7] Siete pesos, por favor.
+[es/jorge/e4_p8] Ocho pesos, por favor.
+[es/jorge/e4_p9] Nueve pesos, por favor.
+[es/jorge/e4_p10] Diez pesos, por favor.
+[es/jorge/e4_p11] Once pesos, por favor.
+[es/jorge/e4_p12] Doce pesos, por favor.
+[es/jorge/e4_p13] Trece pesos, por favor.
+[es/jorge/e4_p14] Catorce pesos, por favor.
+[es/jorge/e4_p15] Quince pesos, por favor.
+[es/jorge/e4_p16] Dieciséis pesos, por favor.
+[es/jorge/e4_p17] Diecisiete pesos, por favor.
+[es/jorge/e4_p18] Dieciocho pesos, por favor.
+[es/jorge/e4_p19] Diecinueve pesos, por favor.
+[es/jorge/e4_p20] Veinte pesos, por favor.
+[es/jorge/e4_n1] Uno.
+[es/jorge/e4_n2] Dos.
+[es/jorge/e4_n3] Tres.
+[es/jorge/e4_n4] Cuatro.
+[es/jorge/e4_n5] Cinco.
+[es/jorge/e4_n6] Seis.
+[es/jorge/e4_n7] Siete.
+[es/jorge/e4_n8] Ocho.
+[es/jorge/e4_n9] Nueve.
+[es/jorge/e4_n10] Diez.
+[es/jorge/e4_n11] Once.
+[es/jorge/e4_n12] Doce.
+[es/jorge/e4_n13] Trece.
+[es/jorge/e4_n14] Catorce.
+[es/jorge/e4_n15] Quince.
+[es/jorge/e4_n16] Dieciséis.
+[es/jorge/e4_n17] Diecisiete.
+[es/jorge/e4_n18] Dieciocho.
+[es/jorge/e4_n19] Diecinueve.
+[es/jorge/e4_n20] Veinte.
+[es/wine_seller/e4_x1] Uy, es mucho.
+[es/wine_seller/e4_p10] Diez pesos, por favor.
+[es/wine_seller/e4_p11] Once pesos, por favor.
+[es/wine_seller/e4_p12] Doce pesos, por favor.
+[es/wine_seller/e4_p13] Trece pesos, por favor.
+[es/wine_seller/e4_p14] Catorce pesos, por favor.
+[es/wine_seller/e4_p15] Quince pesos, por favor.
+[es/wine_seller/e4_p16] Dieciséis pesos, por favor.
+[es/wine_seller/e4_p17] Diecisiete pesos, por favor.
+[es/wine_seller/e4_p18] Dieciocho pesos, por favor.
+[es/wine_seller/e4_p19] Diecinueve pesos, por favor.
+[es/wine_seller/e4_p20] Veinte pesos, por favor.
+[es/wine_seller/e4_n1] Uno.
+[es/wine_seller/e4_n2] Dos.
+[es/wine_seller/e4_n3] Tres.
+[es/wine_seller/e4_n4] Cuatro.
+[es/wine_seller/e4_n5] Cinco.
+[es/wine_seller/e4_n6] Seis.
+[es/wine_seller/e4_n7] Siete.
+[es/wine_seller/e4_n8] Ocho.
+[es/wine_seller/e4_n9] Nueve.
+[es/wine_seller/e4_n10] Diez.
+[es/wine_seller/e4_n11] Once.
+[es/wine_seller/e4_n12] Doce.
+[es/wine_seller/e4_n13] Trece.
+[es/wine_seller/e4_n14] Catorce.
+[es/wine_seller/e4_n15] Quince.
+[es/wine_seller/e4_n16] Dieciséis.
+[es/wine_seller/e4_n17] Diecisiete.
+[es/wine_seller/e4_n18] Dieciocho.
+[es/wine_seller/e4_n19] Diecinueve.
+[es/wine_seller/e4_n20] Veinte.
+[es/baker/e4_j3] Buenos amigos. Muy buenos amigos.
+[es/baker/e4_j5] ¡Muchas gracias!
+[es/baker/e4_j6] Vamos a abrir un café.
+[es/baker/e2_x1] ¡Dios mío! ¡Alto!
+[es/dress_owner/e2_x2] ¡No, no! ¡Perro malo!
+[es/wine_seller/e2_x3] ¡Fuera de aquí! ¡Ya!
+[en/jorge/h1] Hello. My name is Jorge. Are you ready?
+[en/jorge/o1] Order number one.
+[en/jorge/o2] Order number two.
+[en/jorge/o3] Order number three.
+[en/jorge/j2] For the bakery.
+[en/jorge/j3] For the clothing store.
+[en/jorge/j4] For the beverage store.
+[en/jorge/t1] Take this to the bakery.
+[en/jorge/t2] Take this to the clothing store.
+[en/jorge/t3] Take this to the beverage store.
+[en/jorge/j5] Give me a banana.
+[en/jorge/j6] Give me an apple.
+[en/jorge/j7] Give me an orange.
+[en/jorge/j9] Oh, no! Today is Rosa's birthday and I have no gift!
+[en/jorge/j10] Here. For the birthday.
+[en/jorge/j11] A chocolate cake.
+[en/jorge/j12] A blue dress.
+[en/jorge/j13] A bottle of white wine.
+[en/jorge/j19] A strawberry cake.
+[en/jorge/j20] A lemon cake.
+[en/jorge/j21] A red dress.
+[en/jorge/j22] A yellow dress.
+[en/jorge/j23] A bottle of red wine.
+[en/jorge/j14] Oops, no! That's not on the list.
+[en/jorge/j15] Happy birthday, Rosa!
+[en/jorge/r1] Thanks!
+[en/jorge/r2] Perfect!
+[en/jorge/r3] Oops, no.
+[en/rosa/h2] Hello. My name is Rosa. Are you ready?
+[en/rosa/o4] Order number four.
+[en/rosa/o5] Order number five.
+[en/rosa/o6] Order number six.
+[en/rosa/j2] For the bakery.
+[en/rosa/j3] For the clothing store.
+[en/rosa/j4] For the beverage store.
+[en/rosa/t1] Take this to the bakery.
+[en/rosa/t2] Take this to the clothing store.
+[en/rosa/t3] Take this to the beverage store.
+[en/rosa/j5] Give me a banana.
+[en/rosa/j6] Give me an apple.
+[en/rosa/j7] Give me an orange.
+[en/rosa/j16] Give me two bananas.
+[en/rosa/j17] Give me two apples.
+[en/rosa/j18] Give me two oranges.
+[en/rosa/r1] Thanks!
+[en/rosa/r2] Perfect!
+[en/rosa/r3] Oops, no.
+[en/rosa/o3] Order number three.
+[en/baker/h3] Hello. My name is Gabriel.
+[en/baker/g1] Hello!
+[en/baker/r1] Thanks!
+[en/baker/s1] No, that's not for me.
+[en/baker/s2] Do you want to buy the chocolate cake?
+[en/baker/s3] Do you want to buy the strawberry cake?
+[en/baker/s12] Do you want to buy the lemon cake?
+[en/baker/s8] It costs twenty dollars. Do you want it?
+[en/baker/s11] OK.
+[en/baker/th1] Thanks for the apple and the orange!
+[en/baker/th2] Thanks for the banana and the apple!
+[en/baker/th3] Thanks for the orange and the banana!
+[en/baker/th4] Thanks for the apples and the orange!
+[en/baker/th5] Thanks for the bananas and the apple!
+[en/baker/th6] Thanks for the oranges and the banana!
+[en/baker/th7] Thanks for the apples and the banana!
+[en/baker/th8] Thanks for the bananas and the orange!
+[en/baker/th9] Thanks for the oranges and the apple!
+[en/dress_owner/h4] Hello. My name is Julia.
+[en/dress_owner/g1] Hello!
+[en/dress_owner/r1] Thanks!
+[en/dress_owner/s1] No, that's not for me.
+[en/dress_owner/s4] Do you want to buy the blue dress?
+[en/dress_owner/s5] Do you want to buy the red dress?
+[en/dress_owner/s13] Do you want to buy the yellow dress?
+[en/dress_owner/s9] It costs fifty dollars. Do you want it?
+[en/dress_owner/s11] OK.
+[en/dress_owner/th1] Thanks for the apple and the orange!
+[en/dress_owner/th2] Thanks for the banana and the apple!
+[en/dress_owner/th3] Thanks for the orange and the banana!
+[en/dress_owner/th4] Thanks for the apples and the orange!
+[en/dress_owner/th5] Thanks for the bananas and the apple!
+[en/dress_owner/th6] Thanks for the oranges and the banana!
+[en/dress_owner/th7] Thanks for the apples and the banana!
+[en/dress_owner/th8] Thanks for the bananas and the orange!
+[en/dress_owner/th9] Thanks for the oranges and the apple!
+[en/wine_seller/h5] Hello. My name is Carlos.
+[en/wine_seller/g1] Hello!
+[en/wine_seller/r1] Thanks!
+[en/wine_seller/s1] No, that's not for me.
+[en/wine_seller/s6] Do you want to buy the white wine?
+[en/wine_seller/s7] Do you want to buy the red wine?
+[en/wine_seller/s10] It costs ten dollars. Do you want it?
+[en/wine_seller/s11] OK.
+[en/wine_seller/th1] Thanks for the apple and the orange!
+[en/wine_seller/th2] Thanks for the banana and the apple!
+[en/wine_seller/th3] Thanks for the orange and the banana!
+[en/wine_seller/th4] Thanks for the apples and the orange!
+[en/wine_seller/th5] Thanks for the bananas and the apple!
+[en/wine_seller/th6] Thanks for the oranges and the banana!
+[en/wine_seller/th7] Thanks for the apples and the banana!
+[en/wine_seller/th8] Thanks for the bananas and the orange!
+[en/wine_seller/th9] Thanks for the oranges and the apple!
+[en/you/y1] Yes.
+[en/you/y2] No.
+[en/jorge/e2_h1] Hi! Are you ready?
+[en/jorge/e2_c1] Give me a red apple.
+[en/jorge/e2_c2] Give me a green apple.
+[en/jorge/e2_c3] Give me a red pepper.
+[en/jorge/e2_c4] Give me a green pepper.
+[en/jorge/e2_c5] Give me a yellow pepper.
+[en/jorge/e2_v1] She went to the bakery.
+[en/jorge/e2_v2] She went to the clothing store.
+[en/jorge/e2_v3] She went to the beverage store.
+[en/rosa/e2_h2] Hi. This is Canela.
+[en/rosa/e2_c1] Give me a red apple.
+[en/rosa/e2_c2] Give me a green apple.
+[en/rosa/e2_c3] Give me a red pepper.
+[en/rosa/e2_c4] Give me a green pepper.
+[en/rosa/e2_c5] Give me a yellow pepper.
+[en/rosa/e2_p1] Give me two green apples.
+[en/rosa/e2_p2] Give me two yellow peppers.
+[en/rosa/e2_p3] Give me two red peppers.
+[en/rosa/e2_p4] Give me two red apples.
+[en/rosa/e2_p5] Give me two green peppers.
+[en/rosa/e2_k1] Canela? Where's Canela?
+[en/rosa/e2_d1] Canela is small.
+[en/rosa/e2_d2] She's brown.
+[en/rosa/e2_d3] She has a red collar.
+[en/rosa/e2_k2a] Here.
+[en/rosa/e2_k2b] Please find Canela!
+[en/rosa/e2_k3] No, that's not Canela.
+[en/rosa/e2_k4] Canela!
+[en/rosa/g1] Hello!
+[en/baker/e2_s2] Are you looking for a dog?
+[en/baker/e2_s3] No, not here.
+[en/baker/e2_m1] Look at my cake!
+[en/baker/e2_m4] What a bad dog!
+[en/baker/e2_v2] She went to the clothing store.
+[en/baker/e2_v3] She went to the beverage store.
+[en/baker/e2_v4] She went to the park.
+[en/baker/e2_th1] Thanks for the apple and the pepper!
+[en/baker/e2_th2] Thanks for the pepper and the banana!
+[en/baker/e2_th3] Thanks for the apples and the pepper!
+[en/baker/e2_th4] Thanks for the peppers and the apple!
+[en/baker/e2_th5] Thanks for the peppers and the banana!
+[en/baker/e2_th6] Thanks for the bananas and the pepper!
+[en/dress_owner/e2_s2] Are you looking for a dog?
+[en/dress_owner/e2_s3] No, not here.
+[en/dress_owner/e2_m2] Look at my dress!
+[en/dress_owner/e2_m4] What a bad dog!
+[en/dress_owner/e2_v1] She went to the bakery.
+[en/dress_owner/e2_v3] She went to the beverage store.
+[en/dress_owner/e2_v4] She went to the park.
+[en/dress_owner/e2_th1] Thanks for the apple and the pepper!
+[en/dress_owner/e2_th2] Thanks for the pepper and the banana!
+[en/dress_owner/e2_th3] Thanks for the apples and the pepper!
+[en/dress_owner/e2_th4] Thanks for the peppers and the apple!
+[en/dress_owner/e2_th5] Thanks for the peppers and the banana!
+[en/dress_owner/e2_th6] Thanks for the bananas and the pepper!
+[en/wine_seller/e2_s2] Are you looking for a dog?
+[en/wine_seller/e2_s3] No, not here.
+[en/wine_seller/e2_m3] Look at my wine!
+[en/wine_seller/e2_m4] What a bad dog!
+[en/wine_seller/e2_v1] She went to the bakery.
+[en/wine_seller/e2_v2] She went to the clothing store.
+[en/wine_seller/e2_v4] She went to the park.
+[en/wine_seller/e2_th1] Thanks for the apple and the pepper!
+[en/wine_seller/e2_th2] Thanks for the pepper and the banana!
+[en/wine_seller/e2_th3] Thanks for the apples and the pepper!
+[en/wine_seller/e2_th4] Thanks for the peppers and the apple!
+[en/wine_seller/e2_th5] Thanks for the peppers and the banana!
+[en/wine_seller/e2_th6] Thanks for the bananas and the pepper!
+[en/rosa/e3_q0] Look! What pretty cakes!
+[en/rosa/e3_l1] Third place.
+[en/rosa/e3_l2] Second place.
+[en/rosa/e3_l3] First place.
+[en/rosa/e3_b2] Which cake is it?
+[en/rosa/e3_d9] The cake is chocolate.
+[en/rosa/e3_d10] The cake is strawberry.
+[en/rosa/e3_d11] The cake is lemon.
+[en/rosa/e3_d4] It's small.
+[en/rosa/e3_d5] It's big.
+[en/rosa/e3_d6] It has strawberries.
+[en/rosa/e3_d7] It has cherries.
+[en/rosa/e3_d8] It has lemons.
+[en/rosa/e3_x1] No, not that one.
+[en/rosa/e3_q1] What a pretty cake!
+[en/rosa/e3_q2] What a big cake!
+[en/rosa/e3_q3] What a delicious cake!
+[en/rosa/e3_k5] Please bring Canela back here.
+[en/baker/e3_h1] Hello again!
+[en/baker/e3_c1] I'm working on my cake for the contest.
+[en/baker/e3_n1] I need two lemons and a pint of strawberries.
+[en/baker/e3_tk1] Thanks for the lemons and the strawberries!
+[en/baker/e3_g1] Go see Julia at the clothing store.
+[en/baker/e3_s4] Are you looking for Canela?
+[en/baker/e2_v1] She went to the bakery.
+[en/baker/e3_n1_11] I need a lemon and a pint of strawberries.
+[en/baker/e3_n1_12] I need a lemon and two pints of strawberries.
+[en/baker/e3_n1_22] I need two lemons and two pints of strawberries.
+[en/baker/e3_tk1_1] Thanks for the lemon and the strawberries!
+[en/dress_owner/e3_h1] Hello again!
+[en/dress_owner/e3_c1] I'm working on my cake for the contest.
+[en/dress_owner/e3_n2] I need a bag of cherries, a pint of strawberries and a lemon.
+[en/dress_owner/e3_tk2] Thanks for the cherries, the strawberries and the lemon!
+[en/dress_owner/e3_g2] Go see Carlos at the beverage store.
+[en/dress_owner/e3_w1] Look! The cake is gone!
+[en/dress_owner/e3_n2_112] I need a bag of cherries, a pint of strawberries and two lemons.
+[en/dress_owner/e3_n2_121] I need a bag of cherries, two pints of strawberries and a lemon.
+[en/dress_owner/e3_n2_122] I need a bag of cherries, two pints of strawberries and two lemons.
+[en/dress_owner/e3_n2_211] I need two bags of cherries, a pint of strawberries and a lemon.
+[en/dress_owner/e3_n2_212] I need two bags of cherries, a pint of strawberries and two lemons.
+[en/dress_owner/e3_n2_221] I need two bags of cherries, two pints of strawberries and a lemon.
+[en/dress_owner/e3_n2_222] I need two bags of cherries, two pints of strawberries and two lemons.
+[en/dress_owner/e3_tk2_2] Thanks for the cherries, the strawberries and the lemons!
+[en/wine_seller/e3_h1] Hello again!
+[en/wine_seller/e3_c1] I'm working on my cake for the contest.
+[en/wine_seller/e3_n3] I need two pints of strawberries, a pear and a bag of cherries.
+[en/wine_seller/e3_tk3] Thanks for the strawberries, the pear and the cherries!
+[en/wine_seller/e3_g3] Go see Rosa at the park.
+[en/wine_seller/e3_n3_111] I need a pint of strawberries, a pear and a bag of cherries.
+[en/wine_seller/e3_n3_112] I need a pint of strawberries, a pear and two bags of cherries.
+[en/wine_seller/e3_n3_121] I need a pint of strawberries, two pears and a bag of cherries.
+[en/wine_seller/e3_n3_122] I need a pint of strawberries, two pears and two bags of cherries.
+[en/wine_seller/e3_n3_212] I need two pints of strawberries, a pear and two bags of cherries.
+[en/wine_seller/e3_n3_221] I need two pints of strawberries, two pears and a bag of cherries.
+[en/wine_seller/e3_n3_222] I need two pints of strawberries, two pears and two bags of cherries.
+[en/wine_seller/e3_tk3_2] Thanks for the strawberries, the pears and the cherries!
+[en/dress_owner/r2] Perfect!
+[en/dress_owner/r3] Oops, no.
+[en/dress_owner/e4_a1] Can you help me with this order?
+[en/dress_owner/e4_a2] Can you take the box to the post office?
+[en/dress_owner/e4_a3] Here's the money.
+[en/dress_owner/e4_a4] I have four more orders.
+[en/dress_owner/e4_a6] I have to go out now. Goodbye!
+[en/dress_owner/e4_note] I'm at the bakery. Please come see me there.
+[en/dress_owner/e4_j1] So good to see you!
+[en/dress_owner/e4_j2] We're friends now.
+[en/dress_owner/e4_j4] Can you buy a bottle of red wine?
+[en/dress_owner/e4_j5] Thank you so much!
+[en/dress_owner/e4_op_shirt_1_orange_s] One small orange shirt.
+[en/dress_owner/e4_op_shirt_1_orange_s_y] and one small orange shirt.
+[en/dress_owner/e4_op_shirt_1_orange_m] One medium orange shirt.
+[en/dress_owner/e4_op_shirt_1_orange_m_y] and one medium orange shirt.
+[en/dress_owner/e4_op_shirt_1_orange_l] One large orange shirt.
+[en/dress_owner/e4_op_shirt_1_orange_l_y] and one large orange shirt.
+[en/dress_owner/e4_op_shirt_1_purple_s] One small purple shirt.
+[en/dress_owner/e4_op_shirt_1_purple_s_y] and one small purple shirt.
+[en/dress_owner/e4_op_shirt_1_purple_m] One medium purple shirt.
+[en/dress_owner/e4_op_shirt_1_purple_m_y] and one medium purple shirt.
+[en/dress_owner/e4_op_shirt_1_purple_l] One large purple shirt.
+[en/dress_owner/e4_op_shirt_1_purple_l_y] and one large purple shirt.
+[en/dress_owner/e4_op_shirt_1_black_s] One small black shirt.
+[en/dress_owner/e4_op_shirt_1_black_s_y] and one small black shirt.
+[en/dress_owner/e4_op_shirt_1_black_m] One medium black shirt.
+[en/dress_owner/e4_op_shirt_1_black_m_y] and one medium black shirt.
+[en/dress_owner/e4_op_shirt_1_black_l] One large black shirt.
+[en/dress_owner/e4_op_shirt_1_black_l_y] and one large black shirt.
+[en/dress_owner/e4_op_shirt_1_white_s] One small white shirt.
+[en/dress_owner/e4_op_shirt_1_white_s_y] and one small white shirt.
+[en/dress_owner/e4_op_shirt_1_white_m] One medium white shirt.
+[en/dress_owner/e4_op_shirt_1_white_m_y] and one medium white shirt.
+[en/dress_owner/e4_op_shirt_1_white_l] One large white shirt.
+[en/dress_owner/e4_op_shirt_1_white_l_y] and one large white shirt.
+[en/dress_owner/e4_op_shirt_1_gray_s] One small gray shirt.
+[en/dress_owner/e4_op_shirt_1_gray_s_y] and one small gray shirt.
+[en/dress_owner/e4_op_shirt_1_gray_m] One medium gray shirt.
+[en/dress_owner/e4_op_shirt_1_gray_m_y] and one medium gray shirt.
+[en/dress_owner/e4_op_shirt_1_gray_l] One large gray shirt.
+[en/dress_owner/e4_op_shirt_1_gray_l_y] and one large gray shirt.
+[en/dress_owner/e4_op_shirt_1_blue_s] One small blue shirt.
+[en/dress_owner/e4_op_shirt_1_blue_s_y] and one small blue shirt.
+[en/dress_owner/e4_op_shirt_1_blue_m] One medium blue shirt.
+[en/dress_owner/e4_op_shirt_1_blue_m_y] and one medium blue shirt.
+[en/dress_owner/e4_op_shirt_1_blue_l] One large blue shirt.
+[en/dress_owner/e4_op_shirt_1_blue_l_y] and one large blue shirt.
+[en/dress_owner/e4_op_shirt_1_red_s] One small red shirt.
+[en/dress_owner/e4_op_shirt_1_red_s_y] and one small red shirt.
+[en/dress_owner/e4_op_shirt_1_red_m] One medium red shirt.
+[en/dress_owner/e4_op_shirt_1_red_m_y] and one medium red shirt.
+[en/dress_owner/e4_op_shirt_1_red_l] One large red shirt.
+[en/dress_owner/e4_op_shirt_1_red_l_y] and one large red shirt.
+[en/dress_owner/e4_op_shirt_1_yellow_s] One small yellow shirt.
+[en/dress_owner/e4_op_shirt_1_yellow_s_y] and one small yellow shirt.
+[en/dress_owner/e4_op_shirt_1_yellow_m] One medium yellow shirt.
+[en/dress_owner/e4_op_shirt_1_yellow_m_y] and one medium yellow shirt.
+[en/dress_owner/e4_op_shirt_1_yellow_l] One large yellow shirt.
+[en/dress_owner/e4_op_shirt_1_yellow_l_y] and one large yellow shirt.
+[en/dress_owner/e4_op_shirt_2_orange_s] Two small orange shirts.
+[en/dress_owner/e4_op_shirt_2_orange_s_y] and two small orange shirts.
+[en/dress_owner/e4_op_shirt_2_orange_m] Two medium orange shirts.
+[en/dress_owner/e4_op_shirt_2_orange_m_y] and two medium orange shirts.
+[en/dress_owner/e4_op_shirt_2_orange_l] Two large orange shirts.
+[en/dress_owner/e4_op_shirt_2_orange_l_y] and two large orange shirts.
+[en/dress_owner/e4_op_shirt_2_purple_s] Two small purple shirts.
+[en/dress_owner/e4_op_shirt_2_purple_s_y] and two small purple shirts.
+[en/dress_owner/e4_op_shirt_2_purple_m] Two medium purple shirts.
+[en/dress_owner/e4_op_shirt_2_purple_m_y] and two medium purple shirts.
+[en/dress_owner/e4_op_shirt_2_purple_l] Two large purple shirts.
+[en/dress_owner/e4_op_shirt_2_purple_l_y] and two large purple shirts.
+[en/dress_owner/e4_op_shirt_2_black_s] Two small black shirts.
+[en/dress_owner/e4_op_shirt_2_black_s_y] and two small black shirts.
+[en/dress_owner/e4_op_shirt_2_black_m] Two medium black shirts.
+[en/dress_owner/e4_op_shirt_2_black_m_y] and two medium black shirts.
+[en/dress_owner/e4_op_shirt_2_black_l] Two large black shirts.
+[en/dress_owner/e4_op_shirt_2_black_l_y] and two large black shirts.
+[en/dress_owner/e4_op_shirt_2_white_s] Two small white shirts.
+[en/dress_owner/e4_op_shirt_2_white_s_y] and two small white shirts.
+[en/dress_owner/e4_op_shirt_2_white_m] Two medium white shirts.
+[en/dress_owner/e4_op_shirt_2_white_m_y] and two medium white shirts.
+[en/dress_owner/e4_op_shirt_2_white_l] Two large white shirts.
+[en/dress_owner/e4_op_shirt_2_white_l_y] and two large white shirts.
+[en/dress_owner/e4_op_shirt_2_gray_s] Two small gray shirts.
+[en/dress_owner/e4_op_shirt_2_gray_s_y] and two small gray shirts.
+[en/dress_owner/e4_op_shirt_2_gray_m] Two medium gray shirts.
+[en/dress_owner/e4_op_shirt_2_gray_m_y] and two medium gray shirts.
+[en/dress_owner/e4_op_shirt_2_gray_l] Two large gray shirts.
+[en/dress_owner/e4_op_shirt_2_gray_l_y] and two large gray shirts.
+[en/dress_owner/e4_op_shirt_2_blue_s] Two small blue shirts.
+[en/dress_owner/e4_op_shirt_2_blue_s_y] and two small blue shirts.
+[en/dress_owner/e4_op_shirt_2_blue_m] Two medium blue shirts.
+[en/dress_owner/e4_op_shirt_2_blue_m_y] and two medium blue shirts.
+[en/dress_owner/e4_op_shirt_2_blue_l] Two large blue shirts.
+[en/dress_owner/e4_op_shirt_2_blue_l_y] and two large blue shirts.
+[en/dress_owner/e4_op_shirt_2_red_s] Two small red shirts.
+[en/dress_owner/e4_op_shirt_2_red_s_y] and two small red shirts.
+[en/dress_owner/e4_op_shirt_2_red_m] Two medium red shirts.
+[en/dress_owner/e4_op_shirt_2_red_m_y] and two medium red shirts.
+[en/dress_owner/e4_op_shirt_2_red_l] Two large red shirts.
+[en/dress_owner/e4_op_shirt_2_red_l_y] and two large red shirts.
+[en/dress_owner/e4_op_shirt_2_yellow_s] Two small yellow shirts.
+[en/dress_owner/e4_op_shirt_2_yellow_s_y] and two small yellow shirts.
+[en/dress_owner/e4_op_shirt_2_yellow_m] Two medium yellow shirts.
+[en/dress_owner/e4_op_shirt_2_yellow_m_y] and two medium yellow shirts.
+[en/dress_owner/e4_op_shirt_2_yellow_l] Two large yellow shirts.
+[en/dress_owner/e4_op_shirt_2_yellow_l_y] and two large yellow shirts.
+[en/dress_owner/e4_op_shirt_3_orange_s] Three small orange shirts.
+[en/dress_owner/e4_op_shirt_3_orange_s_y] and three small orange shirts.
+[en/dress_owner/e4_op_shirt_3_orange_m] Three medium orange shirts.
+[en/dress_owner/e4_op_shirt_3_orange_m_y] and three medium orange shirts.
+[en/dress_owner/e4_op_shirt_3_orange_l] Three large orange shirts.
+[en/dress_owner/e4_op_shirt_3_orange_l_y] and three large orange shirts.
+[en/dress_owner/e4_op_shirt_3_purple_s] Three small purple shirts.
+[en/dress_owner/e4_op_shirt_3_purple_s_y] and three small purple shirts.
+[en/dress_owner/e4_op_shirt_3_purple_m] Three medium purple shirts.
+[en/dress_owner/e4_op_shirt_3_purple_m_y] and three medium purple shirts.
+[en/dress_owner/e4_op_shirt_3_purple_l] Three large purple shirts.
+[en/dress_owner/e4_op_shirt_3_purple_l_y] and three large purple shirts.
+[en/dress_owner/e4_op_shirt_3_black_s] Three small black shirts.
+[en/dress_owner/e4_op_shirt_3_black_s_y] and three small black shirts.
+[en/dress_owner/e4_op_shirt_3_black_m] Three medium black shirts.
+[en/dress_owner/e4_op_shirt_3_black_m_y] and three medium black shirts.
+[en/dress_owner/e4_op_shirt_3_black_l] Three large black shirts.
+[en/dress_owner/e4_op_shirt_3_black_l_y] and three large black shirts.
+[en/dress_owner/e4_op_shirt_3_white_s] Three small white shirts.
+[en/dress_owner/e4_op_shirt_3_white_s_y] and three small white shirts.
+[en/dress_owner/e4_op_shirt_3_white_m] Three medium white shirts.
+[en/dress_owner/e4_op_shirt_3_white_m_y] and three medium white shirts.
+[en/dress_owner/e4_op_shirt_3_white_l] Three large white shirts.
+[en/dress_owner/e4_op_shirt_3_white_l_y] and three large white shirts.
+[en/dress_owner/e4_op_shirt_3_gray_s] Three small gray shirts.
+[en/dress_owner/e4_op_shirt_3_gray_s_y] and three small gray shirts.
+[en/dress_owner/e4_op_shirt_3_gray_m] Three medium gray shirts.
+[en/dress_owner/e4_op_shirt_3_gray_m_y] and three medium gray shirts.
+[en/dress_owner/e4_op_shirt_3_gray_l] Three large gray shirts.
+[en/dress_owner/e4_op_shirt_3_gray_l_y] and three large gray shirts.
+[en/dress_owner/e4_op_shirt_3_blue_s] Three small blue shirts.
+[en/dress_owner/e4_op_shirt_3_blue_s_y] and three small blue shirts.
+[en/dress_owner/e4_op_shirt_3_blue_m] Three medium blue shirts.
+[en/dress_owner/e4_op_shirt_3_blue_m_y] and three medium blue shirts.
+[en/dress_owner/e4_op_shirt_3_blue_l] Three large blue shirts.
+[en/dress_owner/e4_op_shirt_3_blue_l_y] and three large blue shirts.
+[en/dress_owner/e4_op_shirt_3_red_s] Three small red shirts.
+[en/dress_owner/e4_op_shirt_3_red_s_y] and three small red shirts.
+[en/dress_owner/e4_op_shirt_3_red_m] Three medium red shirts.
+[en/dress_owner/e4_op_shirt_3_red_m_y] and three medium red shirts.
+[en/dress_owner/e4_op_shirt_3_red_l] Three large red shirts.
+[en/dress_owner/e4_op_shirt_3_red_l_y] and three large red shirts.
+[en/dress_owner/e4_op_shirt_3_yellow_s] Three small yellow shirts.
+[en/dress_owner/e4_op_shirt_3_yellow_s_y] and three small yellow shirts.
+[en/dress_owner/e4_op_shirt_3_yellow_m] Three medium yellow shirts.
+[en/dress_owner/e4_op_shirt_3_yellow_m_y] and three medium yellow shirts.
+[en/dress_owner/e4_op_shirt_3_yellow_l] Three large yellow shirts.
+[en/dress_owner/e4_op_shirt_3_yellow_l_y] and three large yellow shirts.
+[en/dress_owner/e4_op_dress_1_orange] One orange dress.
+[en/dress_owner/e4_op_dress_1_orange_y] and one orange dress.
+[en/dress_owner/e4_op_dress_1_purple] One purple dress.
+[en/dress_owner/e4_op_dress_1_purple_y] and one purple dress.
+[en/dress_owner/e4_op_dress_1_black] One black dress.
+[en/dress_owner/e4_op_dress_1_black_y] and one black dress.
+[en/dress_owner/e4_op_dress_1_white] One white dress.
+[en/dress_owner/e4_op_dress_1_white_y] and one white dress.
+[en/dress_owner/e4_op_dress_1_gray] One gray dress.
+[en/dress_owner/e4_op_dress_1_gray_y] and one gray dress.
+[en/dress_owner/e4_op_dress_1_blue] One blue dress.
+[en/dress_owner/e4_op_dress_1_blue_y] and one blue dress.
+[en/dress_owner/e4_op_dress_1_red] One red dress.
+[en/dress_owner/e4_op_dress_1_red_y] and one red dress.
+[en/dress_owner/e4_op_dress_1_yellow] One yellow dress.
+[en/dress_owner/e4_op_dress_1_yellow_y] and one yellow dress.
+[en/dress_owner/e4_op_dress_2_orange] Two orange dresses.
+[en/dress_owner/e4_op_dress_2_orange_y] and two orange dresses.
+[en/dress_owner/e4_op_dress_2_purple] Two purple dresses.
+[en/dress_owner/e4_op_dress_2_purple_y] and two purple dresses.
+[en/dress_owner/e4_op_dress_2_black] Two black dresses.
+[en/dress_owner/e4_op_dress_2_black_y] and two black dresses.
+[en/dress_owner/e4_op_dress_2_white] Two white dresses.
+[en/dress_owner/e4_op_dress_2_white_y] and two white dresses.
+[en/dress_owner/e4_op_dress_2_gray] Two gray dresses.
+[en/dress_owner/e4_op_dress_2_gray_y] and two gray dresses.
+[en/dress_owner/e4_op_dress_2_blue] Two blue dresses.
+[en/dress_owner/e4_op_dress_2_blue_y] and two blue dresses.
+[en/dress_owner/e4_op_dress_2_red] Two red dresses.
+[en/dress_owner/e4_op_dress_2_red_y] and two red dresses.
+[en/dress_owner/e4_op_dress_2_yellow] Two yellow dresses.
+[en/dress_owner/e4_op_dress_2_yellow_y] and two yellow dresses.
+[en/dress_owner/e4_op_dress_3_orange] Three orange dresses.
+[en/dress_owner/e4_op_dress_3_orange_y] and three orange dresses.
+[en/dress_owner/e4_op_dress_3_purple] Three purple dresses.
+[en/dress_owner/e4_op_dress_3_purple_y] and three purple dresses.
+[en/dress_owner/e4_op_dress_3_black] Three black dresses.
+[en/dress_owner/e4_op_dress_3_black_y] and three black dresses.
+[en/dress_owner/e4_op_dress_3_white] Three white dresses.
+[en/dress_owner/e4_op_dress_3_white_y] and three white dresses.
+[en/dress_owner/e4_op_dress_3_gray] Three gray dresses.
+[en/dress_owner/e4_op_dress_3_gray_y] and three gray dresses.
+[en/dress_owner/e4_op_dress_3_blue] Three blue dresses.
+[en/dress_owner/e4_op_dress_3_blue_y] and three blue dresses.
+[en/dress_owner/e4_op_dress_3_red] Three red dresses.
+[en/dress_owner/e4_op_dress_3_red_y] and three red dresses.
+[en/dress_owner/e4_op_dress_3_yellow] Three yellow dresses.
+[en/dress_owner/e4_op_dress_3_yellow_y] and three yellow dresses.
+[en/jorge/g1] Hello!
+[en/jorge/e4_x1] Oops, that's too much.
+[en/jorge/e4_l1] All right. One box for Ana in Guatemala.
+[en/jorge/e4_l2] All right. One box for Luis in Colombia.
+[en/jorge/e4_l3] All right. One box for Sofía in the United States.
+[en/jorge/e4_l4] All right. One box for Tomás in Argentina.
+[en/jorge/e4_l5] All right. One box for Elena in Spain.
+[en/jorge/e4_p4] Four dollars, please.
+[en/jorge/e4_p5] Five dollars, please.
+[en/jorge/e4_p6] Six dollars, please.
+[en/jorge/e4_p7] Seven dollars, please.
+[en/jorge/e4_p8] Eight dollars, please.
+[en/jorge/e4_p9] Nine dollars, please.
+[en/jorge/e4_p10] Ten dollars, please.
+[en/jorge/e4_p11] Eleven dollars, please.
+[en/jorge/e4_p12] Twelve dollars, please.
+[en/jorge/e4_p13] Thirteen dollars, please.
+[en/jorge/e4_p14] Fourteen dollars, please.
+[en/jorge/e4_p15] Fifteen dollars, please.
+[en/jorge/e4_p16] Sixteen dollars, please.
+[en/jorge/e4_p17] Seventeen dollars, please.
+[en/jorge/e4_p18] Eighteen dollars, please.
+[en/jorge/e4_p19] Nineteen dollars, please.
+[en/jorge/e4_p20] Twenty dollars, please.
+[en/jorge/e4_n1] One.
+[en/jorge/e4_n2] Two.
+[en/jorge/e4_n3] Three.
+[en/jorge/e4_n4] Four.
+[en/jorge/e4_n5] Five.
+[en/jorge/e4_n6] Six.
+[en/jorge/e4_n7] Seven.
+[en/jorge/e4_n8] Eight.
+[en/jorge/e4_n9] Nine.
+[en/jorge/e4_n10] Ten.
+[en/jorge/e4_n11] Eleven.
+[en/jorge/e4_n12] Twelve.
+[en/jorge/e4_n13] Thirteen.
+[en/jorge/e4_n14] Fourteen.
+[en/jorge/e4_n15] Fifteen.
+[en/jorge/e4_n16] Sixteen.
+[en/jorge/e4_n17] Seventeen.
+[en/jorge/e4_n18] Eighteen.
+[en/jorge/e4_n19] Nineteen.
+[en/jorge/e4_n20] Twenty.
+[en/wine_seller/e4_x1] Oops, that's too much.
+[en/wine_seller/e4_p10] Ten dollars, please.
+[en/wine_seller/e4_p11] Eleven dollars, please.
+[en/wine_seller/e4_p12] Twelve dollars, please.
+[en/wine_seller/e4_p13] Thirteen dollars, please.
+[en/wine_seller/e4_p14] Fourteen dollars, please.
+[en/wine_seller/e4_p15] Fifteen dollars, please.
+[en/wine_seller/e4_p16] Sixteen dollars, please.
+[en/wine_seller/e4_p17] Seventeen dollars, please.
+[en/wine_seller/e4_p18] Eighteen dollars, please.
+[en/wine_seller/e4_p19] Nineteen dollars, please.
+[en/wine_seller/e4_p20] Twenty dollars, please.
+[en/wine_seller/e4_n1] One.
+[en/wine_seller/e4_n2] Two.
+[en/wine_seller/e4_n3] Three.
+[en/wine_seller/e4_n4] Four.
+[en/wine_seller/e4_n5] Five.
+[en/wine_seller/e4_n6] Six.
+[en/wine_seller/e4_n7] Seven.
+[en/wine_seller/e4_n8] Eight.
+[en/wine_seller/e4_n9] Nine.
+[en/wine_seller/e4_n10] Ten.
+[en/wine_seller/e4_n11] Eleven.
+[en/wine_seller/e4_n12] Twelve.
+[en/wine_seller/e4_n13] Thirteen.
+[en/wine_seller/e4_n14] Fourteen.
+[en/wine_seller/e4_n15] Fifteen.
+[en/wine_seller/e4_n16] Sixteen.
+[en/wine_seller/e4_n17] Seventeen.
+[en/wine_seller/e4_n18] Eighteen.
+[en/wine_seller/e4_n19] Nineteen.
+[en/wine_seller/e4_n20] Twenty.
+[en/baker/e4_j3] Good friends. Very good friends.
+[en/baker/e4_j5] Thank you so much!
+[en/baker/e4_j6] We're going to open a café.
+[en/baker/e2_x1] Oh my god! Stop!
+[en/dress_owner/e2_x2] No, no! Bad dog!
+[en/wine_seller/e2_x3] Get out of here! Now!
