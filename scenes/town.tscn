@@ -1,4 +1,4 @@
-[gd_scene load_steps=10 format=3]
+[gd_scene load_steps=11 format=3]
 
 [ext_resource type="Script" path="res://scripts/town.gd" id="1_town"]
 [ext_resource type="Script" path="res://scripts/town_ground.gd" id="2_ground"]
@@ -10,6 +10,7 @@
 [ext_resource type="Texture2D" path="res://art/Buildings/Clothing_es.png" id="tex_clothing"]
 [ext_resource type="Texture2D" path="res://art/Buildings/park_es.png" id="tex_park"]
 [ext_resource type="Texture2D" path="res://art/Buildings/post_office_es.png" id="tex_post"]
+[ext_resource type="Texture2D" path="res://art/Buildings/Cafe_es.png" id="tex_cafe"]
 
 [node name="Town" type="Node2D"]
 script = ExtResource("1_town")
@@ -102,6 +103,20 @@ stretch_mode = 5
 script = ExtResource("3_bld")
 place_id = "post_office"
 target_scene = "res://scenes/post_office.tscn"
+
+[node name="Cafe" type="TextureButton" parent="Buildings"]
+texture_filter = 4
+offset_left = 440.0
+offset_top = 246.0
+offset_right = 840.0
+offset_bottom = 474.0
+focus_mode = 0
+texture_normal = ExtResource("tex_cafe")
+ignore_texture_size = true
+stretch_mode = 5
+script = ExtResource("3_bld")
+place_id = "cafe"
+target_scene = "res://scenes/cafe.tscn"
 
 [node name="HUD" type="CanvasLayer" parent="."]
 layer = 5

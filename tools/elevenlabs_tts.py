@@ -21,6 +21,10 @@ What gets generated:
 Optional tools/elevenlabs_performance.json overrides the text sent for a clip, e.g.
 CAPS for emphasis or audio tags on a v3 model:
 	{"es/jorge/e1_j9": "¡Uy, no! Hoy es el cumpleaños de Rosa... ¡y no tengo regalo!"}
+An entry can also be an object, to switch just that clip to another model or
+settings (e.g. eleven_v3 so its [audio tags] are performed, not read):
+	{"es/baker/e4_j3": {"text": "[dreamy] Buenos amigos...", "model_id": "eleven_v3",
+	                    "voice_settings": {"stability": 0.0}}}
 
 Usage:
 	elevenlabs_tts.py --list-voices
@@ -92,6 +96,19 @@ def resolve_voice(cfg, speaker, lang):
 def credit_rate(model_id):
 	"""Credits per character: Flash / Turbo are half price, the rest one per character."""
 	return 0.5 if ("flash" in model_id or "turbo" in model_id) else 1.0
+
+
+def performance(perf, c, v):
+	"""The text and voice to send for clip c: the script's, or its performance entry
+	(a string = text only; an object = text and/or model_id / voice_settings)."""
+	e = perf.get(c["key"])
+	if isinstance(e, str):
+		return e, v
+	if isinstance(e, dict):
+		v = {**v, "model_id": e.get("model_id", v["model_id"]),
+			"settings": {**v["settings"], **e.get("voice_settings", {})}}
+		return e.get("text", c["text"]), v
+	return c["text"], v
 
 
 def content_hash(text, v):
@@ -219,7 +236,7 @@ def main():
 			v = resolve_voice(cfg, spk, lang)
 			if not v:
 				continue
-			text = perf.get(c["key"], c["text"])
+			text, v = performance(perf, c, v)
 			try:
 				audio, _ = tts(text, v)
 				f = VOICETEST_DIR / f'{lang}_{spk}__{re.sub(r"[^A-Za-z0-9]+", "", v["voice_name"])}.mp3'
@@ -234,8 +251,8 @@ def main():
 		v = resolve_voice(cfg, c["speaker"], c["lang"])
 		if not v:
 			continue
-		c["v"] = v
-		c["send"] = perf.get(c["key"], c["text"])
+		c["send"], c["v"] = performance(perf, c, v)
+		v = c["v"]
 		c["hash"] = content_hash(c["send"], v)
 		f = existing_file(audio_dir, c)
 		made = manifest.get(c["key"])

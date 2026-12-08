@@ -31,6 +31,7 @@ const EPISODES := {
 	2: {"story": "Ep2"},
 	3: {"story": "Ep3"},
 	4: {"story": "Ep4"},
+	5: {"story": "Ep5"},
 }
 
 signal language_changed
@@ -239,19 +240,18 @@ func set_episode(n: int) -> void:
 	go_to(TOWN_SCENE)
 
 
-## The end of an episode, on its last screen: CONTINUE to the next playable
-## episode's opening card, or RESTART (back to Episode 1) when this was the
-## last one. "Playable" is the Story's built(): an episode in EPISODES with
-## only its card isn't continued to, so nothing needs updating as episodes
-## are added.
+## The end of an episode, on its last screen: RESTART (this episode again,
+## from its opening card) and CONTINUE (the next playable episode's opening
+## card), CONTINUE disabled when this is the last one. "Playable" is the
+## Story's built(): an episode in EPISODES with only its card isn't
+## continued to, so nothing needs updating as episodes are added.
 func end_episode(dialog: Dialog) -> void:
 	var next := next_episode()
-	if next > 0:
-		await dialog.ask_continue()
+	var choice := await dialog.ask_end(next > 0)
+	if choice == "continue" and next > 0:
 		set_episode(next)
 	else:
-		await dialog.ask_restart()
-		restart_game()
+		set_episode(episode_num)
 
 
 ## The first playable episode after the current one, or 0 if there's none.
@@ -260,12 +260,6 @@ func next_episode() -> int:
 		if n > episode_num and story(n).built():
 			return n
 	return 0
-
-
-## RESTART: back to Episode 1's opening card. (Choosing an episode, or
-## restarting the current one, will come with episode navigation.)
-func restart_game() -> void:
-	set_episode(1)
 
 
 ## The last episode started is saved here and opens again next launch.
@@ -380,11 +374,13 @@ func item_texture(item_id: String) -> Texture2D:
 ## Plays an episode line in a speaker's voice and returns when it ends (or is
 ## stopped). With no recording, shows the text as a caption for a reading-length pause.
 ## Returns true if the line played to the end, false if something cut it off.
-func play_line(clip_id: String, speaker: String) -> bool:
+## caption = false: the caller captions it (a piece of a joined command:
+## Captions.show_joined) and it isn't remembered for replay_last.
+func play_line(clip_id: String, speaker: String, caption := true) -> bool:
 	stop_voice()
 	_serial += 1
 	var serial := _serial
-	if speaker != "you":
+	if speaker != "you" and caption:
 		captions.show_line(clip_id)
 		_last_line[speaker] = clip_id
 	var path := _clip_path(clip_id, speaker)
@@ -394,7 +390,8 @@ func play_line(clip_id: String, speaker: String) -> bool:
 		_player.play()
 		await _line_done
 		if serial == _serial:
-			captions.line_done()
+			if caption:
+				captions.line_done()
 			return true
 		return false
 	Dashboard.note_clip("(missing) res://audio/%s/%s/%s.mp3" % [language, speaker, clip_id])
@@ -412,7 +409,8 @@ func play_line(clip_id: String, speaker: String) -> bool:
 	await _line_done
 	if serial == _serial:
 		_caption.visible = false
-		captions.line_done()
+		if caption:
+			captions.line_done()
 		return true
 	return false
 
@@ -619,7 +617,21 @@ func show_intro() -> void:
 	_intro_start.visible = story().built()  # not built yet: the card is all there is
 	_intro.visible = true
 	_intro.modulate.a = 0.0
-	create_tween().tween_property(_intro, "modulate:a", 1.0, 0.35)
+	var t := create_tween()
+	t.tween_property(_intro, "modulate:a", 1.0, 0.35)
+	if note != "" and not story().intro_note_line().is_empty():
+		await t.finished
+		await get_tree().create_timer(0.3).timeout
+		_read_intro_note()
+
+
+## The card's note in its writer's voice (Story.intro_note_line), if the card
+## is still up.
+func _read_intro_note() -> void:
+	var line := story().intro_note_line()
+	if line.is_empty() or _intro == null or not _intro.visible:
+		return
+	await play_line(line[0], line[1], false)
 
 
 func hide_intro() -> void:
@@ -724,6 +736,12 @@ func _build_intro() -> void:
 		return UiText.t(_intro_note_id, l1()) if _intro_note_id != "" else "")
 	_intro_note.visible = false
 	box.add_child(_intro_note)
+	_intro_note.mouse_filter = Control.MOUSE_FILTER_STOP
+	_intro_note.gui_input.connect(func(e: InputEvent):
+		if e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_LEFT \
+				and not story().intro_note_line().is_empty():
+			_intro_note.accept_event()
+			_read_intro_note())
 	_intro_note_label = Label.new()
 	_intro_note_label.add_theme_font_size_override("font_size", intro_note_size)
 	_intro_note_label.add_theme_color_override("font_color", Color(0.12, 0.16, 0.42))

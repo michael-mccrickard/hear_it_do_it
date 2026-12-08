@@ -1,0 +1,18 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/episodes/episode_5.gd" id="1_story"]
+
+[node name="Ep5" type="Node"]
+script = ExtResource("1_story")
+debug_commands = "EPISODE 5 debug keys
+1  in the café, round 1's first command (Julia)
+2  round 1 done: Gabriel walks in
+3  round 2 done: Julia comes back (the argument)
+4  round 3's first command (both)
+5  round 3 done: the end
+
+All episodes
+0  restart the current episode (opening card on the map)
+`  (or F1) toggle the debug line (map and produce store)
+Keypad numbers work too. Each episode numbers its jumps from 1:
+pick the episode on the dashboard first."

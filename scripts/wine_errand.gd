@@ -6,7 +6,8 @@ extends Node2D
 ## Bakery, once you've read Julia's note: Julia and Gabriel stand together
 ## behind the counter, facing each other, both happy. The first time: both
 ## "¡Hola!", Julia "¡Qué bueno verte!" and "Somos amigos.", Gabriel "Buenos
-## amigos. Muy buenos amigos.", then Julia "¿Puedes comprar una botella de
+## amigos. Muy buenos amigos." (little red hearts float up over both their
+## heads through those two lines), then Julia "¿Puedes comprar una botella de
 ## vino tinto?" (Sí / No; No: "Está bien.", click her to be asked again).
 ## Click Julia later to hear the request again. Tap the bottle in the bar to
 ## hand it over: red, it goes on the counter, "¡Muchas gracias!" from both,
@@ -41,6 +42,16 @@ var shop: Node2D
 ## the piles' centers (screen).
 @export var bill_spot := Vector2(250, 440)
 @export var pile_centers: Array[Vector2] = [Vector2(500, 548), Vector2(640, 548), Vector2(780, 548)]
+## Bakery hearts (during "Somos amigos." / "Muy buenos amigos."): width of a
+## heart (design px), its color, how often a new one appears (s), how high
+## each floats above the heads (px), how long it lives (s), and how far above
+## the top of each sprite they start (px).
+@export var heart_size := 30.0
+@export var heart_color := Color(0.92, 0.12, 0.22)
+@export var heart_every := 0.22
+@export var heart_rise := 90.0
+@export var heart_life := 1.5
+@export var heart_above_head := 10.0
 
 var _dialog: Dialog
 var _busy := true:
@@ -52,6 +63,7 @@ var _julia: Sprite2D
 var _pay: Payment
 var _bottle: Sprite2D  # the bottle being bought
 var _lovers := false
+var _hearts_on := false
 
 
 func _ready() -> void:
@@ -98,10 +110,12 @@ func _bakery() -> void:
 		await get_tree().create_timer(0.3).timeout
 		await _julia_say(e4.GLAD_LINE)
 		await get_tree().create_timer(0.3).timeout
+		_start_hearts()
 		await _julia_say(e4.FRIENDS_LINE)
 		await get_tree().create_timer(0.2).timeout
 		shop._hop(_owner())
 		await shop._say(e4.GOOD_FRIENDS_LINE)
+		_hearts_on = false
 		await get_tree().create_timer(0.4).timeout
 		await _ask_wine()
 		return
@@ -128,6 +142,52 @@ func _show_lovers() -> void:
 	_julia.flip_h = julia_flip
 	_julia.z_index = Layers.VENDOR
 	shop.add_child(_julia)
+
+
+## Little red hearts float up over Julia's and Gabriel's heads, one every
+## heart_every s, taking turns, until _hearts_on goes false.
+func _start_hearts() -> void:
+	_hearts_on = true
+	var i := 0
+	while _hearts_on and is_inside_tree():
+		_spawn_heart(_julia if i % 2 == 0 else _owner())
+		i += 1
+		await get_tree().create_timer(heart_every).timeout
+
+
+## One heart over `who`'s head: pops in, drifts up with a little sway, fades.
+func _spawn_heart(who: Sprite2D) -> void:
+	if who == null or not is_instance_valid(who):
+		return
+	var r: Rect2 = who.get_global_transform() * who.get_rect()
+	var head := shop.to_local(Vector2(r.get_center().x, r.position.y))
+	var h := Polygon2D.new()
+	h.polygon = _heart_points()
+	h.color = heart_color
+	h.z_index = Layers.FRONT
+	h.position = head + Vector2(randf_range(-0.25, 0.25) * r.size.x / shop.global_scale.x, -heart_above_head)
+	h.rotation = randf_range(-0.3, 0.3)
+	var size := heart_size * randf_range(0.7, 1.15) / 32.0  # the outline is ~32 px wide
+	h.scale = Vector2.ZERO
+	shop.add_child(h)
+	var t := h.create_tween().set_parallel()
+	t.tween_property(h, "scale", Vector2.ONE * size, 0.25).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	t.tween_property(h, "position:y", h.position.y - heart_rise * randf_range(0.8, 1.2), heart_life).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+	var sway := randf_range(10.0, 22.0) * (1.0 if randf() < 0.5 else -1.0)
+	t.tween_property(h, "position:x", h.position.x + sway, heart_life).set_trans(Tween.TRANS_SINE)
+	t.tween_property(h, "modulate:a", 0.0, heart_life * 0.4).set_delay(heart_life * 0.6)
+	t.chain().tween_callback(h.queue_free)
+
+
+## A heart outline, about 32 px wide, centered on (0, 0).
+static func _heart_points() -> PackedVector2Array:
+	var pts := PackedVector2Array()
+	for k in 40:
+		var a := TAU * k / 40.0
+		var x := 16.0 * pow(sin(a), 3)
+		var y := 13.0 * cos(a) - 5.0 * cos(2.0 * a) - 2.0 * cos(3.0 * a) - cos(4.0 * a)
+		pts.append(Vector2(x, -y - 2.0))
+	return pts
 
 
 ## "¿Puedes comprar una botella de vino tinto?" and Sí / No.

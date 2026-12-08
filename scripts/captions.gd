@@ -12,7 +12,8 @@ extends CanvasLayer
 ## (speaker "you") isn't captioned.
 ##
 ## Episode creates this (Episode.captions) and calls show_line() / line_done()
-## from play_line(). Each toggle and translation is emitted as `logged`, which
+## from play_line(). A command joined from pieces (Episode 5) is captioned
+## whole: show_joined() with all its pieces, then line_done() at the end. Each toggle and translation is emitted as `logged`, which
 ## the stand's Director writes to the playtest log.
 
 signal logged(event: String, line_id: String)
@@ -49,7 +50,8 @@ var _label: Label
 var _style: StyleBoxFlat
 var _timer: Timer
 var _tween: Tween
-var _line_id := ""
+var _line_id := ""  # for the log: the pieces joined by "+"
+var _line_ids: Array = []
 var _speaking := false
 var _translated := false
 var _hovered := false
@@ -100,7 +102,13 @@ func refresh() -> void:
 ## A line has started (Episode.play_line). Remembered even with captions off,
 ## so turning them on mid-line shows it.
 func show_line(clip_id: String) -> void:
-	_line_id = clip_id
+	show_joined([clip_id])
+
+
+## A line made of pieces played back to back, captioned as one.
+func show_joined(clip_ids: Array) -> void:
+	_line_ids = clip_ids.duplicate()
+	_line_id = "+".join(PackedStringArray(clip_ids))
 	_speaking = true
 	_translated = false
 	_timer.stop()
@@ -169,8 +177,7 @@ func _show() -> void:
 ## Sizes the panel to its text by measuring it (not from the Label's size).
 func _render() -> void:
 	var lang: String = Episode.l1() if _translated else Episode.language
-	var text: String = Phrases.translation(lang, _line_id) if _translated \
-			else Phrases.text(lang, _line_id)
+	var text: String = Phrases.joined(lang, _line_ids, _translated)
 	if text == "":
 		text = _line_id
 	_label.text = text

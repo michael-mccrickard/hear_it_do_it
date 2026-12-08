@@ -250,12 +250,12 @@
   "voice_name": "Alex"
  },
  "es/baker/e4_j3": {
-  "bytes": 42674,
-  "created": "2026-12-07T08:45:08",
-  "hash": "6e694558e748",
-  "model_id": "eleven_multilingual_v2",
-  "request_id": "uLEV6F3asylaSEVej8bF",
-  "text": "Buenos amigos. Muy buenos amigos.",
+  "bytes": 58557,
+  "created": "2026-12-07T11:10:25",
+  "hash": "d8772ffef336",
+  "model_id": "eleven_v3",
+  "request_id": "tgRzmExwuFqMwMVD3LbW",
+  "text": "[blissed out, lovestruck] Buenos amigos... [chuckles softly] Muuuy buenos amigos.",
   "voice_id": "ALPVsXNxWz0MEE7UXVTx",
   "voice_name": "Alex"
  },
@@ -276,6 +276,926 @@
   "model_id": "eleven_multilingual_v2",
   "request_id": "fZcjRyX4CoSiVGKBbs9P",
   "text": "Vamos a abrir un café.",
+  "voice_id": "ALPVsXNxWz0MEE7UXVTx",
+  "voice_name": "Alex"
+ },
+ "es/baker/e4_n1": {
+  "bytes": 12163,
+  "created": "2026-12-08T10:25:12",
+  "hash": "f7f1feaf1453",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "u5lpENbEXI0TKWkjx1Us",
+  "text": "Uno.",
+  "voice_id": "ALPVsXNxWz0MEE7UXVTx",
+  "voice_name": "Alex"
+ },
+ "es/baker/e4_n2": {
+  "bytes": 12999,
+  "created": "2026-12-08T10:25:12",
+  "hash": "71295c458a40",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "Vg9QQSd7zDWgO0h3UIny",
+  "text": "Dos.",
+  "voice_id": "ALPVsXNxWz0MEE7UXVTx",
+  "voice_name": "Alex"
+ },
+ "es/baker/e4_n3": {
+  "bytes": 11327,
+  "created": "2026-12-08T10:25:12",
+  "hash": "fd1ddc471d87",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "I8IFoEIcwE9VQkhu5pQJ",
+  "text": "Tres.",
+  "voice_id": "ALPVsXNxWz0MEE7UXVTx",
+  "voice_name": "Alex"
+ },
+ "es/baker/e4_n4": {
+  "bytes": 12163,
+  "created": "2026-12-08T10:25:12",
+  "hash": "0c558c270463",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "ILyV3Kn4Wgc0zogqUU7C",
+  "text": "Cuatro.",
+  "voice_id": "ALPVsXNxWz0MEE7UXVTx",
+  "voice_name": "Alex"
+ },
+ "es/baker/e4_n5": {
+  "bytes": 12163,
+  "created": "2026-12-08T10:25:12",
+  "hash": "4ad7871b778a",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "45YSd6lsRIUrpdfyRHiI",
+  "text": "Cinco.",
+  "voice_id": "ALPVsXNxWz0MEE7UXVTx",
+  "voice_name": "Alex"
+ },
+ "es/baker/e4_n6": {
+  "bytes": 11327,
+  "created": "2026-12-08T10:25:13",
+  "hash": "1b35cbd47212",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "8Aq2o6TtBLfnziYmyb4a",
+  "text": "Seis.",
+  "voice_id": "ALPVsXNxWz0MEE7UXVTx",
+  "voice_name": "Alex"
+ },
+ "es/baker/e5_center": {
+  "bytes": 18015,
+  "created": "2026-12-07T14:16:43",
+  "hash": "9bad38155ab0",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "plWjvtLxl0Hc1bqJQoVP",
+  "text": "en el centro.",
+  "voice_id": "ALPVsXNxWz0MEE7UXVTx",
+  "voice_name": "Alex"
+ },
+ "es/baker/e5_g1": {
+  "bytes": 20523,
+  "created": "2026-12-07T14:45:51",
+  "hash": "616472365255",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "MXtY4zJ4t5xxZbU4p3ao",
+  "text": "¿Qué es esto?",
+  "voice_id": "ALPVsXNxWz0MEE7UXVTx",
+  "voice_name": "Alex"
+ },
+ "es/baker/e5_g2": {
+  "bytes": 24702,
+  "created": "2026-12-07T14:45:51",
+  "hash": "db88866bb7bf",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "RNVoCYjKgWgGGUM1UYjR",
+  "text": "No, no me gusta.",
+  "voice_id": "ALPVsXNxWz0MEE7UXVTx",
+  "voice_name": "Alex"
+ },
+ "es/baker/e5_g3": {
+  "bytes": 26374,
+  "created": "2026-12-07T14:45:51",
+  "hash": "0b6c80de6fc6",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "PTDcKPliBfKkVgNYTnld",
+  "text": "Vamos a empezar otra vez.",
+  "voice_id": "ALPVsXNxWz0MEE7UXVTx",
+  "voice_name": "Alex"
+ },
+ "es/baker/e5_g4": {
+  "bytes": 15925,
+  "created": "2026-12-07T14:45:52",
+  "hash": "950dbda0ef7e",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "zw8hjZk510m8KKo0Kg4Q",
+  "text": "Me gusta así.",
+  "voice_id": "ALPVsXNxWz0MEE7UXVTx",
+  "voice_name": "Alex"
+ },
+ "es/baker/e5_g5": {
+  "bytes": 29300,
+  "created": "2026-12-07T14:45:52",
+  "hash": "9318aa116195",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "vnuUdbKAzkAYir0nxLz8",
+  "text": "Bueno... es nuestro café.",
+  "voice_id": "ALPVsXNxWz0MEE7UXVTx",
+  "voice_name": "Alex"
+ },
+ "es/baker/e5_g6": {
+  "bytes": 18851,
+  "created": "2026-12-07T14:45:52",
+  "hash": "b213a15824a1",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "9PCaqktYWrlFWscTzLZV",
+  "text": "¡A mí también!",
+  "voice_id": "ALPVsXNxWz0MEE7UXVTx",
+  "voice_name": "Alex"
+ },
+ "es/baker/e5_g7": {
+  "bytes": 25538,
+  "created": "2026-12-07T16:34:29",
+  "hash": "ad515070e773",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "VUPNPmJ4dVSibgXczB71",
+  "text": "Siéntense, por favor.",
+  "voice_id": "ALPVsXNxWz0MEE7UXVTx",
+  "voice_name": "Alex"
+ },
+ "es/baker/e5_mov_t_black": {
+  "bytes": 24702,
+  "created": "2026-12-07T14:45:43",
+  "hash": "3f965e09ac85",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "YzaFRFmJp7987osNDF9i",
+  "text": "Mueve la mesa negra,",
+  "voice_id": "ALPVsXNxWz0MEE7UXVTx",
+  "voice_name": "Alex"
+ },
+ "es/baker/e5_mov_t_blue": {
+  "bytes": 26374,
+  "created": "2026-12-07T14:16:42",
+  "hash": "e9ad6cc48ea4",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "0MW4rLRxMvQq4ONbAIy4",
+  "text": "Mueve la mesa azul,",
+  "voice_id": "ALPVsXNxWz0MEE7UXVTx",
+  "voice_name": "Alex"
+ },
+ "es/baker/e5_mov_t_green": {
+  "bytes": 25538,
+  "created": "2026-12-07T14:45:42",
+  "hash": "3dcca10939dd",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "e8ih3HupWaIi8ysSqqC0",
+  "text": "Mueve la mesa verde,",
+  "voice_id": "ALPVsXNxWz0MEE7UXVTx",
+  "voice_name": "Alex"
+ },
+ "es/baker/e5_mov_t_orange": {
+  "bytes": 26374,
+  "created": "2026-12-07T14:45:44",
+  "hash": "6a9c162f1d33",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "kMpDXfL7Bs0owcDZd7Re",
+  "text": "Mueve la mesa anaranjada,",
+  "voice_id": "ALPVsXNxWz0MEE7UXVTx",
+  "voice_name": "Alex"
+ },
+ "es/baker/e5_mov_t_purple": {
+  "bytes": 23448,
+  "created": "2026-12-07T14:45:43",
+  "hash": "48a32c16356c",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "ByGpVfR3O0pZBTAn8NNG",
+  "text": "Mueve la mesa morada,",
+  "voice_id": "ALPVsXNxWz0MEE7UXVTx",
+  "voice_name": "Alex"
+ },
+ "es/baker/e5_mov_t_red": {
+  "bytes": 21776,
+  "created": "2026-12-07T14:45:41",
+  "hash": "5bbff1b7266d",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "zpUGK2TjFV6TcaFHDZdQ",
+  "text": "Mueve la mesa roja,",
+  "voice_id": "ALPVsXNxWz0MEE7UXVTx",
+  "voice_name": "Alex"
+ },
+ "es/baker/e5_mov_t_white": {
+  "bytes": 22612,
+  "created": "2026-12-07T14:45:42",
+  "hash": "327d2e3ed8a5",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "FsTH4yH3ZUgYHa6FmUYn",
+  "text": "Mueve la mesa blanca,",
+  "voice_id": "ALPVsXNxWz0MEE7UXVTx",
+  "voice_name": "Alex"
+ },
+ "es/baker/e5_mov_t_yellow": {
+  "bytes": 27210,
+  "created": "2026-12-07T14:45:42",
+  "hash": "3a9385e03d27",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "qQ3YZVrrZO96KIRcNEvq",
+  "text": "Mueve la mesa amarilla,",
+  "voice_id": "ALPVsXNxWz0MEE7UXVTx",
+  "voice_name": "Alex"
+ },
+ "es/baker/e5_no": {
+  "bytes": 10074,
+  "created": "2026-12-07T14:16:45",
+  "hash": "5ef685254331",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "XVRgKLptYUJmSnQEoOTR",
+  "text": "No...",
+  "voice_id": "ALPVsXNxWz0MEE7UXVTx",
+  "voice_name": "Alex"
+ },
+ "es/baker/e5_ok": {
+  "bytes": 18851,
+  "created": "2026-12-07T14:45:40",
+  "hash": "b984a0808e5b",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "gosLQwYupSW2ixZ4TdVe",
+  "text": "Así está bien.",
+  "voice_id": "ALPVsXNxWz0MEE7UXVTx",
+  "voice_name": "Alex"
+ },
+ "es/baker/e5_on_black": {
+  "bytes": 20941,
+  "created": "2026-12-07T14:45:51",
+  "hash": "435c18b9db06",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "HpDoTojUBtvi5HJHRjjL",
+  "text": "en la mesa negra.",
+  "voice_id": "ALPVsXNxWz0MEE7UXVTx",
+  "voice_name": "Alex"
+ },
+ "es/baker/e5_on_blue": {
+  "bytes": 18851,
+  "created": "2026-12-07T14:45:50",
+  "hash": "1c71b1b8060b",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "AU1rt9R1hXmCPLAd930v",
+  "text": "en la mesa azul.",
+  "voice_id": "ALPVsXNxWz0MEE7UXVTx",
+  "voice_name": "Alex"
+ },
+ "es/baker/e5_on_green": {
+  "bytes": 20523,
+  "created": "2026-12-07T14:45:50",
+  "hash": "f4be49cb9161",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "mqaw8lAjpX7Dkh3jcUta",
+  "text": "en la mesa verde.",
+  "voice_id": "ALPVsXNxWz0MEE7UXVTx",
+  "voice_name": "Alex"
+ },
+ "es/baker/e5_on_orange": {
+  "bytes": 24284,
+  "created": "2026-12-07T14:45:51",
+  "hash": "109a93ef3081",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "6JH738wBO1aMkihLmfpb",
+  "text": "en la mesa anaranjada.",
+  "voice_id": "ALPVsXNxWz0MEE7UXVTx",
+  "voice_name": "Alex"
+ },
+ "es/baker/e5_on_purple": {
+  "bytes": 20941,
+  "created": "2026-12-07T14:45:51",
+  "hash": "379e4b522fd9",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "mR5WWPDql6jg0TkReJvW",
+  "text": "en la mesa morada.",
+  "voice_id": "ALPVsXNxWz0MEE7UXVTx",
+  "voice_name": "Alex"
+ },
+ "es/baker/e5_on_red": {
+  "bytes": 20941,
+  "created": "2026-12-07T14:16:43",
+  "hash": "d12f6c4b305c",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "bSZZny5yELBvriFYdZfe",
+  "text": "en la mesa roja.",
+  "voice_id": "ALPVsXNxWz0MEE7UXVTx",
+  "voice_name": "Alex"
+ },
+ "es/baker/e5_on_white": {
+  "bytes": 20941,
+  "created": "2026-12-07T14:45:50",
+  "hash": "0788e2035752",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "TyZPcoxwarBtxHayGXmC",
+  "text": "en la mesa blanca.",
+  "voice_id": "ALPVsXNxWz0MEE7UXVTx",
+  "voice_name": "Alex"
+ },
+ "es/baker/e5_on_yellow": {
+  "bytes": 21776,
+  "created": "2026-12-07T14:45:50",
+  "hash": "508b1dd2f64d",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "MucNkf9VTRq2qCRR2m2o",
+  "text": "en la mesa amarilla.",
+  "voice_id": "ALPVsXNxWz0MEE7UXVTx",
+  "voice_name": "Alex"
+ },
+ "es/baker/e5_put_c4": {
+  "bytes": 22612,
+  "created": "2026-12-07T14:16:42",
+  "hash": "65fa32fd666b",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "ogj9U6xjqpsribpHfwbX",
+  "text": "Pon cuatro sillas,",
+  "voice_id": "ALPVsXNxWz0MEE7UXVTx",
+  "voice_name": "Alex"
+ },
+ "es/baker/e5_put_c5": {
+  "bytes": 23448,
+  "created": "2026-12-07T14:45:44",
+  "hash": "bb05cb2b24b4",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "euF89tbktKzt2rupmijY",
+  "text": "Pon cinco sillas,",
+  "voice_id": "ALPVsXNxWz0MEE7UXVTx",
+  "voice_name": "Alex"
+ },
+ "es/baker/e5_put_c6": {
+  "bytes": 19687,
+  "created": "2026-12-07T14:45:45",
+  "hash": "3a68a0419722",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "RuOt9TJrPTVYBzZ1u8Jw",
+  "text": "Pon seis sillas,",
+  "voice_id": "ALPVsXNxWz0MEE7UXVTx",
+  "voice_name": "Alex"
+ },
+ "es/baker/e5_put_f_purple": {
+  "bytes": 24284,
+  "created": "2026-12-07T14:45:44",
+  "hash": "a3141521c0b7",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "DXYlsyz3CQjpxtRM4NGi",
+  "text": "Pon las flores moradas,",
+  "voice_id": "ALPVsXNxWz0MEE7UXVTx",
+  "voice_name": "Alex"
+ },
+ "es/baker/e5_put_f_red": {
+  "bytes": 24284,
+  "created": "2026-12-07T14:45:44",
+  "hash": "7b8c0b42619a",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "gsUk9njvwXvRCmBCEaWl",
+  "text": "Pon las flores rojas,",
+  "voice_id": "ALPVsXNxWz0MEE7UXVTx",
+  "voice_name": "Alex"
+ },
+ "es/baker/e5_put_f_white": {
+  "bytes": 25538,
+  "created": "2026-12-07T14:45:44",
+  "hash": "37a090899866",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "IVg81BXXnX5xrPKEvtlt",
+  "text": "Pon las flores blancas,",
+  "voice_id": "ALPVsXNxWz0MEE7UXVTx",
+  "voice_name": "Alex"
+ },
+ "es/baker/e5_put_f_yellow": {
+  "bytes": 24702,
+  "created": "2026-12-07T14:16:42",
+  "hash": "c71b054e41f2",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "SRMrMO1AZL3ksAeCZU1l",
+  "text": "Pon las flores amarillas,",
+  "voice_id": "ALPVsXNxWz0MEE7UXVTx",
+  "voice_name": "Alex"
+ },
+ "es/baker/e5_put_t_black": {
+  "bytes": 21776,
+  "created": "2026-12-07T14:45:42",
+  "hash": "059fd588c6be",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "asEd6b10kM5PiRDZxqzZ",
+  "text": "Pon la mesa negra,",
+  "voice_id": "ALPVsXNxWz0MEE7UXVTx",
+  "voice_name": "Alex"
+ },
+ "es/baker/e5_put_t_blue": {
+  "bytes": 21776,
+  "created": "2026-12-07T14:45:41",
+  "hash": "2c75a4bfd745",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "ph8EkJbie8qzu8EVZwE0",
+  "text": "Pon la mesa azul,",
+  "voice_id": "ALPVsXNxWz0MEE7UXVTx",
+  "voice_name": "Alex"
+ },
+ "es/baker/e5_put_t_green": {
+  "bytes": 20941,
+  "created": "2026-12-07T14:16:42",
+  "hash": "4b30fb9fb3c8",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "9MwRFSCEpsEy5Bwi2Lwr",
+  "text": "Pon la mesa verde,",
+  "voice_id": "ALPVsXNxWz0MEE7UXVTx",
+  "voice_name": "Alex"
+ },
+ "es/baker/e5_put_t_orange": {
+  "bytes": 24702,
+  "created": "2026-12-07T14:45:44",
+  "hash": "a73fe149dff5",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "GpycfWJDvnRiG8CP8Wrc",
+  "text": "Pon la mesa anaranjada,",
+  "voice_id": "ALPVsXNxWz0MEE7UXVTx",
+  "voice_name": "Alex"
+ },
+ "es/baker/e5_put_t_purple": {
+  "bytes": 21776,
+  "created": "2026-12-07T14:45:43",
+  "hash": "a28137fe88c1",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "AuUCZIroPt8LMnOfSNuS",
+  "text": "Pon la mesa morada,",
+  "voice_id": "ALPVsXNxWz0MEE7UXVTx",
+  "voice_name": "Alex"
+ },
+ "es/baker/e5_put_t_red": {
+  "bytes": 20941,
+  "created": "2026-12-07T14:16:41",
+  "hash": "7b4e3f6acd19",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "lzk7sbTcve5jgBcPl1YF",
+  "text": "Pon la mesa roja,",
+  "voice_id": "ALPVsXNxWz0MEE7UXVTx",
+  "voice_name": "Alex"
+ },
+ "es/baker/e5_put_t_white": {
+  "bytes": 21776,
+  "created": "2026-12-07T14:45:42",
+  "hash": "294e2d2dbc83",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "FRt9oGcUjjXp0l27GeOp",
+  "text": "Pon la mesa blanca,",
+  "voice_id": "ALPVsXNxWz0MEE7UXVTx",
+  "voice_name": "Alex"
+ },
+ "es/baker/e5_put_t_yellow": {
+  "bytes": 22612,
+  "created": "2026-12-07T14:45:42",
+  "hash": "69b8bb9aafa0",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "OhK49XhoH2tSXuRIFfqF",
+  "text": "Pon la mesa amarilla,",
+  "voice_id": "ALPVsXNxWz0MEE7UXVTx",
+  "voice_name": "Alex"
+ },
+ "es/baker/e5_r1": {
+  "bytes": 13835,
+  "created": "2026-12-07T14:45:41",
+  "hash": "b9755db495d3",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "fafYCjS92ZLn2owKjKGu",
+  "text": "Muy bien.",
+  "voice_id": "ALPVsXNxWz0MEE7UXVTx",
+  "voice_name": "Alex"
+ },
+ "es/baker/e5_r2": {
+  "bytes": 16761,
+  "created": "2026-12-07T14:45:41",
+  "hash": "33cdee1c8c42",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "IbH1w3o0jqnRlALGk7eI",
+  "text": "¡Eso es!",
+  "voice_id": "ALPVsXNxWz0MEE7UXVTx",
+  "voice_name": "Alex"
+ },
+ "es/baker/e5_rel2_behind_black": {
+  "bytes": 24702,
+  "created": "2026-12-07T14:45:48",
+  "hash": "7d85df277897",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "yDabrARO3tez2n0RI2vH",
+  "text": "detrás de la mesa negra.",
+  "voice_id": "ALPVsXNxWz0MEE7UXVTx",
+  "voice_name": "Alex"
+ },
+ "es/baker/e5_rel2_behind_blue": {
+  "bytes": 24284,
+  "created": "2026-12-07T14:45:48",
+  "hash": "06c35656240a",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "G63AWufk8xkgsGUUZKJR",
+  "text": "detrás de la mesa azul.",
+  "voice_id": "ALPVsXNxWz0MEE7UXVTx",
+  "voice_name": "Alex"
+ },
+ "es/baker/e5_rel2_behind_green": {
+  "bytes": 24284,
+  "created": "2026-12-07T14:45:48",
+  "hash": "33f075240e8b",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "gnRKYK9DBcshQFgJ1aLL",
+  "text": "detrás de la mesa verde.",
+  "voice_id": "ALPVsXNxWz0MEE7UXVTx",
+  "voice_name": "Alex"
+ },
+ "es/baker/e5_rel2_behind_orange": {
+  "bytes": 30972,
+  "created": "2026-12-07T14:45:49",
+  "hash": "72c7a2f1fdf7",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "7sOw4rgAgka98LsWZSIU",
+  "text": "detrás de la mesa anaranjada.",
+  "voice_id": "ALPVsXNxWz0MEE7UXVTx",
+  "voice_name": "Alex"
+ },
+ "es/baker/e5_rel2_behind_purple": {
+  "bytes": 24702,
+  "created": "2026-12-07T14:45:48",
+  "hash": "a049dcad08f9",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "hIwwY8n5B2s8FpjKkx7E",
+  "text": "detrás de la mesa morada.",
+  "voice_id": "ALPVsXNxWz0MEE7UXVTx",
+  "voice_name": "Alex"
+ },
+ "es/baker/e5_rel2_behind_red": {
+  "bytes": 23448,
+  "created": "2026-12-07T14:16:42",
+  "hash": "89b3cff19615",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "sqOFnvalKxi6oYEOXoBu",
+  "text": "detrás de la mesa roja.",
+  "voice_id": "ALPVsXNxWz0MEE7UXVTx",
+  "voice_name": "Alex"
+ },
+ "es/baker/e5_rel2_behind_white": {
+  "bytes": 24284,
+  "created": "2026-12-07T14:45:48",
+  "hash": "37a6cc90d59d",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "DIDXHDdSitcspL4qVChs",
+  "text": "detrás de la mesa blanca.",
+  "voice_id": "ALPVsXNxWz0MEE7UXVTx",
+  "voice_name": "Alex"
+ },
+ "es/baker/e5_rel2_behind_yellow": {
+  "bytes": 25538,
+  "created": "2026-12-07T14:45:48",
+  "hash": "9df9cc71debc",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "mXboIDfMOdHleTi5w7lk",
+  "text": "detrás de la mesa amarilla.",
+  "voice_id": "ALPVsXNxWz0MEE7UXVTx",
+  "voice_name": "Alex"
+ },
+ "es/baker/e5_rel2_front_black": {
+  "bytes": 24702,
+  "created": "2026-12-07T14:45:49",
+  "hash": "7449c2fecfff",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "f2p46jdUrglip462XJSZ",
+  "text": "delante de la mesa negra.",
+  "voice_id": "ALPVsXNxWz0MEE7UXVTx",
+  "voice_name": "Alex"
+ },
+ "es/baker/e5_rel2_front_blue": {
+  "bytes": 24702,
+  "created": "2026-12-07T14:45:49",
+  "hash": "64e6981848d3",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "h72xPEwIKhhwLZGshbHk",
+  "text": "delante de la mesa azul.",
+  "voice_id": "ALPVsXNxWz0MEE7UXVTx",
+  "voice_name": "Alex"
+ },
+ "es/baker/e5_rel2_front_green": {
+  "bytes": 25538,
+  "created": "2026-12-07T14:45:49",
+  "hash": "2ad547910ccb",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "HdDcNyqRI7qswI9sGkgV",
+  "text": "delante de la mesa verde.",
+  "voice_id": "ALPVsXNxWz0MEE7UXVTx",
+  "voice_name": "Alex"
+ },
+ "es/baker/e5_rel2_front_orange": {
+  "bytes": 30972,
+  "created": "2026-12-07T14:45:50",
+  "hash": "f86aefd41428",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "dzYBREPgneeYt8vLkKZE",
+  "text": "delante de la mesa anaranjada.",
+  "voice_id": "ALPVsXNxWz0MEE7UXVTx",
+  "voice_name": "Alex"
+ },
+ "es/baker/e5_rel2_front_purple": {
+  "bytes": 25538,
+  "created": "2026-12-07T14:45:50",
+  "hash": "988a40a55286",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "VNQrQG3PLA5nhWYWzzNE",
+  "text": "delante de la mesa morada.",
+  "voice_id": "ALPVsXNxWz0MEE7UXVTx",
+  "voice_name": "Alex"
+ },
+ "es/baker/e5_rel2_front_red": {
+  "bytes": 24702,
+  "created": "2026-12-07T14:45:49",
+  "hash": "7f739dd5bc19",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "rfVLAPnl9sAT8aloQOvB",
+  "text": "delante de la mesa roja.",
+  "voice_id": "ALPVsXNxWz0MEE7UXVTx",
+  "voice_name": "Alex"
+ },
+ "es/baker/e5_rel2_front_white": {
+  "bytes": 26374,
+  "created": "2026-12-07T14:45:49",
+  "hash": "d239bc768b6d",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "axVcw0mOB5pXJy9Qeu5Y",
+  "text": "delante de la mesa blanca.",
+  "voice_id": "ALPVsXNxWz0MEE7UXVTx",
+  "voice_name": "Alex"
+ },
+ "es/baker/e5_rel2_front_yellow": {
+  "bytes": 28464,
+  "created": "2026-12-07T14:16:43",
+  "hash": "bc369a33272e",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "Fe4HDW2Ks1DcDtdDlfaD",
+  "text": "delante de la mesa amarilla.",
+  "voice_id": "ALPVsXNxWz0MEE7UXVTx",
+  "voice_name": "Alex"
+ },
+ "es/baker/e5_rel2_left_black": {
+  "bytes": 30972,
+  "created": "2026-12-07T14:45:47",
+  "hash": "55da8cb81bbb",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "qS6jN5Lfbf7fPOVs9sQy",
+  "text": "a la izquierda de la mesa negra.",
+  "voice_id": "ALPVsXNxWz0MEE7UXVTx",
+  "voice_name": "Alex"
+ },
+ "es/baker/e5_rel2_left_blue": {
+  "bytes": 30136,
+  "created": "2026-12-07T14:45:47",
+  "hash": "5bef1cec1f99",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "Ebx1YiKMK0y8aFkwiABP",
+  "text": "a la izquierda de la mesa azul.",
+  "voice_id": "ALPVsXNxWz0MEE7UXVTx",
+  "voice_name": "Alex"
+ },
+ "es/baker/e5_rel2_left_green": {
+  "bytes": 31390,
+  "created": "2026-12-07T14:45:47",
+  "hash": "82211c95aa64",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "C6yetbWWRtl0F80Qsm1h",
+  "text": "a la izquierda de la mesa verde.",
+  "voice_id": "ALPVsXNxWz0MEE7UXVTx",
+  "voice_name": "Alex"
+ },
+ "es/baker/e5_rel2_left_orange": {
+  "bytes": 34315,
+  "created": "2026-12-07T14:45:47",
+  "hash": "9f7eb8b1e343",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "L2adMX1nqQidgn3iizmS",
+  "text": "a la izquierda de la mesa anaranjada.",
+  "voice_id": "ALPVsXNxWz0MEE7UXVTx",
+  "voice_name": "Alex"
+ },
+ "es/baker/e5_rel2_left_purple": {
+  "bytes": 31390,
+  "created": "2026-12-07T14:45:47",
+  "hash": "0575b54078a7",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "25swMyf1Pume119NCFUE",
+  "text": "a la izquierda de la mesa morada.",
+  "voice_id": "ALPVsXNxWz0MEE7UXVTx",
+  "voice_name": "Alex"
+ },
+ "es/baker/e5_rel2_left_red": {
+  "bytes": 31390,
+  "created": "2026-12-07T14:45:46",
+  "hash": "cf0ac5ee906d",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "bmgQHhZzBOiseAHyDWIR",
+  "text": "a la izquierda de la mesa roja.",
+  "voice_id": "ALPVsXNxWz0MEE7UXVTx",
+  "voice_name": "Alex"
+ },
+ "es/baker/e5_rel2_left_white": {
+  "bytes": 30972,
+  "created": "2026-12-07T14:16:43",
+  "hash": "b9cbad0cd7fb",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "WHDT0u9jBpmDztXs1A27",
+  "text": "a la izquierda de la mesa blanca.",
+  "voice_id": "ALPVsXNxWz0MEE7UXVTx",
+  "voice_name": "Alex"
+ },
+ "es/baker/e5_rel2_left_yellow": {
+  "bytes": 33061,
+  "created": "2026-12-07T14:45:47",
+  "hash": "535c25d6feda",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "2hKtQSpRQD49FxfXWi09",
+  "text": "a la izquierda de la mesa amarilla.",
+  "voice_id": "ALPVsXNxWz0MEE7UXVTx",
+  "voice_name": "Alex"
+ },
+ "es/baker/e5_rel2_right_black": {
+  "bytes": 29300,
+  "created": "2026-12-07T14:45:45",
+  "hash": "4a4c5497c4f6",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "zbUQEns7cT7A0qwx1ACD",
+  "text": "a la derecha de la mesa negra.",
+  "voice_id": "ALPVsXNxWz0MEE7UXVTx",
+  "voice_name": "Alex"
+ },
+ "es/baker/e5_rel2_right_blue": {
+  "bytes": 28464,
+  "created": "2026-12-07T14:45:45",
+  "hash": "0e2003e4518e",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "JvMzVhBwgBYpFLeeZhFK",
+  "text": "a la derecha de la mesa azul.",
+  "voice_id": "ALPVsXNxWz0MEE7UXVTx",
+  "voice_name": "Alex"
+ },
+ "es/baker/e5_rel2_right_green": {
+  "bytes": 29300,
+  "created": "2026-12-07T14:16:42",
+  "hash": "b057dac35de4",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "KgwJ9coJTUZjhMxWEobB",
+  "text": "a la derecha de la mesa verde.",
+  "voice_id": "ALPVsXNxWz0MEE7UXVTx",
+  "voice_name": "Alex"
+ },
+ "es/baker/e5_rel2_right_orange": {
+  "bytes": 34315,
+  "created": "2026-12-07T14:45:46",
+  "hash": "b57f45a4f5f8",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "HHzwpT08O6YYGmj2UzLA",
+  "text": "a la derecha de la mesa anaranjada.",
+  "voice_id": "ALPVsXNxWz0MEE7UXVTx",
+  "voice_name": "Alex"
+ },
+ "es/baker/e5_rel2_right_purple": {
+  "bytes": 30136,
+  "created": "2026-12-07T14:45:46",
+  "hash": "339441d8a048",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "0DpPpAPSMazo6WVpTlUq",
+  "text": "a la derecha de la mesa morada.",
+  "voice_id": "ALPVsXNxWz0MEE7UXVTx",
+  "voice_name": "Alex"
+ },
+ "es/baker/e5_rel2_right_red": {
+  "bytes": 30972,
+  "created": "2026-12-07T14:45:45",
+  "hash": "7e6e25fad470",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "FF144XbODo6W2sNyrMBQ",
+  "text": "a la derecha de la mesa roja.",
+  "voice_id": "ALPVsXNxWz0MEE7UXVTx",
+  "voice_name": "Alex"
+ },
+ "es/baker/e5_rel2_right_white": {
+  "bytes": 29300,
+  "created": "2026-12-07T14:45:45",
+  "hash": "e9a672d8544c",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "gl3BwzXw5FTeuOGz3I2N",
+  "text": "a la derecha de la mesa blanca.",
+  "voice_id": "ALPVsXNxWz0MEE7UXVTx",
+  "voice_name": "Alex"
+ },
+ "es/baker/e5_rel2_right_yellow": {
+  "bytes": 30972,
+  "created": "2026-12-07T14:45:45",
+  "hash": "2bf147d21c10",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "LbDGdntsizVVM9lAo5h7",
+  "text": "a la derecha de la mesa amarilla.",
+  "voice_id": "ALPVsXNxWz0MEE7UXVTx",
+  "voice_name": "Alex"
+ },
+ "es/baker/e5_rel_behind": {
+  "bytes": 15925,
+  "created": "2026-12-07T14:16:43",
+  "hash": "304e89c2e505",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "yzyg40G9o1mXflN3z8hx",
+  "text": "detrás de",
+  "voice_id": "ALPVsXNxWz0MEE7UXVTx",
+  "voice_name": "Alex"
+ },
+ "es/baker/e5_rel_front": {
+  "bytes": 16761,
+  "created": "2026-12-07T14:16:44",
+  "hash": "7ebd60b5eca0",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "Tew5fZlq6OSXjb3g2SM0",
+  "text": "delante de",
+  "voice_id": "ALPVsXNxWz0MEE7UXVTx",
+  "voice_name": "Alex"
+ },
+ "es/baker/e5_rel_left": {
+  "bytes": 20941,
+  "created": "2026-12-07T14:16:44",
+  "hash": "af66845f2083",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "brxyPxHxHnoESocisY0b",
+  "text": "a la izquierda de",
+  "voice_id": "ALPVsXNxWz0MEE7UXVTx",
+  "voice_name": "Alex"
+ },
+ "es/baker/e5_rel_right": {
+  "bytes": 20523,
+  "created": "2026-12-07T14:16:43",
+  "hash": "d6eb0a2d03c5",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "XcwRz8FDq7p7VjpER1ld",
+  "text": "a la derecha de",
+  "voice_id": "ALPVsXNxWz0MEE7UXVTx",
+  "voice_name": "Alex"
+ },
+ "es/baker/e5_tbl_green": {
+  "bytes": 18851,
+  "created": "2026-12-07T14:16:44",
+  "hash": "1f2b6edf8f6f",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "eFbHYd96kEW8EFvrRIvA",
+  "text": "la mesa verde.",
+  "voice_id": "ALPVsXNxWz0MEE7UXVTx",
+  "voice_name": "Alex"
+ },
+ "es/baker/e5_tbl_red": {
+  "bytes": 18851,
+  "created": "2026-12-07T14:16:44",
+  "hash": "622a37882cb6",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "7MSsbgYABPqHYVfpvlXs",
+  "text": "la mesa roja.",
+  "voice_id": "ALPVsXNxWz0MEE7UXVTx",
+  "voice_name": "Alex"
+ },
+ "es/baker/e5_tbl_white": {
+  "bytes": 19687,
+  "created": "2026-12-07T14:16:44",
+  "hash": "4da0a8c6f10e",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "EQ3sgqjd2I3QOXSrUrzb",
+  "text": "la mesa blanca.",
+  "voice_id": "ALPVsXNxWz0MEE7UXVTx",
+  "voice_name": "Alex"
+ },
+ "es/baker/e5_tbl_yellow": {
+  "bytes": 20941,
+  "created": "2026-12-07T14:16:44",
+  "hash": "e910098c6da6",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "1w0hrwVeNc7QYSnvW78f",
+  "text": "la mesa amarilla.",
+  "voice_id": "ALPVsXNxWz0MEE7UXVTx",
+  "voice_name": "Alex"
+ },
+ "es/baker/e5_w1": {
+  "bytes": 42674,
+  "created": "2026-12-07T14:16:41",
+  "hash": "671658cff5ab",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "8kctXfxVbVPgg1E53KVX",
+  "text": "Pon la mesa roja a la derecha de la mesa verde.",
+  "voice_id": "ALPVsXNxWz0MEE7UXVTx",
+  "voice_name": "Alex"
+ },
+ "es/baker/e5_w2": {
+  "bytes": 42674,
+  "created": "2026-12-07T14:16:41",
+  "hash": "45be0ad1439c",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "NBhW5LmMO5oTuMWvu5O2",
+  "text": "Mueve la mesa azul delante de la mesa amarilla.",
+  "voice_id": "ALPVsXNxWz0MEE7UXVTx",
+  "voice_name": "Alex"
+ },
+ "es/baker/e5_x1": {
+  "bytes": 27628,
+  "created": "2026-12-07T14:45:41",
+  "hash": "56ff7f3580c1",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "lSD3zXSUcWAMnVl93fY6",
+  "text": "No, son demasiadas sillas.",
   "voice_id": "ALPVsXNxWz0MEE7UXVTx",
   "voice_name": "Alex"
  },
@@ -306,6 +1226,26 @@
   "model_id": "eleven_multilingual_v2",
   "request_id": "cpt52SDCkaJarq2K5LwJ",
   "text": "¡Gracias!",
+  "voice_id": "ALPVsXNxWz0MEE7UXVTx",
+  "voice_name": "Alex"
+ },
+ "es/baker/r2": {
+  "bytes": 13835,
+  "created": "2026-12-07T14:45:41",
+  "hash": "1bed519c5da2",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "4JozT0vkGTBTiDOJbkum",
+  "text": "¡Perfecto!",
+  "voice_id": "ALPVsXNxWz0MEE7UXVTx",
+  "voice_name": "Alex"
+ },
+ "es/baker/r3": {
+  "bytes": 12999,
+  "created": "2026-12-07T14:45:40",
+  "hash": "85fc0b37d391",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "pFxYzMi2KPdftFewLc13",
+  "text": "Uy, no.",
   "voice_id": "ALPVsXNxWz0MEE7UXVTx",
   "voice_name": "Alex"
  },
@@ -800,12 +1740,12 @@
   "voice_name": "Patricia"
  },
  "es/dress_owner/e4_j2": {
-  "bytes": 18015,
-  "created": "2026-12-07T09:15:06",
-  "hash": "6d10a347dd8e",
-  "model_id": "eleven_multilingual_v2",
-  "request_id": "14G66brSz0koeksmsH7h",
-  "text": "Somos amigos.",
+  "bytes": 47272,
+  "created": "2026-12-07T11:10:24",
+  "hash": "864e0fd8ac5c",
+  "model_id": "eleven_v3",
+  "request_id": "ZB5UDq7VStotZHp0NcaK",
+  "text": "[dreamy, flirtatious] Somos amigos... [happy sigh]",
   "voice_id": "bhgqRDLyu59DnGyrLFoz",
   "voice_name": "Patricia"
  },
@@ -826,6 +1766,66 @@
   "model_id": "eleven_multilingual_v2",
   "request_id": "hF4l58wYr4RUXh2zIrtd",
   "text": "¡Muchas gracias!",
+  "voice_id": "bhgqRDLyu59DnGyrLFoz",
+  "voice_name": "Patricia"
+ },
+ "es/dress_owner/e4_n1": {
+  "bytes": 10910,
+  "created": "2026-12-08T10:25:11",
+  "hash": "9df576f64c30",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "DFGLJoOCEsIyRYtSWVkW",
+  "text": "Uno.",
+  "voice_id": "bhgqRDLyu59DnGyrLFoz",
+  "voice_name": "Patricia"
+ },
+ "es/dress_owner/e4_n2": {
+  "bytes": 12163,
+  "created": "2026-12-08T10:25:11",
+  "hash": "d31886568126",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "99BgYZZtYsNCABKw5CC6",
+  "text": "Dos.",
+  "voice_id": "bhgqRDLyu59DnGyrLFoz",
+  "voice_name": "Patricia"
+ },
+ "es/dress_owner/e4_n3": {
+  "bytes": 12999,
+  "created": "2026-12-08T10:25:11",
+  "hash": "168b76b17d77",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "x48fKTPhUs6dsAQ8KRKw",
+  "text": "Tres.",
+  "voice_id": "bhgqRDLyu59DnGyrLFoz",
+  "voice_name": "Patricia"
+ },
+ "es/dress_owner/e4_n4": {
+  "bytes": 13835,
+  "created": "2026-12-08T10:25:11",
+  "hash": "7e72ab1a05a4",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "uxDC8mFlniMq8RNQjkwg",
+  "text": "Cuatro.",
+  "voice_id": "bhgqRDLyu59DnGyrLFoz",
+  "voice_name": "Patricia"
+ },
+ "es/dress_owner/e4_n5": {
+  "bytes": 12163,
+  "created": "2026-12-08T10:25:11",
+  "hash": "0ede7b039362",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "CeSThht08Sw9CamxnSCY",
+  "text": "Cinco.",
+  "voice_id": "bhgqRDLyu59DnGyrLFoz",
+  "voice_name": "Patricia"
+ },
+ "es/dress_owner/e4_n6": {
+  "bytes": 12999,
+  "created": "2026-12-08T10:25:11",
+  "hash": "73f76a5c5ad1",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "axP4oAWGhjoVfGdi3N3D",
+  "text": "Seis.",
   "voice_id": "bhgqRDLyu59DnGyrLFoz",
   "voice_name": "Patricia"
  },
@@ -2759,6 +3759,886 @@
   "voice_id": "bhgqRDLyu59DnGyrLFoz",
   "voice_name": "Patricia"
  },
+ "es/dress_owner/e5_center": {
+  "bytes": 18851,
+  "created": "2026-12-07T14:16:39",
+  "hash": "7a9565a637e2",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "VnrGVKmpw8uSC5TuTe8c",
+  "text": "en el centro.",
+  "voice_id": "bhgqRDLyu59DnGyrLFoz",
+  "voice_name": "Patricia"
+ },
+ "es/dress_owner/e5_j1": {
+  "bytes": 39749,
+  "created": "2026-12-07T14:45:39",
+  "hash": "d8210922466f",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "qbNz0ShUgMiUSYL1qqcT",
+  "text": "¡Hola! Este es nuestro café nuevo.",
+  "voice_id": "bhgqRDLyu59DnGyrLFoz",
+  "voice_name": "Patricia"
+ },
+ "es/dress_owner/e5_j2": {
+  "bytes": 24284,
+  "created": "2026-12-07T14:45:39",
+  "hash": "4dff2a5b5203",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "ik2dz7sSbuaYBX15hrMF",
+  "text": "Necesito tu ayuda.",
+  "voice_id": "bhgqRDLyu59DnGyrLFoz",
+  "voice_name": "Patricia"
+ },
+ "es/dress_owner/e5_j3": {
+  "bytes": 34315,
+  "created": "2026-12-07T14:45:39",
+  "hash": "b6e84a6c5e84",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "xXCSAWORSvw5rvsTBFHT",
+  "text": "Voy al banco. Vuelvo pronto.",
+  "voice_id": "bhgqRDLyu59DnGyrLFoz",
+  "voice_name": "Patricia"
+ },
+ "es/dress_owner/e5_j4": {
+  "bytes": 24284,
+  "created": "2026-12-07T14:45:39",
+  "hash": "aa131f9e581f",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "7uGdKTQYwFUI1AF8XHBZ",
+  "text": "¡Gabriel! ¿Qué hiciste?",
+  "voice_id": "bhgqRDLyu59DnGyrLFoz",
+  "voice_name": "Patricia"
+ },
+ "es/dress_owner/e5_j5": {
+  "bytes": 24702,
+  "created": "2026-12-07T14:45:39",
+  "hash": "e5caa7796f5f",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "MPnRfwewISPnWxF6zOYl",
+  "text": "¡Pero a mí no me gusta así!",
+  "voice_id": "bhgqRDLyu59DnGyrLFoz",
+  "voice_name": "Patricia"
+ },
+ "es/dress_owner/e5_j6": {
+  "bytes": 30136,
+  "created": "2026-12-07T14:45:39",
+  "hash": "f4fe54a3b96f",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "EuBcZJYkk7fbvMEvr7qs",
+  "text": "Sí. Vamos a hacerlo juntos.",
+  "voice_id": "bhgqRDLyu59DnGyrLFoz",
+  "voice_name": "Patricia"
+ },
+ "es/dress_owner/e5_j7": {
+  "bytes": 18851,
+  "created": "2026-12-07T14:45:40",
+  "hash": "88227b4c8078",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "kEwCopVqZwzBOk3qDpRa",
+  "text": "¡Me encanta!",
+  "voice_id": "bhgqRDLyu59DnGyrLFoz",
+  "voice_name": "Patricia"
+ },
+ "es/dress_owner/e5_j8": {
+  "bytes": 26374,
+  "created": "2026-12-07T16:34:29",
+  "hash": "28356b953830",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "Yv6rmQmM4y809JsYwRbA",
+  "text": "¡Sí! ¡Bienvenidos!",
+  "voice_id": "bhgqRDLyu59DnGyrLFoz",
+  "voice_name": "Patricia"
+ },
+ "es/dress_owner/e5_mov_t_black": {
+  "bytes": 22612,
+  "created": "2026-12-07T14:45:30",
+  "hash": "226a90e536a0",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "ocwpDiCGIOvDxdhFMlnR",
+  "text": "Mueve la mesa negra,",
+  "voice_id": "bhgqRDLyu59DnGyrLFoz",
+  "voice_name": "Patricia"
+ },
+ "es/dress_owner/e5_mov_t_blue": {
+  "bytes": 23448,
+  "created": "2026-12-07T14:16:38",
+  "hash": "b4c71fb8f1b8",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "QWHbIFLPDTJVdjo9B3CK",
+  "text": "Mueve la mesa azul,",
+  "voice_id": "bhgqRDLyu59DnGyrLFoz",
+  "voice_name": "Patricia"
+ },
+ "es/dress_owner/e5_mov_t_green": {
+  "bytes": 22612,
+  "created": "2026-12-07T14:45:29",
+  "hash": "678c7d654368",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "kUUyvs3RWiwvcQ7hC4Aa",
+  "text": "Mueve la mesa verde,",
+  "voice_id": "bhgqRDLyu59DnGyrLFoz",
+  "voice_name": "Patricia"
+ },
+ "es/dress_owner/e5_mov_t_orange": {
+  "bytes": 27628,
+  "created": "2026-12-07T14:45:31",
+  "hash": "0ee236ce71ea",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "90AO1Mm0Lsn4rHNlpyzV",
+  "text": "Mueve la mesa anaranjada,",
+  "voice_id": "bhgqRDLyu59DnGyrLFoz",
+  "voice_name": "Patricia"
+ },
+ "es/dress_owner/e5_mov_t_purple": {
+  "bytes": 24284,
+  "created": "2026-12-07T14:45:30",
+  "hash": "49f6e3f9e55b",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "lTjOpeQeGaxN1WZr4avp",
+  "text": "Mueve la mesa morada,",
+  "voice_id": "bhgqRDLyu59DnGyrLFoz",
+  "voice_name": "Patricia"
+ },
+ "es/dress_owner/e5_mov_t_red": {
+  "bytes": 22612,
+  "created": "2026-12-07T14:45:29",
+  "hash": "e50accba6a7e",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "Uokk6XBZDah9GTN7ZMW0",
+  "text": "Mueve la mesa roja,",
+  "voice_id": "bhgqRDLyu59DnGyrLFoz",
+  "voice_name": "Patricia"
+ },
+ "es/dress_owner/e5_mov_t_white": {
+  "bytes": 23448,
+  "created": "2026-12-07T14:45:30",
+  "hash": "7245c394ea13",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "ym1h1NpriGZMvZIKMldl",
+  "text": "Mueve la mesa blanca,",
+  "voice_id": "bhgqRDLyu59DnGyrLFoz",
+  "voice_name": "Patricia"
+ },
+ "es/dress_owner/e5_mov_t_yellow": {
+  "bytes": 24702,
+  "created": "2026-12-07T14:45:29",
+  "hash": "beff1f2ca056",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "7yWGj9LLVsChKXavDbRL",
+  "text": "Mueve la mesa amarilla,",
+  "voice_id": "bhgqRDLyu59DnGyrLFoz",
+  "voice_name": "Patricia"
+ },
+ "es/dress_owner/e5_no": {
+  "bytes": 12999,
+  "created": "2026-12-07T14:16:41",
+  "hash": "d98e2fbb7286",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "yP0FiQHEcSgzyRhBiV8K",
+  "text": "No...",
+  "voice_id": "bhgqRDLyu59DnGyrLFoz",
+  "voice_name": "Patricia"
+ },
+ "es/dress_owner/e5_note": {
+  "bytes": 52287,
+  "created": "2026-12-08T10:25:12",
+  "hash": "07323ffd6f67",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "yBPqEmNJDUwY5vwCj9Ff",
+  "text": "Estoy en el café nuevo. Por favor, ven a ayudarme.",
+  "voice_id": "bhgqRDLyu59DnGyrLFoz",
+  "voice_name": "Patricia"
+ },
+ "es/dress_owner/e5_ok": {
+  "bytes": 20523,
+  "created": "2026-12-07T14:45:28",
+  "hash": "de4f5007a74b",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "Gg5DG1chfFiUXCHiHEFL",
+  "text": "Así está bien.",
+  "voice_id": "bhgqRDLyu59DnGyrLFoz",
+  "voice_name": "Patricia"
+ },
+ "es/dress_owner/e5_on_black": {
+  "bytes": 20941,
+  "created": "2026-12-07T14:45:38",
+  "hash": "44ddeeaf70b6",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "WyFkbkDmbfogah55cOKI",
+  "text": "en la mesa negra.",
+  "voice_id": "bhgqRDLyu59DnGyrLFoz",
+  "voice_name": "Patricia"
+ },
+ "es/dress_owner/e5_on_blue": {
+  "bytes": 21776,
+  "created": "2026-12-07T14:45:37",
+  "hash": "804bf0010054",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "9UAiVfu2seUVz8aoZYC2",
+  "text": "en la mesa azul.",
+  "voice_id": "bhgqRDLyu59DnGyrLFoz",
+  "voice_name": "Patricia"
+ },
+ "es/dress_owner/e5_on_green": {
+  "bytes": 21776,
+  "created": "2026-12-07T14:45:38",
+  "hash": "ab788a0e12c9",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "DMhIwWuC5otJ5pdgtqaN",
+  "text": "en la mesa verde.",
+  "voice_id": "bhgqRDLyu59DnGyrLFoz",
+  "voice_name": "Patricia"
+ },
+ "es/dress_owner/e5_on_orange": {
+  "bytes": 24284,
+  "created": "2026-12-07T14:45:38",
+  "hash": "f485447a7e92",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "9XHHoBVK6rIbyZwWwqIX",
+  "text": "en la mesa anaranjada.",
+  "voice_id": "bhgqRDLyu59DnGyrLFoz",
+  "voice_name": "Patricia"
+ },
+ "es/dress_owner/e5_on_purple": {
+  "bytes": 20941,
+  "created": "2026-12-07T14:45:38",
+  "hash": "32be2ae27f44",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "27pM63HjZPPjtR7qt6jc",
+  "text": "en la mesa morada.",
+  "voice_id": "bhgqRDLyu59DnGyrLFoz",
+  "voice_name": "Patricia"
+ },
+ "es/dress_owner/e5_on_red": {
+  "bytes": 20523,
+  "created": "2026-12-07T14:16:40",
+  "hash": "b84d5a0cdd5c",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "bn33Bs88pFvmy36p6nXm",
+  "text": "en la mesa roja.",
+  "voice_id": "bhgqRDLyu59DnGyrLFoz",
+  "voice_name": "Patricia"
+ },
+ "es/dress_owner/e5_on_white": {
+  "bytes": 22612,
+  "created": "2026-12-07T14:45:38",
+  "hash": "8c3ea8638a82",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "uHB9ZmArFPRWcuenubNK",
+  "text": "en la mesa blanca.",
+  "voice_id": "bhgqRDLyu59DnGyrLFoz",
+  "voice_name": "Patricia"
+ },
+ "es/dress_owner/e5_on_yellow": {
+  "bytes": 22612,
+  "created": "2026-12-07T14:45:38",
+  "hash": "e360d4601708",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "YtCACv0DPR4Ael1RnikK",
+  "text": "en la mesa amarilla.",
+  "voice_id": "bhgqRDLyu59DnGyrLFoz",
+  "voice_name": "Patricia"
+ },
+ "es/dress_owner/e5_put_c4": {
+  "bytes": 21776,
+  "created": "2026-12-07T14:16:39",
+  "hash": "a0a76b48a685",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "ov00Esjy69qwvYts1OEh",
+  "text": "Pon cuatro sillas,",
+  "voice_id": "bhgqRDLyu59DnGyrLFoz",
+  "voice_name": "Patricia"
+ },
+ "es/dress_owner/e5_put_c5": {
+  "bytes": 23448,
+  "created": "2026-12-07T14:45:31",
+  "hash": "72543ab0762f",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "6jXrdQBnuGLGAP8nFaqW",
+  "text": "Pon cinco sillas,",
+  "voice_id": "bhgqRDLyu59DnGyrLFoz",
+  "voice_name": "Patricia"
+ },
+ "es/dress_owner/e5_put_c6": {
+  "bytes": 20941,
+  "created": "2026-12-07T14:45:32",
+  "hash": "70cc79908e3f",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "sML9Cb0GIurAydFkxuV3",
+  "text": "Pon seis sillas,",
+  "voice_id": "bhgqRDLyu59DnGyrLFoz",
+  "voice_name": "Patricia"
+ },
+ "es/dress_owner/e5_put_f_purple": {
+  "bytes": 26374,
+  "created": "2026-12-07T14:45:31",
+  "hash": "97e6d5b58aed",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "ffRHRRhxgcHUkhtyUlTh",
+  "text": "Pon las flores moradas,",
+  "voice_id": "bhgqRDLyu59DnGyrLFoz",
+  "voice_name": "Patricia"
+ },
+ "es/dress_owner/e5_put_f_red": {
+  "bytes": 23448,
+  "created": "2026-12-07T14:45:31",
+  "hash": "6efe0e2b85dd",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "i6UdVNOzofpJECKMLqdM",
+  "text": "Pon las flores rojas,",
+  "voice_id": "bhgqRDLyu59DnGyrLFoz",
+  "voice_name": "Patricia"
+ },
+ "es/dress_owner/e5_put_f_white": {
+  "bytes": 24284,
+  "created": "2026-12-07T14:45:31",
+  "hash": "0e5d40c697da",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "XQDxRXJjKq6CcZNIxmBI",
+  "text": "Pon las flores blancas,",
+  "voice_id": "bhgqRDLyu59DnGyrLFoz",
+  "voice_name": "Patricia"
+ },
+ "es/dress_owner/e5_put_f_yellow": {
+  "bytes": 25538,
+  "created": "2026-12-07T14:16:38",
+  "hash": "57520b2086bc",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "gc80kt6jEOUiMJiUQt5p",
+  "text": "Pon las flores amarillas,",
+  "voice_id": "bhgqRDLyu59DnGyrLFoz",
+  "voice_name": "Patricia"
+ },
+ "es/dress_owner/e5_put_t_black": {
+  "bytes": 22612,
+  "created": "2026-12-07T14:45:30",
+  "hash": "0c1185ce4b46",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "ZFz4XtCLHu7gAIAY4dQ3",
+  "text": "Pon la mesa negra,",
+  "voice_id": "bhgqRDLyu59DnGyrLFoz",
+  "voice_name": "Patricia"
+ },
+ "es/dress_owner/e5_put_t_blue": {
+  "bytes": 21776,
+  "created": "2026-12-07T14:45:29",
+  "hash": "bdd71fb6b1fd",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "pGEVgQ64hPjuGQTCc3qh",
+  "text": "Pon la mesa azul,",
+  "voice_id": "bhgqRDLyu59DnGyrLFoz",
+  "voice_name": "Patricia"
+ },
+ "es/dress_owner/e5_put_t_green": {
+  "bytes": 23448,
+  "created": "2026-12-07T14:16:38",
+  "hash": "d313f111a709",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "EzQp2thG6nKFO8gPXFMV",
+  "text": "Pon la mesa verde,",
+  "voice_id": "bhgqRDLyu59DnGyrLFoz",
+  "voice_name": "Patricia"
+ },
+ "es/dress_owner/e5_put_t_orange": {
+  "bytes": 25538,
+  "created": "2026-12-07T14:45:31",
+  "hash": "d66a125379ca",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "sbN9FjSukkgCzl2jFiTz",
+  "text": "Pon la mesa anaranjada,",
+  "voice_id": "bhgqRDLyu59DnGyrLFoz",
+  "voice_name": "Patricia"
+ },
+ "es/dress_owner/e5_put_t_purple": {
+  "bytes": 23448,
+  "created": "2026-12-07T14:45:30",
+  "hash": "56cb5e2cce73",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "Q6denbIU3h623LbyoPTt",
+  "text": "Pon la mesa morada,",
+  "voice_id": "bhgqRDLyu59DnGyrLFoz",
+  "voice_name": "Patricia"
+ },
+ "es/dress_owner/e5_put_t_red": {
+  "bytes": 21776,
+  "created": "2026-12-07T14:16:38",
+  "hash": "b5f2edd30f23",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "8xHxlRgVzsOEnnM2IJHV",
+  "text": "Pon la mesa roja,",
+  "voice_id": "bhgqRDLyu59DnGyrLFoz",
+  "voice_name": "Patricia"
+ },
+ "es/dress_owner/e5_put_t_white": {
+  "bytes": 23448,
+  "created": "2026-12-07T14:45:30",
+  "hash": "bde34d74bc5b",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "2PGF6DtrJjpWULVEQobx",
+  "text": "Pon la mesa blanca,",
+  "voice_id": "bhgqRDLyu59DnGyrLFoz",
+  "voice_name": "Patricia"
+ },
+ "es/dress_owner/e5_put_t_yellow": {
+  "bytes": 23448,
+  "created": "2026-12-07T14:45:29",
+  "hash": "e8cce8f33109",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "zfajrYfof5laEviXVXfH",
+  "text": "Pon la mesa amarilla,",
+  "voice_id": "bhgqRDLyu59DnGyrLFoz",
+  "voice_name": "Patricia"
+ },
+ "es/dress_owner/e5_r1": {
+  "bytes": 15089,
+  "created": "2026-12-07T14:45:28",
+  "hash": "bf1fe1d3f322",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "cDQQ1574EFyUrr4pRS1U",
+  "text": "Muy bien.",
+  "voice_id": "bhgqRDLyu59DnGyrLFoz",
+  "voice_name": "Patricia"
+ },
+ "es/dress_owner/e5_r2": {
+  "bytes": 15925,
+  "created": "2026-12-07T14:45:29",
+  "hash": "5aec3b1fa2f8",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "bCf2bgpnvqD0FT208VTV",
+  "text": "¡Eso es!",
+  "voice_id": "bhgqRDLyu59DnGyrLFoz",
+  "voice_name": "Patricia"
+ },
+ "es/dress_owner/e5_rel2_behind_black": {
+  "bytes": 26374,
+  "created": "2026-12-07T14:45:36",
+  "hash": "865142b3108f",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "MTWr353xmxHBqykPo5Lk",
+  "text": "detrás de la mesa negra.",
+  "voice_id": "bhgqRDLyu59DnGyrLFoz",
+  "voice_name": "Patricia"
+ },
+ "es/dress_owner/e5_rel2_behind_blue": {
+  "bytes": 24702,
+  "created": "2026-12-07T14:45:35",
+  "hash": "5d422be5a060",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "A6IGBpebPIJMO87G4iK0",
+  "text": "detrás de la mesa azul.",
+  "voice_id": "bhgqRDLyu59DnGyrLFoz",
+  "voice_name": "Patricia"
+ },
+ "es/dress_owner/e5_rel2_behind_green": {
+  "bytes": 24702,
+  "created": "2026-12-07T14:45:35",
+  "hash": "1e052fcc9800",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "Wnp3ZFOOXnyjWdhBxtY9",
+  "text": "detrás de la mesa verde.",
+  "voice_id": "bhgqRDLyu59DnGyrLFoz",
+  "voice_name": "Patricia"
+ },
+ "es/dress_owner/e5_rel2_behind_orange": {
+  "bytes": 33061,
+  "created": "2026-12-07T14:45:36",
+  "hash": "75de8084c6e4",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "ZWxFuyDvUpKGtugcTXlo",
+  "text": "detrás de la mesa anaranjada.",
+  "voice_id": "bhgqRDLyu59DnGyrLFoz",
+  "voice_name": "Patricia"
+ },
+ "es/dress_owner/e5_rel2_behind_purple": {
+  "bytes": 26374,
+  "created": "2026-12-07T14:45:36",
+  "hash": "005fc0e63e5b",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "xoIROY5i9qw4T8eIVPVi",
+  "text": "detrás de la mesa morada.",
+  "voice_id": "bhgqRDLyu59DnGyrLFoz",
+  "voice_name": "Patricia"
+ },
+ "es/dress_owner/e5_rel2_behind_red": {
+  "bytes": 25538,
+  "created": "2026-12-07T14:16:39",
+  "hash": "ecf924ea4ae5",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "vmA2bfH9JrXnJiGuVwwb",
+  "text": "detrás de la mesa roja.",
+  "voice_id": "bhgqRDLyu59DnGyrLFoz",
+  "voice_name": "Patricia"
+ },
+ "es/dress_owner/e5_rel2_behind_white": {
+  "bytes": 24284,
+  "created": "2026-12-07T14:45:35",
+  "hash": "afc676ed37e9",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "KXpps5DhcAS49KbQYsYe",
+  "text": "detrás de la mesa blanca.",
+  "voice_id": "bhgqRDLyu59DnGyrLFoz",
+  "voice_name": "Patricia"
+ },
+ "es/dress_owner/e5_rel2_behind_yellow": {
+  "bytes": 26374,
+  "created": "2026-12-07T14:45:35",
+  "hash": "00d2641d0e95",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "klAm5i2l5E3k2ifcGwDz",
+  "text": "detrás de la mesa amarilla.",
+  "voice_id": "bhgqRDLyu59DnGyrLFoz",
+  "voice_name": "Patricia"
+ },
+ "es/dress_owner/e5_rel2_front_black": {
+  "bytes": 25538,
+  "created": "2026-12-07T14:45:37",
+  "hash": "469ec0be3f9a",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "YT9iF5R2nkmDt7Ipor82",
+  "text": "delante de la mesa negra.",
+  "voice_id": "bhgqRDLyu59DnGyrLFoz",
+  "voice_name": "Patricia"
+ },
+ "es/dress_owner/e5_rel2_front_blue": {
+  "bytes": 25538,
+  "created": "2026-12-07T14:45:36",
+  "hash": "8fe2ed052985",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "RJgJEXJTspjBE7TjM0w8",
+  "text": "delante de la mesa azul.",
+  "voice_id": "bhgqRDLyu59DnGyrLFoz",
+  "voice_name": "Patricia"
+ },
+ "es/dress_owner/e5_rel2_front_green": {
+  "bytes": 27210,
+  "created": "2026-12-07T14:45:37",
+  "hash": "4067e6535297",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "UBdSy15BC3u23HktjLSq",
+  "text": "delante de la mesa verde.",
+  "voice_id": "bhgqRDLyu59DnGyrLFoz",
+  "voice_name": "Patricia"
+ },
+ "es/dress_owner/e5_rel2_front_orange": {
+  "bytes": 30972,
+  "created": "2026-12-07T14:45:37",
+  "hash": "5af764a60aad",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "S9sSYmV98a98ykNpTDxP",
+  "text": "delante de la mesa anaranjada.",
+  "voice_id": "bhgqRDLyu59DnGyrLFoz",
+  "voice_name": "Patricia"
+ },
+ "es/dress_owner/e5_rel2_front_purple": {
+  "bytes": 27628,
+  "created": "2026-12-07T14:45:37",
+  "hash": "8eb638468c12",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "nC75niik4XCMi1zujjm7",
+  "text": "delante de la mesa morada.",
+  "voice_id": "bhgqRDLyu59DnGyrLFoz",
+  "voice_name": "Patricia"
+ },
+ "es/dress_owner/e5_rel2_front_red": {
+  "bytes": 25538,
+  "created": "2026-12-07T14:45:36",
+  "hash": "46b0e4679ce2",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "v4HmELkLwrt3xndlfPrz",
+  "text": "delante de la mesa roja.",
+  "voice_id": "bhgqRDLyu59DnGyrLFoz",
+  "voice_name": "Patricia"
+ },
+ "es/dress_owner/e5_rel2_front_white": {
+  "bytes": 27210,
+  "created": "2026-12-07T14:45:37",
+  "hash": "f8199f746ed8",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "LJUhyfCh7VNtNoWt5g4S",
+  "text": "delante de la mesa blanca.",
+  "voice_id": "bhgqRDLyu59DnGyrLFoz",
+  "voice_name": "Patricia"
+ },
+ "es/dress_owner/e5_rel2_front_yellow": {
+  "bytes": 27628,
+  "created": "2026-12-07T14:16:39",
+  "hash": "e8d6c4fa4b62",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "ByC5S0T2iMGqdxFGDa96",
+  "text": "delante de la mesa amarilla.",
+  "voice_id": "bhgqRDLyu59DnGyrLFoz",
+  "voice_name": "Patricia"
+ },
+ "es/dress_owner/e5_rel2_left_black": {
+  "bytes": 38077,
+  "created": "2026-12-07T14:45:34",
+  "hash": "3472d96f7ac3",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "Zvjzmm8QiQV6ij1qkJOg",
+  "text": "a la izquierda de la mesa negra.",
+  "voice_id": "bhgqRDLyu59DnGyrLFoz",
+  "voice_name": "Patricia"
+ },
+ "es/dress_owner/e5_rel2_left_blue": {
+  "bytes": 32225,
+  "created": "2026-12-07T14:45:34",
+  "hash": "670cbd631730",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "KQ2TEBTXKhIz0zqUsgkC",
+  "text": "a la izquierda de la mesa azul.",
+  "voice_id": "bhgqRDLyu59DnGyrLFoz",
+  "voice_name": "Patricia"
+ },
+ "es/dress_owner/e5_rel2_left_green": {
+  "bytes": 33897,
+  "created": "2026-12-07T14:45:34",
+  "hash": "fab31e87d4d7",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "VVjrxNh7e5gU16zIrMbM",
+  "text": "a la izquierda de la mesa verde.",
+  "voice_id": "bhgqRDLyu59DnGyrLFoz",
+  "voice_name": "Patricia"
+ },
+ "es/dress_owner/e5_rel2_left_orange": {
+  "bytes": 37659,
+  "created": "2026-12-07T14:45:34",
+  "hash": "957af18fc733",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "eEp7uXGy02OMJ8CufPIx",
+  "text": "a la izquierda de la mesa anaranjada.",
+  "voice_id": "bhgqRDLyu59DnGyrLFoz",
+  "voice_name": "Patricia"
+ },
+ "es/dress_owner/e5_rel2_left_purple": {
+  "bytes": 34315,
+  "created": "2026-12-07T14:45:34",
+  "hash": "1119dcea7531",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "8zywiCq3RTwfjImv7IBq",
+  "text": "a la izquierda de la mesa morada.",
+  "voice_id": "bhgqRDLyu59DnGyrLFoz",
+  "voice_name": "Patricia"
+ },
+ "es/dress_owner/e5_rel2_left_red": {
+  "bytes": 31390,
+  "created": "2026-12-07T14:45:33",
+  "hash": "020f49945c26",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "3F9KbpMtpgjqUfEJOrT1",
+  "text": "a la izquierda de la mesa roja.",
+  "voice_id": "bhgqRDLyu59DnGyrLFoz",
+  "voice_name": "Patricia"
+ },
+ "es/dress_owner/e5_rel2_left_white": {
+  "bytes": 32225,
+  "created": "2026-12-07T14:16:39",
+  "hash": "c77f6d8d38ef",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "POMgoolwYrsIizI9Sdia",
+  "text": "a la izquierda de la mesa blanca.",
+  "voice_id": "bhgqRDLyu59DnGyrLFoz",
+  "voice_name": "Patricia"
+ },
+ "es/dress_owner/e5_rel2_left_yellow": {
+  "bytes": 33897,
+  "created": "2026-12-07T14:45:34",
+  "hash": "350000475bf8",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "6Uwf2npifEYB2iskjJL4",
+  "text": "a la izquierda de la mesa amarilla.",
+  "voice_id": "bhgqRDLyu59DnGyrLFoz",
+  "voice_name": "Patricia"
+ },
+ "es/dress_owner/e5_rel2_right_black": {
+  "bytes": 31390,
+  "created": "2026-12-07T14:45:33",
+  "hash": "92ec69537f08",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "s1V2lvo7YIVvfFNVUZy7",
+  "text": "a la derecha de la mesa negra.",
+  "voice_id": "bhgqRDLyu59DnGyrLFoz",
+  "voice_name": "Patricia"
+ },
+ "es/dress_owner/e5_rel2_right_blue": {
+  "bytes": 28464,
+  "created": "2026-12-07T14:45:32",
+  "hash": "6beb18ff1076",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "Udw2tkSr0MS5hfrdb9C1",
+  "text": "a la derecha de la mesa azul.",
+  "voice_id": "bhgqRDLyu59DnGyrLFoz",
+  "voice_name": "Patricia"
+ },
+ "es/dress_owner/e5_rel2_right_green": {
+  "bytes": 30972,
+  "created": "2026-12-07T14:16:39",
+  "hash": "243f023242c8",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "1rVt6shGsYxZnqWpoEvp",
+  "text": "a la derecha de la mesa verde.",
+  "voice_id": "bhgqRDLyu59DnGyrLFoz",
+  "voice_name": "Patricia"
+ },
+ "es/dress_owner/e5_rel2_right_orange": {
+  "bytes": 35151,
+  "created": "2026-12-07T14:45:33",
+  "hash": "04b84478ccb4",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "EHwertOt3p6jZg9ItfkF",
+  "text": "a la derecha de la mesa anaranjada.",
+  "voice_id": "bhgqRDLyu59DnGyrLFoz",
+  "voice_name": "Patricia"
+ },
+ "es/dress_owner/e5_rel2_right_purple": {
+  "bytes": 32225,
+  "created": "2026-12-07T14:45:33",
+  "hash": "48e9a0d8c578",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "HH7FBPgU2X0j11uIMW3V",
+  "text": "a la derecha de la mesa morada.",
+  "voice_id": "bhgqRDLyu59DnGyrLFoz",
+  "voice_name": "Patricia"
+ },
+ "es/dress_owner/e5_rel2_right_red": {
+  "bytes": 29300,
+  "created": "2026-12-07T14:45:32",
+  "hash": "b36cc3e9e711",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "04VjH7FGZtE0kLLWjxvJ",
+  "text": "a la derecha de la mesa roja.",
+  "voice_id": "bhgqRDLyu59DnGyrLFoz",
+  "voice_name": "Patricia"
+ },
+ "es/dress_owner/e5_rel2_right_white": {
+  "bytes": 31390,
+  "created": "2026-12-07T14:45:32",
+  "hash": "d4d4702c0ba5",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "DjC06iB3yruq48xIaYGG",
+  "text": "a la derecha de la mesa blanca.",
+  "voice_id": "bhgqRDLyu59DnGyrLFoz",
+  "voice_name": "Patricia"
+ },
+ "es/dress_owner/e5_rel2_right_yellow": {
+  "bytes": 32225,
+  "created": "2026-12-07T14:45:32",
+  "hash": "faf73b38d287",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "hPwVNG3aZS7kMIpxaRx3",
+  "text": "a la derecha de la mesa amarilla.",
+  "voice_id": "bhgqRDLyu59DnGyrLFoz",
+  "voice_name": "Patricia"
+ },
+ "es/dress_owner/e5_rel_behind": {
+  "bytes": 14253,
+  "created": "2026-12-07T14:16:40",
+  "hash": "517e51631513",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "cMTxxlnAwP61dhS48kZI",
+  "text": "detrás de",
+  "voice_id": "bhgqRDLyu59DnGyrLFoz",
+  "voice_name": "Patricia"
+ },
+ "es/dress_owner/e5_rel_front": {
+  "bytes": 18015,
+  "created": "2026-12-07T14:16:40",
+  "hash": "e43d068c1b57",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "WwuS70E3PJFLUdBbB2kc",
+  "text": "delante de",
+  "voice_id": "bhgqRDLyu59DnGyrLFoz",
+  "voice_name": "Patricia"
+ },
+ "es/dress_owner/e5_rel_left": {
+  "bytes": 20941,
+  "created": "2026-12-07T14:16:40",
+  "hash": "133a84ffedce",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "zb9ltRppq5m9a5bZqOcx",
+  "text": "a la izquierda de",
+  "voice_id": "bhgqRDLyu59DnGyrLFoz",
+  "voice_name": "Patricia"
+ },
+ "es/dress_owner/e5_rel_right": {
+  "bytes": 19687,
+  "created": "2026-12-07T14:16:40",
+  "hash": "cc79579cd4ce",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "H74joG6d6kOFg7V4NW95",
+  "text": "a la derecha de",
+  "voice_id": "bhgqRDLyu59DnGyrLFoz",
+  "voice_name": "Patricia"
+ },
+ "es/dress_owner/e5_tbl_green": {
+  "bytes": 19687,
+  "created": "2026-12-07T14:16:40",
+  "hash": "870bf565b529",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "oxotLe30iWaKw5WkOwgr",
+  "text": "la mesa verde.",
+  "voice_id": "bhgqRDLyu59DnGyrLFoz",
+  "voice_name": "Patricia"
+ },
+ "es/dress_owner/e5_tbl_red": {
+  "bytes": 20523,
+  "created": "2026-12-07T14:16:41",
+  "hash": "56312308d37c",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "VxR0AIwLai4wfUH6fORS",
+  "text": "la mesa roja.",
+  "voice_id": "bhgqRDLyu59DnGyrLFoz",
+  "voice_name": "Patricia"
+ },
+ "es/dress_owner/e5_tbl_white": {
+  "bytes": 19687,
+  "created": "2026-12-07T14:16:41",
+  "hash": "fd4d50ca2b73",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "90UYpOs1OK8C1TfZCrQl",
+  "text": "la mesa blanca.",
+  "voice_id": "bhgqRDLyu59DnGyrLFoz",
+  "voice_name": "Patricia"
+ },
+ "es/dress_owner/e5_tbl_yellow": {
+  "bytes": 21776,
+  "created": "2026-12-07T14:16:41",
+  "hash": "09a419e2b64f",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "lJO6PEY2HQNwx1rRv4Hh",
+  "text": "la mesa amarilla.",
+  "voice_id": "bhgqRDLyu59DnGyrLFoz",
+  "voice_name": "Patricia"
+ },
+ "es/dress_owner/e5_w1": {
+  "bytes": 45600,
+  "created": "2026-12-07T14:16:38",
+  "hash": "44ec538ae8fe",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "jJ5ZDuNWOhtozk79UMkm",
+  "text": "Pon la mesa roja a la derecha de la mesa verde.",
+  "voice_id": "bhgqRDLyu59DnGyrLFoz",
+  "voice_name": "Patricia"
+ },
+ "es/dress_owner/e5_w2": {
+  "bytes": 44764,
+  "created": "2026-12-07T14:16:38",
+  "hash": "412cd2986a8f",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "pKMF2IHiJB5x9MkMtnCU",
+  "text": "Mueve la mesa azul delante de la mesa amarilla.",
+  "voice_id": "bhgqRDLyu59DnGyrLFoz",
+  "voice_name": "Patricia"
+ },
+ "es/dress_owner/e5_x1": {
+  "bytes": 26374,
+  "created": "2026-12-07T14:45:28",
+  "hash": "a927748a066d",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "F3pN3AUQ6CyhXhIp4RtS",
+  "text": "No, son demasiadas sillas.",
+  "voice_id": "bhgqRDLyu59DnGyrLFoz",
+  "voice_name": "Patricia"
+ },
  "es/dress_owner/g1": {
   "bytes": 15089,
   "created": "2026-12-07T09:19:37",
@@ -3479,6 +5359,16 @@
   "voice_id": "PyiXdGfy8z7Qvqtx4ruL",
   "voice_name": "PyiXdGfy8z7Qvqtx4ruL"
  },
+ "es/jorge/e5_c1": {
+  "bytes": 24702,
+  "created": "2026-12-07T16:34:29",
+  "hash": "ed2ef1a042c1",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "wQzaKle57fhDs7k7l0AL",
+  "text": "¡Hola! ¿Está abierto?",
+  "voice_id": "PyiXdGfy8z7Qvqtx4ruL",
+  "voice_name": "Brian"
+ },
  "es/jorge/g1": {
   "bytes": 11327,
   "created": "2026-12-06T13:36:25",
@@ -4138,6 +6028,16 @@
   "text": "No, ese no.",
   "voice_id": "FXGrCtY3PEyfqczBAlqm",
   "voice_name": "FXGrCtY3PEyfqczBAlqm"
+ },
+ "es/rosa/e5_c2": {
+  "bytes": 23448,
+  "created": "2026-12-07T16:34:29",
+  "hash": "13b4503318f3",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "KrwHsnBdXNBRjfNzyBDD",
+  "text": "¡Qué bonito café!",
+  "voice_id": "FXGrCtY3PEyfqczBAlqm",
+  "voice_name": "Jhenny"
  },
  "es/rosa/g1": {
   "bytes": 12163,

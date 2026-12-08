@@ -23,6 +23,7 @@ const TEXT := {
 	"ep2_title": {"en": "Where's Canela?", "es": "¿Dónde está Canela?"},
 	"ep3_title": {"en": "The Cake Contest", "es": "El concurso de pasteles"},
 	"ep4_title": {"en": "The Post Office", "es": "Correos"},
+	"ep5_title": {"en": "The New Café", "es": "El café nuevo"},
 
 	# --- opening cards (L1) ------------------------------------------------------------
 	"intro_start": {"en": "START", "es": "EMPEZAR"},
@@ -50,6 +51,16 @@ const TEXT := {
 	"ep4_intro_body": {
 		"en": "Julia at the clothing store needs your help today.",
 		"es": "Julia, de la tienda de ropa, necesita tu ayuda hoy.",
+	},
+	"ep5_intro_title": {"en": "The New Café", "es": "El café nuevo"},
+	"ep5_intro_body": {
+		"en": "Julia and Gabriel are opening a café. You find this note:",
+		"es": "Julia y Gabriel van a abrir un café. Encuentras esta nota:",
+	},
+	# Julia's note on Episode 5's card, in L2.
+	"ep5_intro_note": {
+		"es": "Estoy en el café nuevo.\nPor favor, ven a ayudarme.\n\n—Julia",
+		"en": "I'm at the new café.\nPlease come and help me.\n\n—Julia",
 	},
 
 	# --- language names, for "{l2}" and the dashboard ---------------------------------
@@ -105,6 +116,7 @@ const TEXT := {
 	"person_carlos": {"es": "Carlos", "en": "Carlos"},
 	"name_produce_stand": {"es": "el puesto de frutas", "en": "produce stand"},
 	"name_bakery": {"es": "la panadería", "en": "bakery"},
+	"name_cafe": {"es": "el café", "en": "café"},
 	"name_beverage_store": {"es": "la tienda de bebidas", "en": "beverage store"},
 	"name_clothing_store": {"es": "la tienda de ropa", "en": "clothing store"},
 	"name_park": {"es": "el parque", "en": "park"},
@@ -125,6 +137,9 @@ const TEXT := {
 	"name_cake": {"es": "el pastel", "en": "cake"},
 	"name_plate": {"es": "el plato", "en": "plate"},
 	"name_table": {"es": "la mesa", "en": "table"},
+	"name_chair": {"es": "la silla", "en": "chair"},
+	"name_flowers": {"es": "las flores", "en": "flowers"},
+	"name_cart": {"es": "el carrito", "en": "cart"},
 	"name_dress": {"es": "el vestido", "en": "dress"},
 	"name_shirt": {"es": "la camisa", "en": "shirt"},
 	"name_wine": {"es": "el vino", "en": "wine"},

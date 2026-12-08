@@ -508,6 +508,170 @@
 [es/baker/e4_j3] Buenos amigos. Muy buenos amigos.
 [es/baker/e4_j5] ¡Muchas gracias!
 [es/baker/e4_j6] Vamos a abrir un café.
+[es/dress_owner/e5_ok] Así está bien.
+[es/dress_owner/e5_r1] Muy bien.
+[es/dress_owner/e5_r2] ¡Eso es!
+[es/dress_owner/e5_put_t_red] Pon la mesa roja
+[es/dress_owner/e5_mov_t_red] Mueve la mesa roja
+[es/dress_owner/e5_put_t_blue] Pon la mesa azul
+[es/dress_owner/e5_mov_t_blue] Mueve la mesa azul
+[es/dress_owner/e5_put_t_green] Pon la mesa verde
+[es/dress_owner/e5_mov_t_green] Mueve la mesa verde
+[es/dress_owner/e5_put_t_yellow] Pon la mesa amarilla
+[es/dress_owner/e5_mov_t_yellow] Mueve la mesa amarilla
+[es/dress_owner/e5_put_t_white] Pon la mesa blanca
+[es/dress_owner/e5_mov_t_white] Mueve la mesa blanca
+[es/dress_owner/e5_put_t_black] Pon la mesa negra
+[es/dress_owner/e5_mov_t_black] Mueve la mesa negra
+[es/dress_owner/e5_put_t_purple] Pon la mesa morada
+[es/dress_owner/e5_mov_t_purple] Mueve la mesa morada
+[es/dress_owner/e5_put_t_orange] Pon la mesa anaranjada
+[es/dress_owner/e5_mov_t_orange] Mueve la mesa anaranjada
+[es/dress_owner/e5_put_f_red] Pon las flores rojas
+[es/dress_owner/e5_put_f_yellow] Pon las flores amarillas
+[es/dress_owner/e5_put_f_white] Pon las flores blancas
+[es/dress_owner/e5_put_f_purple] Pon las flores moradas
+[es/dress_owner/e5_put_c4] Pon cuatro sillas
+[es/dress_owner/e5_put_c5] Pon cinco sillas
+[es/dress_owner/e5_put_c6] Pon seis sillas
+[es/dress_owner/e5_rel2_right_red] a la derecha de la mesa roja.
+[es/dress_owner/e5_rel2_right_blue] a la derecha de la mesa azul.
+[es/dress_owner/e5_rel2_right_green] a la derecha de la mesa verde.
+[es/dress_owner/e5_rel2_right_yellow] a la derecha de la mesa amarilla.
+[es/dress_owner/e5_rel2_right_white] a la derecha de la mesa blanca.
+[es/dress_owner/e5_rel2_right_black] a la derecha de la mesa negra.
+[es/dress_owner/e5_rel2_right_purple] a la derecha de la mesa morada.
+[es/dress_owner/e5_rel2_right_orange] a la derecha de la mesa anaranjada.
+[es/dress_owner/e5_rel2_left_red] a la izquierda de la mesa roja.
+[es/dress_owner/e5_rel2_left_blue] a la izquierda de la mesa azul.
+[es/dress_owner/e5_rel2_left_green] a la izquierda de la mesa verde.
+[es/dress_owner/e5_rel2_left_yellow] a la izquierda de la mesa amarilla.
+[es/dress_owner/e5_rel2_left_white] a la izquierda de la mesa blanca.
+[es/dress_owner/e5_rel2_left_black] a la izquierda de la mesa negra.
+[es/dress_owner/e5_rel2_left_purple] a la izquierda de la mesa morada.
+[es/dress_owner/e5_rel2_left_orange] a la izquierda de la mesa anaranjada.
+[es/dress_owner/e5_rel2_behind_red] detrás de la mesa roja.
+[es/dress_owner/e5_rel2_behind_blue] detrás de la mesa azul.
+[es/dress_owner/e5_rel2_behind_green] detrás de la mesa verde.
+[es/dress_owner/e5_rel2_behind_yellow] detrás de la mesa amarilla.
+[es/dress_owner/e5_rel2_behind_white] detrás de la mesa blanca.
+[es/dress_owner/e5_rel2_behind_black] detrás de la mesa negra.
+[es/dress_owner/e5_rel2_behind_purple] detrás de la mesa morada.
+[es/dress_owner/e5_rel2_behind_orange] detrás de la mesa anaranjada.
+[es/dress_owner/e5_rel2_front_red] delante de la mesa roja.
+[es/dress_owner/e5_rel2_front_blue] delante de la mesa azul.
+[es/dress_owner/e5_rel2_front_green] delante de la mesa verde.
+[es/dress_owner/e5_rel2_front_yellow] delante de la mesa amarilla.
+[es/dress_owner/e5_rel2_front_white] delante de la mesa blanca.
+[es/dress_owner/e5_rel2_front_black] delante de la mesa negra.
+[es/dress_owner/e5_rel2_front_purple] delante de la mesa morada.
+[es/dress_owner/e5_rel2_front_orange] delante de la mesa anaranjada.
+[es/dress_owner/e5_on_red] en la mesa roja.
+[es/dress_owner/e5_on_blue] en la mesa azul.
+[es/dress_owner/e5_on_green] en la mesa verde.
+[es/dress_owner/e5_on_yellow] en la mesa amarilla.
+[es/dress_owner/e5_on_white] en la mesa blanca.
+[es/dress_owner/e5_on_black] en la mesa negra.
+[es/dress_owner/e5_on_purple] en la mesa morada.
+[es/dress_owner/e5_on_orange] en la mesa anaranjada.
+[es/dress_owner/e5_center] en el centro.
+[es/dress_owner/e5_no] No...
+[es/dress_owner/e4_n1] Uno.
+[es/dress_owner/e4_n2] Dos.
+[es/dress_owner/e4_n3] Tres.
+[es/dress_owner/e4_n4] Cuatro.
+[es/dress_owner/e4_n5] Cinco.
+[es/dress_owner/e4_n6] Seis.
+[es/dress_owner/e5_note] Estoy en el café nuevo. Por favor, ven a ayudarme.
+[es/dress_owner/e5_j1] ¡Hola! Este es nuestro café nuevo.
+[es/dress_owner/e5_j2] Necesito tu ayuda.
+[es/dress_owner/e5_j3] Voy al banco. Vuelvo pronto.
+[es/dress_owner/e5_j4] ¡Gabriel! ¿Qué hiciste?
+[es/dress_owner/e5_j5] ¡Pero a mí no me gusta así!
+[es/dress_owner/e5_j6] Sí. Vamos a hacerlo juntos.
+[es/dress_owner/e5_j7] ¡Me encanta!
+[es/baker/r3] Uy, no.
+[es/baker/e5_ok] Así está bien.
+[es/baker/r2] ¡Perfecto!
+[es/baker/e5_r1] Muy bien.
+[es/baker/e5_r2] ¡Eso es!
+[es/baker/e5_put_t_red] Pon la mesa roja
+[es/baker/e5_mov_t_red] Mueve la mesa roja
+[es/baker/e5_put_t_blue] Pon la mesa azul
+[es/baker/e5_mov_t_blue] Mueve la mesa azul
+[es/baker/e5_put_t_green] Pon la mesa verde
+[es/baker/e5_mov_t_green] Mueve la mesa verde
+[es/baker/e5_put_t_yellow] Pon la mesa amarilla
+[es/baker/e5_mov_t_yellow] Mueve la mesa amarilla
+[es/baker/e5_put_t_white] Pon la mesa blanca
+[es/baker/e5_mov_t_white] Mueve la mesa blanca
+[es/baker/e5_put_t_black] Pon la mesa negra
+[es/baker/e5_mov_t_black] Mueve la mesa negra
+[es/baker/e5_put_t_purple] Pon la mesa morada
+[es/baker/e5_mov_t_purple] Mueve la mesa morada
+[es/baker/e5_put_t_orange] Pon la mesa anaranjada
+[es/baker/e5_mov_t_orange] Mueve la mesa anaranjada
+[es/baker/e5_put_f_red] Pon las flores rojas
+[es/baker/e5_put_f_yellow] Pon las flores amarillas
+[es/baker/e5_put_f_white] Pon las flores blancas
+[es/baker/e5_put_f_purple] Pon las flores moradas
+[es/baker/e5_put_c4] Pon cuatro sillas
+[es/baker/e5_put_c5] Pon cinco sillas
+[es/baker/e5_put_c6] Pon seis sillas
+[es/baker/e5_rel2_right_red] a la derecha de la mesa roja.
+[es/baker/e5_rel2_right_blue] a la derecha de la mesa azul.
+[es/baker/e5_rel2_right_green] a la derecha de la mesa verde.
+[es/baker/e5_rel2_right_yellow] a la derecha de la mesa amarilla.
+[es/baker/e5_rel2_right_white] a la derecha de la mesa blanca.
+[es/baker/e5_rel2_right_black] a la derecha de la mesa negra.
+[es/baker/e5_rel2_right_purple] a la derecha de la mesa morada.
+[es/baker/e5_rel2_right_orange] a la derecha de la mesa anaranjada.
+[es/baker/e5_rel2_left_red] a la izquierda de la mesa roja.
+[es/baker/e5_rel2_left_blue] a la izquierda de la mesa azul.
+[es/baker/e5_rel2_left_green] a la izquierda de la mesa verde.
+[es/baker/e5_rel2_left_yellow] a la izquierda de la mesa amarilla.
+[es/baker/e5_rel2_left_white] a la izquierda de la mesa blanca.
+[es/baker/e5_rel2_left_black] a la izquierda de la mesa negra.
+[es/baker/e5_rel2_left_purple] a la izquierda de la mesa morada.
+[es/baker/e5_rel2_left_orange] a la izquierda de la mesa anaranjada.
+[es/baker/e5_rel2_behind_red] detrás de la mesa roja.
+[es/baker/e5_rel2_behind_blue] detrás de la mesa azul.
+[es/baker/e5_rel2_behind_green] detrás de la mesa verde.
+[es/baker/e5_rel2_behind_yellow] detrás de la mesa amarilla.
+[es/baker/e5_rel2_behind_white] detrás de la mesa blanca.
+[es/baker/e5_rel2_behind_black] detrás de la mesa negra.
+[es/baker/e5_rel2_behind_purple] detrás de la mesa morada.
+[es/baker/e5_rel2_behind_orange] detrás de la mesa anaranjada.
+[es/baker/e5_rel2_front_red] delante de la mesa roja.
+[es/baker/e5_rel2_front_blue] delante de la mesa azul.
+[es/baker/e5_rel2_front_green] delante de la mesa verde.
+[es/baker/e5_rel2_front_yellow] delante de la mesa amarilla.
+[es/baker/e5_rel2_front_white] delante de la mesa blanca.
+[es/baker/e5_rel2_front_black] delante de la mesa negra.
+[es/baker/e5_rel2_front_purple] delante de la mesa morada.
+[es/baker/e5_rel2_front_orange] delante de la mesa anaranjada.
+[es/baker/e5_on_red] en la mesa roja.
+[es/baker/e5_on_blue] en la mesa azul.
+[es/baker/e5_on_green] en la mesa verde.
+[es/baker/e5_on_yellow] en la mesa amarilla.
+[es/baker/e5_on_white] en la mesa blanca.
+[es/baker/e5_on_black] en la mesa negra.
+[es/baker/e5_on_purple] en la mesa morada.
+[es/baker/e5_on_orange] en la mesa anaranjada.
+[es/baker/e5_center] en el centro.
+[es/baker/e5_no] No...
+[es/baker/e4_n1] Uno.
+[es/baker/e4_n2] Dos.
+[es/baker/e4_n3] Tres.
+[es/baker/e4_n4] Cuatro.
+[es/baker/e4_n5] Cinco.
+[es/baker/e4_n6] Seis.
+[es/baker/e5_g1] ¿Qué es esto?
+[es/baker/e5_g2] No, no me gusta.
+[es/baker/e5_g3] Vamos a empezar otra vez.
+[es/baker/e5_g4] Me gusta así.
+[es/baker/e5_g5] Bueno... es nuestro café.
+[es/baker/e5_g6] ¡A mí también!
 [es/baker/e2_x1] ¡Dios mío! ¡Alto!
 [es/dress_owner/e2_x2] ¡No, no! ¡Perro malo!
 [es/wine_seller/e2_x3] ¡Fuera de aquí! ¡Ya!
@@ -1021,6 +1185,170 @@
 [en/baker/e4_j3] Good friends. Very good friends.
 [en/baker/e4_j5] Thank you so much!
 [en/baker/e4_j6] We're going to open a café.
+[en/dress_owner/e5_ok] That's good.
+[en/dress_owner/e5_r1] Very good.
+[en/dress_owner/e5_r2] That's it!
+[en/dress_owner/e5_put_t_red] Put the red table
+[en/dress_owner/e5_mov_t_red] Move the red table
+[en/dress_owner/e5_put_t_blue] Put the blue table
+[en/dress_owner/e5_mov_t_blue] Move the blue table
+[en/dress_owner/e5_put_t_green] Put the green table
+[en/dress_owner/e5_mov_t_green] Move the green table
+[en/dress_owner/e5_put_t_yellow] Put the yellow table
+[en/dress_owner/e5_mov_t_yellow] Move the yellow table
+[en/dress_owner/e5_put_t_white] Put the white table
+[en/dress_owner/e5_mov_t_white] Move the white table
+[en/dress_owner/e5_put_t_black] Put the black table
+[en/dress_owner/e5_mov_t_black] Move the black table
+[en/dress_owner/e5_put_t_purple] Put the purple table
+[en/dress_owner/e5_mov_t_purple] Move the purple table
+[en/dress_owner/e5_put_t_orange] Put the orange table
+[en/dress_owner/e5_mov_t_orange] Move the orange table
+[en/dress_owner/e5_put_f_red] Put the red flowers
+[en/dress_owner/e5_put_f_yellow] Put the yellow flowers
+[en/dress_owner/e5_put_f_white] Put the white flowers
+[en/dress_owner/e5_put_f_purple] Put the purple flowers
+[en/dress_owner/e5_put_c4] Put four chairs
+[en/dress_owner/e5_put_c5] Put five chairs
+[en/dress_owner/e5_put_c6] Put six chairs
+[en/dress_owner/e5_rel2_right_red] to the right of the red table.
+[en/dress_owner/e5_rel2_right_blue] to the right of the blue table.
+[en/dress_owner/e5_rel2_right_green] to the right of the green table.
+[en/dress_owner/e5_rel2_right_yellow] to the right of the yellow table.
+[en/dress_owner/e5_rel2_right_white] to the right of the white table.
+[en/dress_owner/e5_rel2_right_black] to the right of the black table.
+[en/dress_owner/e5_rel2_right_purple] to the right of the purple table.
+[en/dress_owner/e5_rel2_right_orange] to the right of the orange table.
+[en/dress_owner/e5_rel2_left_red] to the left of the red table.
+[en/dress_owner/e5_rel2_left_blue] to the left of the blue table.
+[en/dress_owner/e5_rel2_left_green] to the left of the green table.
+[en/dress_owner/e5_rel2_left_yellow] to the left of the yellow table.
+[en/dress_owner/e5_rel2_left_white] to the left of the white table.
+[en/dress_owner/e5_rel2_left_black] to the left of the black table.
+[en/dress_owner/e5_rel2_left_purple] to the left of the purple table.
+[en/dress_owner/e5_rel2_left_orange] to the left of the orange table.
+[en/dress_owner/e5_rel2_behind_red] behind the red table.
+[en/dress_owner/e5_rel2_behind_blue] behind the blue table.
+[en/dress_owner/e5_rel2_behind_green] behind the green table.
+[en/dress_owner/e5_rel2_behind_yellow] behind the yellow table.
+[en/dress_owner/e5_rel2_behind_white] behind the white table.
+[en/dress_owner/e5_rel2_behind_black] behind the black table.
+[en/dress_owner/e5_rel2_behind_purple] behind the purple table.
+[en/dress_owner/e5_rel2_behind_orange] behind the orange table.
+[en/dress_owner/e5_rel2_front_red] in front of the red table.
+[en/dress_owner/e5_rel2_front_blue] in front of the blue table.
+[en/dress_owner/e5_rel2_front_green] in front of the green table.
+[en/dress_owner/e5_rel2_front_yellow] in front of the yellow table.
+[en/dress_owner/e5_rel2_front_white] in front of the white table.
+[en/dress_owner/e5_rel2_front_black] in front of the black table.
+[en/dress_owner/e5_rel2_front_purple] in front of the purple table.
+[en/dress_owner/e5_rel2_front_orange] in front of the orange table.
+[en/dress_owner/e5_on_red] at the red table.
+[en/dress_owner/e5_on_blue] at the blue table.
+[en/dress_owner/e5_on_green] at the green table.
+[en/dress_owner/e5_on_yellow] at the yellow table.
+[en/dress_owner/e5_on_white] at the white table.
+[en/dress_owner/e5_on_black] at the black table.
+[en/dress_owner/e5_on_purple] at the purple table.
+[en/dress_owner/e5_on_orange] at the orange table.
+[en/dress_owner/e5_center] in the center.
+[en/dress_owner/e5_no] No...
+[en/dress_owner/e4_n1] One.
+[en/dress_owner/e4_n2] Two.
+[en/dress_owner/e4_n3] Three.
+[en/dress_owner/e4_n4] Four.
+[en/dress_owner/e4_n5] Five.
+[en/dress_owner/e4_n6] Six.
+[en/dress_owner/e5_note] I'm at the new café. Please come and help me.
+[en/dress_owner/e5_j1] Hi! This is our new café.
+[en/dress_owner/e5_j2] I need your help.
+[en/dress_owner/e5_j3] I'm going to the bank. I'll be back soon.
+[en/dress_owner/e5_j4] Gabriel! What have you done?
+[en/dress_owner/e5_j5] But I don't like it this way!
+[en/dress_owner/e5_j6] Yes. Let's do it together.
+[en/dress_owner/e5_j7] I love it!
+[en/baker/r3] Oops, no.
+[en/baker/e5_ok] That's good.
+[en/baker/r2] Perfect!
+[en/baker/e5_r1] Very good.
+[en/baker/e5_r2] That's it!
+[en/baker/e5_put_t_red] Put the red table
+[en/baker/e5_mov_t_red] Move the red table
+[en/baker/e5_put_t_blue] Put the blue table
+[en/baker/e5_mov_t_blue] Move the blue table
+[en/baker/e5_put_t_green] Put the green table
+[en/baker/e5_mov_t_green] Move the green table
+[en/baker/e5_put_t_yellow] Put the yellow table
+[en/baker/e5_mov_t_yellow] Move the yellow table
+[en/baker/e5_put_t_white] Put the white table
+[en/baker/e5_mov_t_white] Move the white table
+[en/baker/e5_put_t_black] Put the black table
+[en/baker/e5_mov_t_black] Move the black table
+[en/baker/e5_put_t_purple] Put the purple table
+[en/baker/e5_mov_t_purple] Move the purple table
+[en/baker/e5_put_t_orange] Put the orange table
+[en/baker/e5_mov_t_orange] Move the orange table
+[en/baker/e5_put_f_red] Put the red flowers
+[en/baker/e5_put_f_yellow] Put the yellow flowers
+[en/baker/e5_put_f_white] Put the white flowers
+[en/baker/e5_put_f_purple] Put the purple flowers
+[en/baker/e5_put_c4] Put four chairs
+[en/baker/e5_put_c5] Put five chairs
+[en/baker/e5_put_c6] Put six chairs
+[en/baker/e5_rel2_right_red] to the right of the red table.
+[en/baker/e5_rel2_right_blue] to the right of the blue table.
+[en/baker/e5_rel2_right_green] to the right of the green table.
+[en/baker/e5_rel2_right_yellow] to the right of the yellow table.
+[en/baker/e5_rel2_right_white] to the right of the white table.
+[en/baker/e5_rel2_right_black] to the right of the black table.
+[en/baker/e5_rel2_right_purple] to the right of the purple table.
+[en/baker/e5_rel2_right_orange] to the right of the orange table.
+[en/baker/e5_rel2_left_red] to the left of the red table.
+[en/baker/e5_rel2_left_blue] to the left of the blue table.
+[en/baker/e5_rel2_left_green] to the left of the green table.
+[en/baker/e5_rel2_left_yellow] to the left of the yellow table.
+[en/baker/e5_rel2_left_white] to the left of the white table.
+[en/baker/e5_rel2_left_black] to the left of the black table.
+[en/baker/e5_rel2_left_purple] to the left of the purple table.
+[en/baker/e5_rel2_left_orange] to the left of the orange table.
+[en/baker/e5_rel2_behind_red] behind the red table.
+[en/baker/e5_rel2_behind_blue] behind the blue table.
+[en/baker/e5_rel2_behind_green] behind the green table.
+[en/baker/e5_rel2_behind_yellow] behind the yellow table.
+[en/baker/e5_rel2_behind_white] behind the white table.
+[en/baker/e5_rel2_behind_black] behind the black table.
+[en/baker/e5_rel2_behind_purple] behind the purple table.
+[en/baker/e5_rel2_behind_orange] behind the orange table.
+[en/baker/e5_rel2_front_red] in front of the red table.
+[en/baker/e5_rel2_front_blue] in front of the blue table.
+[en/baker/e5_rel2_front_green] in front of the green table.
+[en/baker/e5_rel2_front_yellow] in front of the yellow table.
+[en/baker/e5_rel2_front_white] in front of the white table.
+[en/baker/e5_rel2_front_black] in front of the black table.
+[en/baker/e5_rel2_front_purple] in front of the purple table.
+[en/baker/e5_rel2_front_orange] in front of the orange table.
+[en/baker/e5_on_red] at the red table.
+[en/baker/e5_on_blue] at the blue table.
+[en/baker/e5_on_green] at the green table.
+[en/baker/e5_on_yellow] at the yellow table.
+[en/baker/e5_on_white] at the white table.
+[en/baker/e5_on_black] at the black table.
+[en/baker/e5_on_purple] at the purple table.
+[en/baker/e5_on_orange] at the orange table.
+[en/baker/e5_center] in the center.
+[en/baker/e5_no] No...
+[en/baker/e4_n1] One.
+[en/baker/e4_n2] Two.
+[en/baker/e4_n3] Three.
+[en/baker/e4_n4] Four.
+[en/baker/e4_n5] Five.
+[en/baker/e4_n6] Six.
+[en/baker/e5_g1] What's this?
+[en/baker/e5_g2] No, I don't like it.
+[en/baker/e5_g3] Let's start over.
+[en/baker/e5_g4] I like it this way.
+[en/baker/e5_g5] Well... it's our café.
+[en/baker/e5_g6] Me too!
 [en/baker/e2_x1] Oh my god! Stop!
 [en/dress_owner/e2_x2] No, no! Bad dog!
 [en/wine_seller/e2_x3] Get out of here! Now!

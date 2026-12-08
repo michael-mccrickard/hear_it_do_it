@@ -1,13 +1,13 @@
 extends CanvasLayer
 ## The player's answer buttons, centered on the inventory bar: Sí / No (in
-## L2, each plays the player's voice) or a CONTINUE or RESTART button (in
-## L1). While they're up, a plain strip of bar covers the bar, so the
+## L2, each plays the player's voice), or at an episode's end RESTART and
+## CONTINUE side by side (CONTINUE disabled on the last episode). While they're up, a plain strip of bar covers the bar, so the
 ## inventory items are hidden (and can't be clicked) until the answer.
 ## Each place that needs them adds its own (they go away with the place):
 ##
 ##   var dialog := Dialog.new(); add_child(dialog)
 ##   if await dialog.ask_yes_no(): ...
-##   await dialog.ask_continue()
+##   var choice := await dialog.ask_end(can_continue)  # "restart" / "continue"
 class_name Dialog
 
 signal _answered(choice: String)
@@ -36,10 +36,10 @@ func _ready() -> void:
 	_continue = _make_button(UiText.t("dialog_continue", l2), Color(0.27, 0.45, 0.72), Vector2(320, BUTTON_HEIGHT))
 	_yes.position = center + Vector2(-_yes.size.x - 20, -_yes.size.y / 2.0)
 	_no.position = center + Vector2(20, -_no.size.y / 2.0)
-	_continue.position = center - _continue.size / 2.0
-	# RESTART: the same button as CONTINUE, relabeled.
-	_restart = _make_button(UiText.t("dialog_restart", l2), Color(0.27, 0.45, 0.72), Vector2(320, BUTTON_HEIGHT))
-	_restart.position = _continue.position
+	# RESTART on the left, CONTINUE on the right.
+	_restart = _make_button(UiText.t("dialog_restart", l2), Color(0.45, 0.45, 0.5), Vector2(320, BUTTON_HEIGHT))
+	_restart.position = center + Vector2(-_restart.size.x - 20, -_restart.size.y / 2.0)
+	_continue.position = center + Vector2(20, -_continue.size.y / 2.0)
 	_continue.set_meta(HoverNames.META_TRANSLATE, func(): return UiText.t("dialog_continue", Episode.l1()))
 	_restart.set_meta(HoverNames.META_TRANSLATE, func(): return UiText.t("dialog_restart", Episode.l1()))
 	_restart.pressed.connect(func(): _answered.emit("restart"))
@@ -57,18 +57,16 @@ func ask_yes_no() -> bool:
 	return yes
 
 
-## Shows CONTINUE and waits for it.
-func ask_continue() -> void:
-	_show([_continue])
-	await _answered
+## The end of an episode: RESTART and CONTINUE, CONTINUE greyed out and
+## unclickable when `can_continue` is false (the last episode). Returns
+## "restart" or "continue".
+func ask_end(can_continue: bool) -> String:
+	_continue.disabled = not can_continue
+	_continue.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND if can_continue else Control.CURSOR_ARROW
+	_show([_restart, _continue])
+	var choice: String = await _answered
 	visible = false
-
-
-## Shows RESTART and waits for it.
-func ask_restart() -> void:
-	_show([_restart])
-	await _answered
-	visible = false
+	return choice
 
 
 func _show(buttons: Array) -> void:
@@ -84,9 +82,11 @@ func _make_button(text: String, color: Color, size: Vector2) -> Button:
 	b.size = size
 	b.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 	b.add_theme_font_size_override("font_size", 40)
-	for state in ["normal", "hover", "pressed"]:
+	for state in ["normal", "hover", "pressed", "disabled"]:
 		var sb := StyleBoxFlat.new()
 		sb.bg_color = color.lightened(0.15) if state == "hover" else (color.darkened(0.15) if state == "pressed" else color)
+		if state == "disabled":
+			sb.bg_color = Color(0.55, 0.55, 0.55, 0.6)
 		sb.set_corner_radius_all(18)
 		sb.border_color = Color(0.1, 0.1, 0.1)
 		sb.set_border_width_all(4)
@@ -94,5 +94,6 @@ func _make_button(text: String, color: Color, size: Vector2) -> Button:
 	b.add_theme_color_override("font_color", Color.WHITE)
 	b.add_theme_color_override("font_hover_color", Color.WHITE)
 	b.add_theme_color_override("font_pressed_color", Color.WHITE)
+	b.add_theme_color_override("font_disabled_color", Color(1, 1, 1, 0.5))
 	add_child(b)
 	return b

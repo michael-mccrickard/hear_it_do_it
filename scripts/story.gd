@@ -46,6 +46,11 @@ func built() -> bool:
 func intro_note() -> String:
 	return ""
 
+## The note read aloud when the card opens: [clip id, speaker], or [] for
+## none. Its voice only (no caption); tap the note to hear it again.
+func intro_note_line() -> Array:
+	return []
+
 ## Which speaker says which line: {speaker: [clip ids]} (ids from Phrases).
 func speaker_lines() -> Dictionary:
 	return {}
@@ -97,7 +102,7 @@ func places() -> Array:
 	return MAP_PLACES
 
 ## Every place on the map from the start, in every episode. An episode that
-## adds a new place partway (a café) returns MAP_PLACES plus it from
+## adds a new place (Episode 5's café) returns MAP_PLACES plus it from
 ## places() once it exists.
 const MAP_PLACES := ["produce", "post_office", "bakery", "beverage", "park", "clothing"]
 

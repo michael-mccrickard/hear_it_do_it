@@ -20,7 +20,9 @@ extends CanvasLayer
 ## as a Rect2 in its own coordinates (a Control uses its own rect).
 ##
 ## Under the mouse, the topmost thing that's drawn there wins (canvas layer,
-## then z, then draw order). An opaque sprite with no name (a counter, a
+## then z, then draw order: tree order, except that under a y-sorted node
+## (the café's furniture) the lower thing on the screen is in front, as
+## Godot draws it). An opaque sprite with no name (a counter, a
 ## background) hides what's behind it, so the counter in front of Jorge
 ## covers his name. Nothing shows over the captions, the dialog buttons, the
 ## opening card or the dashboard (GUI in canvas layers >= 8).
@@ -35,7 +37,7 @@ const META_TRANSLATE := "translate"
 ## Names shown with their L1 translation too.
 const WITH_L1 := [
 	"name_produce_stand", "name_bakery", "name_beverage_store", "name_clothing_store",
-	"name_park", "name_post_office", "name_cherry_bag",
+	"name_park", "name_post_office", "name_cafe", "name_cherry_bag",
 ]
 
 ## Texture file stems (lower case), exact.
@@ -46,6 +48,7 @@ const BY_STEM := {
 	"clothing_es": "name_clothing_store", "clothing_en": "name_clothing_store",
 	"park_es": "name_park", "park_en": "name_park",
 	"post_office_es": "name_post_office", "post_office_en": "name_post_office",
+	"cafe_es": "name_cafe", "cafe_en": "name_cafe",
 	"bananaaccept_prop": "name_banana", "bananagive_prop": "name_banana",
 	"redapple_prop": "name_apple", "greenapple_prop": "name_apple",
 	"orange_prop": "name_orange",
@@ -196,7 +199,7 @@ func topmost_at(m: Vector2) -> CanvasItem:
 	_best = null
 	_best_key = []
 	_order = 0
-	_walk(get_tree().root, 0, 0, 1.0)
+	_walk(get_tree().root, 0, 0, 1.0, -INF)
 	return _best
 
 
@@ -207,7 +210,7 @@ func _lines_under(m: Vector2) -> Array:
 	_best = null
 	_best_key = []
 	_order = 0
-	_walk(get_tree().root, 0, 0, 1.0)
+	_walk(get_tree().root, 0, 0, 1.0, -INF)
 	# GUI in a high layer (the captions, the opening card, the dashboard)
 	# covers anything under it that isn't in its own layer.
 	var hovered := get_viewport().gui_get_hovered_control()
@@ -240,7 +243,10 @@ func _lines_under(m: Vector2) -> Array:
 	return [UiText.t(id, Episode.language), l1]
 
 
-func _walk(n: Node, cl_layer: int, z: int, alpha: float) -> void:
+## `ys`: the y that n is drawn by inside a y-sort (-INF outside one). A child
+## of a y-sorted node sorts by its own global y; its children go with it
+## unless it's y-sorted too, then they join the same sort by their own y.
+func _walk(n: Node, cl_layer: int, z: int, alpha: float, ys: float) -> void:
 	if n == self:
 		return
 	if n is CanvasLayer:
@@ -248,6 +254,7 @@ func _walk(n: Node, cl_layer: int, z: int, alpha: float) -> void:
 			return
 		cl_layer = n.layer
 		z = 0
+		ys = -INF
 	elif n is CanvasItem:
 		if not n.visible:
 			return
@@ -255,14 +262,17 @@ func _walk(n: Node, cl_layer: int, z: int, alpha: float) -> void:
 		if alpha < 0.05:
 			return
 		z = (z if n.z_as_relative else 0) + n.z_index
+		var up := n.get_parent()
+		if up is CanvasItem and (up as CanvasItem).y_sort_enabled and n is Node2D:
+			ys = (n as Node2D).global_position.y
 		_order += 1
 		if alpha * n.self_modulate.a >= 0.05 and _hit(n):
-			var key := [cl_layer, z, _order]
+			var key := [cl_layer, z, ys, _order]
 			if _best == null or _key_greater(key, _best_key):
 				_best = n
 				_best_key = key
 	for c in n.get_children():
-		_walk(c, cl_layer, z, alpha)
+		_walk(c, cl_layer, z, alpha, ys)
 
 
 func _key_greater(a: Array, b: Array) -> bool:
