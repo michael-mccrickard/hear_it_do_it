@@ -22,6 +22,9 @@ extends CanvasLayer
 ## zsh with ~/.zshrc loaded (as godot_presentation's dashboard does), so
 ## they see the same API keys and PATH as Terminal; output streams into the
 ## log. One run at a time.
+## The second row, Tools, opens the Sprite Manager and the Sprite Catalog
+## (scenes/tools/); Esc in a tool comes back to the screen you left
+## (tool_return_scene).
 ## Generation writes into the project folder, so it only works when run
 ## from the editor, not from an exported build.
 
@@ -33,11 +36,15 @@ const VOICES := {
 	"baker": {"es": ["es-MX", "Andres"], "en": ["en-US", "Stephen"]},
 	"dress_owner": {"es": ["es-US", "Lupe"], "en": ["en-US", "Ruth"]},
 	"wine_seller": {"es": ["es-US", "Carlos"], "en": ["en-US", "Kenneth"]},
+	"maria": {"es": ["es-US", "Penelope"], "en": ["en-US", "Kimberly"]},
+	"lucia": {"es": ["es-MX", "Mia"], "en": ["en-US", "Salli"]},
+	"sofia": {"es": ["es-US", "Lupe"], "en": ["en-US", "Kimberly"]},
 	"you": {"es": ["es-ES", "Lucia"], "en": ["en-US", "Danielle"]},
 }
 ## Speaker folders in panel order, with the names the panel shows.
 const NPCS := [["jorge", "Jorge"], ["rosa", "Rosa"], ["baker", "Gabriel"],
-	["dress_owner", "Julia"], ["wine_seller", "Carlos"], ["you", "You (Sí/No)"]]
+	["dress_owner", "Julia"], ["wine_seller", "Carlos"], ["maria", "María"], ["lucia", "Lucía"], ["sofia", "Sofía"],
+	["you", "You (player)"]]
 const LANGS := ["es", "en"]
 const EL_VOICES := "res://tools/elevenlabs_voices.json"
 const EL_PERFORMANCE := "res://tools/elevenlabs_performance.json"
@@ -47,6 +54,8 @@ const POLLY_SCRIPT := "res://tools/polly_tts.py"
 const VOICE_SCRIPT := "res://tools/voice_script.txt"
 const VOICETEST_DIR := "~/hear_it_bin/elevenlabs_voicetest"
 const SETTINGS_PATH := "user://settings.cfg"
+const SPRITE_MANAGER_SCENE := "res://scenes/tools/sprite_manager.tscn"
+const SPRITE_CATALOG_SCENE := "res://scenes/tools/sprite_catalog.tscn"
 const SECTION := "dashboard"
 ## How many missing clip names the status line lists before "+N more".
 const MAX_LISTED := 6
@@ -69,6 +78,11 @@ const C_WARN := Color(1.0, 0.72, 0.35)
 @onready var _learn_es: Button = %LearnSpanishButton
 @onready var _learn_en: Button = %LearnEnglishButton
 @onready var _episode_menu: OptionButton = %EpisodeMenu
+@onready var _sprite_manager_button: Button = %SpriteManagerButton
+@onready var _sprite_catalog_button: Button = %SpriteCatalogButton
+
+## The scene a tool returns to on Esc ("" when the tool was run on its own).
+var tool_return_scene := ""
 
 var _panel: PanelContainer
 var _engine: OptionButton
@@ -104,6 +118,9 @@ func _ready() -> void:
 	_generate.tooltip_text = "Show / hide the voice panel (generate, dry run, voice test)"
 	_generate.pressed.connect(func(): _set_panel_visible(not _panel.visible))
 	_close.pressed.connect(func(): _set_bar_visible(false))
+	_sprite_manager_button.pressed.connect(open_tool.bind(SPRITE_MANAGER_SCENE))
+	_sprite_catalog_button.pressed.connect(open_tool.bind(SPRITE_CATALOG_SCENE))
+	_bar.resized.connect(func(): _panel.offset_top = _bar.size.y)
 	var group := ButtonGroup.new()
 	_learn_es.button_group = group
 	_learn_en.button_group = group
@@ -117,6 +134,29 @@ func _ready() -> void:
 	_build_episode_menu()
 	Episode.episode_changed.connect(_sync_episode_menu)
 	refresh_status()
+
+
+## Opens a tool scene; its Esc comes back here (see tool_return_scene).
+func open_tool(scene_path: String) -> void:
+	var current := get_tree().current_scene
+	if current and current.scene_file_path != scene_path and not current.scene_file_path.begins_with("res://scenes/tools/"):
+		tool_return_scene = current.scene_file_path
+	_set_bar_visible(false)
+	# The opening card is an autoload's: hide it, or it stays over the tool.
+	# It isn't marked seen, so the map shows it again on the way back.
+	Episode.hide_intro()
+	Episode.go_to(scene_path)
+
+
+## Leaves a tool: back to the scene it was opened from, or quits if it was
+## run on its own (F6).
+func close_tool() -> void:
+	if tool_return_scene == "":
+		get_tree().quit()
+		return
+	var back := tool_return_scene
+	tool_return_scene = ""
+	Episode.go_to(back)
 
 
 func _set_bar_visible(on: bool) -> void:
@@ -279,7 +319,7 @@ func _build_voice_panel() -> void:
 	_panel.visible = false
 	add_child(_panel)
 	_panel.set_anchors_and_offsets_preset(Control.PRESET_TOP_WIDE)
-	_panel.offset_top = 44.0
+	_panel.offset_top = 84.0  # under the bar's two rows (kept in step on resize)
 	var panel_bg := StyleBoxFlat.new()  # more opaque than the default panel
 	panel_bg.bg_color = Color(0.1, 0.1, 0.12, 0.88)
 	panel_bg.set_content_margin_all(0)

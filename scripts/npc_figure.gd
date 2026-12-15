@@ -1,0 +1,325 @@
+class_name NpcFigure
+extends Node2D
+## A head/body NPC on screen: Jorge and Rosa at the stand, Jorge at the post
+## office, Rosa at the contest, Rosa and Jorge as Episode 6 customers. The art,
+## head offsets and prop offsets come from the NPC's data file,
+## data/npc/<npc>.tres (NPC_Data, edited with the Sprite Manager).
+##
+##   set_pose(name)     a named pose (its data file's poses): body, head and
+##                      talking head, cross-dissolved from the last one. A
+##                      pose whose body is a full sprite (Distressed) shows no
+##                      head. A pose on the Joy body settles back to "waiting"
+##                      on its own (joy_hold_s, and once the line ends).
+##   set_face(head)     just the face: the head (e.g. "Angry") on the current
+##                      pose's body, with its talking head (NPC_Data.TALK_HEAD,
+##                      or a second argument); a later set_pose, or
+##                      clear_face(), goes back to the pose's own heads. A head
+##                      with no saved spot on that body gets a warning (it's
+##                      drawn at the Neutral head's spot).
+##   set_talking(on)    the talking head while a line plays (callers wrap
+##                      their lines in it)
+##   set_flipped(on)    faces away from its resting orientation (`mirrored`)
+##   hand_position()    where handed things land (the Hand marker)
+##   appear()           fades in
+##   tapped             a click on the figure (TapArea)
+##
+## Nodes: Figure (Body, Head), FigureOld (the same, for the dissolve), Hand and
+## TapArea. A scene can author them (the produce store and post office do, to
+## place the Hand and tap area by hand); any that are missing are built here.
+## A built Hand sits at the NPC's Accept prop offset; a built TapArea covers
+## most of the body canvas. The origin is the body canvas's top left; the
+## canvas is the size of the NPC's Neutral body (256 x 256 for Man1 and Wom1).
+
+signal tapped
+signal _talking_stopped
+
+## Poses come from the NPC's data file (NPC_Data.poses: pose name -> [body,
+## closed-mouth head, talking head]). An NPC with none gets defaults
+## (_default_poses): "waiting" on the Neutral body, and each full sprite as a
+## pose of its own name in snake case ("SitProfile" -> "sit_profile").
+
+## The NPC's folder in art/npc/ (and its data file's name).
+@export var npc := "man1"
+## Flip the figure left-right (Wom1's reaching and pointing arms face screen
+## left). An authored Hand marker is placed to match; a built one follows.
+@export var mirrored := false
+## Build a TapArea when the scene has none (off for figures whose clicks are
+## handled by their owner, like Episode 6's customers).
+@export var tappable := true
+@export var dissolve_time := 0.15
+## A pose on the Joy body ("pleased", "joy") holds at least this long, and
+## until any line they're saying has finished; then the character goes back
+## to "waiting" (neutral) on their own.
+@export var joy_hold_s := 1.0
+@export var fade_time := 0.4
+
+var pose := ""
+## True while turned away from the resting orientation (see set_flipped).
+var flipped := false
+## The body canvas size, from the Neutral body.
+var canvas := Vector2(256, 256)
+
+var _figure: Node2D
+var _body: Sprite2D
+var _head: Sprite2D
+var _old: Node2D
+var _old_body: Sprite2D
+var _old_head: Sprite2D
+var _hand: Marker2D
+var _poses: Dictionary
+var _data: NPC_Data
+var _pose_serial := 0
+var _talking := false
+## set_face's [resting head, talking head], or [] for the pose's own.
+var _face: Array = []
+
+
+func _ready() -> void:
+	_data = NPC_Data.for_npc(npc)
+	if _data == null:
+		push_error("NpcFigure: no data file for '%s' (data/npc/%s.tres)" % [npc, npc])
+		return
+	_poses = _data.poses if not _data.poses.is_empty() else _default_poses()
+	var base := _data.pose_texture("Neutral")
+	if base == null and not _poses.is_empty():
+		base = _data.pose_texture(_poses.values()[0][0])
+	if base:
+		canvas = base.get_size()
+	_build_nodes()
+	_orient(_figure, mirrored)
+	_orient(_old, mirrored)
+	_old.modulate.a = 0.0
+	if has_pose("waiting"):
+		set_pose("waiting", true)
+	elif not _poses.is_empty():
+		set_pose(_poses.keys()[0], true)
+
+
+## The figure's nodes: the scene's where it has them, the rest built here.
+func _build_nodes() -> void:
+	_figure = _part("Figure")
+	_body = _sprite(_figure, "Body")
+	_head = _sprite(_figure, "Head")
+	_old = _part("FigureOld")
+	_old_body = _sprite(_old, "Body")
+	_old_head = _sprite(_old, "Head")
+	_hand = get_node_or_null("Hand")
+	if _hand == null:
+		_hand = Marker2D.new()
+		_hand.name = "Hand"
+		var at := canvas / 2.0 + _data.prop_offset("Accept")
+		if mirrored:
+			at.x = canvas.x - at.x
+		_hand.position = at
+		add_child(_hand)
+	var tap: Area2D = get_node_or_null("TapArea")
+	if tap == null and tappable:
+		tap = Area2D.new()
+		tap.name = "TapArea"
+		var cs := CollisionShape2D.new()
+		var shape := RectangleShape2D.new()
+		shape.size = canvas * Vector2(0.43, 0.94)
+		cs.shape = shape
+		cs.position = canvas / 2.0 + Vector2(0, canvas.y * 0.03)
+		tap.add_child(cs)
+		add_child(tap)
+	if tap:
+		tap.input_event.connect(_on_tap_input)
+
+
+func _part(part_name: String) -> Node2D:
+	var n: Node2D = get_node_or_null(part_name)
+	if n == null:
+		n = Node2D.new()
+		n.name = part_name
+		add_child(n)
+	return n
+
+
+func _sprite(parent: Node2D, sprite_name: String) -> Sprite2D:
+	var s: Sprite2D = parent.get_node_or_null(sprite_name)
+	if s == null:
+		s = Sprite2D.new()
+		s.name = sprite_name
+		parent.add_child(s)
+	if sprite_name == "Body":
+		s.centered = false  # the canvas's top left at the origin
+	return s
+
+
+## Poses for an NPC whose data file has none.
+func _default_poses() -> Dictionary:
+	var out := {}
+	if _data.body_sprites.has("Neutral"):
+		var talk := "TalkNeutral" if _data.head_sprites.has("TalkNeutral") else "Neutral"
+		out["waiting"] = ["Neutral", "Neutral", talk]
+	for p in _data.full_sprites:
+		out[String(p).to_snake_case()] = [p, "", ""]
+	return out
+
+
+func hand_position() -> Vector2:
+	return _hand.global_position
+
+
+func has_pose(p: String) -> bool:
+	return _poses.has(_resolve(p))
+
+
+## A pose name through NPC_Data.ALIASES ("neutral" is "waiting").
+func _resolve(p: String) -> String:
+	return p if _poses.has(p) else NPC_Data.ALIASES.get(p, p)
+
+
+func set_pose(new_pose: String, instant := false) -> void:
+	new_pose = _resolve(new_pose)
+	if not has_pose(new_pose):
+		return
+	if new_pose == pose:
+		if not _face.is_empty():
+			clear_face(instant)
+		return
+	if not instant and pose != "" and visible:
+		_snapshot()
+		create_tween().tween_property(_old, "modulate:a", 0.0, dissolve_time)
+	pose = new_pose
+	_face = []
+	_pose_serial += 1
+	var p: Array = _poses[pose]
+	var full := _data.is_full(p[0])
+	_body.texture = _data.pose_texture(p[0])
+	# A full sprite is drawn on the body canvas too, centered on it if its
+	# size differs.
+	_body.position = (canvas - _body.texture.get_size()) / 2.0 if full and _body.texture else Vector2.ZERO
+	_update_head()
+	if p[0] == "Joy":
+		_settle_after_joy(_pose_serial)
+
+
+## Shows `head` (a head sprite's name: "Angry", "Sad"...) on the current pose's
+## body, keeping the body. While talking it shows `talk`, or, if that's "",
+## the head's talking head (NPC_Data.TALK_HEAD; the head itself if this NPC
+## doesn't have that one). Lasts until the next set_pose or clear_face.
+## Warns, and changes nothing, if the NPC has no such head or the pose is a
+## full sprite; warns if the head has no saved spot on this body (it's drawn
+## at the Neutral head's spot: set one in the Sprite Manager).
+func set_face(head: String, talk := "", instant := false) -> void:
+	if head == "":
+		clear_face(instant)
+		return
+	if pose == "":
+		return
+	var body: String = _poses[pose][0]
+	if not _data.head_sprites.has(head):
+		push_warning("NpcFigure %s: no head '%s'" % [npc, head])
+		return
+	if _data.is_full(body):
+		push_warning("NpcFigure %s: pose '%s' is a full sprite, no face to change" % [npc, pose])
+		return
+	if talk == "":
+		talk = NPC_Data.TALK_HEAD.get(head, "TalkNeutral")
+	if not _data.head_sprites.has(talk):
+		talk = head
+	if _face == [head, talk]:
+		return
+	if not _data.has_head_offset(head, body):
+		push_warning("NpcFigure %s: head '%s' has no saved spot on body '%s' (using the Neutral head's)" % [npc, head, body])
+	_dissolve(instant)
+	_face = [head, talk]
+	_update_head()
+
+
+## Back to the current pose's own heads.
+func clear_face(instant := false) -> void:
+	if _face.is_empty():
+		return
+	_dissolve(instant)
+	_face = []
+	_update_head()
+
+
+func _dissolve(instant: bool) -> void:
+	if not instant and pose != "" and visible:
+		_snapshot()
+		create_tween().tween_property(_old, "modulate:a", 0.0, dissolve_time)
+
+
+## Copies the current picture into FigureOld, fully shown, to fade out.
+func _snapshot() -> void:
+	_old_body.texture = _body.texture
+	_old_body.position = _body.position
+	_old_head.texture = _head.texture
+	_old_head.position = _head.position
+	_old_head.scale = _head.scale
+	_old_head.visible = _head.visible
+	_orient(_old, _facing_mirrored())
+	_old.modulate.a = 1.0
+
+
+## After joy_hold_s and once any line has finished, back to neutral, unless
+## the pose has changed since.
+func _settle_after_joy(serial: int) -> void:
+	await get_tree().create_timer(joy_hold_s).timeout
+	while _talking and serial == _pose_serial:
+		await _talking_stopped
+	if serial == _pose_serial:
+		set_pose("waiting")
+
+
+## Turns the figure away from its resting orientation (true) or back (false).
+func set_flipped(on: bool, instant := false) -> void:
+	if on == flipped:
+		return
+	if not instant and pose != "" and visible:
+		_snapshot()
+		create_tween().tween_property(_old, "modulate:a", 0.0, dissolve_time)
+	flipped = on
+	_orient(_figure, _facing_mirrored())
+	# The Hand marker (where handed fruit lands) mirrors with the figure.
+	_hand.position.x = canvas.x - _hand.position.x
+
+
+func _facing_mirrored() -> bool:
+	return mirrored != flipped
+
+
+## Draws a figure node facing its art's way (false) or left-right flipped (true).
+func _orient(f: Node2D, mirror: bool) -> void:
+	f.position.x = canvas.x if mirror else 0.0
+	f.scale.x = -1.0 if mirror else 1.0
+
+
+func set_talking(on: bool) -> void:
+	_talking = on
+	_update_head()
+	if not on:
+		_talking_stopped.emit()
+
+
+## Fades in from invisible (awaitable).
+func appear() -> void:
+	modulate.a = 0.0
+	visible = true
+	var t := create_tween()
+	t.tween_property(self, "modulate:a", 1.0, fade_time)
+	await t.finished
+
+
+func _update_head() -> void:
+	if pose == "":
+		return
+	var p: Array = _poses[pose]
+	# A full sprite (head included, e.g. "distressed") has no head.
+	_head.visible = p[1] != "" and not _data.is_full(p[0])
+	if not _head.visible:
+		return
+	var heads: Array = _face if not _face.is_empty() else [p[1], p[2]]
+	var head: String = heads[1] if _talking else heads[0]
+	_head.texture = _data.head_texture(head)
+	_head.position = canvas / 2.0 + _data.head_offset(head, p[0])
+	_head.scale = Vector2.ONE * _data.head_scale(head, p[0])
+
+
+func _on_tap_input(_viewport: Node, event: InputEvent, _shape_idx: int) -> void:
+	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
+		tapped.emit()

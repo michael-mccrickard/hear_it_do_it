@@ -1,9 +1,10 @@
 class_name CafeArt
 extends RefCounted
-## Episode 5's placeholder drawings, made in code (no art files yet): a round
-## café table on a pedestal, a chair, a vase of flowers, and the three carts
-## of the inventory bar. All static; each draws on any CanvasItem (the
-## tables in the room, the tiles in the bar, the item under the cursor).
+## Episode 5's café furniture. The room's tables and chairs are sprites
+## (draw_table_sprite, draw_chair_sprite, at the end); the vase, the carts of
+## the inventory bar and the items in them are still placeholders drawn in
+## code. All static; each draws on any CanvasItem (the tables in the room,
+## the tiles in the bar, the item under the cursor).
 ##
 ## `p` is where the thing stands on the floor and `s` its scale (1 = the
 ## front row of the room, in design px).
@@ -20,6 +21,7 @@ const TINT := {
 	"green": Color(0.25, 0.68, 0.3), "yellow": Color(1.0, 0.86, 0.15),
 	"white": Color(1.0, 1.0, 1.0), "black": Color(0.24, 0.24, 0.27),
 	"purple": Color(0.58, 0.32, 0.8), "orange": Color(1.0, 0.55, 0.12),
+	"pink": Color(1.0, 0.55, 0.72),  # Episode 6's ninth table (no lines yet)
 }
 const FLOWER_TINT := {
 	"red": Color(0.92, 0.14, 0.2), "yellow": Color(1.0, 0.85, 0.1),
@@ -41,7 +43,7 @@ const CHAIR_ORDER := [30.0, 150.0, 210.0, 330.0, 90.0, 270.0]
 ## straight in front (90) goes up; the front pair (30, 150) and the back pair
 ## (210, 330) go up and in toward the table's center. Only the right-hand
 ## chair of each pair is listed (30, 330); the left one is mirrored.
-const CHAIR_NUDGE := {90.0: Vector2(0, -30), 30.0: Vector2(-30, -20), 330.0: Vector2(-30, -20)}
+const CHAIR_NUDGE := {90.0: Vector2(0, -30), 30.0: Vector2(0, -20), 330.0: Vector2(-30, -20)}
 
 
 static func ellipse(c: Vector2, rx: float, ry: float, n := 32) -> PackedVector2Array:
@@ -178,3 +180,137 @@ static func draw_item(ci: CanvasItem, item: Dictionary, p: Vector2, s: float) ->
 			draw_chair(ci, p, s * 1.5, 270.0)
 		"flowers":
 			draw_vase(ci, p, s * 1.6, item.get("color", ""))
+
+
+## --- The room's sprites (CafeTable). The inventory bar still uses the code
+## drawings above (draw_item, draw_cart). ---
+
+## The table: one white sprite, colored with modulate (TINT).
+const TABLE_TEX: Texture2D = preload("res://art/props/table_round_4.png")
+## Its drawn width at s = 1 (design px; the sprite's used area, trimmed).
+const TABLE_WIDTH := 130.0
+## The table's floor spot in the art (px): the middle of its four feet.
+## Its position in the room is drawn here.
+const TABLE_FLOOR := Vector2(1023, 1595)
+## How high the middle of the sprite's top is at s = 1 (the vase stands
+## there): art y 930, TABLE_FLOOR.y - 930 px at TABLE_WIDTH's scale.
+const TABLE_TOP_HEIGHT := 47.0
+
+## The chair seen from each spot around the table (CHAIR_ORDER), and
+## whether it's flipped. Each faces the table.
+const CHAIR_VIEW := {
+	270.0: ["facing", false],                 # back: its seat toward us
+	210.0: ["isometric_facing", false],       # back left: facing down-right
+	330.0: ["isometric_facing", true],        # back right: facing down-left
+	150.0: ["isometric_facing_away", false],  # front left: facing up-right
+	30.0: ["isometric_facing_away", true],    # front right: facing up-left
+	90.0: ["facing_away", false],             # front: its back toward us
+}
+## Drawing order around one table: each chair's sort y (design px, relative
+## to the table's floor spot, which sorts at 0) in the room's y-sort: the
+## back, back left and back right chairs, then the table, then the front,
+## front left and front right chairs. The chair is still drawn at its real spot (CafeTable moves
+## the node to this y and draws it offset), so only the order changes.
+const CHAIR_SORT_Y := {270.0: -3.0, 210.0: -2.0, 330.0: -1.0, 90.0: 1.0, 150.0: 2.0, 30.0: 3.0}
+## The chairs' color (modulate on the white chair art).
+const CHAIR_TINT := WOOD
+const CHAIR_TEX := {
+	"facing": preload("res://art/props/chair_facing.png"),
+	"facing_away": preload("res://art/props/chair_facing_away.png"),
+	"isometric_facing": preload("res://art/props/chair_isometric_facing.png"),
+	"isometric_facing_away": preload("res://art/props/chair_isometric_facing_away.png"),
+}
+## Each view's drawn height at s = 1 (design px, the sprite's used area),
+## bottom centered on the chair's floor spot. Tune per view.
+const CHAIR_HEIGHT := {
+	"facing": 62.0, "facing_away": 62.0, "isometric_facing": 62.0,
+	"isometric_facing_away": 62.0,
+}
+
+static var _used := {}  # Texture2D -> Rect2 (its non-transparent area, px)
+
+
+## The part of `tex` that isn't transparent (cached), so padding around the
+## art in its file doesn't count.
+static func used_rect(tex: Texture2D) -> Rect2:
+	if not _used.has(tex):
+		var img := tex.get_image()
+		if img == null:
+			_used[tex] = Rect2(Vector2.ZERO, tex.get_size())
+		else:
+			if img.is_compressed():
+				img.decompress()
+			_used[tex] = Rect2(img.get_used_rect())
+	return _used[tex]
+
+
+## Where the table sprite goes, relative to its floor spot, at scale `s`.
+static func table_rect(s: float) -> Rect2:
+	var u := used_rect(TABLE_TEX)
+	var k := TABLE_WIDTH * s / u.size.x
+	return Rect2((u.position - TABLE_FLOOR) * k, u.size * k)
+
+
+## The table sprite standing at `p`, tinted `col`.
+static func draw_table_sprite(ci: CanvasItem, p: Vector2, s: float, col: Color) -> void:
+	var r := table_rect(s)
+	ci.draw_texture_rect_region(TABLE_TEX, Rect2(p + r.position, r.size), used_rect(TABLE_TEX), col)
+
+
+## Which view a chair at `angle` uses: [view name, flipped].
+static func chair_view(angle: float) -> Array:
+	return CHAIR_VIEW.get(angle, ["facing", false])
+
+
+## Where a chair sprite at `angle` goes, relative to its floor spot.
+static func chair_rect(angle: float, s: float) -> Rect2:
+	var view: String = chair_view(angle)[0]
+	var u := used_rect(CHAIR_TEX[view])
+	var h: float = CHAIR_HEIGHT[view] * s
+	var w := u.size.x * h / u.size.y
+	return Rect2(-w / 2.0, -h, w, h)
+
+
+## The chair sprite for `angle`, standing at `q`.
+static func draw_chair_sprite(ci: CanvasItem, q: Vector2, s: float, angle: float) -> void:
+	var v := chair_view(angle)
+	var tex: Texture2D = CHAIR_TEX[v[0]]
+	var r := chair_rect(angle, s)
+	if v[1]:  # mirrored about the chair's own center line
+		ci.draw_set_transform(q, 0.0, Vector2(-1, 1))
+		ci.draw_texture_rect_region(tex, r, used_rect(tex), CHAIR_TINT)
+		ci.draw_set_transform(Vector2.ZERO)
+	else:
+		ci.draw_texture_rect_region(tex, Rect2(q + r.position, r.size), used_rect(tex), CHAIR_TINT)
+
+
+## The vase of flowers: one sprite whose petals are painted magenta, tinted
+## per vase by the flower_tint shader (FLOWER_TINT colors).
+const VASE_TEX: Texture2D = preload("res://art/props/vase_base.png")
+const FLOWER_SHADER: Shader = preload("res://shaders/flower_tint.gdshader")
+## Its drawn height at s = 1 (design px), its bottom centered on the middle
+## of the tabletop (TABLE_TOP_HEIGHT).
+const VASE_HEIGHT := 60.0
+
+
+## A material that tints the vase's flowers `flowers` (a FLOWER_TINT key).
+static func flower_material(flowers: String) -> ShaderMaterial:
+	var m := ShaderMaterial.new()
+	m.shader = FLOWER_SHADER
+	m.set_shader_parameter("flower_color", FLOWER_TINT.get(flowers, Color.WHITE))
+	return m
+
+
+## Where the vase sprite goes, relative to the spot it stands on.
+static func vase_rect(s: float) -> Rect2:
+	var u := used_rect(VASE_TEX)
+	var h := VASE_HEIGHT * s
+	var w := u.size.x * h / u.size.y
+	return Rect2(-w / 2.0, -h, w, h)
+
+
+## The vase sprite standing at `p` (its flowers tinted by the node's
+## material: flower_material).
+static func draw_vase_sprite(ci: CanvasItem, p: Vector2, s: float) -> void:
+	var r := vase_rect(s)
+	ci.draw_texture_rect_region(VASE_TEX, Rect2(p + r.position, r.size), used_rect(VASE_TEX))

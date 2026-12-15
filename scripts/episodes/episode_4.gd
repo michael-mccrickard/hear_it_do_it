@@ -72,6 +72,7 @@ const THANKS_HELP_LINE := "e4_a5" # ¡Gracias por tu ayuda! (no longer used: the
 ## you for a bottle of red wine, which you pay for at Carlos's with the
 ## bills, like at the post office (a price from WINE_PRICE).
 const LEAVE_LINE := "e4_a6"       # Tengo que salir ahora. ¡Adiós!
+const MAIL_ALL_LINE := "e4_a7"    # ¿Puedes llevar las cajas a la oficina de correos?
 const NOTE_LINE := "e4_note"      # Estoy en la panadería. Por favor, ven a verme allí.
 const GLAD_LINE := "e4_j1"        # ¡Qué bueno verte! (Julia)
 const FRIENDS_LINE := "e4_j2"     # Somos amigos. (Julia)
@@ -133,7 +134,7 @@ func _ready() -> void:
 
 func speaker_lines() -> Dictionary:
 	var julia: Array = ["g1", "r1", "r2", "r3", "s11", ASK_LINE, MAIL_LINE, MONEY_LINE, MORE_LINE,
-		LEAVE_LINE, NOTE_LINE, GLAD_LINE, FRIENDS_LINE, WINE_LINE, THANKS_LOTS_LINE]
+		MAIL_ALL_LINE, LEAVE_LINE, NOTE_LINE, GLAD_LINE, FRIENDS_LINE, WINE_LINE, THANKS_LOTS_LINE]
 	julia.append_array(OrderPhrases.all_ids())
 	var jorge: Array = ["g1", "r1", TOO_MUCH_LINE]
 	for c in CUSTOMERS:
@@ -148,7 +149,7 @@ func speaker_lines() -> Dictionary:
 	for v in range(1, 21):
 		carlos.append("e4_n%d" % v)
 	var gabriel: Array = ["g1", GOOD_FRIENDS_LINE, THANKS_LOTS_LINE, CAFE_LINE]
-	return {"dress_owner": julia, "jorge": jorge, "wine_seller": carlos, "baker": gabriel, "you": ["y1", "y2"]}
+	return {"dress_owner": julia, "jorge": jorge, "wine_seller": carlos, "baker": gabriel, "you": ["y1", "y1b", "y1c", "y1d", "y1e", "y2"]}
 
 func built() -> bool:
 	return true
@@ -313,6 +314,10 @@ func boxes_in_bar() -> Array:
 		if status(i) == "packed":
 			out.append(i)
 	return out
+
+## Julia's "take it to the post office", singular or plural for the boxes in the bar.
+func mail_line() -> String:
+	return MAIL_ALL_LINE if boxes_in_bar().size() > 1 else MAIL_LINE
 
 func all_mailed() -> bool:
 	return orders.all(func(o): return o["status"] == "mailed")
@@ -629,7 +634,8 @@ class ClosedStand:
 
 # --- map help ---------------------------------------------------------------------------
 # With boxes in the bar it points at the post office (replaying "¿Puedes
-# llevar la caja a la oficina de correos?"); otherwise, while there's still
+# llevar la caja a la oficina de correos?", or "las cajas" with more than one
+# in the bar); otherwise, while there's still
 # something to do at Julia's, at the clothing store (no line).
 
 # The twist: the note (the clothing store until it's read, then the bakery),
@@ -653,7 +659,7 @@ func help_target() -> String:
 func help_line() -> Array:
 	match help_target():
 		"post_office":
-			return [MAIL_LINE, "dress_owner"]
+			return [mail_line(), "dress_owner"]
 		"beverage":
 			return [WINE_LINE, "dress_owner"]
 		"bakery":

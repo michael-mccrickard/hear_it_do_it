@@ -54,6 +54,11 @@ func _ready() -> void:
 	if e4:
 		e4.box_tapped.connect(_on_box_tapped)  # a box on the map: "¿Puedes llevar la caja ...?"
 	_update_debug()
+	var opening := story.opening_scene()
+	if opening != "" and Episode.needs_intro():
+		Episode.intro_shown = true
+		Episode.go_to.call_deferred(opening)
+		return
 	if Episode.needs_intro():
 		Episode.show_intro()
 		return

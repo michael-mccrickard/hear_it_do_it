@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" path="res://scripts/shop.gd" id="0_shop"]
 [ext_resource type="PackedScene" path="res://scenes/map_button.tscn" id="1_map"]
-[ext_resource type="Texture2D" path="res://art/WineStoreOwner/kevin_neutral.png" id="2_npc"]
+[ext_resource type="Texture2D" path="res://art/npc/wine_store_owner/full/wine_store_owner_Neutral.png" id="2_npc"]
 [ext_resource type="Texture2D" path="res://art/props/wine_red.png" id="tex_wine_red"]
 [ext_resource type="Texture2D" path="res://art/props/wine_white.png" id="tex_wine_white"]
 [ext_resource type="Texture2D" path="res://art/Buildings/beverages_interior.png" id="int_bg"]

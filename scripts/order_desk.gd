@@ -364,6 +364,10 @@ func _after_hello() -> void:
 		await get_tree().create_timer(0.3).timeout
 		await _read_then_arm(false)
 		return
+	if e4.all_packed():
+		await get_tree().create_timer(0.3).timeout
+		await _mail_all_and_leave()
+		return
 	if e4.status(0) == "mailed" and not e4.board_posted:
 		await get_tree().create_timer(0.3).timeout
 		await shop._say("r1")
@@ -479,6 +483,8 @@ func _unhandled_input(event: InputEvent) -> void:
 			await _ask_help()
 		elif e4.active >= 0:
 			await _box_done(e4.active)
+		elif e4.all_packed():
+			await _mail_all_and_leave()
 		return
 	if e4.active < 0 or e4.order_complete(e4.active):
 		return
@@ -570,14 +576,32 @@ func _box_done(i: int) -> void:
 	await _send_to_bar(i)
 	# The rack stays as it is; the next order changes only what it needs.
 	if e4.all_packed() and not e4.julia_away:
-		# The last box is packed: Julia goes out (the twist).
-		e4.julia_leaves()
+		# The last box is packed: Julia asks you to mail them, then goes out.
 		await get_tree().create_timer(0.4).timeout
-		await shop._say(e4.LEAVE_LINE)
-		await _julia_exit()
+		await _mail_all_and_leave()
+		return
 	_busy = false
 	if e4.board_orders().is_empty():
 		Episode.pulse_map_button(true)
+
+
+## Every box packed: "¿Puedes llevar las cajas a la oficina de correos?"
+## ("la caja" if only one is left in the bar) and Sí / No. Sí: "Tengo que
+## salir ahora. ¡Adiós!" and she steps out (the twist). No: "Está bien.";
+## click her, or come back, to be asked again.
+func _mail_all_and_leave() -> void:
+	_busy = true
+	await shop._say(e4.mail_line())
+	if not await _dialog.ask_yes_no():
+		await shop._say("s11")
+		_busy = false
+		return
+	e4.julia_leaves()
+	await get_tree().create_timer(0.4).timeout
+	await shop._say(e4.LEAVE_LINE)
+	await _julia_exit()
+	_busy = false
+	Episode.pulse_map_button(true)
 
 
 func _send_to_bar(i: int) -> void:

@@ -105,12 +105,12 @@ const START_MONEY := 80
 ## Which speaker says which episode line: the clips the dashboard counts and
 ## generates (audio/<lang>/<speaker>/<id>.mp3).
 const SPEAKER_LINES := {
-	"jorge": ["h1", "o1", "o2", "o3", "j2", "j3", "j4", "t1", "t2", "t3", "j5", "j6", "j7", "j9", "j10", "j11", "j12", "j13", "j19", "j20", "j21", "j22", "j23", "j14", "j15", "r1", "r2", "r3"],
+	"jorge": ["h1", "o1", "o2", "o3", "j2", "j3", "j4", "t1", "t2", "t3", "j5", "j6", "j7", "j9", "j10", "j10b", "j11", "j12", "j13", "j19", "j20", "j21", "j22", "j23", "j14", "j15", "r1", "r2", "r3"],
 	"rosa": ["h2", "o4", "o5", "o6", "j2", "j3", "j4", "t1", "t2", "t3", "j5", "j6", "j7", "j16", "j17", "j18", "r1", "r2", "r3"],
 	"baker": ["h3", "g1", "r1", "s1", "s2", "s3", "s12", "s8", "s11"],
 	"dress_owner": ["h4", "g1", "r1", "s1", "s4", "s5", "s13", "s9", "s11"],
 	"wine_seller": ["h5", "g1", "r1", "s1", "s6", "s7", "s10", "s11"],
-	"you": ["y1", "y2"],
+	"you": ["y1", "y1b", "y1c", "y1d", "y1e", "y2"],  # Dialog.YES_TAKES, then No
 }
 
 ## This play's list: shop -> item id (drawn at each reset).

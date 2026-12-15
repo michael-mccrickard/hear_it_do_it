@@ -12,7 +12,8 @@ extends Node2D
 ## furniture_scale).
 ##
 ## hover_cell lights the spot under the mouse while a table is being placed;
-## hint_cell pulses the help ladder's level 3 spot.
+## hint_cell pulses the help ladder's level 3 spot. The empty spots' dashed
+## outlines show only while show_spots is on (tables being placed or moved).
 
 const NONE := Vector2i(-1, -1)
 
@@ -30,6 +31,9 @@ const NONE := Vector2i(-1, -1)
 @export var row_scale: Array[float] = [1.11, 1.25, 1.39]
 ## The furniture's size on top of row_scale (the spot markers grow with it).
 @export var furniture_scale := 1.5
+## Where a table stands relative to its spot's marker (design px): the
+## tables and chairs are drawn this much lower; the markers stay put.
+@export var furniture_offset := Vector2(0, 35)
 ## An empty spot's marker (radii at scale 1), and its colors.
 @export var spot_rx := 70.0
 @export var spot_ry := 27.0
@@ -46,6 +50,12 @@ var hint_cell := NONE:
 	set(v):
 		hint_cell = v
 		queue_redraw()
+## Whether the empty spots' outlines are drawn (a hint_cell still shows).
+var show_spots := true:
+	set(v):
+		if v != show_spots:
+			show_spots = v
+			queue_redraw()
 ## Cells with a table on them (no spot marker drawn there).
 var occupied: Array = []:
 	set(v):
@@ -57,6 +67,11 @@ var _t := 0.0
 
 func cell_pos(c: Vector2i) -> Vector2:
 	return Vector2(grid_center_x + (c.x - 1) * row_spacing[c.y], row_y[c.y])
+
+
+## Where the table on cell `c` stands (its spot plus furniture_offset).
+func furniture_pos(c: Vector2i) -> Vector2:
+	return cell_pos(c) + furniture_offset
 
 
 func cell_scale(c: Vector2i) -> float:
@@ -118,7 +133,7 @@ func _draw() -> void:
 		draw_line(vp.lerp(bottom, t), bottom, floor_line_color, 2.0)
 	# The spots.
 	for c in all_cells():
-		if c in occupied and c != hint_cell:
+		if (c in occupied or not show_spots) and c != hint_cell:
 			continue
 		var p := cell_pos(c)
 		var s := cell_scale(c)

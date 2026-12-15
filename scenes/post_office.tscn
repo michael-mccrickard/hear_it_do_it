@@ -1,9 +1,9 @@
 [gd_scene format=3 uid="uid://b7qrco4xtobfr"]
 
 [ext_resource type="Script" uid="uid://1vylhd127dlw" path="res://scripts/post_office.gd" id="1_po"]
-[ext_resource type="Script" uid="uid://b2fefs8unv1sy" path="res://scripts/vendor.gd" id="2_ven"]
-[ext_resource type="Texture2D" uid="uid://cdolledh3hbcy" path="res://art/man1/body/George_Sprites_Headless_0008_Neutral.png" id="3_body"]
-[ext_resource type="Texture2D" uid="uid://ca5wq84rkt4ry" path="res://art/man1/head/George_Sprites_Head_0008_Neutral.png" id="4_head"]
+[ext_resource type="Script" uid="uid://b2fefs8unv1sy" path="res://scripts/npc_figure.gd" id="2_ven"]
+[ext_resource type="Texture2D" uid="uid://cdolledh3hbcy" path="res://art/npc/man1/body/man1_Neutral.png" id="3_body"]
+[ext_resource type="Texture2D" uid="uid://ca5wq84rkt4ry" path="res://art/npc/man1/head/man1_Neutral.png" id="4_head"]
 [ext_resource type="PackedScene" path="res://scenes/map_button.tscn" id="5_map"]
 [ext_resource type="Texture2D" uid="uid://2hcwaplam4oh" path="res://art/Buildings/post_office_interior.png" id="6_int"]
 [ext_resource type="Texture2D" uid="uid://m46x6tknk55h" path="res://art/Buildings/post_office_counter.png" id="7_counter"]
@@ -40,7 +40,7 @@ centered = false
 
 [node name="Jorge" type="Node2D" parent="." unique_id=501370493]
 z_index = 2
-position = Vector2(384, 98)
+position = Vector2(414, 98)
 scale = Vector2(2, 2)
 script = ExtResource("2_ven")
 

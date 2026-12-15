@@ -1,8 +1,344 @@
 # NPC_Data.gd
 extends Resource
 class_name NPC_Data
-@export var bitmap_name_stem: String
+## One NPC's sprites and how they fit together: data/npc/<name>.tres, made and
+## edited with the Sprite Manager (scenes/tools/sprite_manager.tscn). <name> is
+## the NPC's folder in art/npc/.
+##
+## Three kinds of sprite, by the folder they're in (art/npc/<name>/...):
+##   head/   heads (head_sprites), placed on a body by head_offsets
+##   body/   headless bodies (body_sprites)
+##   full/   complete figures, head included (full_sprites), drawn alone: a
+##           head/body NPC's one-off poses (Jorge's and Rosa's Distressed), or
+##           every sprite of an NPC drawn whole (Gabriel, Julia, Carlos, the
+##           extras)
+## Images directly in the NPC's folder are ignored.
+## Files are named <name>_<Pose>.png, the NPC's folder name and a PascalCase
+## pose ("man1_TalkHappy.png", "dress_store_owner_SitProfile.png"); the pose
+## is what follows "<name>_". A pose name is a body pose or a full pose,
+## never both.
+##
+## `poses` names what the game asks for ("waiting", "happy", "pointing") and
+## says what draws it: [body or full sprite, closed-mouth head, talking head].
+## A full sprite takes no head ("" ""). Callers only use these names, so an
+## NPC drawn whole can move to head/body by changing its data file alone.
+##
+## All positions are from the center of the body (or full) sprite, in its own
+## pixels.
+
+const DATA_DIR := "res://data/npc/"
+const ART_DIR := "res://art/npc/"
+
+## head pose -> texture path
 @export var head_sprites: Dictionary = {}
+## body pose -> texture path
 @export var body_sprites: Dictionary = {}
+## full pose -> texture path
+@export var full_sprites: Dictionary = {}
+## head pose -> {body pose -> Vector2}: where the head's center goes on that body
 @export var head_offsets: Dictionary = {}
+## head pose -> {body pose -> float}: the head's drawn size on that body, a
+## scale of the head sprite (1 = its own size). See head_scale().
+@export var head_scales: Dictionary = {}
+## body or full pose -> Vector2: where a held prop's center goes in that pose
+## (the default spot for a prop with no fit of its own; "Accept" is the Hand)
 @export var prop_offsets: Dictionary = {}
+## prop name (file name in art/props) -> {body or full pose -> [Vector2 center,
+## float height, String layer]}: one prop's own fit in a pose (a hat on the
+## head), its height a fraction of the pose sprite's height, its layer "front"
+## (drawn over the NPC) or "behind" (under it). See prop_fit().
+@export var prop_fits: Dictionary = {}
+## pose name -> [body or full pose, closed-mouth head, talking head] (see above)
+@export var poses: Dictionary = {}
+
+## The NPC's role, which sets the art and poses it should have (STANDARD):
+##   extra     doesn't speak: whole sprites, standing and the three seated
+##   speaking  speaks, drawn whole: an extra's plus Happy and Distressed
+##   main      head/body: the full head and body sets
+## Promoting an NPC is changing its tier: the Sprite Catalog then lists the
+## art still missing, and the Sprite Manager adds the standard poses to the
+## data file as their art arrives (fill_standard_poses, on every save).
+@export_enum("extra", "speaking", "main") var tier: String = "extra"
+
+## Names a caller may use for another pose: "neutral" is "waiting".
+const ALIASES := {"neutral": "waiting"}
+
+## The talking head that goes with each resting head, for NpcFigure.set_face
+## (any head not listed talks with TalkNeutral).
+const TALK_HEAD := {
+	"Neutral": "TalkNeutral", "Happy": "TalkHappy", "Amused": "TalkHappy",
+	"Mischief": "TalkHappy", "Laughing": "Laughing", "Mad": "TalkMad", "Angry": "TalkMad",
+	"Asleep": "Asleep", "ProfileSilent": "ProfileTalk",
+	"TalkNeutral": "TalkNeutral", "TalkHappy": "TalkHappy", "TalkMad": "TalkMad", "ProfileTalk": "ProfileTalk",
+}
+
+const _SITS := ["SitFacing", "SitIsometric", "SitProfile"]
+
+## The art each tier should have: kind -> pose names.
+const STANDARD_ART := {
+	"extra": {"full": ["Neutral"] + _SITS},
+	"speaking": {"full": ["Neutral", "Happy", "Distressed"] + _SITS},
+	"main": {
+		"head": ["Neutral", "Happy", "Sad", "Mad", "Angry", "Amused", "Laughing", "Mischief",
+			"Sick", "Tired", "Worried", "Startled", "Asleep",
+			"TalkNeutral", "TalkHappy", "TalkMad", "ProfileSilent", "ProfileTalk"],
+		"body": ["Neutral", "SideNeutral", "Point", "SidePoint", "PointDown", "PointAtSelf",
+			"Accept", "Give", "Joy", "Wave", "Shrug", "ArmsCrossed", "Handshake"] + _SITS,
+		"full": ["Distressed"],
+	},
+}
+
+const _WHOLE_POSES := {
+	"waiting": ["Neutral", "", ""],
+	"sit_facing": ["SitFacing", "", ""],
+	"sit_isometric": ["SitIsometric", "", ""],
+	"sit_profile": ["SitProfile", "", ""],
+}
+
+## The game poses each tier should have, and what draws them by default.
+## Every tier has "waiting" and the three seated poses; every speaking
+## character also "happy", "sad" and "distressed", the names callers use
+## whatever the NPC. A data file can draw a pose its own way (Jorge's
+## "pointing" is SidePoint); the standard only adds poses it doesn't have.
+const STANDARD_POSES := {
+	"extra": _WHOLE_POSES,
+	"speaking": {
+		"waiting": ["Neutral", "", ""],
+		"happy": ["Happy", "", ""],
+		"sad": ["Distressed", "", ""],
+		"distressed": ["Distressed", "", ""],
+		"sit_facing": ["SitFacing", "", ""],
+		"sit_isometric": ["SitIsometric", "", ""],
+		"sit_profile": ["SitProfile", "", ""],
+	},
+	"main": {
+		"waiting": ["Neutral", "Neutral", "TalkNeutral"],
+		"happy": ["Neutral", "Happy", "TalkHappy"],
+		"sad": ["Neutral", "Sad", "TalkNeutral"],
+		"distressed": ["Distressed", "", ""],
+		"worried": ["Neutral", "Worried", "TalkNeutral"],
+		"laughing": ["Neutral", "Laughing", "Laughing"],
+		"asleep": ["Neutral", "Asleep", "Asleep"],
+		"asking": ["Accept", "Neutral", "TalkNeutral"],
+		"receiving": ["Accept", "Happy", "TalkHappy"],
+		"giving": ["Give", "Neutral", "TalkNeutral"],
+		"pointing": ["Point", "Neutral", "TalkNeutral"],
+		"pointing_down": ["PointDown", "Neutral", "TalkNeutral"],
+		"introducing": ["PointAtSelf", "Happy", "TalkHappy"],
+		"pleased": ["Joy", "Happy", "TalkHappy"],
+		"waving": ["Wave", "Happy", "TalkHappy"],
+		"puzzled": ["Shrug", "Amused", "TalkNeutral"],
+		"oops": ["Shrug", "Startled", "TalkNeutral"],
+		"arms_crossed": ["ArmsCrossed", "Neutral", "TalkNeutral"],
+		"reading": ["SideNeutral", "ProfileSilent", "ProfileTalk"],
+		"sit_facing": ["SitFacing", "Neutral", "TalkNeutral"],
+		"sit_isometric": ["SitIsometric", "Neutral", "TalkNeutral"],
+		"sit_profile": ["SitProfile", "ProfileSilent", "ProfileTalk"],
+	},
+}
+
+static var _cache := {}
+
+
+## The data for the NPC in art/npc/<npc_name>/, loaded once (null if none).
+static func for_npc(npc_name: String) -> NPC_Data:
+	if not _cache.has(npc_name):
+		var path := DATA_DIR + npc_name + ".tres"
+		_cache[npc_name] = load(path) if ResourceLoader.exists(path) else null
+	return _cache[npc_name]
+
+
+## The `poses` entry for `pose_id` (through ALIASES), or [] if there's none.
+func pose_entry(pose_id: String) -> Array:
+	if poses.has(pose_id):
+		return poses[pose_id]
+	var alias: String = ALIASES.get(pose_id, "")
+	return poses[alias] if alias != "" and poses.has(alias) else []
+
+
+## True if the NPC is drawn from heads and bodies (not whole sprites only).
+func is_head_body() -> bool:
+	return not body_sprites.is_empty()
+
+
+## The tier's standard art this NPC doesn't have yet: kind -> [pose names]
+## (only kinds with something missing). Read after refresh_sprites.
+func missing_art() -> Dictionary:
+	var out := {}
+	var have := {"head": head_sprites, "body": body_sprites, "full": full_sprites}
+	var std: Dictionary = STANDARD_ART.get(tier, {})
+	for kind in std:
+		var miss := []
+		for pose in std[kind]:
+			if not have[kind].has(pose):
+				miss.append(pose)
+		if not miss.is_empty():
+			out[kind] = miss
+	return out
+
+
+## The tier's standard game poses the data file doesn't have yet. `drawable`:
+## only those whose art exists (fill_standard_poses would add them), or,
+## false, only those still waiting for art.
+func missing_poses(drawable: bool) -> PackedStringArray:
+	var out := PackedStringArray()
+	var std: Dictionary = STANDARD_POSES.get(tier, {})
+	for p in std:
+		if not poses.has(p) and _can_draw(std[p]) == drawable:
+			out.append(p)
+	return out
+
+
+## Adds the tier's standard poses the data file lacks, for those whose art
+## exists. Never changes a pose already there. Returns how many it added.
+func fill_standard_poses() -> int:
+	var added := 0
+	for p in missing_poses(true):
+		poses[p] = STANDARD_POSES[tier][p].duplicate()
+		added += 1
+	return added
+
+
+func _can_draw(entry: Array) -> bool:
+	if not has_pose(entry[0]):
+		return false
+	if is_full(entry[0]):
+		return true
+	return head_sprites.has(entry[1]) and head_sprites.has(entry[2])
+
+
+func is_full(pose: String) -> bool:
+	return full_sprites.has(pose)
+
+
+func has_pose(pose: String) -> bool:
+	return body_sprites.has(pose) or full_sprites.has(pose)
+
+
+## The texture for a body or full pose (null if there's none).
+func pose_texture(pose: String) -> Texture2D:
+	var path: String = full_sprites.get(pose, body_sprites.get(pose, ""))
+	return load(path) if path != "" else null
+
+
+func head_texture(head: String) -> Texture2D:
+	var path: String = head_sprites.get(head, "")
+	return load(path) if path != "" else null
+
+
+func has_head_offset(head: String, body: String) -> bool:
+	return head_offsets.has(head) and head_offsets[head].has(body)
+
+
+## Where `head` goes on `body`. With none saved for the pair: the Neutral
+## head's offset on that body, then `head` on the Neutral body, then zero.
+func head_offset(head: String, body: String) -> Vector2:
+	if has_head_offset(head, body):
+		return head_offsets[head][body]
+	if has_head_offset("Neutral", body):
+		return head_offsets["Neutral"][body]
+	if has_head_offset(head, "Neutral"):
+		return head_offsets[head]["Neutral"]
+	return Vector2.ZERO
+
+
+func set_head_offset(head: String, body: String, at: Vector2) -> void:
+	if not head_offsets.has(head):
+		head_offsets[head] = {}
+	head_offsets[head][body] = at
+
+
+## Whether head_offset() finds a saved spot, the pair's or a fallback's,
+## rather than its last resort (zero, the body's center).
+func has_any_head_offset(head: String, body: String) -> bool:
+	return has_head_offset(head, body) or has_head_offset("Neutral", body) or has_head_offset(head, "Neutral")
+
+
+func has_head_scale(head: String, body: String) -> bool:
+	return head_scales.has(head) and head_scales[head].has(body)
+
+
+## The size `head` is drawn at on `body` (a scale of the head sprite). With
+## none saved for the pair: the Neutral head's on that body, then `head`'s on
+## the Neutral body, then the Neutral head's on the Neutral body, then 1. So
+## one size on the Neutral pair serves every head and body until one differs.
+func head_scale(head: String, body: String) -> float:
+	for pair in [[head, body], ["Neutral", body], [head, "Neutral"], ["Neutral", "Neutral"]]:
+		if has_head_scale(pair[0], pair[1]):
+			return float(head_scales[pair[0]][pair[1]])
+	return 1.0
+
+
+func set_head_scale(head: String, body: String, s: float) -> void:
+	if not head_scales.has(head):
+		head_scales[head] = {}
+	head_scales[head][body] = s
+
+
+func prop_offset(pose: String) -> Vector2:
+	return prop_offsets.get(pose, Vector2.ZERO)
+
+
+## A prop's drawn height when it has no fit of its own, as a fraction of the
+## pose sprite's height.
+const PROP_HEIGHT := 0.18
+
+## [Vector2 center, float height, String layer] for `prop` in `pose`: its own
+## fit if saved, else the pose's held-prop spot at PROP_HEIGHT, in front.
+## (A fit saved before layers existed is in front.)
+func prop_fit(prop: String, pose: String) -> Array:
+	var f: Dictionary = prop_fits.get(prop, {})
+	if f.has(pose):
+		var fit: Array = f[pose]
+		return [fit[0], fit[1], fit[2] if fit.size() > 2 else "front"]
+	return [prop_offset(pose), PROP_HEIGHT, "front"]
+
+
+func has_prop_fit(prop: String, pose: String) -> bool:
+	return prop_fits.has(prop) and prop_fits[prop].has(pose)
+
+
+func set_prop_fit(prop: String, pose: String, at: Vector2, height: float, layer := "front") -> void:
+	if not prop_fits.has(prop):
+		prop_fits[prop] = {}
+	prop_fits[prop][pose] = [at, height, layer]
+
+
+## Rebuilds the three sprite lists from the NPC's art folder (editor only:
+## an exported game can't list res:// images). Offsets and sizes are kept.
+func refresh_sprites(npc_name: String) -> void:
+	var root := ART_DIR + npc_name
+	head_sprites = _scan(root + "/head", npc_name)
+	body_sprites = _scan(root + "/body", npc_name)
+	full_sprites = _scan(root + "/full", npc_name)
+
+
+## NPC folder names in art/npc/, sorted (editor only).
+static func npc_names() -> PackedStringArray:
+	var dir := DirAccess.open(ART_DIR)
+	if dir == null:
+		return PackedStringArray()
+	var names := dir.get_directories()
+	names.sort()
+	return names
+
+
+## "man1_TalkHappy.png" -> "TalkHappy" for npc_name "man1". A file that
+## doesn't start with "<npc_name>_" falls back to the part after the last "_".
+static func pose_name(file: String, npc_name := "") -> String:
+	var base := file.get_file().get_basename()
+	if npc_name != "" and base.begins_with(npc_name + "_"):
+		return base.substr(npc_name.length() + 1)
+	var i := base.rfind("_")
+	return base.substr(i + 1) if i >= 0 else base
+
+
+static func _scan(dir_path: String, npc_name := "") -> Dictionary:
+	var out := {}
+	var dir := DirAccess.open(dir_path)
+	if dir == null:
+		return out
+	for f in dir.get_files():
+		if f.get_extension().to_lower() in ["png", "jpg", "jpeg", "webp"]:
+			out[pose_name(f, npc_name)] = dir_path + "/" + f
+	return out

@@ -127,13 +127,16 @@ const BAD_DOG_LINE := "e2_m4"
 
 ## Which speaker says which line (the g/s/r/y and e2_ ones are already
 ## recorded). Nobody speaks at the stand: it's self-service.
+const NOTE_LINE := "e3_note"  # Jorge (the card's note): Hoy es el concurso de pasteles. Por favor, ve a la panadería ahora.
+
 const SPEAKER_LINES := {
+	"jorge": [NOTE_LINE],
 	"rosa": ["e3_q0", "e3_l1", "e3_l2", "e3_l3", "e3_b2", "e3_d9", "e3_d10", "e3_d11", "e3_d4", "e3_d5",
 		"e3_d6", "e3_d7", "e3_d8", "e3_x1", "e3_q1", "e3_q2", "e3_q3", "e2_k1", "e3_k5", "e2_k4"],
 	"baker": ["g1", "e3_h1", "e3_c1", "e3_n1", "e3_tk1", "e3_g1", "s1", "r1", "e3_s4", "e2_v1", "e2_v2", "e2_v3", "s11"],
 	"dress_owner": ["g1", "e3_h1", "e3_c1", "e3_n2", "e3_tk2", "e3_g2", "s1", "r1", "e3_w1", "e2_m4"],
 	"wine_seller": ["g1", "e3_h1", "e3_c1", "e3_n3", "e3_tk3", "e3_g3", "s1", "r1"],
-	"you": ["y1", "y2"],
+	"you": ["y1", "y1b", "y1c", "y1d", "y1e", "y2"],  # Dialog.YES_TAKES, then No
 }
 
 ## This play's draws (see _draw_content): the orders with their quantities
@@ -186,6 +189,10 @@ func _ready() -> void:
 
 func intro_note() -> String:
 	return "ep3_intro_note"
+
+## Jorge reads his note when the card opens.
+func intro_note_line() -> Array:
+	return [NOTE_LINE, "jorge"]
 
 ## Every version of each owner's order and thanks (any can be drawn).
 func speaker_lines() -> Dictionary:

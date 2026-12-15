@@ -13,7 +13,8 @@ extends CanvasLayer
 ##     text that changes). "" from it means no popup. It may instead return
 ##     [top line, L1 line]: the order cards' name, then their country.
 ##
-## A node's name comes from its texture's file name (BY_STEM, then
+## A node's name comes from its texture: an NPC's sprite by its folder in
+## art/npc/ (Cast), anything else by its file name (BY_STEM, then
 ## BY_PREFIX), so sprites need no setup. Override with the "name_id" meta
 ## (a UiText id; "" for no name). Something drawn in code (no texture) gets
 ## the "name_id" meta, and a Node2D also a "name_rect" meta: its hover area
@@ -27,12 +28,17 @@ extends CanvasLayer
 ## covers his name. Nothing shows over the captions, the dialog buttons, the
 ## opening card or the dashboard (GUI in canvas layers >= 8).
 ##
+## A node with the "popup_always" meta (true), also in the "popup_always"
+## group, gets its popup even with captions off: the Episode 6 kitchen's tray items, whose popup is their full
+## description, so the player can check what they built.
+##
 ## Names are deliberately bare nouns ("la camisa", not "la camisa roja
 ## mediana"): the attributes are what the player is listening for.
 
 const META_ID := "name_id"
 const META_RECT := "name_rect"
 const META_TRANSLATE := "translate"
+const META_ALWAYS := "popup_always"
 
 ## Names shown with their L1 translation too.
 const WITH_L1 := [
@@ -75,11 +81,6 @@ const BY_STEM := {
 
 ## Texture file-stem prefixes (lower case), checked in order.
 const BY_PREFIX := [
-	["george_sprites", "person_jorge"],
-	["virgina_sprites", "person_rosa"],
-	["gary_", "person_gabriel"],
-	["jenny_", "person_julia"],
-	["kevin_", "person_carlos"],
 	["cake_store_mess", ""],
 	["cake_", "name_cake"],
 	["dog_", "name_dog"],
@@ -157,8 +158,10 @@ func _make_label(fs: int, color: Color) -> Label:
 
 
 func _process(delta: float) -> void:
-	if not Episode.popups_on():
-		_hide()
+	# With captions off, only "popup_always" nodes get a popup.
+	var only_always := not Episode.popups_on()
+	if only_always and not get_tree().has_group(META_ALWAYS):
+		_hide()  # nothing on screen that always pops up
 		return
 	if _panel.visible:
 		_shown_for += delta
@@ -171,7 +174,7 @@ func _process(delta: float) -> void:
 		return
 	_last_mouse = m
 	_since = 0.0
-	var lines := _lines_under(m)
+	var lines := _lines_under(m, only_always)
 	if lines.is_empty():
 		_hide()
 		return
@@ -205,7 +208,7 @@ func topmost_at(m: Vector2) -> CanvasItem:
 
 ## [L2 line, L1 line] for the topmost thing under screen point m, either
 ## line "" for none; [] for no popup.
-func _lines_under(m: Vector2) -> Array:
+func _lines_under(m: Vector2, only_always := false) -> Array:
 	_mouse = m
 	_best = null
 	_best_key = []
@@ -222,6 +225,8 @@ func _lines_under(m: Vector2) -> Array:
 			if _best == null or _best_key[0] < (up as CanvasLayer).layer:
 				return []
 	if _best == null:
+		return []
+	if only_always and not _best.get_meta(META_ALWAYS, false):
 		return []
 	if _best.has_meta(META_TRANSLATE):
 		var r: Variant = (_best.get_meta(META_TRANSLATE) as Callable).call()
@@ -327,6 +332,9 @@ static func name_of(n: Node) -> String:
 
 
 static func name_for_texture(path: String) -> String:
+	# An NPC's sprite: the character its folder plays (Cast).
+	if path.begins_with(NPC_Data.ART_DIR):
+		return Cast.name_id_for_npc(path.trim_prefix(NPC_Data.ART_DIR).get_slice("/", 0))
 	var stem := path.get_file().get_basename().to_lower()
 	if BY_STEM.has(stem):
 		return BY_STEM[stem]

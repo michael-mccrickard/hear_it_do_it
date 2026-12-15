@@ -78,12 +78,36 @@ func _exit_tree() -> void:
 	e4.hide_paper()
 
 
-## Jorge says clips back to back (his count: B then N), talking while he does.
+## Jorge says clips back to back (his count: B then N), talking while he does,
+## in the pose for what he's saying (_pose_for).
 func _say(clips: Array, gap := 0.0) -> bool:
+	var p := _pose_for(clips)
+	if p != "":
+		jorge.set_pose(p)
 	jorge.set_talking(true)
 	var ok := await e4.play_seq(clips, "jorge", gap if gap > 0.0 else e4.count_gap_s)
 	jorge.set_talking(false)
+	if p == "oops":
+		jorge.set_pose("asking")  # the bills come back; still waiting to be paid
 	return ok
+
+
+## Side on reading a label, palm up for the price and the count, a shrug for
+## "Uy, es mucho.", happy for "¡Gracias!" ("" keeps the pose he's in).
+func _pose_for(clips: Array) -> String:
+	if clips.is_empty():
+		return ""
+	var id: String = clips[0]
+	for c in e4.CUSTOMERS:
+		if c["label"] == id:
+			return "reading"
+	if id == e4.TOO_MUCH_LINE:
+		return "oops"
+	if id == "r1":
+		return "happy"
+	if id.begins_with("e4_p") or id.begins_with("e4_n") or id.begins_with("e4_b"):
+		return "asking"
+	return ""
 
 
 ## The counter art has a version per language (the scale's display reads
@@ -118,10 +142,12 @@ func _on_box_tapped(i: int) -> void:
 	Episode.set_down(_box, self, Layers.ITEMS)
 	await e4.show_paper(i)
 	await get_tree().create_timer(0.3).timeout
+	jorge.set_flipped(true)  # turns to the box on the scale to read its label
 	await _say([e4.label_line(i)])
 	await get_tree().create_timer(0.25).timeout
 	_pay.start(e4.price(i), e4.price_line(i))
 	await _say([e4.price_line(i)])
+	jorge.set_flipped(false)  # back to you once he's named the price
 	_busy = false
 	_pay.arm_help()
 
@@ -159,6 +185,7 @@ func _mailed() -> void:
 	await t.finished
 	_box.queue_free()
 	_box = null
+	jorge.set_pose("waiting")
 	if e4.boxes_in_bar().is_empty():
 		Episode.pulse_map_button(true)  # back to Julia's
 	else:

@@ -33,18 +33,8 @@ extends Node2D
 
 signal _cmd_done
 
-const FACES := {
-	"dress_owner": {
-		"neutral": preload("res://art/DressStoreOwner/jenny_neutral.png"),
-		"happy": preload("res://art/DressStoreOwner/jenny_happy.png"),
-		"distressed": preload("res://art/DressStoreOwner/jenny_distressed.png"),
-	},
-	"baker": {
-		"neutral": preload("res://art/Baker/gary_neutral.png"),
-		"happy": preload("res://art/Baker/gary_happy.png"),
-		"distressed": preload("res://art/Baker/gary_distressed.png"),
-	},
-}
+## The café's two owners (speaker ids; their faces come from Cast).
+const OWNERS := ["dress_owner", "baker"]
 const NONE := Vector2i(-1, -1)
 const COMPLETE_SOUND := "res://audio/effects_common/complete1.mp3"
 
@@ -106,7 +96,7 @@ func _ready() -> void:
 	_furniture.y_sort_enabled = true
 	_furniture.z_index = 1  # over the room; the people (Layers.FRONT) in front of all
 	add_child(_furniture)
-	for sp in FACES:
+	for sp in OWNERS:
 		_npc[sp] = _make_npc(sp)
 		_resting[sp] = "neutral"
 	_place_cast()
@@ -118,6 +108,10 @@ func _ready() -> void:
 
 func _process(_delta: float) -> void:
 	var placing = _moving != null or carts.held.get("kind", "") == "table"
+	# The spots' outlines only while tables are being placed or moved (the
+	# command now, or the next one between beats); gone for flowers and chairs.
+	var kind: String = e5.cmd.get("kind", e5.plan[0] if not e5.plan.is_empty() else "")
+	room.show_spots = placing or kind in ["table", "move"]
 	if placing and _awaiting:
 		var cell := room.cell_at(room.get_local_mouse_position())
 		room.hover_cell = cell if cell != NONE and not e5.layout.has(cell) else NONE
@@ -614,7 +608,7 @@ func _try_move(cell: Vector2i) -> void:
 		return
 	t.cell = cell
 	var tw := create_tween().set_parallel().set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
-	tw.tween_property(t, "position", room.cell_pos(cell), 0.45)
+	tw.tween_property(t, "position", room.furniture_pos(cell), 0.45)
 	tw.tween_property(t, "s", room.cell_scale(cell), 0.45)
 	_success()
 
@@ -626,7 +620,7 @@ func _add_table(color: String, cell: Vector2i, pop := false) -> CafeTable:
 	t.color = color
 	t.cell = cell
 	t.s = room.cell_scale(cell)
-	t.position = room.cell_pos(cell)
+	t.position = room.furniture_pos(cell)
 	_furniture.add_child(t)
 	_tables[color] = t
 	if pop:
@@ -687,11 +681,7 @@ func _make_npc(sp: String) -> Sprite2D:
 
 
 func _set_face(sp: String, face: String) -> void:
-	var s: Sprite2D = _npc[sp]
-	var tex: Texture2D = FACES[sp][face]
-	s.texture = tex
-	s.offset = Vector2(0, -tex.get_height() / 2.0)
-	s.scale = Vector2.ONE * (npc_height / tex.get_height())
+	Cast.dress(_npc[sp], sp, face, npc_height)
 
 
 ## Who's where for the phase (on arriving, or coming back).

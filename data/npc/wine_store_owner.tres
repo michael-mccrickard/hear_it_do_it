@@ -1,0 +1,190 @@
+[gd_resource type="Resource" script_class="NPC_Data" format=3]
+
+[ext_resource type="Script" path="res://scripts/NPC_Data.gd" id="1_npc"]
+
+[resource]
+script = ExtResource("1_npc")
+head_sprites = {
+"Amused": "res://art/npc/wine_store_owner/head/wine_store_owner_Amused.png",
+"Angry": "res://art/npc/wine_store_owner/head/wine_store_owner_Angry.png",
+"Asleep": "res://art/npc/wine_store_owner/head/wine_store_owner_Asleep.png",
+"Happy": "res://art/npc/wine_store_owner/head/wine_store_owner_Happy.png",
+"Laughing": "res://art/npc/wine_store_owner/head/wine_store_owner_Laughing.png",
+"Mad": "res://art/npc/wine_store_owner/head/wine_store_owner_Mad.png",
+"Mischief": "res://art/npc/wine_store_owner/head/wine_store_owner_Mischief.png",
+"Neutral": "res://art/npc/wine_store_owner/head/wine_store_owner_Neutral.png",
+"ProfileSilent": "res://art/npc/wine_store_owner/head/wine_store_owner_ProfileSilent.png",
+"ProfileTalk": "res://art/npc/wine_store_owner/head/wine_store_owner_ProfileTalk.png",
+"Sad": "res://art/npc/wine_store_owner/head/wine_store_owner_Sad.png",
+"Sick": "res://art/npc/wine_store_owner/head/wine_store_owner_Sick.png",
+"Startled": "res://art/npc/wine_store_owner/head/wine_store_owner_Startled.png",
+"TalkHappy": "res://art/npc/wine_store_owner/head/wine_store_owner_TalkHappy.png",
+"TalkMad": "res://art/npc/wine_store_owner/head/wine_store_owner_TalkMad.png",
+"TalkNeutral": "res://art/npc/wine_store_owner/head/wine_store_owner_TalkNeutral.png",
+"Tired": "res://art/npc/wine_store_owner/head/wine_store_owner_Tired.png",
+"Worried": "res://art/npc/wine_store_owner/head/wine_store_owner_Worried.png"
+}
+body_sprites = {
+"Accept": "res://art/npc/wine_store_owner/body/wine_store_owner_Accept.png",
+"ArmsCrossed": "res://art/npc/wine_store_owner/body/wine_store_owner_ArmsCrossed.png",
+"Give": "res://art/npc/wine_store_owner/body/wine_store_owner_Give.png",
+"Handshake": "res://art/npc/wine_store_owner/body/wine_store_owner_Handshake.png",
+"Joy": "res://art/npc/wine_store_owner/body/wine_store_owner_Joy.png",
+"Neutral": "res://art/npc/wine_store_owner/body/wine_store_owner_Neutral.png",
+"Point": "res://art/npc/wine_store_owner/body/wine_store_owner_Point.png",
+"PointAtSelf": "res://art/npc/wine_store_owner/body/wine_store_owner_PointAtSelf.png",
+"PointDown": "res://art/npc/wine_store_owner/body/wine_store_owner_PointDown.png",
+"Shrug": "res://art/npc/wine_store_owner/body/wine_store_owner_Shrug.png",
+"SideNeutral": "res://art/npc/wine_store_owner/body/wine_store_owner_SideNeutral.png",
+"SidePoint": "res://art/npc/wine_store_owner/body/wine_store_owner_SidePoint.png",
+"SitFacing": "res://art/npc/wine_store_owner/body/wine_store_owner_SitFacing.png",
+"SitIsometric": "res://art/npc/wine_store_owner/body/wine_store_owner_SitIsometric.png",
+"SitProfile": "res://art/npc/wine_store_owner/body/wine_store_owner_SitProfile.png",
+"Wave": "res://art/npc/wine_store_owner/body/wine_store_owner_Wave.png"
+}
+full_sprites = {
+"Distressed": "res://art/npc/wine_store_owner/full/wine_store_owner_Distressed.png",
+"Happy": "res://art/npc/wine_store_owner/full/wine_store_owner_Happy.png",
+"Neutral": "res://art/npc/wine_store_owner/full/wine_store_owner_Neutral.png",
+"SitFacing": "res://art/npc/wine_store_owner/full/wine_store_owner_SitFacing.png",
+"SitIsometric": "res://art/npc/wine_store_owner/full/wine_store_owner_SitIsometric.png",
+"SitProfile": "res://art/npc/wine_store_owner/full/wine_store_owner_SitProfile.png"
+}
+head_offsets = {
+"Amused": {
+"Accept": Vector2(-248, -792),
+"ArmsCrossed": Vector2(-68, -792)
+},
+"Angry": {
+"Accept": Vector2(-248, -792)
+},
+"Asleep": {
+"Accept": Vector2(-248, -792)
+},
+"Happy": {
+"Accept": Vector2(-248, -792)
+},
+"Laughing": {
+"Accept": Vector2(-248, -792)
+},
+"Mad": {
+"Accept": Vector2(-248, -792)
+},
+"Mischief": {
+"Accept": Vector2(-248, -792)
+},
+"Neutral": {
+"Accept": Vector2(-248, -792)
+},
+"ProfileSilent": {
+"Accept": Vector2(-188, -787)
+},
+"ProfileTalk": {
+"Accept": Vector2(-178, -772)
+},
+"Sad": {
+"Accept": Vector2(-238, -812)
+},
+"Sick": {
+"Accept": Vector2(-248, -792)
+},
+"Startled": {
+"Accept": Vector2(-248, -792)
+},
+"TalkHappy": {
+"Accept": Vector2(-248, -792)
+},
+"TalkMad": {
+"Accept": Vector2(-248, -792)
+},
+"TalkNeutral": {
+"Accept": Vector2(-248, -792)
+},
+"Tired": {
+"Accept": Vector2(-248, -792)
+},
+"Worried": {
+"Accept": Vector2(-248, -792)
+}
+}
+head_scales = {
+"Amused": {
+"Accept": 1.0
+},
+"Angry": {
+"Accept": 1.0
+},
+"Asleep": {
+"Accept": 1.0
+},
+"Happy": {
+"Accept": 1.0
+},
+"Laughing": {
+"Accept": 1.0
+},
+"Mad": {
+"Accept": 1.0
+},
+"Mischief": {
+"Accept": 1.0
+},
+"Neutral": {
+"Accept": 1.0
+},
+"ProfileSilent": {
+"Accept": 1.0
+},
+"ProfileTalk": {
+"Accept": 1.0
+},
+"Sad": {
+"Accept": 1.0
+},
+"Sick": {
+"Accept": 1.0
+},
+"Startled": {
+"Accept": 1.0
+},
+"TalkHappy": {
+"Accept": 1.0
+},
+"TalkMad": {
+"Accept": 1.0
+},
+"TalkNeutral": {
+"Accept": 1.0
+},
+"Tired": {
+"Accept": 1.0
+},
+"Worried": {
+"Accept": 1.0
+}
+}
+poses = {
+"arms_crossed": ["ArmsCrossed", "Neutral", "TalkNeutral"],
+"asking": ["Accept", "Neutral", "TalkNeutral"],
+"asleep": ["Neutral", "Asleep", "Asleep"],
+"distressed": ["Distressed", "", ""],
+"giving": ["Give", "Neutral", "TalkNeutral"],
+"happy": ["Happy", "", ""],
+"introducing": ["PointAtSelf", "Happy", "TalkHappy"],
+"laughing": ["Neutral", "Laughing", "Laughing"],
+"oops": ["Shrug", "Startled", "TalkNeutral"],
+"pleased": ["Joy", "Happy", "TalkHappy"],
+"pointing": ["Point", "Neutral", "TalkNeutral"],
+"pointing_down": ["PointDown", "Neutral", "TalkNeutral"],
+"puzzled": ["Shrug", "Amused", "TalkNeutral"],
+"reading": ["SideNeutral", "ProfileSilent", "ProfileTalk"],
+"receiving": ["Accept", "Happy", "TalkHappy"],
+"sad": ["Distressed", "", ""],
+"sit_facing": ["SitFacing", "", ""],
+"sit_isometric": ["SitIsometric", "", ""],
+"sit_profile": ["SitProfile", "", ""],
+"waiting": ["Neutral", "", ""],
+"waving": ["Wave", "Happy", "TalkHappy"],
+"worried": ["Neutral", "Worried", "TalkNeutral"]
+}
+tier = "main"

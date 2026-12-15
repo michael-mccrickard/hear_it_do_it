@@ -9,45 +9,49 @@ script = ExtResource("1_dash")
 [node name="Bar" type="PanelContainer" parent="."]
 anchors_preset = 10
 anchor_right = 1.0
-offset_bottom = 44.0
+offset_bottom = 84.0
 grow_horizontal = 2
 
-[node name="HBox" type="HBoxContainer" parent="Bar"]
+[node name="VBox" type="VBoxContainer" parent="Bar"]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="HBox" type="HBoxContainer" parent="Bar/VBox"]
 layout_mode = 2
 theme_override_constants/separation = 12
 
-[node name="EpisodeMenu" type="OptionButton" parent="Bar/HBox"]
+[node name="EpisodeMenu" type="OptionButton" parent="Bar/VBox/HBox"]
 unique_name_in_owner = true
 layout_mode = 2
 focus_mode = 0
 
-[node name="EpisodeSeparator" type="VSeparator" parent="Bar/HBox"]
+[node name="EpisodeSeparator" type="VSeparator" parent="Bar/VBox/HBox"]
 layout_mode = 2
 
-[node name="LearnSpanishButton" type="Button" parent="Bar/HBox"]
+[node name="LearnSpanishButton" type="Button" parent="Bar/VBox/HBox"]
 unique_name_in_owner = true
 layout_mode = 2
 focus_mode = 0
 toggle_mode = true
 text = "Learn Spanish"
 
-[node name="LearnEnglishButton" type="Button" parent="Bar/HBox"]
+[node name="LearnEnglishButton" type="Button" parent="Bar/VBox/HBox"]
 unique_name_in_owner = true
 layout_mode = 2
 focus_mode = 0
 toggle_mode = true
 text = "Aprenda inglés"
 
-[node name="VSeparator" type="VSeparator" parent="Bar/HBox"]
+[node name="VSeparator" type="VSeparator" parent="Bar/VBox/HBox"]
 layout_mode = 2
 
-[node name="GenerateButton" type="Button" parent="Bar/HBox"]
+[node name="GenerateButton" type="Button" parent="Bar/VBox/HBox"]
 unique_name_in_owner = true
 layout_mode = 2
 focus_mode = 0
 text = "Generate"
 
-[node name="StatusLabel" type="Label" parent="Bar/HBox"]
+[node name="StatusLabel" type="Label" parent="Bar/VBox/HBox"]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
@@ -55,9 +59,30 @@ text = "Recordings:"
 vertical_alignment = 1
 clip_text = true
 
-[node name="CloseButton" type="Button" parent="Bar/HBox"]
+[node name="CloseButton" type="Button" parent="Bar/VBox/HBox"]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(40, 0)
 layout_mode = 2
 focus_mode = 0
 text = "X"
+
+[node name="ToolsRow" type="HBoxContainer" parent="Bar/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="ToolsLabel" type="Label" parent="Bar/VBox/ToolsRow"]
+layout_mode = 2
+text = "Tools"
+vertical_alignment = 1
+
+[node name="SpriteManagerButton" type="Button" parent="Bar/VBox/ToolsRow"]
+unique_name_in_owner = true
+layout_mode = 2
+focus_mode = 0
+text = "Sprite Manager"
+
+[node name="SpriteCatalogButton" type="Button" parent="Bar/VBox/ToolsRow"]
+unique_name_in_owner = true
+layout_mode = 2
+focus_mode = 0
+text = "Sprite Catalog"

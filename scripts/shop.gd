@@ -647,14 +647,13 @@ func _take_canela() -> void:
 
 
 # --- owner faces ----------------------------------------------------------------------
-# Each owner has three complete sprites next to the scene's one:
-# <name>_neutral.png (resting), <name>_happy.png (while speaking, and resting
-# after a delivery) and <name>_distressed.png (complaining about Canela).
-# Each is drawn at the scene sprite's height, whatever its resolution.
+# The owner's faces are poses of their NPC (Cast, by `speaker`): "neutral"
+# (resting), "happy" (while speaking, and resting after a delivery) and
+# "distressed" (complaining about Canela). Each is drawn at the scene
+# sprite's height, whatever its resolution.
 
 ## The face the owner goes back to after a line ("happy" once delivered).
 var _resting_face := "neutral"
-var _faces := {}
 var _owner_height := 0.0
 
 
@@ -662,16 +661,9 @@ func _set_face(face: String) -> void:
 	var npc = get_node(owner_path)
 	if not npc is Sprite2D:
 		return
-	if _faces.is_empty():
-		var base: String = npc.texture.resource_path
+	if _owner_height == 0.0:
 		_owner_height = npc.texture.get_height() * npc.scale.y
-		for f in ["neutral", "happy", "distressed"]:
-			var path := base.replace("_neutral.", "_%s." % f)
-			_faces[f] = load(path) if ResourceLoader.exists(path) else npc.texture
-	var tex: Texture2D = _faces.get(face, _faces["neutral"])
-	npc.texture = tex
-	npc.scale = Vector2.ONE * (_owner_height / tex.get_height())
-	npc.offset = Vector2(0, -tex.get_height() / 2.0)
+	Cast.dress(npc, speaker, face, _owner_height)
 
 
 ## The owner says a line: happy while speaking (or another face), then back

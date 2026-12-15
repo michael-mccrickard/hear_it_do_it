@@ -1,0 +1,176 @@
+[gd_resource type="Resource" script_class="NPC_Data" format=3]
+
+[ext_resource type="Script" path="res://scripts/NPC_Data.gd" id="1_npc"]
+
+[resource]
+script = ExtResource("1_npc")
+head_sprites = {
+"Amused": "res://art/npc/dress_store_owner/head/dress_store_owner_Amused.png",
+"Angry": "res://art/npc/dress_store_owner/head/dress_store_owner_Angry.png",
+"Asleep": "res://art/npc/dress_store_owner/head/dress_store_owner_Asleep.png",
+"Happy": "res://art/npc/dress_store_owner/head/dress_store_owner_Happy.png",
+"Laughing": "res://art/npc/dress_store_owner/head/dress_store_owner_Laughing.png",
+"Mad": "res://art/npc/dress_store_owner/head/dress_store_owner_Mad.png",
+"Mischief": "res://art/npc/dress_store_owner/head/dress_store_owner_Mischief.png",
+"Neutral": "res://art/npc/dress_store_owner/head/dress_store_owner_Neutral.png",
+"ProfileSilent": "res://art/npc/dress_store_owner/head/dress_store_owner_ProfileSilent.png",
+"ProfileTalk": "res://art/npc/dress_store_owner/head/dress_store_owner_ProfileTalk.png",
+"Sad": "res://art/npc/dress_store_owner/head/dress_store_owner_Sad.png",
+"Sick": "res://art/npc/dress_store_owner/head/dress_store_owner_Sick.png",
+"Startled": "res://art/npc/dress_store_owner/head/dress_store_owner_Startled.png",
+"TalkHappy": "res://art/npc/dress_store_owner/head/dress_store_owner_TalkHappy.png",
+"TalkMad": "res://art/npc/dress_store_owner/head/dress_store_owner_TalkMad.png",
+"TalkNeutral": "res://art/npc/dress_store_owner/head/dress_store_owner_TalkNeutral.png",
+"Tired": "res://art/npc/dress_store_owner/head/dress_store_owner_Tired.png",
+"Worried": "res://art/npc/dress_store_owner/head/dress_store_owner_Worried.png"
+}
+body_sprites = {
+"Accept": "res://art/npc/dress_store_owner/body/dress_store_owner_Accept.png",
+"ArmsCrossed": "res://art/npc/dress_store_owner/body/dress_store_owner_ArmsCrossed.png",
+"Give": "res://art/npc/dress_store_owner/body/dress_store_owner_Give.png",
+"Handshake": "res://art/npc/dress_store_owner/body/dress_store_owner_Handshake.png",
+"Joy": "res://art/npc/dress_store_owner/body/dress_store_owner_Joy.png",
+"Neutral": "res://art/npc/dress_store_owner/body/dress_store_owner_Neutral.png",
+"Point": "res://art/npc/dress_store_owner/body/dress_store_owner_Point.png",
+"PointAtSelf": "res://art/npc/dress_store_owner/body/dress_store_owner_PointAtSelf.png",
+"PointDown": "res://art/npc/dress_store_owner/body/dress_store_owner_PointDown.png",
+"Shrug": "res://art/npc/dress_store_owner/body/dress_store_owner_Shrug.png",
+"SideNeutral": "res://art/npc/dress_store_owner/body/dress_store_owner_SideNeutral.png",
+"SidePoint": "res://art/npc/dress_store_owner/body/dress_store_owner_SidePoint.png",
+"SitFacing": "res://art/npc/dress_store_owner/body/dress_store_owner_SitFacing.png",
+"SitIsometric": "res://art/npc/dress_store_owner/body/dress_store_owner_SitIsometric.png",
+"SitProfile": "res://art/npc/dress_store_owner/body/dress_store_owner_SitProfile.png",
+"Wave": "res://art/npc/dress_store_owner/body/dress_store_owner_Wave.png"
+}
+full_sprites = {
+"Distressed": "res://art/npc/dress_store_owner/full/dress_store_owner_Distressed.png",
+"Happy": "res://art/npc/dress_store_owner/full/dress_store_owner_Happy.png",
+"Neutral": "res://art/npc/dress_store_owner/full/dress_store_owner_Neutral.png",
+"SitCrossLeg": "res://art/npc/dress_store_owner/full/dress_store_owner_SitCrossLeg.png",
+"SitFacing": "res://art/npc/dress_store_owner/full/dress_store_owner_SitFacing.png",
+"SitIsometric": "res://art/npc/dress_store_owner/full/dress_store_owner_SitIsometric.png",
+"SitProfile": "res://art/npc/dress_store_owner/full/dress_store_owner_SitProfile.png"
+}
+head_offsets = {
+"Amused": {
+"Point": Vector2(260, -718)
+},
+"Angry": {
+"Point": Vector2(260, -719)
+},
+"Asleep": {
+"Point": Vector2(215, -655)
+},
+"Happy": {
+"Point": Vector2(260, -694)
+},
+"Laughing": {
+"Point": Vector2(205, -637)
+},
+"Mad": {
+"Point": Vector2(222, -631)
+},
+"Mischief": {
+"Point": Vector2(226, -629)
+},
+"Neutral": {
+"Point": Vector2(240, -616)
+},
+"ProfileSilent": {
+"Point": Vector2(260, -662)
+},
+"ProfileTalk": {
+"Point": Vector2(262, -669)
+},
+"Sad": {
+"Point": Vector2(260, -655)
+},
+"Sick": {
+"Point": Vector2(260, -719)
+},
+"Startled": {
+"Point": Vector2(260, -719)
+},
+"TalkHappy": {
+"Point": Vector2(270, -653)
+},
+"TalkMad": {
+"Point": Vector2(240, -669)
+},
+"TalkNeutral": {
+"Point": Vector2(280, -677)
+},
+"Tired": {
+"Point": Vector2(260, -719)
+},
+"Worried": {
+"Point": Vector2(260, -719)
+}
+}
+head_scales = {
+"Amused": {
+"Point": 0.7462153966366274
+},
+"Angry": {
+"Point": 0.7835261664684587
+},
+"Asleep": {
+"Point": 0.8638375985314759
+},
+"Happy": {
+"Point": 0.8227024747918817
+},
+"Laughing": {
+"Point": 0.9999999999999999
+},
+"Mad": {
+"Point": 0.8638375985314759
+},
+"Mischief": {
+"Point": 0.8638375985314759
+},
+"Neutral": {
+"Point": 0.9070294784580497
+},
+"ProfileSilent": {
+"Point": 0.6768393620286869
+},
+"ProfileTalk": {
+"Point": 0.7462153966366274
+},
+"Sad": {
+"Point": 0.9070294784580497
+},
+"Sick": {
+"Point": 0.7462153966366274
+},
+"Startled": {
+"Point": 0.7462153966366274
+},
+"TalkHappy": {
+"Point": 0.9523809523809522
+},
+"TalkMad": {
+"Point": 0.8638375985314759
+},
+"TalkNeutral": {
+"Point": 0.9070294784580497
+},
+"Tired": {
+"Point": 0.7462153966366274
+},
+"Worried": {
+"Point": 0.7462153966366274
+}
+}
+poses = {
+"distressed": ["Distressed", "", ""],
+"happy": ["Happy", "", ""],
+"sad": ["Distressed", "", ""],
+"sit_cross_leg": ["SitCrossLeg", "", ""],
+"sit_facing": ["SitFacing", "", ""],
+"sit_isometric": ["SitIsometric", "", ""],
+"sit_profile": ["SitProfile", "", ""],
+"waiting": ["Neutral", "", ""]
+}
+tier = "speaking"

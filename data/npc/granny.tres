@@ -1,0 +1,58 @@
+[gd_resource type="Resource" script_class="NPC_Data" format=3]
+
+[ext_resource type="Script" path="res://scripts/NPC_Data.gd" id="1_0dyr2"]
+
+[resource]
+script = ExtResource("1_0dyr2")
+full_sprites = {
+"Neutral": "res://art/npc/granny/full/granny_Neutral.png",
+"SitFacing": "res://art/npc/granny/full/granny_SitFacing.png",
+"SitFacingHappy": "res://art/npc/granny/full/granny_SitFacingHappy.png",
+"SitFacingTalkNeutral": "res://art/npc/granny/full/granny_SitFacingTalkNeutral.png",
+"SitFacingTalkSad": "res://art/npc/granny/full/granny_SitFacingTalkSad.png",
+"SitIsometric": "res://art/npc/granny/full/granny_SitIsometric.png",
+"SitIsometricHappy": "res://art/npc/granny/full/granny_SitIsometricHappy.png",
+"SitIsometricTalkNeutral": "res://art/npc/granny/full/granny_SitIsometricTalkNeutral.png",
+"SitIsometricTalkSad": "res://art/npc/granny/full/granny_SitIsometricTalkSad.png",
+"SitProfile": "res://art/npc/granny/full/granny_SitProfile.png",
+"SitProfileHappy": "res://art/npc/granny/full/granny_SitProfileHappy.png",
+"SitProfileTalkNeutral": "res://art/npc/granny/full/granny_SitProfileTalkNeutral.png",
+"SitProfileTalkSad": "res://art/npc/granny/full/granny_SitProfileTalkSad.png"
+}
+prop_fits = {
+"old_woman_hat_facing": {
+"Neutral": [Vector2(0, -790), 0.1866420664206642, "front"]
+},
+"old_woman_hat_facing_top": {
+"Neutral": [Vector2(-2, -786), 0.11552731225721553, "front"],
+"SitFacing": [Vector2(-4, -709), 0.12736886176358014, "front"],
+"SitFacingHappy": [Vector2(-4, -709), 0.12736886176358014, "front"],
+"SitFacingTalkNeutral": [Vector2(-4, -709), 0.12736886176358014, "front"],
+"SitFacingTalkSad": [Vector2(-4, -709), 0.12736886176358014, "front"]
+},
+"old_woman_hat_isometric_top": {
+"SitIsometric": [Vector2(-91, -619), 0.1615175416789085, "front"],
+"SitIsometricHappy": [Vector2(-91, -619), 0.1615175416789085, "front"],
+"SitIsometricTalkNeutral": [Vector2(-91, -619), 0.1615175416789085, "front"],
+"SitIsometricTalkSad": [Vector2(-91, -619), 0.1615175416789085, "front"],
+"SitProfile": [Vector2(-142, -616), 0.1615175416789085, "front"],
+"SitProfileHappy": [Vector2(-142, -616), 0.1615175416789085, "front"],
+"SitProfileTalkNeutral": [Vector2(-142, -616), 0.1615175416789085, "front"],
+"SitProfileTalkSad": [Vector2(-142, -616), 0.1615175416789085, "front"]
+}
+}
+poses = {
+"sit_facing": ["SitFacing", "", ""],
+"sit_facing_happy": ["SitFacingHappy", "", ""],
+"sit_facing_talk_neutral": ["SitFacingTalkNeutral", "", ""],
+"sit_facing_talk_sad": ["SitFacingTalkSad", "", ""],
+"sit_isometric": ["SitIsometric", "", ""],
+"sit_isometric_happy": ["SitIsometricHappy", "", ""],
+"sit_isometric_talk_neutral": ["SitIsometricTalkNeutral", "", ""],
+"sit_isometric_talk_sad": ["SitIsometricTalkSad", "", ""],
+"sit_profile": ["SitProfile", "", ""],
+"sit_profile_happy": ["SitProfileHappy", "", ""],
+"sit_profile_talk_neutral": ["SitProfileTalkNeutral", "", ""],
+"sit_profile_talk_sad": ["SitProfileTalkSad", "", ""],
+"waiting": ["Neutral", "", ""]
+}

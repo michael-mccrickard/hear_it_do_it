@@ -1,0 +1,102 @@
+[gd_resource type="Resource" script_class="NPC_Data" format=3]
+
+[ext_resource type="Script" path="res://scripts/NPC_Data.gd" id="1_npc"]
+
+[resource]
+script = ExtResource("1_npc")
+head_sprites = {
+"Amused": "res://art/npc/baker/head/baker_Amused.png",
+"Angry": "res://art/npc/baker/head/baker_Angry.png",
+"Asleep": "res://art/npc/baker/head/baker_Asleep.png",
+"Happy": "res://art/npc/baker/head/baker_Happy.png",
+"Laughing": "res://art/npc/baker/head/baker_Laughing.png",
+"Mad": "res://art/npc/baker/head/baker_Mad.png",
+"Mischief": "res://art/npc/baker/head/baker_Mischief.png",
+"Neutral": "res://art/npc/baker/head/baker_Neutral.png",
+"ProfileSilent": "res://art/npc/baker/head/baker_ProfileSilent.png",
+"ProfileTalk": "res://art/npc/baker/head/baker_ProfileTalk.png",
+"Sad": "res://art/npc/baker/head/baker_Sad.png",
+"Sick": "res://art/npc/baker/head/baker_Sick.png",
+"Startled": "res://art/npc/baker/head/baker_Startled.png",
+"TalkHappy": "res://art/npc/baker/head/baker_TalkHappy.png",
+"TalkMad": "res://art/npc/baker/head/baker_TalkMad.png",
+"TalkNeutral": "res://art/npc/baker/head/baker_TalkNeutral.png",
+"Tired": "res://art/npc/baker/head/baker_Tired.png",
+"Worried": "res://art/npc/baker/head/baker_Worried.png"
+}
+body_sprites = {
+"Accept": "res://art/npc/baker/body/baker_Accept.png",
+"ArmsCrossed": "res://art/npc/baker/body/baker_ArmsCrossed.png",
+"Give": "res://art/npc/baker/body/baker_Give.png",
+"Handshake": "res://art/npc/baker/body/baker_Handshake.png",
+"Joy": "res://art/npc/baker/body/baker_Joy.png",
+"Neutral": "res://art/npc/baker/body/baker_Neutral.png",
+"Point": "res://art/npc/baker/body/baker_Point.png",
+"PointAtSelf": "res://art/npc/baker/body/baker_PointAtSelf.png",
+"PointDown": "res://art/npc/baker/body/baker_PointDown.png",
+"Shrug": "res://art/npc/baker/body/baker_Shrug.png",
+"SideNeutral": "res://art/npc/baker/body/baker_SideNeutral.png",
+"SidePoint": "res://art/npc/baker/body/baker_SidePoint.png",
+"SitFacing": "res://art/npc/baker/body/baker_SitFacing.png",
+"SitIsometric": "res://art/npc/baker/body/baker_SitIsometric.png",
+"SitProfile": "res://art/npc/baker/body/baker_SitProfile.png",
+"Wave": "res://art/npc/baker/body/baker_Wave.png"
+}
+full_sprites = {
+"Distressed": "res://art/npc/baker/full/baker_Distressed.png",
+"Happy": "res://art/npc/baker/full/baker_Happy.png",
+"Neutral": "res://art/npc/baker/full/baker_Neutral.png",
+"SitFacing": "res://art/npc/baker/full/baker_SitFacing.png",
+"SitIsometric": "res://art/npc/baker/full/baker_SitIsometric.png",
+"SitProfile": "res://art/npc/baker/full/baker_SitProfile.png"
+}
+head_offsets = {
+"Amused": {
+"Accept": Vector2(-188, -646)
+},
+"Angry": {
+"Accept": Vector2(-188, -646)
+},
+"Asleep": {
+"Accept": Vector2(-188, -646)
+},
+"Happy": {
+"Accept": Vector2(-188, -646)
+},
+"Laughing": {
+"Accept": Vector2(-188, -646)
+},
+"Mad": {
+"Accept": Vector2(-188, -646)
+},
+"Mischief": {
+"Accept": Vector2(-188, -646)
+},
+"Neutral": {
+"Accept": Vector2(-188, -646)
+},
+"ProfileSilent": {
+"Accept": Vector2(-125, -606)
+},
+"ProfileTalk": {
+"Accept": Vector2(-128, -620)
+},
+"Sad": {
+"Accept": Vector2(-188, -652)
+}
+}
+head_scales = {
+"ProfileSilent": {
+"Accept": 0.9070294784580498
+}
+}
+poses = {
+"distressed": ["Distressed", "", ""],
+"happy": ["Happy", "", ""],
+"sad": ["Distressed", "", ""],
+"sit_facing": ["SitFacing", "", ""],
+"sit_isometric": ["SitIsometric", "", ""],
+"sit_profile": ["SitProfile", "", ""],
+"waiting": ["Neutral", "", ""]
+}
+tier = "speaking"

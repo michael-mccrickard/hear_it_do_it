@@ -124,7 +124,7 @@ const SPEAKER_LINES := {
 	"baker": ["g1", "s1", "e2_s2", "e2_s3", "s11", "e2_m1", "e2_m4", "e2_v2", "e2_v3", "e2_v4"],
 	"dress_owner": ["g1", "s1", "e2_s2", "e2_s3", "s11", "e2_m2", "e2_m4", "e2_v1", "e2_v3", "e2_v4"],
 	"wine_seller": ["g1", "s1", "e2_s2", "e2_s3", "s11", "e2_m3", "e2_m4", "e2_v1", "e2_v2", "e2_v4"],
-	"you": ["y1", "y2"],
+	"you": ["y1", "y1b", "y1c", "y1d", "y1e", "y2"],  # Dialog.YES_TAKES, then No
 }
 
 ## True once Canela has trotted off (until she's found).

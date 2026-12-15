@@ -25,6 +25,9 @@ An entry can also be an object, to switch just that clip to another model or
 settings (e.g. eleven_v3 so its [audio tags] are performed, not read):
 	{"es/baker/e4_j3": {"text": "[dreamy] Buenos amigos...", "model_id": "eleven_v3",
 	                    "voice_settings": {"stability": 0.0}}}
+An object entry can also give "previous_text" / "next_text": context the model hears
+but doesn't voice (language, tone, where the line sits in a scene), e.g.
+	{"es/jorge/e4_n16": {"text": "Dieciséis.", "previous_text": "Diez. Quince."}}
 
 Usage:
 	elevenlabs_tts.py --list-voices
@@ -107,12 +110,18 @@ def performance(perf, c, v):
 	if isinstance(e, dict):
 		v = {**v, "model_id": e.get("model_id", v["model_id"]),
 			"settings": {**v["settings"], **e.get("voice_settings", {})}}
+		for k in ("previous_text", "next_text"):
+			if e.get(k):
+				v[k] = e[k]
 		return e.get("text", c["text"]), v
 	return c["text"], v
 
 
 def content_hash(text, v):
 	parts = [text, v["voice_id"], v["model_id"], v["settings"], v["format"], v["language_code"], v["seed"]]
+	ctx = [v.get("previous_text"), v.get("next_text")]
+	if any(ctx):			# only when given, so clips without context keep their hashes
+		parts.append(ctx)
 	return hashlib.sha1(json.dumps(parts, sort_keys=True, ensure_ascii=False).encode()).hexdigest()[:12]
 
 
@@ -160,6 +169,9 @@ def tts(text, v):
 	body = {"text": text, "model_id": v["model_id"], "voice_settings": v["settings"]}
 	if v["seed"] is not None:
 		body["seed"] = v["seed"]
+	for k in ("previous_text", "next_text"):
+		if v.get(k):
+			body[k] = v[k]
 	if v["language_code"] and v["model_id"] not in _no_lang_code:
 		body["language_code"] = v["language_code"]
 	url = f'{API}/text-to-speech/{v["voice_id"]}?output_format={v["format"]}'

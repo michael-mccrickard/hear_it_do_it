@@ -22,7 +22,6 @@ extends Node2D
 ## (payment.gd). Paid: "¡Gracias!" and the bottle flies into the bar. Click
 ## Carlos for the price again. Otherwise just "¡Hola!".
 
-const JULIA_HAPPY := preload("res://art/DressStoreOwner/jenny_happy.png")
 
 var shop: Node2D
 @onready var e4: Episode4Story = Episode.story() as Episode4Story
@@ -134,10 +133,8 @@ func _show_lovers() -> void:
 	g.position = gabriel_position
 	g.flip_h = gabriel_flip
 	_julia = Sprite2D.new()
-	_julia.texture = JULIA_HAPPY
 	_julia.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
-	_julia.offset = Vector2(0, -JULIA_HAPPY.get_height() / 2.0)
-	_julia.scale = Vector2.ONE * (julia_height / JULIA_HAPPY.get_height())
+	Cast.dress(_julia, "dress_owner", "happy", julia_height)
 	_julia.position = julia_position
 	_julia.flip_h = julia_flip
 	_julia.z_index = Layers.VENDOR
@@ -193,13 +190,21 @@ static func _heart_points() -> PackedVector2Array:
 ## "¿Puedes comprar una botella de vino tinto?" and Sí / No.
 func _ask_wine() -> void:
 	_busy = true
+	_face_julia(not julia_flip)  # turns from Gabriel to ask you
 	await _julia_say(e4.WINE_LINE)
-	if await _dialog.ask_yes_no():
+	var yes: bool = await _dialog.ask_yes_no()
+	_face_julia(julia_flip)  # back to Gabriel once you answer
+	if yes:
 		e4.ask_wine()
 		Episode.pulse_map_button(true)
 	else:
 		await _julia_say("s11")
 	_busy = false
+
+
+func _face_julia(flip: bool) -> void:
+	if _julia != null and is_instance_valid(_julia):
+		_julia.flip_h = flip
 
 
 func _julia_at(pos: Vector2) -> bool:

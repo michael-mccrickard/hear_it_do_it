@@ -1,24 +1,120 @@
 {
  "es/jorge/e4_n11": "Ónse.",
  "es/jorge/e4_n12": "Dóse.",
- "es/jorge/e4_n13": "Trése.",
+ "es/jorge/e4_n13": {
+  "text": "Trece.",
+  "previous_text": "El cliente me paga en la oficina de correos y cuento los billetes en voz alta, con calma: diez, once, doce.",
+  "next_text": "Muy bien, gracias."
+ },
  "es/jorge/e4_n14": "Catórse.",
  "es/jorge/e4_n15": "Kínse.",
+ "es/jorge/e4_n16": {
+  "text": "Dieciséis.",
+  "previous_text": "El cliente me paga en la oficina de correos y cuento los billetes en voz alta, con calma: diez, quince.",
+  "next_text": "Muy bien, gracias."
+ },
+ "es/jorge/e4_n17": {
+  "text": "Diecisiete.",
+  "previous_text": "El cliente me paga en la oficina de correos y cuento los billetes en voz alta, con calma: diez, quince, dieciséis.",
+  "next_text": "Muy bien, gracias."
+ },
+ "es/jorge/e4_n18": {
+  "text": "Dieciocho.",
+  "previous_text": "El cliente me paga en la oficina de correos y cuento los billetes en voz alta, con calma: diez, quince, dieciséis, diecisiete.",
+  "next_text": "Muy bien, gracias."
+ },
+ "es/jorge/e4_n19": {
+  "text": "Diecinueve.",
+  "previous_text": "El cliente me paga en la oficina de correos y cuento los billetes en voz alta, con calma: diez, quince, dieciséis, diecisiete, dieciocho.",
+  "next_text": "Muy bien, gracias."
+ },
  "es/jorge/e4_p11": "Ónse pesos, por favor.",
  "es/jorge/e4_p12": "Dóse pesos, por favor.",
- "es/jorge/e4_p13": "Trése pesos, por favor.",
+ "es/jorge/e4_p13": {
+  "text": "Trece pesos, por favor.",
+  "previous_text": "Pongo la caja en la báscula. Está bien. Una caja para Ana en Guatemala.",
+  "next_text": "Aquí tiene. Gracias."
+ },
  "es/jorge/e4_p14": "Catórse pesos, por favor.",
  "es/jorge/e4_p15": "Kínse pesos, por favor.",
+ "es/jorge/e4_p16": {
+  "text": "Dieciséis pesos, por favor.",
+  "previous_text": "Pongo la caja en la báscula. Está bien. Una caja para Ana en Guatemala.",
+  "next_text": "Aquí tiene. Gracias."
+ },
+ "es/jorge/e4_p17": {
+  "text": "Diecisiete pesos, por favor.",
+  "previous_text": "Pongo la caja en la báscula. Está bien. Una caja para Ana en Guatemala.",
+  "next_text": "Aquí tiene. Gracias."
+ },
+ "es/jorge/e4_p18": {
+  "text": "Dieciocho pesos, por favor.",
+  "previous_text": "Pongo la caja en la báscula. Está bien. Una caja para Ana en Guatemala.",
+  "next_text": "Aquí tiene. Gracias."
+ },
+ "es/jorge/e4_p19": {
+  "text": "Diecinueve pesos, por favor.",
+  "previous_text": "Pongo la caja en la báscula. Está bien. Una caja para Ana en Guatemala.",
+  "next_text": "Aquí tiene. Gracias."
+ },
  "es/wine_seller/e4_n11": "Ónse.",
  "es/wine_seller/e4_n12": "Dóse.",
- "es/wine_seller/e4_n13": "Trése.",
+ "es/wine_seller/e4_n13": {
+  "text": "Trece.",
+  "previous_text": "El cliente me paga el vino en la tienda y cuento los billetes en voz alta, con calma: diez, once, doce.",
+  "next_text": "Muy bien, gracias."
+ },
  "es/wine_seller/e4_n14": "Catórse.",
  "es/wine_seller/e4_n15": "Kínse.",
+ "es/wine_seller/e4_n16": {
+  "text": "Dieciséis.",
+  "previous_text": "El cliente me paga el vino en la tienda y cuento los billetes en voz alta, con calma: diez, quince.",
+  "next_text": "Muy bien, gracias."
+ },
+ "es/wine_seller/e4_n17": {
+  "text": "Diecisiete.",
+  "previous_text": "El cliente me paga el vino en la tienda y cuento los billetes en voz alta, con calma: diez, quince, dieciséis.",
+  "next_text": "Muy bien, gracias."
+ },
+ "es/wine_seller/e4_n18": {
+  "text": "Dieciocho.",
+  "previous_text": "El cliente me paga el vino en la tienda y cuento los billetes en voz alta, con calma: diez, quince, dieciséis, diecisiete.",
+  "next_text": "Muy bien, gracias."
+ },
+ "es/wine_seller/e4_n19": {
+  "text": "Diecinueve.",
+  "previous_text": "El cliente me paga el vino en la tienda y cuento los billetes en voz alta, con calma: diez, quince, dieciséis, diecisiete, dieciocho.",
+  "next_text": "Muy bien, gracias."
+ },
  "es/wine_seller/e4_p11": "Ónse pesos, por favor.",
  "es/wine_seller/e4_p12": "Dóse pesos, por favor.",
- "es/wine_seller/e4_p13": "Trése pesos, por favor.",
+ "es/wine_seller/e4_p13": {
+  "text": "Trece pesos, por favor.",
+  "previous_text": "¿Quieres comprar el vino tinto? Sí.",
+  "next_text": "Aquí tiene. Gracias."
+ },
  "es/wine_seller/e4_p14": "Catórse pesos, por favor.",
  "es/wine_seller/e4_p15": "Kínse pesos, por favor.",
+ "es/wine_seller/e4_p16": {
+  "text": "Dieciséis pesos, por favor.",
+  "previous_text": "¿Quieres comprar el vino tinto? Sí.",
+  "next_text": "Aquí tiene. Gracias."
+ },
+ "es/wine_seller/e4_p17": {
+  "text": "Diecisiete pesos, por favor.",
+  "previous_text": "¿Quieres comprar el vino tinto? Sí.",
+  "next_text": "Aquí tiene. Gracias."
+ },
+ "es/wine_seller/e4_p18": {
+  "text": "Dieciocho pesos, por favor.",
+  "previous_text": "¿Quieres comprar el vino tinto? Sí.",
+  "next_text": "Aquí tiene. Gracias."
+ },
+ "es/wine_seller/e4_p19": {
+  "text": "Diecinueve pesos, por favor.",
+  "previous_text": "¿Quieres comprar el vino tinto? Sí.",
+  "next_text": "Aquí tiene. Gracias."
+ },
  "es/dress_owner/e4_j2": {
   "text": "[dreamy, flirtatious] Somos amigos... [happy sigh]",
   "model_id": "eleven_v3",
@@ -138,5 +234,621 @@
  "es/baker/e5_put_c5": "Pon cinco sillas,",
  "en/baker/e5_put_c5": "Put five chairs,",
  "es/baker/e5_put_c6": "Pon seis sillas,",
- "en/baker/e5_put_c6": "Put six chairs,"
+ "en/baker/e5_put_c6": "Put six chairs,",
+ "en/baker/e6p_k_agua_big_lead": "A big water,",
+ "en/baker/e6p_k_agua_small_lead": "A small water,",
+ "en/baker/e6p_k_cafe_big_lead": "A big coffee,",
+ "en/baker/e6p_k_cafe_small_lead": "A small coffee,",
+ "en/baker/e6p_k_chocolate_big_lead": "A big hot chocolate,",
+ "en/baker/e6p_k_chocolate_small_lead": "A small hot chocolate,",
+ "en/baker/e6p_k_ensalada_lead": "A salad,",
+ "en/baker/e6p_k_ensalada_ylead": "and a salad,",
+ "en/baker/e6p_k_jugo_big_lead": "A big orange juice,",
+ "en/baker/e6p_k_jugo_small_lead": "A small orange juice,",
+ "en/baker/e6p_k_medialuna_lead": "A croissant,",
+ "en/baker/e6p_k_medialuna_ylead": "and a croissant,",
+ "en/baker/e6p_k_pastel_lead": "A piece of cake,",
+ "en/baker/e6p_k_pastel_ylead": "and a piece of cake,",
+ "en/baker/e6p_k_sandwich_lead": "A sandwich,",
+ "en/baker/e6p_k_sandwich_ylead": "and a sandwich,",
+ "en/baker/e6p_k_sopa_lead": "A soup,",
+ "en/baker/e6p_k_sopa_ylead": "and a soup,",
+ "en/baker/e6p_k_te_big_lead": "A big tea,",
+ "en/baker/e6p_k_te_small_lead": "A small tea,",
+ "en/baker/e6p_k_tostada_lead": "A piece of toast,",
+ "en/baker/e6p_k_tostada_ylead": "and a piece of toast,",
+ "en/dress_owner/e6p_esta": "They're,",
+ "en/dress_owner/e6p_esta_mesa": "They're at the table,",
+ "es/baker/e6p_k_agua_big_lead": "Un agua grande,",
+ "es/baker/e6p_k_agua_small_lead": "Un agua pequeña,",
+ "es/baker/e6p_k_cafe_big_lead": "Un café grande,",
+ "es/baker/e6p_k_cafe_small_lead": "Un café pequeño,",
+ "es/baker/e6p_k_chocolate_big_lead": "Un chocolate caliente grande,",
+ "es/baker/e6p_k_chocolate_small_lead": "Un chocolate caliente pequeño,",
+ "es/baker/e6p_k_ensalada_lead": "Una ensalada,",
+ "es/baker/e6p_k_ensalada_ylead": "y una ensalada,",
+ "es/baker/e6p_k_jugo_big_lead": "Un jugo de naranja grande,",
+ "es/baker/e6p_k_jugo_small_lead": "Un jugo de naranja pequeño,",
+ "es/baker/e6p_k_medialuna_lead": "Una medialuna,",
+ "es/baker/e6p_k_medialuna_ylead": "y una medialuna,",
+ "es/baker/e6p_k_pastel_lead": "Un pastel,",
+ "es/baker/e6p_k_pastel_ylead": "y un pastel,",
+ "es/baker/e6p_k_sandwich_lead": "Un sándwich,",
+ "es/baker/e6p_k_sandwich_ylead": "y un sándwich,",
+ "es/baker/e6p_k_sopa_lead": "Una sopa,",
+ "es/baker/e6p_k_sopa_ylead": "y una sopa,",
+ "es/baker/e6p_k_te_big_lead": {
+  "text": "Un té grande,",
+  "previous_text": "En la cafetería de Julia y Gabriel, el cocinero le dice el pedido en español a su ayudante:",
+  "next_text": "Gracias. Ahora prepara el pedido, por favor."
+ },
+ "es/baker/e6p_k_te_small_lead": {
+  "text": "Un té pequeño,",
+  "previous_text": "En la cafetería de Julia y Gabriel, el cocinero le dice el pedido en español a su ayudante:",
+  "next_text": "Gracias. Ahora prepara el pedido, por favor."
+ },
+ "es/baker/e6p_k_tostada_lead": "Una tostada,",
+ "es/baker/e6p_k_tostada_ylead": "y una tostada,",
+ "es/dress_owner/e6p_esta": "Está,",
+ "es/dress_owner/e6p_esta_mesa": "Está en la mesa,",
+ "es/rosa/e6_want": "Quiero,",
+ "es/rosa/e6_also": "Sí, también,",
+ "es/rosa/e6_c_wrong": "Esto no es lo que pedí. Pedí,",
+ "es/rosa/e6_c_missing": "Me falta,",
+ "en/rosa/e6_want": "I'd like,",
+ "en/rosa/e6_also": "Yes, also,",
+ "en/rosa/e6_c_wrong": "This isn't what I ordered. I ordered,",
+ "en/rosa/e6_c_missing": "I'm missing,",
+ "es/jorge/e6_want": "Quiero,",
+ "es/jorge/e6_also": "Sí, también,",
+ "es/jorge/e6_c_wrong": "Esto no es lo que pedí. Pedí,",
+ "es/jorge/e6_c_missing": "Me falta,",
+ "en/jorge/e6_want": "I'd like,",
+ "en/jorge/e6_also": "Yes, also,",
+ "en/jorge/e6_c_wrong": "This isn't what I ordered. I ordered,",
+ "en/jorge/e6_c_missing": "I'm missing,",
+ "es/wine_seller/e6_want": "Quiero,",
+ "es/wine_seller/e6_also": "Sí, también,",
+ "es/wine_seller/e6_c_wrong": "Esto no es lo que pedí. Pedí,",
+ "es/wine_seller/e6_c_missing": "Me falta,",
+ "en/wine_seller/e6_want": "I'd like,",
+ "en/wine_seller/e6_also": "Yes, also,",
+ "en/wine_seller/e6_c_wrong": "This isn't what I ordered. I ordered,",
+ "en/wine_seller/e6_c_missing": "I'm missing,",
+ "es/maria/e6_want": "Quiero,",
+ "es/maria/e6_also": "Sí, también,",
+ "es/maria/e6_c_wrong": "Esto no es lo que pedí. Pedí,",
+ "es/maria/e6_c_missing": "Me falta,",
+ "en/maria/e6_want": "I'd like,",
+ "en/maria/e6_also": "Yes, also,",
+ "en/maria/e6_c_wrong": "This isn't what I ordered. I ordered,",
+ "en/maria/e6_c_missing": "I'm missing,",
+ "es/lucia/e6_want": "Quiero,",
+ "es/lucia/e6_also": "Sí, también,",
+ "es/lucia/e6_c_wrong": "Esto no es lo que pedí. Pedí,",
+ "es/lucia/e6_c_missing": "Me falta,",
+ "en/lucia/e6_want": "I'd like,",
+ "en/lucia/e6_also": "Yes, also,",
+ "en/lucia/e6_c_wrong": "This isn't what I ordered. I ordered,",
+ "en/lucia/e6_c_missing": "I'm missing,",
+ "es/rosa/e6_arrive": "Llego,",
+ "en/rosa/e6_arrive": "I'll be there,",
+ "es/jorge/e6_arrive": "Llego,",
+ "en/jorge/e6_arrive": "I'll be there,",
+ "es/wine_seller/e6_arrive": "Llego,",
+ "en/wine_seller/e6_arrive": "I'll be there,",
+ "es/maria/e6_arrive": "Llego,",
+ "en/maria/e6_arrive": "I'll be there,",
+ "es/lucia/e6_arrive": "Llego,",
+ "en/lucia/e6_arrive": "I'll be there,",
+ "es/baker/e6p_k_cerveza_big_lead": "Una cerveza grande,",
+ "es/baker/e6p_k_cerveza_small_lead": "Una cerveza pequeña,",
+ "en/baker/e6p_k_cerveza_big_lead": "A big beer,",
+ "en/baker/e6p_k_cerveza_small_lead": "A small beer,",
+ "es/you/y1b": {
+  "text": "[calmly] Sí.",
+  "model_id": "eleven_v3",
+  "voice_settings": {
+   "stability": 0.0
+  }
+ },
+ "es/you/y1c": {
+  "text": "[cheerfully] ¡Sí!",
+  "model_id": "eleven_v3",
+  "voice_settings": {
+   "stability": 0.0
+  }
+ },
+ "es/you/y1d": {
+  "text": "[thoughtfully] Sí...",
+  "model_id": "eleven_v3",
+  "voice_settings": {
+   "stability": 0.0
+  }
+ },
+ "es/you/y1e": {
+  "text": "[resigned] Sí.",
+  "model_id": "eleven_v3",
+  "voice_settings": {
+   "stability": 0.0
+  }
+ },
+ "es/baker/e6p_k_cafe_small_mlead": "un café pequeño,",
+ "es/baker/e6p_k_cafe_big_mlead": "un café grande,",
+ "es/baker/e6p_the_cafe": "El café,",
+ "es/baker/e6p_k_cerveza_small_mlead": "una cerveza pequeña,",
+ "es/baker/e6p_k_cerveza_big_mlead": "una cerveza grande,",
+ "es/baker/e6p_k_te_small_mlead": {
+  "text": "un té pequeño,",
+  "previous_text": "En la cafetería de Julia y Gabriel, el cocinero le dice el pedido en español a su ayudante:",
+  "next_text": "Gracias. Ahora prepara el pedido, por favor."
+ },
+ "es/baker/e6p_k_te_big_mlead": {
+  "text": "un té grande,",
+  "previous_text": "En la cafetería de Julia y Gabriel, el cocinero le dice el pedido en español a su ayudante:",
+  "next_text": "Gracias. Ahora prepara el pedido, por favor."
+ },
+ "es/baker/e6p_the_te": {
+  "text": "El té,",
+  "previous_text": "En la cafetería de Julia y Gabriel, el cocinero le dice el pedido en español a su ayudante:",
+  "next_text": "Gracias. Ahora prepara el pedido, por favor."
+ },
+ "es/baker/e6p_k_chocolate_small_mlead": "un chocolate caliente pequeño,",
+ "es/baker/e6p_k_chocolate_big_mlead": "un chocolate caliente grande,",
+ "es/baker/e6p_the_chocolate": "El chocolate caliente,",
+ "es/baker/e6p_k_jugo_small_mlead": "un jugo de naranja pequeño,",
+ "es/baker/e6p_k_jugo_big_mlead": "un jugo de naranja grande,",
+ "es/baker/e6p_k_agua_small_mlead": "un agua pequeña,",
+ "es/baker/e6p_k_agua_big_mlead": "un agua grande,",
+ "es/baker/e6p_the_agua": "El agua,",
+ "es/baker/e6p_k_medialuna_mlead": "una medialuna,",
+ "es/baker/e6p_k_tostada_mlead": "una tostada,",
+ "es/baker/e6p_the_tostada": "La tostada,",
+ "es/baker/e6p_k_sandwich_mlead": "un sándwich,",
+ "es/baker/e6p_the_sandwich": "El sándwich,",
+ "es/baker/e6p_k_sopa_mlead": "una sopa,",
+ "es/baker/e6p_k_ensalada_mlead": "una ensalada,",
+ "es/baker/e6p_k_pastel_mlead": "un pastel,",
+ "en/baker/e6p_k_cafe_small_mlead": "a small coffee,",
+ "en/baker/e6p_k_cafe_big_mlead": "a big coffee,",
+ "en/baker/e6p_the_cafe": "The coffee,",
+ "en/baker/e6p_k_cerveza_small_mlead": "a small beer,",
+ "en/baker/e6p_k_cerveza_big_mlead": "a big beer,",
+ "en/baker/e6p_k_te_small_mlead": "a small tea,",
+ "en/baker/e6p_k_te_big_mlead": "a big tea,",
+ "en/baker/e6p_the_te": "The tea,",
+ "en/baker/e6p_k_chocolate_small_mlead": "a small hot chocolate,",
+ "en/baker/e6p_k_chocolate_big_mlead": "a big hot chocolate,",
+ "en/baker/e6p_the_chocolate": "The hot chocolate,",
+ "en/baker/e6p_k_jugo_small_mlead": "a small orange juice,",
+ "en/baker/e6p_k_jugo_big_mlead": "a big orange juice,",
+ "en/baker/e6p_k_agua_small_mlead": "a small water,",
+ "en/baker/e6p_k_agua_big_mlead": "a big water,",
+ "en/baker/e6p_the_agua": "The water,",
+ "en/baker/e6p_k_medialuna_mlead": "a croissant,",
+ "en/baker/e6p_k_tostada_mlead": "a piece of toast,",
+ "en/baker/e6p_the_tostada": "The toast,",
+ "en/baker/e6p_k_sandwich_mlead": "a sandwich,",
+ "en/baker/e6p_the_sandwich": "The sandwich,",
+ "en/baker/e6p_k_sopa_mlead": "a soup,",
+ "en/baker/e6p_k_ensalada_mlead": "a salad,",
+ "en/baker/e6p_k_pastel_mlead": "a piece of cake,",
+ "es/baker/e6p_k_te_small_comma": {
+  "text": "Un té pequeño,",
+  "previous_text": "En la cafetería de Julia y Gabriel, el cocinero le dice el pedido en español a su ayudante:",
+  "next_text": "Gracias. Ahora prepara el pedido, por favor."
+ },
+ "es/baker/e6p_k_te_big_comma": {
+  "text": "Un té grande,",
+  "previous_text": "En la cafetería de Julia y Gabriel, el cocinero le dice el pedido en español a su ayudante:",
+  "next_text": "Gracias. Ahora prepara el pedido, por favor."
+ },
+ "es/baker/e6p_k_te_small_mcomma": {
+  "text": "un té pequeño,",
+  "previous_text": "En la cafetería de Julia y Gabriel, el cocinero le dice el pedido en español a su ayudante:",
+  "next_text": "Gracias. Ahora prepara el pedido, por favor."
+ },
+ "es/baker/e6p_k_te_big_mcomma": {
+  "text": "un té grande,",
+  "previous_text": "En la cafetería de Julia y Gabriel, el cocinero le dice el pedido en español a su ayudante:",
+  "next_text": "Gracias. Ahora prepara el pedido, por favor."
+ },
+ "es/baker/e6p_the_te_small": {
+  "text": "El té pequeño.",
+  "previous_text": "En la cafetería de Julia y Gabriel, el cocinero le dice el pedido en español a su ayudante:",
+  "next_text": "Gracias. Ahora prepara el pedido, por favor."
+ },
+ "es/baker/e6p_the_te_big": {
+  "text": "El té grande.",
+  "previous_text": "En la cafetería de Julia y Gabriel, el cocinero le dice el pedido en español a su ayudante:",
+  "next_text": "Gracias. Ahora prepara el pedido, por favor."
+ },
+ "es/rosa/e6p_i_te_mid": {
+  "text": "un té,",
+  "previous_text": "Llamo por teléfono a la cafetería del barrio y le digo el pedido en español a la camarera:",
+  "next_text": "Gracias. Ahora prepara el pedido, por favor."
+ },
+ "es/rosa/e6p_i_te_fin": {
+  "text": "y un té.",
+  "previous_text": "Llamo por teléfono a la cafetería del barrio y le digo el pedido en español a la camarera:",
+  "next_text": "Gracias. Ahora prepara el pedido, por favor."
+ },
+ "es/rosa/e6p_i_te_solo": {
+  "text": "un té.",
+  "previous_text": "Llamo por teléfono a la cafetería del barrio y le digo el pedido en español a la camarera:",
+  "next_text": "Gracias. Ahora prepara el pedido, por favor."
+ },
+ "es/rosa/e6p_i2_te_mid": {
+  "text": "dos tés,",
+  "previous_text": "Llamo por teléfono a la cafetería del barrio y le digo el pedido en español a la camarera:",
+  "next_text": "Gracias. Ahora prepara el pedido, por favor."
+ },
+ "es/rosa/e6p_i2_te_fin": {
+  "text": "y dos tés.",
+  "previous_text": "Llamo por teléfono a la cafetería del barrio y le digo el pedido en español a la camarera:",
+  "next_text": "Gracias. Ahora prepara el pedido, por favor."
+ },
+ "es/rosa/e6p_i2_te_solo": {
+  "text": "dos tés.",
+  "previous_text": "Llamo por teléfono a la cafetería del barrio y le digo el pedido en español a la camarera:",
+  "next_text": "Gracias. Ahora prepara el pedido, por favor."
+ },
+ "es/jorge/e6p_i_te_mid": {
+  "text": "un té,",
+  "previous_text": "Llamo por teléfono a la cafetería del barrio y le digo el pedido en español a la camarera:",
+  "next_text": "Gracias. Ahora prepara el pedido, por favor."
+ },
+ "es/jorge/e6p_i_te_fin": {
+  "text": "y un té.",
+  "previous_text": "Llamo por teléfono a la cafetería del barrio y le digo el pedido en español a la camarera:",
+  "next_text": "Gracias. Ahora prepara el pedido, por favor."
+ },
+ "es/jorge/e6p_i_te_solo": {
+  "text": "un té.",
+  "previous_text": "Llamo por teléfono a la cafetería del barrio y le digo el pedido en español a la camarera:",
+  "next_text": "Gracias. Ahora prepara el pedido, por favor."
+ },
+ "es/jorge/e6p_i2_te_mid": {
+  "text": "dos tés,",
+  "previous_text": "Llamo por teléfono a la cafetería del barrio y le digo el pedido en español a la camarera:",
+  "next_text": "Gracias. Ahora prepara el pedido, por favor."
+ },
+ "es/jorge/e6p_i2_te_fin": {
+  "text": "y dos tés.",
+  "previous_text": "Llamo por teléfono a la cafetería del barrio y le digo el pedido en español a la camarera:",
+  "next_text": "Gracias. Ahora prepara el pedido, por favor."
+ },
+ "es/jorge/e6p_i2_te_solo": {
+  "text": "dos tés.",
+  "previous_text": "Llamo por teléfono a la cafetería del barrio y le digo el pedido en español a la camarera:",
+  "next_text": "Gracias. Ahora prepara el pedido, por favor."
+ },
+ "es/wine_seller/e6p_i_te_mid": {
+  "text": "un té,",
+  "previous_text": "Llamo por teléfono a la cafetería del barrio y le digo el pedido en español a la camarera:",
+  "next_text": "Gracias. Ahora prepara el pedido, por favor."
+ },
+ "es/wine_seller/e6p_i_te_fin": {
+  "text": "y un té.",
+  "previous_text": "Llamo por teléfono a la cafetería del barrio y le digo el pedido en español a la camarera:",
+  "next_text": "Gracias. Ahora prepara el pedido, por favor."
+ },
+ "es/wine_seller/e6p_i_te_solo": {
+  "text": "un té.",
+  "previous_text": "Llamo por teléfono a la cafetería del barrio y le digo el pedido en español a la camarera:",
+  "next_text": "Gracias. Ahora prepara el pedido, por favor."
+ },
+ "es/wine_seller/e6p_i2_te_mid": {
+  "text": "dos tés,",
+  "previous_text": "Llamo por teléfono a la cafetería del barrio y le digo el pedido en español a la camarera:",
+  "next_text": "Gracias. Ahora prepara el pedido, por favor."
+ },
+ "es/wine_seller/e6p_i2_te_fin": {
+  "text": "y dos tés.",
+  "previous_text": "Llamo por teléfono a la cafetería del barrio y le digo el pedido en español a la camarera:",
+  "next_text": "Gracias. Ahora prepara el pedido, por favor."
+ },
+ "es/wine_seller/e6p_i2_te_solo": {
+  "text": "dos tés.",
+  "previous_text": "Llamo por teléfono a la cafetería del barrio y le digo el pedido en español a la camarera:",
+  "next_text": "Gracias. Ahora prepara el pedido, por favor."
+ },
+ "es/maria/e6p_i_te_mid": {
+  "text": "un té,",
+  "previous_text": "Llamo por teléfono a la cafetería del barrio y le digo el pedido en español a la camarera:",
+  "next_text": "Gracias. Ahora prepara el pedido, por favor."
+ },
+ "es/maria/e6p_i_te_fin": {
+  "text": "y un té.",
+  "previous_text": "Llamo por teléfono a la cafetería del barrio y le digo el pedido en español a la camarera:",
+  "next_text": "Gracias. Ahora prepara el pedido, por favor."
+ },
+ "es/maria/e6p_i_te_solo": {
+  "text": "un té.",
+  "previous_text": "Llamo por teléfono a la cafetería del barrio y le digo el pedido en español a la camarera:",
+  "next_text": "Gracias. Ahora prepara el pedido, por favor."
+ },
+ "es/maria/e6p_i2_te_mid": {
+  "text": "dos tés,",
+  "previous_text": "Llamo por teléfono a la cafetería del barrio y le digo el pedido en español a la camarera:",
+  "next_text": "Gracias. Ahora prepara el pedido, por favor."
+ },
+ "es/maria/e6p_i2_te_fin": {
+  "text": "y dos tés.",
+  "previous_text": "Llamo por teléfono a la cafetería del barrio y le digo el pedido en español a la camarera:",
+  "next_text": "Gracias. Ahora prepara el pedido, por favor."
+ },
+ "es/maria/e6p_i2_te_solo": {
+  "text": "dos tés.",
+  "previous_text": "Llamo por teléfono a la cafetería del barrio y le digo el pedido en español a la camarera:",
+  "next_text": "Gracias. Ahora prepara el pedido, por favor."
+ },
+ "es/lucia/e6p_i_te_mid": {
+  "text": "un té,",
+  "previous_text": "Llamo por teléfono a la cafetería del barrio y le digo el pedido en español a la camarera:",
+  "next_text": "Gracias. Ahora prepara el pedido, por favor."
+ },
+ "es/lucia/e6p_i_te_fin": {
+  "text": "y un té.",
+  "previous_text": "Llamo por teléfono a la cafetería del barrio y le digo el pedido en español a la camarera:",
+  "next_text": "Gracias. Ahora prepara el pedido, por favor."
+ },
+ "es/lucia/e6p_i_te_solo": {
+  "text": "un té.",
+  "previous_text": "Llamo por teléfono a la cafetería del barrio y le digo el pedido en español a la camarera:",
+  "next_text": "Gracias. Ahora prepara el pedido, por favor."
+ },
+ "es/lucia/e6p_i2_te_mid": {
+  "text": "dos tés,",
+  "previous_text": "Llamo por teléfono a la cafetería del barrio y le digo el pedido en español a la camarera:",
+  "next_text": "Gracias. Ahora prepara el pedido, por favor."
+ },
+ "es/lucia/e6p_i2_te_fin": {
+  "text": "y dos tés.",
+  "previous_text": "Llamo por teléfono a la cafetería del barrio y le digo el pedido en español a la camarera:",
+  "next_text": "Gracias. Ahora prepara el pedido, por favor."
+ },
+ "es/lucia/e6p_i2_te_solo": {
+  "text": "dos tés.",
+  "previous_text": "Llamo por teléfono a la cafetería del barrio y le digo el pedido en español a la camarera:",
+  "next_text": "Gracias. Ahora prepara el pedido, por favor."
+ },
+ "es/rosa/e6_what": {
+  "text": "[very puzzled, confused] ¿Cómooo?",
+  "model_id": "eleven_v3",
+  "voice_settings": {
+   "stability": 0.0
+  }
+ },
+ "en/rosa/e6_what": {
+  "text": "[very puzzled, confused] Sorryyy?",
+  "model_id": "eleven_v3",
+  "voice_settings": {
+   "stability": 0.0
+  }
+ },
+ "es/jorge/e6_what": {
+  "text": "[very puzzled, confused] ¿Cómooo?",
+  "model_id": "eleven_v3",
+  "voice_settings": {
+   "stability": 0.0
+  }
+ },
+ "en/jorge/e6_what": {
+  "text": "[very puzzled, confused] Sorryyy?",
+  "model_id": "eleven_v3",
+  "voice_settings": {
+   "stability": 0.0
+  }
+ },
+ "es/wine_seller/e6_what": {
+  "text": "[very puzzled, confused] ¿Cómooo?",
+  "model_id": "eleven_v3",
+  "voice_settings": {
+   "stability": 0.0
+  }
+ },
+ "en/wine_seller/e6_what": {
+  "text": "[very puzzled, confused] Sorryyy?",
+  "model_id": "eleven_v3",
+  "voice_settings": {
+   "stability": 0.0
+  }
+ },
+ "es/sofia/e6_what": {
+  "text": "[very puzzled, confused] ¿Cómooo?",
+  "model_id": "eleven_v3",
+  "voice_settings": {
+   "stability": 0.0
+  }
+ },
+ "en/sofia/e6_what": {
+  "text": "[very puzzled, confused] Sorryyy?",
+  "model_id": "eleven_v3",
+  "voice_settings": {
+   "stability": 0.0
+  }
+ },
+ "es/maria/e6_what": {
+  "text": "[very puzzled, confused] ¿Cómooo?",
+  "model_id": "eleven_v3",
+  "voice_settings": {
+   "stability": 0.0
+  }
+ },
+ "en/maria/e6_what": {
+  "text": "[very puzzled, confused] Sorryyy?",
+  "model_id": "eleven_v3",
+  "voice_settings": {
+   "stability": 0.0
+  }
+ },
+ "es/lucia/e6_what": {
+  "text": "[very puzzled, confused] ¿Cómooo?",
+  "model_id": "eleven_v3",
+  "voice_settings": {
+   "stability": 0.0
+  }
+ },
+ "en/lucia/e6_what": {
+  "text": "[very puzzled, confused] Sorryyy?",
+  "model_id": "eleven_v3",
+  "voice_settings": {
+   "stability": 0.0
+  }
+ },
+ "es/dress_owner/e6_j6": {
+  "text": "[relieved, emphatic] ¡Qué día! [relieved sigh] Muchas gracias.",
+  "model_id": "eleven_v3",
+  "voice_settings": {
+   "stability": 0.0
+  }
+ },
+ "en/dress_owner/e6_j6": {
+  "text": "[relieved, emphatic] What a day! [relieved sigh] Thank you so much.",
+  "model_id": "eleven_v3",
+  "voice_settings": {
+   "stability": 0.0
+  }
+ },
+ "es/rosa/e6_hmm": {
+  "text": "[sighs, disappointed] Mmm...",
+  "model_id": "eleven_v3",
+  "voice_settings": {
+   "stability": 0.0
+  }
+ },
+ "es/rosa/e6_uy": {
+  "text": "[sighs, disappointed] Uy, no...",
+  "model_id": "eleven_v3",
+  "voice_settings": {
+   "stability": 0.0
+  }
+ },
+ "en/rosa/e6_hmm": {
+  "text": "[sighs, disappointed] Hmm...",
+  "model_id": "eleven_v3",
+  "voice_settings": {
+   "stability": 0.0
+  }
+ },
+ "en/rosa/e6_uy": {
+  "text": "[sighs, disappointed] Oh, no...",
+  "model_id": "eleven_v3",
+  "voice_settings": {
+   "stability": 0.0
+  }
+ },
+ "es/jorge/e6_hmm": {
+  "text": "[sighs, disappointed] Mmm...",
+  "model_id": "eleven_v3",
+  "voice_settings": {
+   "stability": 0.0
+  }
+ },
+ "es/jorge/e6_uy": {
+  "text": "[sighs, disappointed] Uy, no...",
+  "model_id": "eleven_v3",
+  "voice_settings": {
+   "stability": 0.0
+  }
+ },
+ "en/jorge/e6_hmm": {
+  "text": "[sighs, disappointed] Hmm...",
+  "model_id": "eleven_v3",
+  "voice_settings": {
+   "stability": 0.0
+  }
+ },
+ "en/jorge/e6_uy": {
+  "text": "[sighs, disappointed] Oh, no...",
+  "model_id": "eleven_v3",
+  "voice_settings": {
+   "stability": 0.0
+  }
+ },
+ "es/wine_seller/e6_hmm": {
+  "text": "[sighs, disappointed] Mmm...",
+  "model_id": "eleven_v3",
+  "voice_settings": {
+   "stability": 0.0
+  }
+ },
+ "es/wine_seller/e6_uy": {
+  "text": "[sighs, disappointed] Uy, no...",
+  "model_id": "eleven_v3",
+  "voice_settings": {
+   "stability": 0.0
+  }
+ },
+ "en/wine_seller/e6_hmm": {
+  "text": "[sighs, disappointed] Hmm...",
+  "model_id": "eleven_v3",
+  "voice_settings": {
+   "stability": 0.0
+  }
+ },
+ "en/wine_seller/e6_uy": {
+  "text": "[sighs, disappointed] Oh, no...",
+  "model_id": "eleven_v3",
+  "voice_settings": {
+   "stability": 0.0
+  }
+ },
+ "es/sofia/e6_hmm": {
+  "text": "[sighs, disappointed] Mmm...",
+  "model_id": "eleven_v3",
+  "voice_settings": {
+   "stability": 0.0
+  }
+ },
+ "es/sofia/e6_uy": {
+  "text": "[sighs, disappointed] Uy, no...",
+  "model_id": "eleven_v3",
+  "voice_settings": {
+   "stability": 0.0
+  }
+ },
+ "en/sofia/e6_hmm": {
+  "text": "[sighs, disappointed] Hmm...",
+  "model_id": "eleven_v3",
+  "voice_settings": {
+   "stability": 0.0
+  }
+ },
+ "en/sofia/e6_uy": {
+  "text": "[sighs, disappointed] Oh, no...",
+  "model_id": "eleven_v3",
+  "voice_settings": {
+   "stability": 0.0
+  }
+ },
+ "es/lucia/e6_hmm": {
+  "text": "[sighs, disappointed] Mmm...",
+  "model_id": "eleven_v3",
+  "voice_settings": {
+   "stability": 0.0
+  }
+ },
+ "es/lucia/e6_uy": {
+  "text": "[sighs, disappointed] Uy, no...",
+  "model_id": "eleven_v3",
+  "voice_settings": {
+   "stability": 0.0
+  }
+ },
+ "en/lucia/e6_hmm": {
+  "text": "[sighs, disappointed] Hmm...",
+  "model_id": "eleven_v3",
+  "voice_settings": {
+   "stability": 0.0
+  }
+ },
+ "en/lucia/e6_uy": {
+  "text": "[sighs, disappointed] Oh, no...",
+  "model_id": "eleven_v3",
+  "voice_settings": {
+   "stability": 0.0
+  }
+ }
 }

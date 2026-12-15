@@ -55,8 +55,8 @@ signal _attempt_resolved(result: String)
 @onready var e2 := story as Episode2Story
 @onready var e3 := story as Episode3Story
 
-@onready var _jorge = %Vendor  # vendor.gd (George)
-@onready var _rosa = %Rosa    # rosa.gd (vendor.gd with Wom1 art)
+@onready var _jorge = %Vendor  # npc_figure.gd (George)
+@onready var _rosa = %Rosa    # rosa.gd (npc_figure.gd with Wom1 art)
 var vendor  # whoever is running the stand right now
 @onready var stage = %Stage  # stage.gd
 @onready var logger = %Logger  # logger.gd
@@ -238,8 +238,11 @@ func _run_packing() -> void:
 	if not story.has_met(who):
 		var episode_start := story.at_start()
 		story.meet(who)
-		vendor.set_pose("waving" if vendor.has_pose("waving") and who == "rosa" else "pleased")
 		var hello: String = story.hello_lines.get(who, "")
+		if story is Episode1Story and hello != "":
+			vendor.set_pose("introducing")  # "Me llamo Jorge." / "Me llamo Rosa."
+		else:
+			vendor.set_pose("waving" if who == "rosa" else "pleased")
 		if hello != "":
 			await _say_line(hello)
 		else:
@@ -563,7 +566,7 @@ func _run_shopping_stand() -> void:
 			await Episode.play_line("r2", "jorge")
 			Ep1.confirm(shop)
 		else:
-			vendor.set_pose("puzzled")
+			vendor.set_pose("oops")
 			await Episode.play_line("j14", "jorge")
 			Ep1.return_item(shop)
 			var t := create_tween().set_parallel()
@@ -590,7 +593,9 @@ func _give_errand() -> void:
 
 	var bills := _counter_sprite(preload("res://art/props/money.png"), Vector2(250, 462), 60.0)
 	var paper := _counter_sprite(preload("res://art/props/shopping_list.png"), Vector2(390, 470), 150.0)
-	vendor.set_pose("waiting")  # the reaching pose waits until they've flown off
+	# "Toma.", turned toward the money and list on the counter, holding them out.
+	vendor.set_flipped(true)
+	vendor.set_pose("giving")
 	vendor.set_talking(true)
 	await Episode.play_line("j10", "jorge")
 	vendor.set_talking(false)
@@ -610,7 +615,13 @@ func _give_errand() -> void:
 	await t.finished
 	bills.queue_free()
 	paper.queue_free()
+	# Back to face you: "Compra estas cosas para el cumpleaños.", then the list.
+	vendor.set_flipped(false)
 	vendor.set_pose("asking")
+	await get_tree().create_timer(0.3).timeout
+	vendor.set_talking(true)
+	await Episode.play_line("j10b", "jorge")
+	vendor.set_talking(false)
 
 	await get_tree().create_timer(0.4).timeout
 	for shop in Ep1.LIST_ORDER:
@@ -678,11 +689,13 @@ func _run_party() -> void:
 	rosa.set_pose("waving", true)
 	await rosa.appear()
 	await get_tree().create_timer(0.4).timeout
-	vendor.set_pose("pleased")
+	vendor.set_pose("waving")
 	vendor.set_talking(true)
 	await Episode.play_line("j15", "jorge")
 	vendor.set_talking(false)
+	vendor.set_pose("pleased")
 	await get_tree().create_timer(0.3).timeout
+	rosa.set_pose("laughing")
 	rosa.set_talking(true)
 	await Episode.play_line("r1", "rosa")
 	rosa.set_talking(false)
@@ -797,7 +810,7 @@ func _say_as(who: Node, speaker: String, clip_id: String) -> void:
 ## "¡Hoy es el concurso de pasteles!") and Canela's happy hop.
 func _introduce_canela() -> void:
 	await get_tree().create_timer(0.3).timeout
-	_rosa.set_pose("waving")
+	_rosa.set_pose("presenting")  # pointing down at Canela
 	await _say_as(_rosa, "rosa", e2.CANELA_LINE)
 	_play_effect(DOG_BARK)
 	Fx.hop(_canela, 18.0, 2)
@@ -854,11 +867,12 @@ func _search_begins() -> void:
 	await get_tree().create_timer(line_gap_s * 0.5).timeout
 	# "Toma.", the poster flies from her hand to the inventory bar, then
 	# "¡Busca a Canela, por favor!", with the Sick face as she speaks.
-	_rosa.set_pose("pleading")
+	_rosa.set_pose("giving_worried")
 	await _say_as(_rosa, "rosa", e2.POSTER_LINE_A)
 	await get_tree().create_timer(0.2).timeout
 	await e2.fly_poster_in(get_viewport().get_canvas_transform() * _rosa.hand_position())
 	await get_tree().create_timer(0.2).timeout
+	_rosa.set_pose("pleading")
 	await _say_as(_rosa, "rosa", e2.POSTER_LINE_B)
 	_rosa.set_pose("worried")  # she's told you what she needs
 	# A second's pause, then Jorge points: "Se fue a la tienda de bebidas."
@@ -915,8 +929,8 @@ func _check_dog() -> bool:
 	if dog == "canela":
 		_canela.queue_free()
 		_canela = d
-		_jorge.set_pose("beaming")  # the open happy face through the reunion
-		_rosa.set_pose("joy")
+		_jorge.set_pose("laughing")
+		_rosa.set_pose("found")  # pointing down at her, laughing
 		await _say_as(_rosa, "rosa", e2.FOUND_LINE)
 		Fx.hop(_canela, 18.0, 2)
 		await get_tree().create_timer(0.3).timeout
@@ -930,10 +944,9 @@ func _check_dog() -> bool:
 		await get_tree().create_timer(0.6).timeout
 		_offer_continue()
 		return true
-	_rosa.set_pose("worried_puzzled")
+	_rosa.set_pose("worried_pointing_down")  # at the dog
 	await _say_as(_rosa, "rosa", e2.WRONG_DOG_LINE)
 	await get_tree().create_timer(0.4).timeout
-	_rosa.set_pose("worried_asking")
 	await _say_as(_rosa, "rosa", e2.fails_line(dog))
 	_rosa.set_pose("worried")
 	var back := create_tween().set_parallel()

@@ -32,6 +32,8 @@ const EPISODES := {
 	3: {"story": "Ep3"},
 	4: {"story": "Ep4"},
 	5: {"story": "Ep5"},
+	6: {"story": "Ep6"},
+	7: {"story": "Ep7"},
 }
 
 signal language_changed
@@ -151,6 +153,17 @@ const VOICE_GAIN_DB := {
 	"en": {},
 }
 const VOICE_BUS := "Voice"
+## The phone filter (Episode 6's callers): a bus into Voice that narrows the
+## band and roughens it a little, made in code (_phone_bus). Lines play
+## through it while voice_bus_override is PHONE_BUS.
+const PHONE_BUS := "Phone"
+## A bus for the voice lines in place of VOICE_BUS ("" = none): set it around
+## the lines that need it (Episode6Story.play_joined's phone lines).
+var voice_bus_override := "":
+	set(v):
+		voice_bus_override = v
+		if v == PHONE_BUS:
+			_phone_bus()
 var _caption: Label  # the "[no audio]" fallback and show_note(), above the bar
 ## The NPC captions along the top and their CC button (captions.gd).
 var captions: Captions
@@ -257,7 +270,7 @@ func end_episode(dialog: Dialog) -> void:
 ## The first playable episode after the current one, or 0 if there's none.
 func next_episode() -> int:
 	for n in EPISODES.keys():
-		if n > episode_num and story(n).built():
+		if n > episode_num and story(n).built() and story(n).in_sequence():
 			return n
 	return 0
 
@@ -423,6 +436,7 @@ var _last_line := {}
 const PERSON_SPEAKER := {
 	"person_jorge": "jorge", "person_rosa": "rosa", "person_gabriel": "baker",
 	"person_julia": "dress_owner", "person_carlos": "wine_seller",
+	"person_maria": "maria", "person_lucia": "lucia", "person_sofia": "sofia",
 }
 
 
@@ -517,6 +531,7 @@ func stop_voice() -> void:
 ## Loads a clip into the voice player at its speaker's compensation level.
 func _set_voice(stream: AudioStream, speaker: String, clip_id: String, path: String) -> void:
 	Dashboard.note_clip(path)
+	_player.bus = voice_bus_override if voice_bus_override != "" else VOICE_BUS
 	_player.stream = stream
 	_player.volume_db = voice_gain_db(speaker, clip_id)
 
@@ -538,6 +553,31 @@ func _voice_bus() -> String:
 		lim.ceiling_db = -1.0
 		AudioServer.add_bus_effect(i, lim)
 	return VOICE_BUS
+
+
+## The "Phone" bus (made here if the bus layout doesn't have it): a telephone
+## band (high-pass ~350 Hz, low-pass ~3.4 kHz) and light
+## distortion, into Voice (so its limiter still catches the peaks).
+func _phone_bus() -> String:
+	_voice_bus()
+	if AudioServer.get_bus_index(PHONE_BUS) == -1:
+		AudioServer.add_bus()
+		var i := AudioServer.bus_count - 1
+		AudioServer.set_bus_name(i, PHONE_BUS)
+		AudioServer.set_bus_send(i, VOICE_BUS)
+		var hp := AudioEffectHighPassFilter.new()
+		hp.cutoff_hz = 350.0
+		AudioServer.add_bus_effect(i, hp)
+		var lp := AudioEffectLowPassFilter.new()
+		lp.cutoff_hz = 3400.0
+		AudioServer.add_bus_effect(i, lp)
+		var dist := AudioEffectDistortion.new()
+		dist.mode = AudioEffectDistortion.MODE_OVERDRIVE
+		dist.drive = 0.25
+		dist.pre_gain = 4.0
+		dist.post_gain = -2.0
+		AudioServer.add_bus_effect(i, dist)
+	return PHONE_BUS
 
 
 func _clip_path(clip_id: String, speaker: String) -> String:

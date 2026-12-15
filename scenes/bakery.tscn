@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" path="res://scripts/shop.gd" id="0_shop"]
 [ext_resource type="PackedScene" path="res://scenes/map_button.tscn" id="1_map"]
-[ext_resource type="Texture2D" path="res://art/Baker/gary_neutral.png" id="2_npc"]
+[ext_resource type="Texture2D" path="res://art/npc/baker/full/baker_Neutral.png" id="2_npc"]
 [ext_resource type="Texture2D" path="res://art/props/cake_chocolate.png" id="tex_cake_chocolate"]
 [ext_resource type="Texture2D" path="res://art/props/cake_strawberry.png" id="tex_cake_strawberry"]
 [ext_resource type="Texture2D" path="res://art/props/cake_lemon.png" id="tex_cake_lemon"]

@@ -32,6 +32,7 @@ const COLOR_ES := {
 	"yellow": ["amarilla", "amarillas"], "white": ["blanca", "blancas"],
 	"black": ["negra", "negras"], "purple": ["morada", "moradas"],
 	"orange": ["anaranjada", "anaranjadas"],
+	"pink": ["rosada", "rosadas"],  # Episode 6's ninth table only (not in TABLE_COLORS)
 }
 const DIR_ES := {"right": "a la derecha de", "left": "a la izquierda de", "behind": "detrás de", "front": "delante de"}
 const DIR_EN := {"right": "to the right of", "left": "to the left of", "behind": "behind", "front": "in front of"}

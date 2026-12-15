@@ -31,7 +31,7 @@ static func hop(node: CanvasItem, height: float, times := 1, up := 0.12, down :=
 	node.set_meta("fx_hop", t)
 	node.set_meta("fx_hop_y", y)
 	await t.finished
-	if is_instance_valid(node) and node.get_meta("fx_hop", null) == t:
+	if is_instance_valid(node) and (node.get_meta("fx_hop") if node.has_meta("fx_hop") else null) == t:
 		node.remove_meta("fx_hop")
 		node.remove_meta("fx_hop_y")
 
@@ -42,7 +42,7 @@ static func hop(node: CanvasItem, height: float, times := 1, up := 0.12, down :=
 ## Owner "no": Fx.shake(n, 0.04, 3, 0.09). An item "no": Fx.shake(n, 0.12)
 ## (a fruit: 0.25). A building's wiggle: Fx.shake(b, deg_to_rad(d), 3, 0.08).
 static func shake(node: CanvasItem, angle: float, times := 2, t := 0.07) -> void:
-	var old: Tween = node.get_meta("fx_shake", null)
+	var old: Tween = (node.get_meta("fx_shake") if node.has_meta("fx_shake") else null)
 	if old and old.is_valid():
 		old.kill()
 	var tw := node.create_tween().set_trans(Tween.TRANS_SINE)
@@ -52,7 +52,7 @@ static func shake(node: CanvasItem, angle: float, times := 2, t := 0.07) -> void
 		tw.tween_property(node, "rotation", -angle, t * 2.0)
 	tw.tween_property(node, "rotation", 0.0, t)
 	await tw.finished
-	if is_instance_valid(node) and node.get_meta("fx_shake", null) == tw:
+	if is_instance_valid(node) and (node.get_meta("fx_shake") if node.has_meta("fx_shake") else null) == tw:
 		node.remove_meta("fx_shake")
 
 
@@ -96,6 +96,6 @@ static func is_pulsing(node: CanvasItem) -> bool:
 
 
 static func _kill_pulse(node: CanvasItem) -> void:
-	var t: Tween = node.get_meta("fx_pulse", null)
+	var t: Tween = (node.get_meta("fx_pulse") if node.has_meta("fx_pulse") else null)
 	if t and t.is_valid():
 		t.kill()

@@ -1,0 +1,36 @@
+[gd_resource type="Resource" script_class="NPC_Data" format=3]
+
+[ext_resource type="Script" path="res://scripts/NPC_Data.gd" id="1_man2"]
+
+[resource]
+script = ExtResource("1_man2")
+full_sprites = {
+"Neutral": "res://art/npc/man2/full/man2_Neutral.png",
+"SitFacing": "res://art/npc/man2/full/man2_SitFacing.png",
+"SitFacingHappy": "res://art/npc/man2/full/man2_SitFacingHappy.png",
+"SitFacingTalkNeutral": "res://art/npc/man2/full/man2_SitFacingTalkNeutral.png",
+"SitFacingTalkSad": "res://art/npc/man2/full/man2_SitFacingTalkSad.png",
+"SitIsometric": "res://art/npc/man2/full/man2_SitIsometric.png",
+"SitIsometricHappy": "res://art/npc/man2/full/man2_SitIsometricHappy.png",
+"SitIsometricTalkNeutral": "res://art/npc/man2/full/man2_SitIsometricTalkNeutral.png",
+"SitIsometricTalkSad": "res://art/npc/man2/full/man2_SitIsometricTalkSad.png",
+"SitProfile": "res://art/npc/man2/full/man2_SitProfile.png",
+"SitProfileHappy": "res://art/npc/man2/full/man2_SitProfileHappy.png",
+"SitProfileTalkNeutral": "res://art/npc/man2/full/man2_SitProfileTalkNeutral.png",
+"SitProfileTalkSad": "res://art/npc/man2/full/man2_SitProfileTalkSad.png"
+}
+poses = {
+"sit_facing": ["SitFacing", "", ""],
+"sit_facing_happy": ["SitFacingHappy", "", ""],
+"sit_facing_talk_neutral": ["SitFacingTalkNeutral", "", ""],
+"sit_facing_talk_sad": ["SitFacingTalkSad", "", ""],
+"sit_isometric": ["SitIsometric", "", ""],
+"sit_isometric_happy": ["SitIsometricHappy", "", ""],
+"sit_isometric_talk_neutral": ["SitIsometricTalkNeutral", "", ""],
+"sit_isometric_talk_sad": ["SitIsometricTalkSad", "", ""],
+"sit_profile": ["SitProfile", "", ""],
+"sit_profile_happy": ["SitProfileHappy", "", ""],
+"sit_profile_talk_neutral": ["SitProfileTalkNeutral", "", ""],
+"sit_profile_talk_sad": ["SitProfileTalkSad", "", ""],
+"waiting": ["Neutral", "", ""]
+}

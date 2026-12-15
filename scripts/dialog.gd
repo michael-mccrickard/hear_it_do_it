@@ -48,13 +48,35 @@ func _ready() -> void:
 	_continue.pressed.connect(func(): _answered.emit("continue"))
 
 
+## The takes of the player's "Sí." (same text, voiced differently: see
+## tools/elevenlabs_performance.json). One is picked at random each time,
+## never the same twice running, from those with a recording.
+const YES_TAKES := ["y1", "y1b", "y1c", "y1d", "y1e"]
+
+## Not Story.rng: which take plays changes nothing in the story, so it
+## mustn't shift the episode's seeded draws.
+static var _takes_rng := RandomNumberGenerator.new()
+static var _last_yes := ""
+
+
 ## Shows Sí / No, waits for one, plays the player's voice saying it.
 func ask_yes_no() -> bool:
 	_show([_yes, _no])
 	var yes: bool = (await _answered) == "yes"
 	visible = false
-	await Episode.play_line("y1" if yes else "y2", "you")
+	await Episode.play_line(_yes_take() if yes else "y2", "you")
 	return yes
+
+
+static func _yes_take() -> String:
+	var takes: Array = []
+	for t in YES_TAKES:
+		if t != _last_yes and Episode._clip_path(t, "you") != "":
+			takes.append(t)
+	if takes.is_empty():
+		return "y1"
+	_last_yes = takes[_takes_rng.randi_range(0, takes.size() - 1)]
+	return _last_yes
 
 
 ## The end of an episode: RESTART and CONTINUE, CONTINUE greyed out and

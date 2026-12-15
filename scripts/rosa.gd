@@ -1,9 +1,9 @@
-extends "res://scripts/vendor.gd"
+extends NpcFigure
 ## Rosa: the stand character with Wom1's art, mirrored so her reaching and
 ## pointing arm faces the fruit. Runs the stand in round 2 and arrives at the
-## party. All the behavior is in vendor.gd.
+## party, and judges the contest. All the behavior is in npc_figure.gd.
 
 
 func _init() -> void:
-	character = "wom1"
+	npc = "wom1"
 	mirrored = true

@@ -46,7 +46,7 @@ extends Node2D
 @export var baker_y := 668.0
 @export var baker_height := 330.0
 ## Rosa at the right end of the table: her figure's top-left corner and scale
-## (vendor.gd art is 256x256), and Canela at her feet.
+## (Wom1 art is 256x256), and Canela at her feet.
 @export var rosa_position := Vector2(1100, 318)
 @export var rosa_scale := 1.35
 @export var canela_position := Vector2(1170, 720)
@@ -54,11 +54,6 @@ extends Node2D
 @export var response_window_s := 15.0
 @export var max_help_level := 3
 
-const BAKER_ART := {
-	"baker": "res://art/Baker/gary_neutral.png",
-	"wine_seller": "res://art/WineStoreOwner/kevin_neutral.png",
-	"dress_owner": "res://art/DressStoreOwner/jenny_neutral.png",
-}
 const DOG_BARK := "res://audio/effects_common/dogBark.mp3"
 ## Canela running off with the gold cake in her mouth (faces right).
 const DOG_WITH_CAKE := preload("res://art/props/dog_with_winning_cake.png")
@@ -68,7 +63,6 @@ const DOG_WITH_CAKE := preload("res://art/props/dog_with_winning_cake.png")
 var _cakes := {}     # cake id -> ContestCake
 var _homes := {}     # cake id -> its spot on the table
 var _bakers := {}    # speaker -> Sprite2D
-var _faces := {}     # speaker -> {face: Texture2D}
 var _rosa            # rosa.gd
 var _canela: Sprite2D
 var _empty_plate: Sprite2D  # where the gold cake was, while it's gone
@@ -174,11 +168,6 @@ class _PlaceholderTable:
 func _build_bakers() -> void:
 	for g in e3.BAKERS.size():
 		var who: String = e3.BAKERS[g]
-		var base: String = BAKER_ART[who]
-		_faces[who] = {}
-		for f in ["neutral", "happy", "distressed"]:
-			var p := base.replace("_neutral.", "_%s." % f)
-			_faces[who][f] = load(p) if ResourceLoader.exists(p) else load(base)
 		var s := Sprite2D.new()
 		s.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
 		s.position = Vector2(group_centers[g], baker_y)
@@ -231,33 +220,8 @@ func _clear_round() -> void:
 
 
 func _build_rosa() -> void:
-	var r: Node2D = load("res://scripts/rosa.gd").new()
+	var r: Node2D = load("res://scripts/rosa.gd").new()  # builds its own figure nodes
 	r.name = "Rosa"
-	for fig in ["Figure", "FigureOld"]:
-		var f := Node2D.new()
-		f.name = fig
-		r.add_child(f)
-		var b := Sprite2D.new()
-		b.name = "Body"
-		b.centered = false
-		f.add_child(b)
-		var h := Sprite2D.new()
-		h.name = "Head"
-		h.position = Vector2(136, 47)
-		f.add_child(h)
-	var hand := Marker2D.new()
-	hand.name = "Hand"
-	hand.position = Vector2(206, 90)
-	r.add_child(hand)
-	var tap := Area2D.new()
-	tap.name = "TapArea"
-	var cs := CollisionShape2D.new()
-	var shape := RectangleShape2D.new()
-	shape.size = Vector2(110, 240)
-	cs.shape = shape
-	cs.position = Vector2(127, 136)
-	tap.add_child(cs)
-	r.add_child(tap)
 	r.position = rosa_position
 	r.scale = Vector2.ONE * rosa_scale
 	r.z_index = 6
@@ -282,11 +246,7 @@ func _build_canela() -> void:
 # --- people -------------------------------------------------------------------------------
 
 func _set_face(who: String, face: String) -> void:
-	var s: Sprite2D = _bakers[who]
-	var tex: Texture2D = _faces[who][face]
-	s.texture = tex
-	s.offset = Vector2(0, -tex.get_height() / 2.0)
-	s.scale = Vector2.ONE * (baker_height / tex.get_height())
+	Cast.dress(_bakers[who], who, face, baker_height)
 
 
 ## A baker says a line: happy (or another face) while speaking, then `rest`.
@@ -348,6 +308,11 @@ func _say_description(with_place: bool) -> void:
 	for i in lines.size():
 		if i > 0:
 			await get_tree().create_timer(0.25).timeout
+		# Points toward the table for the clues, palm up for "¿Cuál pastel es?".
+		if lines[i] == e3.FIND_LINE:
+			_rosa.set_pose("asking")
+		elif not (with_place and i == 0):
+			_rosa.set_pose("pointing")
 		if not await _rosa_says(lines[i]):
 			return  # another line cut in
 
@@ -420,7 +385,7 @@ func _try_cake(id: int) -> void:
 	var back := create_tween().set_parallel().set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN_OUT)
 	back.tween_property(node, "position", home, 0.4)
 	back.tween_property(node, "scale", Vector2.ONE, 0.4)
-	_rosa.set_pose("puzzled")
+	_rosa.set_pose("arms_crossed")
 	await _rosa_says(e3.WRONG_CAKE_LINE)
 	await get_tree().create_timer(0.3).timeout
 	var fail := e3.fails_line(id)
@@ -629,8 +594,9 @@ func _canela_returns() -> void:
 	for who in _bakers:
 		_set_face(who, "happy")
 		Fx.hop(_bakers[who], 14.0, 2)
-	_rosa.set_pose("amused")
+	_rosa.set_pose("laughing")
 	await get_tree().create_timer(1.0).timeout
+	_rosa.set_pose("amused")
 	_offer_restart()
 
 

@@ -24,5 +24,21 @@
 	"wine_seller": {
 		"es": {"voice_id":"vFfadXv092ei40kxCwlq", "voice_name": "George"},
 		"en": {"voice_id": "FILL_carlos_en", "voice_name": ""}
+	},
+	"maria": {
+		"es": {"voice_id": "p5EUznrYaWnafKvUkNiR", "voice_name": "gaby"},
+		"en": {"voice_id": "FILL_maria_en", "voice_name": ""}
+	},
+	"lucia": {
+		"es": {"voice_id": "g10k86KeEUyBqW9lcKYg", "voice_name": "lizy"},
+		"en": {"voice_id": "FILL_lucia_en", "voice_name": ""}
+	},
+	"sofia": {
+		"es": {"voice_id": "aYQAm4rWuigkeuRA5i92", "voice_name": "grandma aurora"},
+		"en": {"voice_id": "FILL_sofia_en", "voice_name": ""}
+	},
+	"you": {
+		"es": {"voice_id": "ByzPpv6d6pT90CCpgb7k", "voice_name": "luisa"},
+		"en": {"voice_id": "FILL_you_en", "voice_name": ""}
 	}
 }
