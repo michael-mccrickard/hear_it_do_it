@@ -56,111 +56,146 @@ head_offsets = {
 "ArmsCrossed": Vector2(-68, -792)
 },
 "Angry": {
-"Accept": Vector2(-248, -792)
+"Accept": Vector2(-248, -792),
+"ArmsCrossed": Vector2(-68, -792)
 },
 "Asleep": {
-"Accept": Vector2(-248, -792)
+"Accept": Vector2(-248, -792),
+"ArmsCrossed": Vector2(-68, -792)
 },
 "Happy": {
-"Accept": Vector2(-248, -792)
+"Accept": Vector2(-248, -792),
+"ArmsCrossed": Vector2(-68, -792)
 },
 "Laughing": {
-"Accept": Vector2(-248, -792)
+"Accept": Vector2(-248, -792),
+"ArmsCrossed": Vector2(-68, -792)
 },
 "Mad": {
-"Accept": Vector2(-248, -792)
+"Accept": Vector2(-248, -792),
+"ArmsCrossed": Vector2(-68, -792)
 },
 "Mischief": {
-"Accept": Vector2(-248, -792)
+"Accept": Vector2(-248, -792),
+"ArmsCrossed": Vector2(-68, -792)
 },
 "Neutral": {
-"Accept": Vector2(-248, -792)
+"Accept": Vector2(-248, -792),
+"ArmsCrossed": Vector2(-68, -792)
 },
 "ProfileSilent": {
-"Accept": Vector2(-188, -787)
+"Accept": Vector2(-188, -787),
+"ArmsCrossed": Vector2(-68, -792)
 },
 "ProfileTalk": {
-"Accept": Vector2(-178, -772)
+"Accept": Vector2(-178, -772),
+"ArmsCrossed": Vector2(-8, -762)
 },
 "Sad": {
-"Accept": Vector2(-238, -812)
+"Accept": Vector2(-238, -812),
+"ArmsCrossed": Vector2(-68, -792)
 },
 "Sick": {
-"Accept": Vector2(-248, -792)
+"Accept": Vector2(-248, -792),
+"ArmsCrossed": Vector2(-68, -792)
 },
 "Startled": {
-"Accept": Vector2(-248, -792)
+"Accept": Vector2(-248, -792),
+"ArmsCrossed": Vector2(-68, -792)
 },
 "TalkHappy": {
-"Accept": Vector2(-248, -792)
+"Accept": Vector2(-248, -792),
+"ArmsCrossed": Vector2(-68, -792)
 },
 "TalkMad": {
-"Accept": Vector2(-248, -792)
+"Accept": Vector2(-248, -792),
+"ArmsCrossed": Vector2(-68, -792)
 },
 "TalkNeutral": {
-"Accept": Vector2(-248, -792)
+"Accept": Vector2(-248, -792),
+"ArmsCrossed": Vector2(-68, -792)
 },
 "Tired": {
-"Accept": Vector2(-248, -792)
+"Accept": Vector2(-248, -792),
+"ArmsCrossed": Vector2(-68, -792)
 },
 "Worried": {
-"Accept": Vector2(-248, -792)
+"Accept": Vector2(-248, -792),
+"ArmsCrossed": Vector2(-68, -792)
 }
 }
 head_scales = {
 "Amused": {
-"Accept": 1.0
+"Accept": 1.0,
+"ArmsCrossed": 1.0
 },
 "Angry": {
-"Accept": 1.0
+"Accept": 1.0,
+"ArmsCrossed": 1.0
 },
 "Asleep": {
-"Accept": 1.0
+"Accept": 1.0,
+"ArmsCrossed": 1.0
 },
 "Happy": {
-"Accept": 1.0
+"Accept": 1.0,
+"ArmsCrossed": 1.0
 },
 "Laughing": {
-"Accept": 1.0
+"Accept": 1.0,
+"ArmsCrossed": 1.0
 },
 "Mad": {
-"Accept": 1.0
+"Accept": 1.0,
+"ArmsCrossed": 1.0
 },
 "Mischief": {
-"Accept": 1.0
+"Accept": 1.0,
+"ArmsCrossed": 1.0
 },
 "Neutral": {
-"Accept": 1.0
+"Accept": 1.0,
+"ArmsCrossed": 1.0
 },
 "ProfileSilent": {
-"Accept": 1.0
+"Accept": 1.0,
+"ArmsCrossed": 1.0
 },
 "ProfileTalk": {
-"Accept": 1.0
+"Accept": 1.0,
+"ArmsCrossed": 1.0
 },
 "Sad": {
-"Accept": 1.0
+"Accept": 1.0,
+"ArmsCrossed": 1.0
 },
 "Sick": {
-"Accept": 1.0
+"Accept": 1.0,
+"ArmsCrossed": 1.0
 },
 "Startled": {
-"Accept": 1.0
+"Accept": 1.0,
+"ArmsCrossed": 1.0
 },
 "TalkHappy": {
-"Accept": 1.0
+"Accept": 1.0,
+"ArmsCrossed": 1.0
 },
 "TalkMad": {
-"Accept": 1.0
+"Accept": 1.0,
+"ArmsCrossed": 1.0
 },
 "TalkNeutral": {
-"Accept": 1.0
+"Accept": 1.0,
+"ArmsCrossed": 1.0
 },
 "Tired": {
-"Accept": 1.0
+"Accept": 1.0,
+"ArmsCrossed": 1.0
 },
 "Worried": {
-"Accept": 1.0
+"Accept": 1.0,
+"ArmsCrossed": 1.0
 }
 }
 poses = {
