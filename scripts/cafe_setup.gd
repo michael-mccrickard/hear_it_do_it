@@ -42,6 +42,9 @@ const COMPLETE_SOUND := "res://audio/effects_common/complete1.mp3"
 ## together (bottom center, design px), and where they walk in from.
 @export var npc_height := 287.0  # Julia's, two thirds of the other episodes' 430
 @export var gabe_height := 270.0
+## Gabriel's first look at Julia's arrangement: how long his hands stay on
+## his head before he says anything.
+@export var reaction_s := 0.9
 @export var solo_position := Vector2(175, 715)
 @export var julia_pair_position := Vector2(95, 715)
 @export var gabe_pair_position := Vector2(255, 715)
@@ -202,11 +205,16 @@ func _gabe_arrives() -> bool:
 	if not await _say(e5.GABE, "g1"):
 		return false
 	await _wait(0.6)
-	_resting[e5.GABE] = "distressed"
-	if not await _say(e5.GABE, e5.WHATS_THIS_LINE, "distressed"):
+	# Hands on his head at the sight of it, then startled, arms out: "¿Qué es esto?"
+	_set_face(e5.GABE, "distressed")
+	await _wait(reaction_s)
+	_set_face(e5.GABE, "oops")
+	await _wait(reaction_s * 0.5)
+	_resting[e5.GABE] = "annoyed"
+	if not await _say(e5.GABE, e5.WHATS_THIS_LINE, "oops"):
 		return false
 	await _wait(line_gap_s)
-	if not await _say(e5.GABE, e5.DONT_LIKE_LINE, "distressed"):
+	if not await _say(e5.GABE, e5.DONT_LIKE_LINE, "annoyed"):
 		return false
 	_resting[e5.GABE] = "neutral"
 	if not await _say(e5.GABE, e5.START_OVER_LINE):
@@ -228,14 +236,15 @@ func _conflict() -> bool:
 	step.tween_property(_npc[e5.GABE], "position", gabe_pair_position, walk_s)
 	await _walk_in(e5.JULIA, julia_pair_position)
 	_npc[e5.GABE].flip_h = true  # he turns to her while they talk
-	_resting[e5.JULIA] = "distressed"
-	if not await _say(e5.JULIA, e5.WHAT_DONE_LINE, "distressed"):
+	# "¿Qué hiciste?" with her arms out, then folded through the rest of it.
+	_resting[e5.JULIA] = "annoyed"
+	if not await _say(e5.JULIA, e5.WHAT_DONE_LINE, "outraged"):
 		return false
 	await _wait(line_gap_s)
 	if not await _say(e5.GABE, e5.LIKE_IT_LINE):
 		return false
 	await _wait(line_gap_s)
-	if not await _say(e5.JULIA, e5.NOT_LIKE_LINE, "distressed"):
+	if not await _say(e5.JULIA, e5.NOT_LIKE_LINE, "annoyed"):
 		return false
 	await _wait(1.0)
 	if not await _say(e5.GABE, e5.OUR_CAFE_LINE, "neutral"):

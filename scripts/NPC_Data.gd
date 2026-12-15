@@ -130,6 +130,8 @@ const STANDARD_POSES := {
 		"puzzled": ["Shrug", "Amused", "TalkNeutral"],
 		"oops": ["Shrug", "Startled", "TalkNeutral"],
 		"arms_crossed": ["ArmsCrossed", "Neutral", "TalkNeutral"],
+		"annoyed": ["ArmsCrossed", "Mad", "TalkMad"],
+		"outraged": ["Shrug", "Mad", "TalkMad"],
 		"reading": ["SideNeutral", "ProfileSilent", "ProfileTalk"],
 		"sit_facing": ["SitFacing", "Neutral", "TalkNeutral"],
 		"sit_isometric": ["SitIsometric", "Neutral", "TalkNeutral"],

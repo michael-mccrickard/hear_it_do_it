@@ -45,6 +45,7 @@ extends Node2D
 ## The bakers behind the table: bottom center (feet hidden behind the table) and height.
 @export var baker_y := 668.0
 @export var baker_height := 330.0
+@export var gabriel_height := 311.0
 ## Rosa at the right end of the table: her figure's top-left corner and scale
 ## (Wom1 art is 256x256), and Canela at her feet.
 @export var rosa_position := Vector2(1100, 318)
@@ -52,6 +53,8 @@ extends Node2D
 @export var canela_position := Vector2(1170, 720)
 @export var canela_height := 110.0
 @export var response_window_s := 15.0
+## How long Julia's hands stay on her head before "¡El pastel se fue!".
+@export var reaction_s := 0.7
 @export var max_help_level := 3
 
 const DOG_BARK := "res://audio/effects_common/dogBark.mp3"
@@ -62,7 +65,7 @@ const DOG_WITH_CAKE := preload("res://art/props/dog_with_winning_cake.png")
 
 var _cakes := {}     # cake id -> ContestCake
 var _homes := {}     # cake id -> its spot on the table
-var _bakers := {}    # speaker -> Sprite2D
+var _bakers := {}    # speaker -> StandingNpc
 var _rosa            # rosa.gd
 var _canela: Sprite2D
 var _empty_plate: Sprite2D  # where the gold cake was, while it's gone
@@ -106,6 +109,8 @@ func _ready() -> void:
 			return
 		_canela.visible = false
 		_bakers["dress_owner"].flip_h = true  # still looking the way Canela went
+		_set_face("dress_owner", "worried")
+		_set_face("wine_seller", "worried")
 		_rosa.set_pose("worried", true)
 		if not e3.trail_told:
 			await get_tree().create_timer(0.8).timeout
@@ -168,7 +173,9 @@ class _PlaceholderTable:
 func _build_bakers() -> void:
 	for g in e3.BAKERS.size():
 		var who: String = e3.BAKERS[g]
-		var s := Sprite2D.new()
+		var s := StandingNpc.new()
+		s.speaker = who
+		s.height = gabriel_height if who == "baker" else baker_height
 		s.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
 		s.position = Vector2(group_centers[g], baker_y)
 		s.z_index = 1
@@ -246,14 +253,16 @@ func _build_canela() -> void:
 # --- people -------------------------------------------------------------------------------
 
 func _set_face(who: String, face: String) -> void:
-	Cast.dress(_bakers[who], who, face, baker_height)
+	_bakers[who].set_pose(face)
 
 
 ## A baker says a line: happy (or another face) while speaking, then `rest`.
 func _baker_says(who: String, clip: String, face := "happy", rest := "neutral") -> void:
 	_set_face(who, face)
+	var talk: int = _bakers[who].start_talking()
 	await Episode.play_line(clip, who)
-	_set_face(who, rest)
+	if _bakers[who].stop_talking(talk):
+		_set_face(who, rest)
 
 
 func _rosa_says(clip: String) -> bool:
@@ -345,7 +354,7 @@ func _fly_medal_in() -> void:
 func _unhandled_input(event: InputEvent) -> void:
 	if _busy or not (event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT):
 		return
-	if _gabriel_open and _sprite_hit(_bakers["baker"], event.position):
+	if _gabriel_open and _bakers["baker"].hit_screen(event.position):
 		get_viewport().set_input_as_handled()
 		_on_gabriel_clicked()
 		return
@@ -357,11 +366,6 @@ func _unhandled_input(event: InputEvent) -> void:
 			get_viewport().set_input_as_handled()
 			_try_cake(id)
 			return
-
-
-func _sprite_hit(s: Sprite2D, pos: Vector2) -> bool:
-	var local: Vector2 = s.get_global_transform().affine_inverse() * pos
-	return s.get_rect().has_point(local) and s.is_pixel_opaque(local)
 
 
 func _try_cake(id: int) -> void:
@@ -412,7 +416,8 @@ func _right_cake(c: ContestCake, m: Dictionary) -> void:
 		_set_face(baker, "distressed")
 		await get_tree().create_timer(0.9).timeout
 	Fx.hop(_bakers[baker], 20.0, 2)
-	await _baker_says(baker, "r1", "happy", "happy")
+	# First place: both arms in the air.
+	await _baker_says(baker, "r1", "pleased" if m["metal"] == "gold" else "happy", "happy")
 	await get_tree().create_timer(0.8).timeout
 	if not e3.all_medals_pinned():
 		# These four go, the next medal's four come in.
@@ -497,10 +502,15 @@ func _twist() -> void:
 	_canela.rotation = 0.0
 	_canela.visible = false
 	e3.steal_cake()
-	# Julia turns to look the way Canela went, and frets.
+	# Julia turns to look the way Canela went, hands on her head, then "¡El
+	# pastel se fue!" with her arms out. She and Carlos stay worried.
 	_bakers["dress_owner"].flip_h = true
+	_set_face("dress_owner", "distressed")
+	_set_face("wine_seller", "worried")
+	_set_face("baker", "neutral")
 	Fx.hop(_bakers["dress_owner"], 20.0, 2)
-	await _baker_says("dress_owner", e3.STOLEN_LINE, "distressed", "distressed")
+	await get_tree().create_timer(reaction_s).timeout
+	await _baker_says("dress_owner", e3.STOLEN_LINE, "outraged", "worried")
 	await get_tree().create_timer(0.3).timeout
 	_rosa.set_pose("distressed")
 	await _rosa_says(e3.LOST_LINE)
@@ -588,15 +598,17 @@ func _canela_returns() -> void:
 	_play_effect(DOG_BARK)
 	Fx.hop(_canela, 20.0, 2)
 	await get_tree().create_timer(0.4).timeout
-	await _baker_says("dress_owner", e3.BAD_DOG_LINE, "distressed", "happy")
+	await _baker_says("dress_owner", e3.BAD_DOG_LINE, "annoyed", "happy")
 	await get_tree().create_timer(0.3).timeout
 	# Everyone laughs.
 	for who in _bakers:
-		_set_face(who, "happy")
+		_set_face(who, "laughing")
 		Fx.hop(_bakers[who], 14.0, 2)
 	_rosa.set_pose("laughing")
-	await get_tree().create_timer(1.0).timeout
+	await get_tree().create_timer(1.4).timeout
 	_rosa.set_pose("amused")
+	for who in _bakers:
+		_set_face(who, "happy")
 	_offer_restart()
 
 
