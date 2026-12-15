@@ -20,6 +20,7 @@ extends Node2D
 ##                      their lines in it)
 ##   set_flipped(on)    faces away from its resting orientation (`mirrored`)
 ##   hand_position()    where handed things land (the Hand marker)
+##   stand_at(feet, h)  sizes and places the figure by its feet and height
 ##   appear()           fades in
 ##   tapped             a click on the figure (TapArea)
 ##
@@ -158,6 +159,32 @@ func _default_poses() -> Dictionary:
 	return out
 
 
+## Sizes and places the figure: feet at `feet` (in the parent's coordinates),
+## `height` px from there to the top of the head in the pose `sized_by`. The
+## other poses keep that scale. An NPC with no full Neutral sprite (Man1,
+## Wom1) is sized by the body canvas, its bottom edge at the feet.
+func stand_at(feet: Vector2, height: float, sized_by := "waiting") -> void:
+	var px := canvas.y
+	var foot := canvas.y
+	if _data.full_sprites.has("Neutral"):
+		px = _data.drawn_height(sized_by)
+		foot = _data.feet_y()
+		if px <= 0.0:
+			px = canvas.y
+	scale = Vector2.ONE * (height / px)
+	position = feet - Vector2(canvas.x / 2.0, foot) * scale
+
+
+## True if a point (global coordinates) is on the figure's opaque pixels.
+func is_on(global: Vector2) -> bool:
+	for s: Sprite2D in [_body, _head]:
+		if s.visible and s.texture:
+			var p := s.to_local(global)
+			if s.get_rect().has_point(p) and s.is_pixel_opaque(p):
+				return true
+	return false
+
+
 func hand_position() -> Vector2:
 	return _hand.global_position
 
@@ -188,9 +215,12 @@ func set_pose(new_pose: String, instant := false) -> void:
 	var p: Array = _poses[pose]
 	var full := _data.entry_is_full(p)
 	_body.texture = _data.entry_texture(p)
-	# A full sprite is drawn on the body canvas too, centered on it if its
-	# size differs.
-	_body.position = (canvas - _body.texture.get_size()) / 2.0 if full and _body.texture else Vector2.ZERO
+	# A full sprite is drawn on the body canvas too: if its size differs,
+	# centered, with the bottom of the image on the line the feet stand on.
+	_body.position = Vector2.ZERO
+	if full and _body.texture and _body.texture.get_size() != canvas:
+		var sz := _body.texture.get_size()
+		_body.position = Vector2((canvas.x - sz.x) / 2.0, _data.feet_y() - sz.y)
 	_update_head()
 	if p[0] == "Joy":
 		_settle_after_joy(_pose_serial)

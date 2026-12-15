@@ -56,8 +56,11 @@ static func is_head_body(speaker: String) -> bool:
 	return d != null and d.is_head_body()
 
 
-## The whole-figure sprite for a pose of a speaker drawn whole ("happy" ->
-## baker_Happy.png). Falls back to "waiting"; null if there's neither.
+## The whole-figure sprite for a pose ("happy" -> baker_Happy.png), for the
+## places that draw a speaker whole. A pose now drawn from a head and a body
+## falls back to the whole sprite of the same mood (NPC_Data.STANDARD_POSES
+## "speaking"), so a promoted NPC still works where they're a plain Sprite2D.
+## Falls back to "waiting"; null if there's neither.
 static func texture(speaker: String, pose: String) -> Texture2D:
 	var d := data(speaker)
 	if d == null:
@@ -66,6 +69,11 @@ static func texture(speaker: String, pose: String) -> Texture2D:
 	if p.is_empty():
 		push_warning("Cast: %s has no pose '%s'" % [speaker, pose])
 		p = d.pose_entry("waiting")
+	if not p.is_empty() and not d.entry_is_full(p):
+		var id: String = NPC_Data.ALIASES.get(pose, pose)
+		p = NPC_Data.STANDARD_POSES["speaking"].get(id, [])
+		if p.is_empty() or not d.full_sprites.has(p[0]):
+			return null
 	if p.is_empty() or not d.entry_is_full(p):
 		return null
 	return d.entry_texture(p)

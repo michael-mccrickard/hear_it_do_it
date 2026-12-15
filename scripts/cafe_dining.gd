@@ -688,8 +688,7 @@ class _Diner extends Node2D:
 			_figure = NpcFigure.new()
 			_figure.npc = Cast.npc_for(who)
 			_figure.tappable = false  # clicks go through hit()
-			add_child(_figure)
-			_figure.scale = Vector2.ONE * (height / _figure.canvas.y)
+			add_child(_figure)  # sized in _place
 		else:
 			_body = Sprite2D.new()
 			_body.flip_h = flipped
@@ -701,7 +700,7 @@ class _Diner extends Node2D:
 
 	func _place() -> void:
 		if _figure:
-			_figure.position = feet + Vector2(-_figure.canvas.x / 2.0, -_figure.canvas.y) * _figure.scale
+			_figure.stand_at(feet, height, "sit_facing")
 		elif _body:
 			_body.position = feet
 

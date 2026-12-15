@@ -152,12 +152,15 @@ func _introduce() -> void:
 	var line: String = story.greeting_line
 	if e3 and e3.is_delivering() and e3.delivery_target() == shop_id:
 		line = e3.HELLO_AGAIN_LINE  # back with their order: "¡Hola otra vez!"
+	var face := "happy"
 	if not story.has_met(speaker):
 		story.meet(speaker)
 		line = story.hello_lines.get(speaker, line)
+		if get_node(owner_path) is StandingNpc:
+			face = "introducing"  # a hand to their chest: "Me llamo ..."
 	await get_tree().create_timer(0.5).timeout
 	_hop(get_node(owner_path))
-	await _say(line)
+	await _say(line, face)
 
 
 # --- delivering ----------------------------------------------------------------------
@@ -457,6 +460,8 @@ func _take_mess_item() -> void:
 ## True if a screen point is on the owner's opaque pixels.
 func _owner_at(pos: Vector2) -> bool:
 	var npc = get_node(owner_path)
+	if npc is StandingNpc:
+		return npc.visible and npc.hit(get_viewport().get_canvas_transform().affine_inverse() * pos)
 	if not npc is Sprite2D:
 		return false
 	var local: Vector2 = npc.get_global_transform().affine_inverse() * pos
@@ -514,8 +519,9 @@ func _e3_after_hello() -> void:
 ## The owner reads their list, happy face while speaking.
 func _read_list() -> void:
 	_set_face("happy")
+	var talk := _talk()
 	await e3.play_list()
-	_set_face(_resting_face)
+	_end_talk(talk)
 
 
 ## The fruit that goes on the cake (its topping) leaves the crate, flying
@@ -649,8 +655,10 @@ func _take_canela() -> void:
 # --- owner faces ----------------------------------------------------------------------
 # The owner's faces are poses of their NPC (Cast, by `speaker`): "neutral"
 # (resting), "happy" (while speaking, and resting after a delivery) and
-# "distressed" (complaining about Canela). Each is drawn at the scene
-# sprite's height, whatever its resolution.
+# "distressed" (complaining about Canela). An owner drawn whole is a
+# Sprite2D, each face a sprite drawn at the scene sprite's height, whatever
+# its resolution; one drawn from heads and bodies is a StandingNpc, whose
+# mouth also moves to its talking head while they speak.
 
 ## The face the owner goes back to after a line ("happy" once delivered).
 var _resting_face := "neutral"
@@ -659,6 +667,9 @@ var _owner_height := 0.0
 
 func _set_face(face: String) -> void:
 	var npc = get_node(owner_path)
+	if npc is StandingNpc:
+		npc.set_pose(face)
+		return
 	if not npc is Sprite2D:
 		return
 	if _owner_height == 0.0:
@@ -670,7 +681,31 @@ func _set_face(face: String) -> void:
 ## to their resting face. Awaitable.
 func _say(clip_id: String, face := "happy") -> void:
 	_set_face(face)
+	var talk := _talk()
 	await Episode.play_line(clip_id, speaker)
+	_end_talk(talk)
+
+
+var _talk_serial := 0
+
+## The owner starts talking (the talking head, if they have one). Returns the
+## number to end it with.
+func _talk() -> int:
+	_talk_serial += 1
+	var npc = get_node(owner_path)
+	if npc is StandingNpc:
+		npc.set_talking(true)
+	return _talk_serial
+
+
+## They've finished: mouth closed and back to the resting face, unless
+## another line has started since (a line cut off by the next one).
+func _end_talk(serial: int) -> void:
+	if serial != _talk_serial:
+		return
+	var npc = get_node(owner_path)
+	if npc is StandingNpc:
+		npc.set_talking(false)
 	_set_face(_resting_face)
 
 
@@ -691,7 +726,7 @@ func _hop(npc: Node2D) -> void:
 ## Turns the owner around (flips the sprite) to face the delivered crate on
 ## the left counter. Their art faces away from it, so this is a flip.
 func _face_crate(npc: Node2D) -> void:
-	if npc is Sprite2D:
+	if npc is Sprite2D or npc is StandingNpc:
 		npc.flip_h = not npc.flip_h
 
 

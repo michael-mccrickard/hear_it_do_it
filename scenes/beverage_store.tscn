@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" path="res://scripts/shop.gd" id="0_shop"]
 [ext_resource type="PackedScene" path="res://scenes/map_button.tscn" id="1_map"]
-[ext_resource type="Texture2D" path="res://art/npc/wine_store_owner/full/wine_store_owner_Neutral.png" id="2_npc"]
+[ext_resource type="Script" path="res://scripts/standing_npc.gd" id="2_npc"]
 [ext_resource type="Texture2D" path="res://art/props/wine_red.png" id="tex_wine_red"]
 [ext_resource type="Texture2D" path="res://art/props/wine_white.png" id="tex_wine_white"]
 [ext_resource type="Texture2D" path="res://art/Buildings/beverages_interior.png" id="int_bg"]
@@ -46,13 +46,13 @@ position = Vector2(-30.2, 0)
 scale = Vector2(0.47872, 0.47872)
 texture = ExtResource("int_bg")
 centered = false
-[node name="WineSeller" type="Sprite2D" parent="."]
+[node name="WineSeller" type="Node2D" parent="."]
 z_index = 2
 texture_filter = 4
 position = Vector2(405, 595)
-scale = Vector2(0.267, 0.267)
-texture = ExtResource("2_npc")
-offset = Vector2(0, -765.5)
+script = ExtResource("2_npc")
+speaker = "wine_seller"
+height = 409.0
 
 
 [node name="Front" type="Sprite2D" parent="."]

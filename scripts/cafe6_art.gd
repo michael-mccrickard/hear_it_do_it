@@ -596,8 +596,7 @@ class Person extends Node2D:
 			_figure.npc = Cast.npc_for(who)
 			_figure.tappable = false  # clicks go through hit()
 			add_child(_figure)  # its _ready sets canvas
-			_figure.scale = Vector2.ONE * (height / _figure.canvas.y)
-			_figure.position = Vector2(-_figure.canvas.x / 2.0, -_figure.canvas.y) * _figure.scale
+			_figure.stand_at(Vector2.ZERO, height)
 		elif Cast.data(who) != null:
 			_body = Sprite2D.new()
 			add_child(_body)

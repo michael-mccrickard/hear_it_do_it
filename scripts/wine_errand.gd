@@ -75,7 +75,8 @@ func _ready() -> void:
 		await _beverage()
 
 
-func _owner() -> Sprite2D:
+## The shop's owner: Gabriel's Sprite2D, or Carlos's StandingNpc.
+func _owner() -> Node2D:
 	return shop.get_node(shop.owner_path)
 
 
@@ -129,7 +130,7 @@ func _bakery() -> void:
 func _show_lovers() -> void:
 	shop._resting_face = "happy"
 	shop._set_face("happy")
-	var g := _owner()
+	var g = _owner()  # untyped: flip_h is on Sprite2D and StandingNpc
 	g.position = gabriel_position
 	g.flip_h = gabriel_flip
 	_julia = Sprite2D.new()
@@ -153,7 +154,7 @@ func _start_hearts() -> void:
 
 
 ## One heart over `who`'s head: pops in, drifts up with a little sway, fades.
-func _spawn_heart(who: Sprite2D) -> void:
+func _spawn_heart(who) -> void:
 	if who == null or not is_instance_valid(who):
 		return
 	var r: Rect2 = who.get_global_transform() * who.get_rect()
@@ -292,8 +293,9 @@ func _buying() -> bool:
 ## Carlos says clips back to back (his count), happy while he does.
 func _carlos_say(clips: Array, gap := 0.0) -> bool:
 	shop._set_face("happy")
+	var talk: int = shop._talk()
 	var ok := await e4.play_seq(clips, "wine_seller", gap if gap > 0.0 else e4.count_gap_s)
-	shop._set_face(shop._resting_face)
+	shop._end_talk(talk)
 	return ok
 
 

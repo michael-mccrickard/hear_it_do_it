@@ -251,6 +251,46 @@ func head_texture(head: String) -> Texture2D:
 	return load(path) if path != "" else null
 
 
+## The bottom of the Neutral body's drawn pixels, in body canvas px from its
+## top: where the feet stand. Every standing and seated body of an NPC made
+## with install_bodies.py shares it.
+func feet_y() -> float:
+	if _feet_y < 0.0:
+		var tex := pose_texture("Neutral", false)
+		_feet_y = float(_used(tex).end.y) if tex else 0.0
+	return _feet_y
+
+
+## How tall a pose is drawn, feet to the top of the head, in body canvas px.
+func drawn_height(pose_id: String) -> float:
+	if _heights.has(pose_id):
+		return _heights[pose_id]
+	var p := pose_entry(pose_id)
+	var h := 0.0
+	if not p.is_empty():
+		var tex := entry_texture(p)
+		if entry_is_full(p):
+			h = float(_used(tex).size.y)
+		elif tex:
+			var head := head_texture(p[1])
+			var top := tex.get_height() / 2.0 + head_offset(p[1], p[0]).y \
+				+ (_used(head).position.y - head.get_height() / 2.0) * head_scale(p[1], p[0])
+			h = feet_y() - top
+	_heights[pose_id] = h
+	return h
+
+
+var _feet_y := -1.0
+var _heights := {}
+
+
+static func _used(tex: Texture2D) -> Rect2i:
+	var img := tex.get_image()
+	if img.is_compressed():
+		img.decompress()
+	return img.get_used_rect()
+
+
 func has_head_offset(head: String, body: String) -> bool:
 	return head_offsets.has(head) and head_offsets[head].has(body)
 
