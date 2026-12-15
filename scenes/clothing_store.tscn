@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" path="res://scripts/shop.gd" id="0_shop"]
 [ext_resource type="PackedScene" path="res://scenes/map_button.tscn" id="1_map"]
-[ext_resource type="Texture2D" path="res://art/npc/dress_store_owner/full/dress_store_owner_Neutral.png" id="2_npc"]
+[ext_resource type="Script" path="res://scripts/standing_npc.gd" id="2_npc"]
 [ext_resource type="Texture2D" path="res://art/props/dress_blue.png" id="tex_dress_blue"]
 [ext_resource type="Texture2D" path="res://art/props/dress_red.png" id="tex_dress_red"]
 [ext_resource type="Texture2D" path="res://art/props/dress_yellow.png" id="tex_dress_yellow"]
@@ -50,13 +50,13 @@ position = Vector2(-5.5, 0)
 scale = Vector2(0.46875, 0.46875)
 texture = ExtResource("int_bg")
 centered = false
-[node name="DressShopOwner" type="Sprite2D" parent="."]
+[node name="DressShopOwner" type="Node2D" parent="."]
 z_index = 2
 texture_filter = 4
 position = Vector2(588, 595)
-scale = Vector2(0.2803, 0.2803)
-texture = ExtResource("2_npc")
-offset = Vector2(0, -716.5)
+script = ExtResource("2_npc")
+speaker = "dress_owner"
+height = 401.7
 
 
 [node name="Front" type="Sprite2D" parent="."]

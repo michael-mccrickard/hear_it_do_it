@@ -36,7 +36,7 @@ const MAX_ITEMS := 4
 @export var background_offset_y := 0.0
 ## Gabriel's feet (bottom center, screen px): on the floor, the bar's top edge.
 @export var gabe_position := Vector2(170, 620)
-@export var gabe_height := 300.0
+@export var gabe_height := 282.0
 @export var line_gap_s := 0.25
 ## The serving tray (cafe_kitchen_tray.png): its center and width (screen px).
 @export var tray_center := Vector2(715, 528)
@@ -57,7 +57,7 @@ const MAX_ITEMS := 4
 var e6: Episode6Story
 
 var _root: Control
-var _gabe: Sprite2D
+var _gabe: StandingNpc
 var _shelf := {}    # item -> Icon
 var _items: Array = []  # the _Spots on the tray, left to right
 var _bell: Cafe6Art.Icon
@@ -133,10 +133,7 @@ func _order(k: Dictionary) -> bool:
 func _on_root_input(ev: InputEvent) -> void:
 	if not (ev is InputEventMouseButton and ev.pressed and ev.button_index == MOUSE_BUTTON_LEFT):
 		return
-	if _busy or not _awaiting or not _gabe.visible:
-		return
-	var local := _gabe.to_local(ev.global_position)
-	if not (_gabe.get_rect().has_point(local) and _gabe.is_pixel_opaque(local)):
+	if _busy or not _awaiting or not _gabe.hit_screen(ev.global_position):
 		return
 	_help.cancel()
 	if not await _say_order(e6.current_kitchen()):
@@ -149,16 +146,18 @@ func _say_order(k: Dictionary) -> bool:
 	_busy = true
 	_set_face("happy")
 	Fx.hop(_gabe, 12.0)
+	var talk := _gabe.start_talking()
 	var ok := await e6.play_joined(Episode6Story.kitchen_pieces(k), e6.GABE)
-	if is_inside_tree():
+	if is_inside_tree() and _gabe.stop_talking(talk):
 		_set_face("neutral")
 	return ok
 
 
 func _say(line: String, face := "happy") -> bool:
 	_set_face(face)
+	var talk := _gabe.start_talking()
 	var ok := await Episode.play_line(line, e6.GABE)
-	if is_inside_tree():
+	if is_inside_tree() and _gabe.stop_talking(talk):
 		_set_face("neutral")
 	return ok
 
@@ -444,7 +443,9 @@ func _build() -> void:
 	_root.add_child(wall)
 	var gn := Node2D.new()
 	add_child(gn)
-	_gabe = Sprite2D.new()
+	_gabe = StandingNpc.new()
+	_gabe.speaker = e6.GABE
+	_gabe.height = gabe_height
 	_gabe.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
 	_gabe.position = gabe_position
 	gn.add_child(_gabe)
@@ -523,26 +524,7 @@ func _slide_away() -> void:
 
 
 func _set_face(face: String) -> void:
-	var tex := Cast.texture(e6.GABE, face)  # "sad" is his Distressed sprite
-	if tex == null:
-		return
-	_gabe.texture = tex
-	# Feet at the node: the bottom of the drawn pixels, not of the canvas
-	# (the sprites have empty rows under the shoes).
-	_gabe.offset = Vector2(0, -_feet_y(tex) + tex.get_height() / 2.0)
-	_gabe.scale = Vector2.ONE * (gabe_height / tex.get_height())
-
-
-static var _feet_cache := {}
-
-## Where a sprite's lowest drawn pixel is (rows from the top).
-static func _feet_y(tex: Texture2D) -> float:
-	if not _feet_cache.has(tex):
-		var img := tex.get_image()
-		if img and img.is_compressed():
-			img.decompress()
-		_feet_cache[tex] = float(img.get_used_rect().end.y) if img else float(tex.get_height())
-	return _feet_cache[tex]
+	_gabe.set_pose(face)
 
 
 func _wait(s: float) -> bool:

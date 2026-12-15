@@ -80,7 +80,7 @@ var room: CafeRoom
 var _furniture: Node2D
 var _tables := {}   # color -> CafeTable
 var _diners := {}   # speaker -> _Diner
-var _julia: Sprite2D
+var _julia: StandingNpc
 var _bar: CanvasLayer
 var _bar_row: HBoxContainer
 var _tray: _Tray = null
@@ -137,7 +137,9 @@ func _ready() -> void:
 		var o: Dictionary = e6.dining_orders[k]
 		_tables[o["table"]].dishes = o["lines"]
 		_diners[o["diner"]].set_mood("happy")
-	_julia = Sprite2D.new()
+	_julia = StandingNpc.new()
+	_julia.speaker = e6.JULIA
+	_julia.height = npc_height
 	_julia.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
 	_julia.z_index = Layers.FRONT
 	_julia.position = julia_position
@@ -454,7 +456,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		get_viewport().set_input_as_handled()
 		_pick("table:" + best.color)
 		return
-	if _accepting and not _busy and _hit_sprite(_julia, pos) and not _last.is_empty():
+	if _accepting and not _busy and _julia.hit_screen(pos) and not _last.is_empty():
 		get_viewport().set_input_as_handled()
 		_help.cancel()
 		_busy = true
@@ -554,14 +556,7 @@ func _seat(who: String, color: String, angle: float) -> _Diner:
 
 
 func _face_julia(face: String) -> void:
-	Cast.dress(_julia, e6.JULIA, face, npc_height)
-
-
-func _hit_sprite(s: Sprite2D, pos: Vector2) -> bool:
-	if not s.visible:
-		return false
-	var local := s.to_local(pos)
-	return s.get_rect().has_point(local) and s.is_pixel_opaque(local)
+	_julia.set_pose(face)
 
 
 # --- speech ------------------------------------------------------------------------------------
@@ -571,13 +566,16 @@ func _say_turns(turns: Array, sp: String) -> bool:
 		return true  # the player already clicked: on to the step, no more lines
 	_last = [turns, sp]
 	var d: _Diner = _diners.get(sp)
+	var talk := 0
 	if sp == e6.JULIA:
 		_face_julia("happy")
+		talk = _julia.start_talking()
 	elif d:
 		d.set_talking(true)
 	var ok: bool = await e6.play_turns(turns, sp)
 	if sp == e6.JULIA and is_instance_valid(_julia):
-		_face_julia("neutral")
+		if _julia.stop_talking(talk):
+			_face_julia("neutral")
 	elif d and is_instance_valid(d):
 		d.set_talking(false)
 	return ok

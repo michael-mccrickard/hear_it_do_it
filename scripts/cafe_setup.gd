@@ -40,7 +40,8 @@ const COMPLETE_SOUND := "res://audio/effects_common/complete1.mp3"
 
 ## The people: their height, where one stands alone and where the two stand
 ## together (bottom center, design px), and where they walk in from.
-@export var npc_height := 287.0  # two thirds of the other episodes' 430
+@export var npc_height := 287.0  # Julia's, two thirds of the other episodes' 430
+@export var gabe_height := 270.0
 @export var solo_position := Vector2(175, 715)
 @export var julia_pair_position := Vector2(95, 715)
 @export var gabe_pair_position := Vector2(255, 715)
@@ -68,7 +69,7 @@ var room: CafeRoom
 var carts: CafeCarts
 
 var _dialog: Dialog
-var _npc := {}      # speaker -> Sprite2D
+var _npc := {}      # speaker -> StandingNpc
 var _resting := {}  # speaker -> resting face
 var _tables := {}   # color -> CafeTable
 ## The tables' layer: y-sorted, so every table, chair and vase is drawn by
@@ -292,7 +293,7 @@ func _face_each_other() -> void:
 
 ## One heart over `who`'s head: pops in, drifts up with a little sway, fades
 ## (Episode 4's, WineErrand._spawn_heart).
-func _spawn_heart(who: Sprite2D) -> void:
+func _spawn_heart(who: StandingNpc) -> void:
 	if who == null or not is_instance_valid(who) or not who.visible:
 		return
 	var r: Rect2 = who.get_global_transform() * who.get_rect()
@@ -335,8 +336,9 @@ func _give(c: Dictionary) -> bool:
 func _say_cmd(c: Dictionary) -> bool:
 	var sp: String = c["speaker"]
 	_set_face(sp, "happy")
+	var talk: int = _npc[sp].start_talking()
 	var ok: bool = await e5.play_joined(e5.clips(c), sp)
-	if is_inside_tree():
+	if is_inside_tree() and _npc[sp].stop_talking(talk):
 		_set_face(sp, _resting[sp])
 	return ok
 
@@ -669,8 +671,10 @@ func _table_at(pos: Vector2) -> CafeTable:
 
 # --- the people ----------------------------------------------------------------------------
 
-func _make_npc(sp: String) -> Sprite2D:
-	var s := Sprite2D.new()
+func _make_npc(sp: String) -> StandingNpc:
+	var s := StandingNpc.new()
+	s.speaker = sp
+	s.height = gabe_height if sp == e5.GABE else npc_height
 	s.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
 	s.z_index = Layers.FRONT
 	s.visible = false
@@ -681,13 +685,13 @@ func _make_npc(sp: String) -> Sprite2D:
 
 
 func _set_face(sp: String, face: String) -> void:
-	Cast.dress(_npc[sp], sp, face, npc_height)
+	_npc[sp].set_pose(face)
 
 
 ## Who's where for the phase (on arriving, or coming back).
 func _place_cast() -> void:
-	var j: Sprite2D = _npc[e5.JULIA]
-	var g: Sprite2D = _npc[e5.GABE]
+	var j: StandingNpc = _npc[e5.JULIA]
+	var g: StandingNpc = _npc[e5.GABE]
 	match e5.phase:
 		"arrive", "r1", "julia_leaves":
 			j.visible = true
@@ -706,7 +710,7 @@ func _place_cast() -> void:
 
 
 func _walk_in(sp: String, to: Vector2) -> void:
-	var s: Sprite2D = _npc[sp]
+	var s: StandingNpc = _npc[sp]
 	s.position = Vector2(offstage_x, to.y)
 	s.visible = true
 	var tw := create_tween()
@@ -715,7 +719,7 @@ func _walk_in(sp: String, to: Vector2) -> void:
 
 
 func _walk_out(sp: String) -> void:
-	var s: Sprite2D = _npc[sp]
+	var s: StandingNpc = _npc[sp]
 	var tw := create_tween()
 	tw.tween_property(s, "position:x", offstage_x, walk_s)
 	await tw.finished
@@ -724,11 +728,8 @@ func _walk_out(sp: String) -> void:
 
 func _npc_at(pos: Vector2) -> String:
 	for sp in _npc:
-		var s: Sprite2D = _npc[sp]
-		if not s.visible:
-			continue
-		var local := s.to_local(pos)
-		if s.get_rect().has_point(local) and s.is_pixel_opaque(local):
+		var s: StandingNpc = _npc[sp]
+		if s.hit_screen(pos):
 			return sp
 	return ""
 
@@ -736,8 +737,9 @@ func _npc_at(pos: Vector2) -> String:
 ## A line in a face (happy while talking, by default), then back to resting.
 func _say(sp: String, line: String, face := "happy") -> bool:
 	_set_face(sp, face)
+	var talk: int = _npc[sp].start_talking()
 	var ok := await Episode.play_line(line, sp)
-	if is_inside_tree():
+	if is_inside_tree() and _npc[sp].stop_talking(talk):
 		_set_face(sp, _resting[sp])
 	return ok
 

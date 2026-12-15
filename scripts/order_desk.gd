@@ -129,7 +129,7 @@ func _ready() -> void:
 	await _after_hello()
 
 
-func _owner() -> Sprite2D:
+func _owner() -> StandingNpc:
 	return shop.get_node(shop.owner_path)
 
 
@@ -180,11 +180,9 @@ func _on_note() -> void:
 ## Julia goes out: a step to the right and she fades.
 func _julia_exit() -> void:
 	var j := _owner()
-	var t := create_tween().set_parallel().set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN)
+	var t := create_tween().set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN)
 	t.tween_property(j, "position:x", j.position.x + 160.0, 0.9)
-	t.tween_property(j, "modulate:a", 0.0, 0.9)
-	await t.finished
-	j.visible = false
+	await j.fade_out(0.9)
 
 
 # --- the store, rearranged ---------------------------------------------------------
@@ -428,11 +426,12 @@ func _read_order(remaining_only: bool) -> void:
 	var id := _read_id
 	_reading = true
 	shop._set_face("happy")
+	var talk: int = shop._talk()
 	await e4.play_order(e4.active, remaining_only)
 	if id == _read_id:
 		_reading = false
 		if is_inside_tree():
-			shop._set_face(shop._resting_face)
+			shop._end_talk(talk)
 
 
 ## Reads the order with the rack clickable, then starts the help timer (unless

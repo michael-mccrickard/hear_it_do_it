@@ -31,7 +31,7 @@ var shop: Node2D
 ## they face each other.
 @export var julia_position := Vector2(390, 595)
 @export var julia_height := 400.0
-@export var gabriel_position := Vector2(225, 595)
+@export var gabriel_position := Vector2(225, 586)
 @export var julia_flip := true
 @export var gabriel_flip := false
 ## Bakery: where the wine stands on the counter (bottom center) and its height.
@@ -58,7 +58,7 @@ var _busy := true:
 		_busy = v
 		if _pay:
 			_pay.blocked = v
-var _julia: Sprite2D
+var _julia: StandingNpc
 var _pay: Payment
 var _bottle: Sprite2D  # the bottle being bought
 var _lovers := false
@@ -75,14 +75,18 @@ func _ready() -> void:
 		await _beverage()
 
 
-## The shop's owner: Gabriel's Sprite2D, or Carlos's StandingNpc.
-func _owner() -> Node2D:
+## The shop's owner (a StandingNpc).
+func _owner() -> StandingNpc:
 	return shop.get_node(shop.owner_path)
 
 
 ## Julia says a line (happy throughout, as they both are here).
 func _julia_say(line: String) -> void:
+	if _julia:
+		_julia.set_talking(true)
 	await Episode.play_line(line, "dress_owner")
+	if _julia:
+		_julia.set_talking(false)
 
 
 # --- the bakery ---------------------------------------------------------------------------
@@ -130,16 +134,18 @@ func _bakery() -> void:
 func _show_lovers() -> void:
 	shop._resting_face = "happy"
 	shop._set_face("happy")
-	var g = _owner()  # untyped: flip_h is on Sprite2D and StandingNpc
+	var g: StandingNpc = _owner()
 	g.position = gabriel_position
 	g.flip_h = gabriel_flip
-	_julia = Sprite2D.new()
+	_julia = StandingNpc.new()
 	_julia.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
-	Cast.dress(_julia, "dress_owner", "happy", julia_height)
+	_julia.speaker = "dress_owner"
+	_julia.height = julia_height
 	_julia.position = julia_position
 	_julia.flip_h = julia_flip
 	_julia.z_index = Layers.VENDOR
 	shop.add_child(_julia)
+	_julia.set_pose("happy")
 
 
 ## Little red hearts float up over Julia's and Gabriel's heads, one every
@@ -154,7 +160,7 @@ func _start_hearts() -> void:
 
 
 ## One heart over `who`'s head: pops in, drifts up with a little sway, fades.
-func _spawn_heart(who) -> void:
+func _spawn_heart(who: StandingNpc) -> void:
 	if who == null or not is_instance_valid(who):
 		return
 	var r: Rect2 = who.get_global_transform() * who.get_rect()
@@ -211,8 +217,7 @@ func _face_julia(flip: bool) -> void:
 func _julia_at(pos: Vector2) -> bool:
 	if _julia == null or not _julia.visible:
 		return false
-	var local: Vector2 = _julia.get_global_transform().affine_inverse() * pos
-	return _julia.get_rect().has_point(local) and _julia.is_pixel_opaque(local)
+	return _julia.hit(get_viewport().get_canvas_transform().affine_inverse() * pos)
 
 
 ## The bottle from the bar onto the counter: red, the end; white, back it goes.

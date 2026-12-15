@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" path="res://scripts/shop.gd" id="0_shop"]
 [ext_resource type="PackedScene" path="res://scenes/map_button.tscn" id="1_map"]
-[ext_resource type="Texture2D" path="res://art/npc/baker/full/baker_Neutral.png" id="2_npc"]
+[ext_resource type="Script" path="res://scripts/standing_npc.gd" id="2_npc"]
 [ext_resource type="Texture2D" path="res://art/props/cake_chocolate.png" id="tex_cake_chocolate"]
 [ext_resource type="Texture2D" path="res://art/props/cake_strawberry.png" id="tex_cake_strawberry"]
 [ext_resource type="Texture2D" path="res://art/props/cake_lemon.png" id="tex_cake_lemon"]
@@ -47,13 +47,13 @@ position = Vector2(-34.5, 0)
 scale = Vector2(0.47872, 0.47872)
 texture = ExtResource("int_bg")
 centered = false
-[node name="Baker" type="Sprite2D" parent="."]
+[node name="Baker" type="Node2D" parent="."]
 z_index = 2
 texture_filter = 4
-position = Vector2(430, 595)
-scale = Vector2(0.3249, 0.3249)
-texture = ExtResource("2_npc")
-offset = Vector2(0, -714.0)
+position = Vector2(430, 586)
+script = ExtResource("2_npc")
+speaker = "baker"
+height = 436.0
 
 
 [node name="Front" type="Sprite2D" parent="."]
