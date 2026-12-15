@@ -53,114 +53,546 @@ full_sprites = {
 }
 head_offsets = {
 "Amused": {
-"Point": Vector2(260, -718)
+"Accept": Vector2(14, -630),
+"ArmsCrossed": Vector2(14, -630),
+"Give": Vector2(14, -630),
+"Handshake": Vector2(14, -564),
+"Joy": Vector2(14, -451),
+"Neutral": Vector2(14, -630),
+"Point": Vector2(14, -630),
+"PointAtSelf": Vector2(14, -630),
+"PointDown": Vector2(14, -630),
+"Shrug": Vector2(14, -630),
+"SideNeutral": Vector2(14, -630),
+"SidePoint": Vector2(14, -630),
+"Wave": Vector2(14, -630)
 },
 "Angry": {
-"Point": Vector2(260, -719)
+"Accept": Vector2(14, -632),
+"ArmsCrossed": Vector2(14, -632),
+"Give": Vector2(14, -632),
+"Handshake": Vector2(14, -566),
+"Joy": Vector2(14, -453),
+"Neutral": Vector2(14, -632),
+"Point": Vector2(14, -632),
+"PointAtSelf": Vector2(14, -632),
+"PointDown": Vector2(14, -632),
+"Shrug": Vector2(14, -632),
+"SideNeutral": Vector2(14, -632),
+"SidePoint": Vector2(14, -632),
+"Wave": Vector2(14, -632)
 },
 "Asleep": {
-"Point": Vector2(215, -655)
+"Accept": Vector2(-36, -561),
+"ArmsCrossed": Vector2(-36, -561),
+"Give": Vector2(-36, -561),
+"Handshake": Vector2(-36, -495),
+"Joy": Vector2(-36, -382),
+"Neutral": Vector2(-36, -561),
+"Point": Vector2(-36, -561),
+"PointAtSelf": Vector2(-36, -561),
+"PointDown": Vector2(-36, -561),
+"Shrug": Vector2(-36, -561),
+"SideNeutral": Vector2(-36, -561),
+"SidePoint": Vector2(-36, -561),
+"Wave": Vector2(-36, -561)
 },
 "Happy": {
-"Point": Vector2(260, -694)
+"Accept": Vector2(14, -604),
+"ArmsCrossed": Vector2(14, -604),
+"Give": Vector2(14, -604),
+"Handshake": Vector2(14, -538),
+"Joy": Vector2(14, -425),
+"Neutral": Vector2(14, -604),
+"Point": Vector2(14, -604),
+"PointAtSelf": Vector2(14, -604),
+"PointDown": Vector2(14, -604),
+"Shrug": Vector2(14, -604),
+"SideNeutral": Vector2(14, -604),
+"SidePoint": Vector2(14, -604),
+"Wave": Vector2(14, -604)
 },
 "Laughing": {
-"Point": Vector2(205, -637)
+"Accept": Vector2(-47, -541),
+"ArmsCrossed": Vector2(-47, -541),
+"Give": Vector2(-47, -541),
+"Handshake": Vector2(-47, -475),
+"Joy": Vector2(-47, -362),
+"Neutral": Vector2(-47, -541),
+"Point": Vector2(-47, -541),
+"PointAtSelf": Vector2(-47, -541),
+"PointDown": Vector2(-47, -541),
+"Shrug": Vector2(-47, -541),
+"SideNeutral": Vector2(-47, -541),
+"SidePoint": Vector2(-47, -541),
+"Wave": Vector2(-47, -541)
 },
 "Mad": {
-"Point": Vector2(222, -631)
+"Accept": Vector2(-28, -535),
+"ArmsCrossed": Vector2(-28, -535),
+"Give": Vector2(-28, -535),
+"Handshake": Vector2(-28, -469),
+"Joy": Vector2(-28, -356),
+"Neutral": Vector2(-28, -535),
+"Point": Vector2(-28, -535),
+"PointAtSelf": Vector2(-28, -535),
+"PointDown": Vector2(-28, -535),
+"Shrug": Vector2(-28, -535),
+"SideNeutral": Vector2(-28, -535),
+"SidePoint": Vector2(-28, -535),
+"Wave": Vector2(-28, -535)
 },
 "Mischief": {
-"Point": Vector2(226, -629)
+"Accept": Vector2(-24, -532),
+"ArmsCrossed": Vector2(-24, -532),
+"Give": Vector2(-24, -532),
+"Handshake": Vector2(-24, -466),
+"Joy": Vector2(-24, -353),
+"Neutral": Vector2(-24, -532),
+"Point": Vector2(-24, -532),
+"PointAtSelf": Vector2(-24, -532),
+"PointDown": Vector2(-24, -532),
+"Shrug": Vector2(-24, -532),
+"SideNeutral": Vector2(-24, -532),
+"SidePoint": Vector2(-24, -532),
+"Wave": Vector2(-24, -532)
 },
 "Neutral": {
-"Point": Vector2(240, -616)
+"Accept": Vector2(-8, -518),
+"ArmsCrossed": Vector2(-8, -518),
+"Give": Vector2(-8, -518),
+"Handshake": Vector2(-8, -452),
+"Joy": Vector2(-8, -339),
+"Neutral": Vector2(-8, -518),
+"Point": Vector2(-8, -518),
+"PointAtSelf": Vector2(-8, -518),
+"PointDown": Vector2(-8, -518),
+"Shrug": Vector2(-8, -518),
+"SideNeutral": Vector2(-8, -518),
+"SidePoint": Vector2(-8, -518),
+"Wave": Vector2(-8, -518)
 },
 "ProfileSilent": {
-"Point": Vector2(260, -662)
+"Accept": Vector2(14, -569),
+"ArmsCrossed": Vector2(14, -569),
+"Give": Vector2(14, -569),
+"Handshake": Vector2(14, -503),
+"Joy": Vector2(14, -390),
+"Neutral": Vector2(14, -569),
+"Point": Vector2(14, -569),
+"PointAtSelf": Vector2(14, -569),
+"PointDown": Vector2(14, -569),
+"Shrug": Vector2(14, -569),
+"SideNeutral": Vector2(14, -569),
+"SidePoint": Vector2(14, -569),
+"Wave": Vector2(14, -569)
 },
 "ProfileTalk": {
-"Point": Vector2(262, -669)
+"Accept": Vector2(16, -576),
+"ArmsCrossed": Vector2(16, -576),
+"Give": Vector2(16, -576),
+"Handshake": Vector2(16, -510),
+"Joy": Vector2(16, -397),
+"Neutral": Vector2(16, -576),
+"Point": Vector2(16, -576),
+"PointAtSelf": Vector2(16, -576),
+"PointDown": Vector2(16, -576),
+"Shrug": Vector2(16, -576),
+"SideNeutral": Vector2(16, -576),
+"SidePoint": Vector2(16, -576),
+"Wave": Vector2(16, -576)
 },
 "Sad": {
-"Point": Vector2(260, -655)
+"Accept": Vector2(14, -561),
+"ArmsCrossed": Vector2(14, -561),
+"Give": Vector2(14, -561),
+"Handshake": Vector2(14, -495),
+"Joy": Vector2(14, -382),
+"Neutral": Vector2(14, -561),
+"Point": Vector2(14, -561),
+"PointAtSelf": Vector2(14, -561),
+"PointDown": Vector2(14, -561),
+"Shrug": Vector2(14, -561),
+"SideNeutral": Vector2(14, -561),
+"SidePoint": Vector2(14, -561),
+"Wave": Vector2(14, -561)
 },
 "Sick": {
-"Point": Vector2(260, -719)
+"Accept": Vector2(14, -632),
+"ArmsCrossed": Vector2(14, -632),
+"Give": Vector2(14, -632),
+"Handshake": Vector2(14, -566),
+"Joy": Vector2(14, -453),
+"Neutral": Vector2(14, -632),
+"Point": Vector2(14, -632),
+"PointAtSelf": Vector2(14, -632),
+"PointDown": Vector2(14, -632),
+"Shrug": Vector2(14, -632),
+"SideNeutral": Vector2(14, -632),
+"SidePoint": Vector2(14, -632),
+"Wave": Vector2(14, -632)
 },
 "Startled": {
-"Point": Vector2(260, -719)
+"Accept": Vector2(14, -632),
+"ArmsCrossed": Vector2(14, -632),
+"Give": Vector2(14, -632),
+"Handshake": Vector2(14, -566),
+"Joy": Vector2(14, -453),
+"Neutral": Vector2(14, -632),
+"Point": Vector2(14, -632),
+"PointAtSelf": Vector2(14, -632),
+"PointDown": Vector2(14, -632),
+"Shrug": Vector2(14, -632),
+"SideNeutral": Vector2(14, -632),
+"SidePoint": Vector2(14, -632),
+"Wave": Vector2(14, -632)
 },
 "TalkHappy": {
-"Point": Vector2(270, -653)
+"Accept": Vector2(25, -559),
+"ArmsCrossed": Vector2(25, -559),
+"Give": Vector2(25, -559),
+"Handshake": Vector2(25, -493),
+"Joy": Vector2(25, -380),
+"Neutral": Vector2(25, -559),
+"Point": Vector2(25, -559),
+"PointAtSelf": Vector2(25, -559),
+"PointDown": Vector2(25, -559),
+"Shrug": Vector2(25, -559),
+"SideNeutral": Vector2(25, -559),
+"SidePoint": Vector2(25, -559),
+"Wave": Vector2(25, -559)
 },
 "TalkMad": {
-"Point": Vector2(240, -669)
+"Accept": Vector2(-8, -576),
+"ArmsCrossed": Vector2(-8, -576),
+"Give": Vector2(-8, -576),
+"Handshake": Vector2(-8, -510),
+"Joy": Vector2(-8, -397),
+"Neutral": Vector2(-8, -576),
+"Point": Vector2(-8, -576),
+"PointAtSelf": Vector2(-8, -576),
+"PointDown": Vector2(-8, -576),
+"Shrug": Vector2(-8, -576),
+"SideNeutral": Vector2(-8, -576),
+"SidePoint": Vector2(-8, -576),
+"Wave": Vector2(-8, -576)
 },
 "TalkNeutral": {
-"Point": Vector2(280, -677)
+"Accept": Vector2(36, -585),
+"ArmsCrossed": Vector2(36, -585),
+"Give": Vector2(36, -585),
+"Handshake": Vector2(36, -519),
+"Joy": Vector2(36, -406),
+"Neutral": Vector2(36, -585),
+"Point": Vector2(36, -585),
+"PointAtSelf": Vector2(36, -585),
+"PointDown": Vector2(36, -585),
+"Shrug": Vector2(36, -585),
+"SideNeutral": Vector2(36, -585),
+"SidePoint": Vector2(36, -585),
+"Wave": Vector2(36, -585)
 },
 "Tired": {
-"Point": Vector2(260, -719)
+"Accept": Vector2(14, -632),
+"ArmsCrossed": Vector2(14, -632),
+"Give": Vector2(14, -632),
+"Handshake": Vector2(14, -566),
+"Joy": Vector2(14, -453),
+"Neutral": Vector2(14, -632),
+"Point": Vector2(14, -632),
+"PointAtSelf": Vector2(14, -632),
+"PointDown": Vector2(14, -632),
+"Shrug": Vector2(14, -632),
+"SideNeutral": Vector2(14, -632),
+"SidePoint": Vector2(14, -632),
+"Wave": Vector2(14, -632)
 },
 "Worried": {
-"Point": Vector2(260, -719)
+"Accept": Vector2(14, -632),
+"ArmsCrossed": Vector2(14, -632),
+"Give": Vector2(14, -632),
+"Handshake": Vector2(14, -566),
+"Joy": Vector2(14, -453),
+"Neutral": Vector2(14, -632),
+"Point": Vector2(14, -632),
+"PointAtSelf": Vector2(14, -632),
+"PointDown": Vector2(14, -632),
+"Shrug": Vector2(14, -632),
+"SideNeutral": Vector2(14, -632),
+"SidePoint": Vector2(14, -632),
+"Wave": Vector2(14, -632)
 }
 }
 head_scales = {
 "Amused": {
-"Point": 0.7462153966366274
+"Accept": 0.8227,
+"ArmsCrossed": 0.8227,
+"Give": 0.8227,
+"Handshake": 0.8227,
+"Joy": 0.8227,
+"Neutral": 0.8227,
+"Point": 0.8227,
+"PointAtSelf": 0.8227,
+"PointDown": 0.8227,
+"Shrug": 0.8227,
+"SideNeutral": 0.8227,
+"SidePoint": 0.8227,
+"Wave": 0.8227
 },
 "Angry": {
-"Point": 0.7835261664684587
+"Accept": 0.8638,
+"ArmsCrossed": 0.8638,
+"Give": 0.8638,
+"Handshake": 0.8638,
+"Joy": 0.8638,
+"Neutral": 0.8638,
+"Point": 0.8638,
+"PointAtSelf": 0.8638,
+"PointDown": 0.8638,
+"Shrug": 0.8638,
+"SideNeutral": 0.8638,
+"SidePoint": 0.8638,
+"Wave": 0.8638
 },
 "Asleep": {
-"Point": 0.8638375985314759
+"Accept": 0.9524,
+"ArmsCrossed": 0.9524,
+"Give": 0.9524,
+"Handshake": 0.9524,
+"Joy": 0.9524,
+"Neutral": 0.9524,
+"Point": 0.9524,
+"PointAtSelf": 0.9524,
+"PointDown": 0.9524,
+"Shrug": 0.9524,
+"SideNeutral": 0.9524,
+"SidePoint": 0.9524,
+"Wave": 0.9524
 },
 "Happy": {
-"Point": 0.8227024747918817
+"Accept": 0.907,
+"ArmsCrossed": 0.907,
+"Give": 0.907,
+"Handshake": 0.907,
+"Joy": 0.907,
+"Neutral": 0.907,
+"Point": 0.907,
+"PointAtSelf": 0.907,
+"PointDown": 0.907,
+"Shrug": 0.907,
+"SideNeutral": 0.907,
+"SidePoint": 0.907,
+"Wave": 0.907
 },
 "Laughing": {
-"Point": 0.9999999999999999
+"Accept": 1.1025,
+"ArmsCrossed": 1.1025,
+"Give": 1.1025,
+"Handshake": 1.1025,
+"Joy": 1.1025,
+"Neutral": 1.1025,
+"Point": 1.1025,
+"PointAtSelf": 1.1025,
+"PointDown": 1.1025,
+"Shrug": 1.1025,
+"SideNeutral": 1.1025,
+"SidePoint": 1.1025,
+"Wave": 1.1025
 },
 "Mad": {
-"Point": 0.8638375985314759
+"Accept": 0.9524,
+"ArmsCrossed": 0.9524,
+"Give": 0.9524,
+"Handshake": 0.9524,
+"Joy": 0.9524,
+"Neutral": 0.9524,
+"Point": 0.9524,
+"PointAtSelf": 0.9524,
+"PointDown": 0.9524,
+"Shrug": 0.9524,
+"SideNeutral": 0.9524,
+"SidePoint": 0.9524,
+"Wave": 0.9524
 },
 "Mischief": {
-"Point": 0.8638375985314759
+"Accept": 0.9524,
+"ArmsCrossed": 0.9524,
+"Give": 0.9524,
+"Handshake": 0.9524,
+"Joy": 0.9524,
+"Neutral": 0.9524,
+"Point": 0.9524,
+"PointAtSelf": 0.9524,
+"PointDown": 0.9524,
+"Shrug": 0.9524,
+"SideNeutral": 0.9524,
+"SidePoint": 0.9524,
+"Wave": 0.9524
 },
 "Neutral": {
-"Point": 0.9070294784580497
+"Accept": 1.0,
+"ArmsCrossed": 1.0,
+"Give": 1.0,
+"Handshake": 1.0,
+"Joy": 1.0,
+"Neutral": 1.0,
+"Point": 1.0,
+"PointAtSelf": 1.0,
+"PointDown": 1.0,
+"Shrug": 1.0,
+"SideNeutral": 1.0,
+"SidePoint": 1.0,
+"Wave": 1.0
 },
 "ProfileSilent": {
-"Point": 0.6768393620286869
+"Accept": 0.7462,
+"ArmsCrossed": 0.7462,
+"Give": 0.7462,
+"Handshake": 0.7462,
+"Joy": 0.7462,
+"Neutral": 0.7462,
+"Point": 0.7462,
+"PointAtSelf": 0.7462,
+"PointDown": 0.7462,
+"Shrug": 0.7462,
+"SideNeutral": 0.7462,
+"SidePoint": 0.7462,
+"Wave": 0.7462
 },
 "ProfileTalk": {
-"Point": 0.7462153966366274
+"Accept": 0.8227,
+"ArmsCrossed": 0.8227,
+"Give": 0.8227,
+"Handshake": 0.8227,
+"Joy": 0.8227,
+"Neutral": 0.8227,
+"Point": 0.8227,
+"PointAtSelf": 0.8227,
+"PointDown": 0.8227,
+"Shrug": 0.8227,
+"SideNeutral": 0.8227,
+"SidePoint": 0.8227,
+"Wave": 0.8227
 },
 "Sad": {
-"Point": 0.9070294784580497
+"Accept": 1.0,
+"ArmsCrossed": 1.0,
+"Give": 1.0,
+"Handshake": 1.0,
+"Joy": 1.0,
+"Neutral": 1.0,
+"Point": 1.0,
+"PointAtSelf": 1.0,
+"PointDown": 1.0,
+"Shrug": 1.0,
+"SideNeutral": 1.0,
+"SidePoint": 1.0,
+"Wave": 1.0
 },
 "Sick": {
-"Point": 0.7462153966366274
+"Accept": 0.8227,
+"ArmsCrossed": 0.8227,
+"Give": 0.8227,
+"Handshake": 0.8227,
+"Joy": 0.8227,
+"Neutral": 0.8227,
+"Point": 0.8227,
+"PointAtSelf": 0.8227,
+"PointDown": 0.8227,
+"Shrug": 0.8227,
+"SideNeutral": 0.8227,
+"SidePoint": 0.8227,
+"Wave": 0.8227
 },
 "Startled": {
-"Point": 0.7462153966366274
+"Accept": 0.8227,
+"ArmsCrossed": 0.8227,
+"Give": 0.8227,
+"Handshake": 0.8227,
+"Joy": 0.8227,
+"Neutral": 0.8227,
+"Point": 0.8227,
+"PointAtSelf": 0.8227,
+"PointDown": 0.8227,
+"Shrug": 0.8227,
+"SideNeutral": 0.8227,
+"SidePoint": 0.8227,
+"Wave": 0.8227
 },
 "TalkHappy": {
-"Point": 0.9523809523809522
+"Accept": 1.05,
+"ArmsCrossed": 1.05,
+"Give": 1.05,
+"Handshake": 1.05,
+"Joy": 1.05,
+"Neutral": 1.05,
+"Point": 1.05,
+"PointAtSelf": 1.05,
+"PointDown": 1.05,
+"Shrug": 1.05,
+"SideNeutral": 1.05,
+"SidePoint": 1.05,
+"Wave": 1.05
 },
 "TalkMad": {
-"Point": 0.8638375985314759
+"Accept": 0.9524,
+"ArmsCrossed": 0.9524,
+"Give": 0.9524,
+"Handshake": 0.9524,
+"Joy": 0.9524,
+"Neutral": 0.9524,
+"Point": 0.9524,
+"PointAtSelf": 0.9524,
+"PointDown": 0.9524,
+"Shrug": 0.9524,
+"SideNeutral": 0.9524,
+"SidePoint": 0.9524,
+"Wave": 0.9524
 },
 "TalkNeutral": {
-"Point": 0.9070294784580497
+"Accept": 1.0,
+"ArmsCrossed": 1.0,
+"Give": 1.0,
+"Handshake": 1.0,
+"Joy": 1.0,
+"Neutral": 1.0,
+"Point": 1.0,
+"PointAtSelf": 1.0,
+"PointDown": 1.0,
+"Shrug": 1.0,
+"SideNeutral": 1.0,
+"SidePoint": 1.0,
+"Wave": 1.0
 },
 "Tired": {
-"Point": 0.7462153966366274
+"Accept": 0.8227,
+"ArmsCrossed": 0.8227,
+"Give": 0.8227,
+"Handshake": 0.8227,
+"Joy": 0.8227,
+"Neutral": 0.8227,
+"Point": 0.8227,
+"PointAtSelf": 0.8227,
+"PointDown": 0.8227,
+"Shrug": 0.8227,
+"SideNeutral": 0.8227,
+"SidePoint": 0.8227,
+"Wave": 0.8227
 },
 "Worried": {
-"Point": 0.7462153966366274
+"Accept": 0.8227,
+"ArmsCrossed": 0.8227,
+"Give": 0.8227,
+"Handshake": 0.8227,
+"Joy": 0.8227,
+"Neutral": 0.8227,
+"Point": 0.8227,
+"PointAtSelf": 0.8227,
+"PointDown": 0.8227,
+"Shrug": 0.8227,
+"SideNeutral": 0.8227,
+"SidePoint": 0.8227,
+"Wave": 0.8227
 }
 }
 poses = {
