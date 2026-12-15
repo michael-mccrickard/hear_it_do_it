@@ -202,22 +202,47 @@ func fill_standard_poses() -> int:
 func _can_draw(entry: Array) -> bool:
 	if not has_pose(entry[0]):
 		return false
-	if is_full(entry[0]):
+	if entry_is_full(entry):
 		return true
 	return head_sprites.has(entry[1]) and head_sprites.has(entry[2])
 
 
-func is_full(pose: String) -> bool:
+## Whether `pose` is drawn from a full sprite. A name can be both a body and
+## a full sprite (a promoted NPC's Neutral: the whole figure and the headless
+## body); then `prefer_full` decides. Callers with a pose entry use
+## entry_is_full / entry_texture, which decide by whether it has heads.
+func is_full(pose: String, prefer_full := true) -> bool:
+	if full_sprites.has(pose) and body_sprites.has(pose):
+		return prefer_full
 	return full_sprites.has(pose)
+
+
+## Whether a `poses` entry [body or full pose, head, talking head] draws a
+## full sprite: an entry with heads takes the body when there's one of that
+## name, an entry without heads the full sprite.
+func entry_is_full(entry: Array) -> bool:
+	return is_full(entry[0], entry.size() < 2 or entry[1] == "")
+
+
+func entry_texture(entry: Array) -> Texture2D:
+	return pose_texture(entry[0], entry.size() < 2 or entry[1] == "")
 
 
 func has_pose(pose: String) -> bool:
 	return body_sprites.has(pose) or full_sprites.has(pose)
 
 
+## The path of a body or full pose's sprite ("" if there's none); a name
+## that's both is the full sprite unless not `prefer_full` (see is_full).
+func pose_path(pose: String, prefer_full := true) -> String:
+	if is_full(pose, prefer_full):
+		return full_sprites[pose]
+	return body_sprites.get(pose, "")
+
+
 ## The texture for a body or full pose (null if there's none).
-func pose_texture(pose: String) -> Texture2D:
-	var path: String = full_sprites.get(pose, body_sprites.get(pose, ""))
+func pose_texture(pose: String, prefer_full := true) -> Texture2D:
+	var path := pose_path(pose, prefer_full)
 	return load(path) if path != "" else null
 
 

@@ -5,6 +5,8 @@
 [resource]
 script = ExtResource("1_man2")
 full_sprites = {
+"Distressed": "res://art/npc/man2/full/man2_Distressed.png",
+"Happy": "res://art/npc/man2/full/man2_Happy.png",
 "Neutral": "res://art/npc/man2/full/man2_Neutral.png",
 "SitFacing": "res://art/npc/man2/full/man2_SitFacing.png",
 "SitFacingHappy": "res://art/npc/man2/full/man2_SitFacingHappy.png",
@@ -18,6 +20,14 @@ full_sprites = {
 "SitProfileHappy": "res://art/npc/man2/full/man2_SitProfileHappy.png",
 "SitProfileTalkNeutral": "res://art/npc/man2/full/man2_SitProfileTalkNeutral.png",
 "SitProfileTalkSad": "res://art/npc/man2/full/man2_SitProfileTalkSad.png"
+}
+prop_fits = {
+"Bowler_hat_facing": {
+"Happy": [Vector2(0, -790), 0.18, "front"]
+},
+"Bowler_hat_isometric": {
+"Happy": [Vector2(0, -774), 0.18, "front"]
+}
 }
 poses = {
 "sit_facing": ["SitFacing", "", ""],

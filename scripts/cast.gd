@@ -66,9 +66,9 @@ static func texture(speaker: String, pose: String) -> Texture2D:
 	if p.is_empty():
 		push_warning("Cast: %s has no pose '%s'" % [speaker, pose])
 		p = d.pose_entry("waiting")
-	if p.is_empty() or not d.is_full(p[0]):
+	if p.is_empty() or not d.entry_is_full(p):
 		return null
-	return d.pose_texture(p[0])
+	return d.entry_texture(p)
 
 
 ## Shows a pose on a whole-figure Sprite2D: its feet (the bottom of the

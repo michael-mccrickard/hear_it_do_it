@@ -80,7 +80,7 @@ func _ready() -> void:
 		push_error("NpcFigure: no data file for '%s' (data/npc/%s.tres)" % [npc, npc])
 		return
 	_poses = _data.poses if not _data.poses.is_empty() else _default_poses()
-	var base := _data.pose_texture("Neutral")
+	var base := _data.pose_texture("Neutral", false)  # the Neutral body (the canvas heads are placed on)
 	if base == null and not _poses.is_empty():
 		base = _data.pose_texture(_poses.values()[0][0])
 	if base:
@@ -186,8 +186,8 @@ func set_pose(new_pose: String, instant := false) -> void:
 	_face = []
 	_pose_serial += 1
 	var p: Array = _poses[pose]
-	var full := _data.is_full(p[0])
-	_body.texture = _data.pose_texture(p[0])
+	var full := _data.entry_is_full(p)
+	_body.texture = _data.entry_texture(p)
 	# A full sprite is drawn on the body canvas too, centered on it if its
 	# size differs.
 	_body.position = (canvas - _body.texture.get_size()) / 2.0 if full and _body.texture else Vector2.ZERO
@@ -213,7 +213,7 @@ func set_face(head: String, talk := "", instant := false) -> void:
 	if not _data.head_sprites.has(head):
 		push_warning("NpcFigure %s: no head '%s'" % [npc, head])
 		return
-	if _data.is_full(body):
+	if _data.entry_is_full(_poses[pose]):
 		push_warning("NpcFigure %s: pose '%s' is a full sprite, no face to change" % [npc, pose])
 		return
 	if talk == "":
@@ -310,7 +310,7 @@ func _update_head() -> void:
 		return
 	var p: Array = _poses[pose]
 	# A full sprite (head included, e.g. "distressed") has no head.
-	_head.visible = p[1] != "" and not _data.is_full(p[0])
+	_head.visible = p[1] != "" and not _data.entry_is_full(p)
 	if not _head.visible:
 		return
 	var heads: Array = _face if not _face.is_empty() else [p[1], p[2]]

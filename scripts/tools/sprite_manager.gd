@@ -60,6 +60,9 @@ var _npc := ""
 var _data: NPC_Data
 var _mode := "Body"
 var _body_pose := ""
+## Which sprite _body_pose is: "body" or "full" (a name can be both, as a
+## promoted NPC's Neutral is: the headless body and the whole figure).
+var _body_kind := "body"
 var _head_pose := ""
 var _prop := ""
 var _show_prop := false
@@ -113,6 +116,7 @@ var _log: RichTextLabel
 var _runner: ScriptRunner
 var _file_dialog: FileDialog
 var _confirm: ConfirmationDialog
+var _confirm_cmd: TextEdit  # the command in the confirmation: wraps and scrolls
 var _run_started := 0  # unix time the last script started
 
 
@@ -312,9 +316,10 @@ func _load_npc(npc_name: String) -> void:
 	_dirty = not existed
 	var bodies := _pose_keys()
 	_body_pose = _first_of(["Neutral", "neutral"], bodies)
+	_body_kind = "body" if _data.body_sprites.has(_body_pose) else "full"
 	_head_pose = _first_of(["Neutral", "neutral"], _sorted(_data.head_sprites))
 	_prop = _prop if _props.has(_prop) else _first_of([], _sorted(_props))
-	var tex := _pose_tex(_body_pose)
+	var tex := _pose_tex(_body_pose, _body_kind)
 	_fig.scale = Vector2.ONE * (PREVIEW_HEIGHT / tex.get_height() if tex else 1.0)
 	_saved.text = "" if existed else "New: " + path + " (not saved yet)"
 	_set_mode("Head" if not _data.head_sprites.is_empty() else "Body")
@@ -344,9 +349,10 @@ func _first_of(wanted: Array, keys: Array) -> String:
 
 ## A body or full pose's texture (the rewritten one if NORMALIZE or a
 ## script changed it, or straight from disk if Godot hasn't imported it yet).
-func _pose_tex(pose: String) -> Texture2D:
-	var path: String = _data.full_sprites.get(pose, _data.body_sprites.get(pose, ""))
-	return _disk_tex(path) if _fresh.has(path) or _unimported(path) else _data.pose_texture(pose)
+## `kind` "body" or "full" picks one when the name is both.
+func _pose_tex(pose: String, kind := "") -> Texture2D:
+	var path := _data.pose_path(pose, kind != "body")
+	return _disk_tex(path) if _fresh.has(path) or _unimported(path) else _data.pose_texture(pose, kind != "body")
 
 
 func _head_tex(head: String) -> Texture2D:
@@ -383,11 +389,12 @@ func _set_mode(m: String) -> void:
 			for k in _sorted(_data.head_sprites):
 				_add_item(k, k, _head_tex(k))
 		"Body":
-			current = _body_pose
+			# Keys "body/<pose>" and "full/<pose>": a name can be both.
+			current = _body_kind + "/" + _body_pose
 			for k in _sorted(_data.body_sprites):
-				_add_item(k, k, _pose_tex(k))
+				_add_item("body/" + k, k, _pose_tex(k, "body"))
 			for k in _sorted(_data.full_sprites):
-				_add_item(k, k + "  (full)", _pose_tex(k))
+				_add_item("full/" + k, k + "  (full)", _pose_tex(k, "full"))
 		"Prop":
 			current = _prop
 			for k in _sorted(_props):
@@ -419,7 +426,8 @@ func _on_item_selected(i: int) -> void:
 		"Head":
 			_head_pose = key
 		"Body":
-			_body_pose = key
+			_body_kind = key.get_slice("/", 0)
+			_body_pose = key.substr(_body_kind.length() + 1)
 		"Prop":
 			_prop = key
 	_refresh()
@@ -431,9 +439,9 @@ func _refresh() -> void:
 	if not _norm.is_empty():
 		_norm_status()
 		return
-	var tex := _pose_tex(_body_pose)
+	var tex := _pose_tex(_body_pose, _body_kind)
 	_body.texture = tex
-	var full := _data.is_full(_body_pose)
+	var full := _body_kind == "full"
 	_head.visible = not full and _head_pose != "" and _data.head_sprites.has(_head_pose)
 	_head_unset = false
 	if _head.visible:
@@ -652,8 +660,8 @@ func _begin_normalize() -> bool:
 		ref_path = _data.head_sprites.get("Neutral", "")
 	elif _mode == "Body":
 		pose = _body_pose
-		kind = "body" if _data.body_sprites.has(pose) else "full"
-		path = _data.body_sprites.get(pose, _data.full_sprites.get(pose, ""))
+		kind = _body_kind
+		path = _data.body_sprites.get(pose, "") if kind == "body" else _data.full_sprites.get(pose, "")
 		ref_path = _data.body_sprites.get("Neutral", "")
 		if kind == "full" and _data.full_sprites.has("Neutral"):
 			ref_path = _data.full_sprites["Neutral"]
@@ -939,6 +947,21 @@ func _build_script_controls(col: VBoxContainer) -> void:
 		if action == "pick":
 			_confirm.hide()
 			_pick_script())
+	# A fixed-size box for the command, so a long one can't push the buttons off screen.
+	var confirm_col := VBoxContainer.new()
+	var ask := Label.new()
+	ask.text = "Run this script?"
+	confirm_col.add_child(ask)
+	_confirm_cmd = TextEdit.new()
+	_confirm_cmd.editable = false
+	_confirm_cmd.wrap_mode = TextEdit.LINE_WRAPPING_BOUNDARY
+	_confirm_cmd.custom_minimum_size = Vector2(640, 200)
+	_confirm_cmd.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	confirm_col.add_child(_confirm_cmd)
+	var how := Label.new()
+	how.text = "(python3 through zsh with ~/.zshrc, from the project folder)"
+	confirm_col.add_child(how)
+	_confirm.add_child(confirm_col)
 	add_child(_confirm)
 
 	var cfg := ConfigFile.new()
@@ -995,8 +1018,9 @@ func _on_script_picked(path: String) -> void:
 
 
 func _ask_run() -> void:
-	_confirm.dialog_text = "Run this script?\n\n%s\n\n(python3 through zsh with ~/.zshrc, from the project folder)" % _script_box.text.strip_edges()
+	_confirm_cmd.text = _script_box.text.strip_edges()
 	_confirm.popup_centered()
+	_confirm.get_ok_button().grab_focus()
 
 
 func _start_script() -> void:
