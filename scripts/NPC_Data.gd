@@ -51,9 +51,13 @@ const ART_DIR := "res://art/npc/"
 ## worn prop (file name in art/props/worn: hats, glasses) -> {head pose ->
 ## [Vector2 center, float height, String layer]}: where it sits on that head,
 ## from the head's center in the head sprite's own pixels, its height a
-## fraction of the head sprite's. It follows the head onto every body. See
-## worn_fit(). An NPC drawn whole has no heads: its worn props are prop_fits.
+## fraction of the head sprite's. It follows the head onto every body, and
+## Neutral's serves the other front faces. See worn_place(). An NPC drawn whole has no heads: its worn props are prop_fits.
 @export var worn_fits: Dictionary = {}
+## Where this NPC's worn props start until they have a fit: "Neutral" (front
+## faces) and "ProfileSilent" (profiles) -> [Vector2 center, float width], as
+## in worn_fits but by width. See set_worn_default().
+@export var worn_default: Dictionary = {}
 ## pose name -> [body or full pose, closed-mouth head, talking head] (see above)
 @export var poses: Dictionary = {}
 
@@ -392,28 +396,102 @@ func set_prop_fit(prop: String, pose: String, at: Vector2, height: float, layer 
 	prop_fits[prop][pose] = [at, height, layer]
 
 
-## A worn prop's size and spot on a head that has nothing saved for it: on top.
-const WORN_DEFAULT := [0.45, -0.4]
+## Where a worn prop starts when neither it nor the NPC has anything saved: its
+## height and how far its center is above the head's, as fractions of the head
+## sprite's height.
+const WORN_START := [0.45, -0.4]
 
-## The head whose saved fit `head` uses for `prop`: its own, else (a profile
+static func _is_profile(head: String) -> bool:
+	return head.begins_with("Profile")
+
+
+## The head whose fit `head` uses for a worn `prop`: its own, else (a profile
 ## head) ProfileSilent's, else Neutral's; "" if none is saved.
 func worn_source(prop: String, head: String) -> String:
-	var f: Dictionary = worn_fits.get(prop, {})
-	for h in ([head, "ProfileSilent", "Neutral"] if head.begins_with("Profile") else [head, "Neutral"]):
-		if f.has(h):
+	return _worn_head(worn_fits.get(prop, {}), head)
+
+
+func _worn_head(saved: Dictionary, head: String) -> String:
+	for h in ([head, "ProfileSilent", "Neutral"] if _is_profile(head) else [head, "Neutral"]):
+		if saved.has(h):
 			return h
 	return ""
 
 
-## [Vector2 center, float height, String layer] for a worn `prop` on `head`:
-## from the head's center, in the head sprite's pixels (multiply by
-## head_scale), its height a fraction of the head sprite's.
-func worn_fit(prop: String, head: String) -> Array:
+## Where a worn `prop` (drawn with `tex`) goes with `head` on `body`: [Vector2
+## center, float height, String layer], the center from the body's center and
+## both in the body sprite's pixels. A fit made on another head (worn_source)
+## keeps the size it has on that one and its place against the top of the
+## head, so a hat doesn't change or drift with the face. With no fit it's the
+## NPC's default (worn_default), else WORN_START.
+func worn_place(prop: String, tex: Texture2D, head: String, body: String) -> Array:
 	var from := worn_source(prop, head)
+	var fit: Array
 	if from != "":
-		return worn_fits[prop][from].duplicate()
-	var tex := head_texture(head)
-	return [Vector2(0, tex.get_height() * WORN_DEFAULT[1] if tex else 0.0), WORN_DEFAULT[0], "front"]
+		fit = worn_fits[prop][from]
+	else:
+		from = _worn_head(worn_default, head)
+		if from != "":
+			var d: Array = worn_default[from]  # [center, width]
+			fit = [d[0], d[1] * tex.get_height() / tex.get_width(), "front"]
+		else:
+			from = "ProfileSilent" if _is_profile(head) and head_sprites.has("ProfileSilent") else "Neutral"
+			if not head_sprites.has(from):
+				from = head
+			fit = [Vector2(0, head_texture(from).get_height() * WORN_START[1]), WORN_START[0], "front"]
+	var s := head_scale(from, body)
+	var at: Vector2 = head_offset(head, body) + fit[0] * s
+	if from != head:
+		at += _crown(head) * head_scale(head, body) - _crown(from) * s
+	return [at, fit[1] * head_texture(from).get_height() * s, fit[2] if fit.size() > 2 else "front"]
+
+
+## A place in the body's pixels (as worn_place gives it) as `head`'s own fit.
+func worn_fit_at(head: String, body: String, at: Vector2, height: float) -> Array:
+	var s := head_scale(head, body)
+	return [(at - head_offset(head, body)) / s, height / (head_texture(head).get_height() * s)]
+
+
+## Makes the size and place a worn prop has here the start for the NPC's other
+## worn props that have no fit: front faces from Neutral's, profiles from
+## ProfileSilent's. `width` is the prop's drawn width; props are matched by it.
+func set_worn_default(head: String, body: String, at: Vector2, width: float) -> void:
+	var to := "ProfileSilent" if _is_profile(head) else "Neutral"
+	if to != head:
+		at += _crown(to) * head_scale(to, body) + head_offset(to, body) - _crown(head) * head_scale(head, body) - head_offset(head, body)
+	worn_default[to] = worn_fit_at(to, body, at, width)
+
+
+## The top of a head, where a hat sits, from the sprite's center in its pixels:
+## the first row of solid pixels, and the middle of the head a little below.
+func _crown(head: String) -> Vector2:
+	var path: String = head_sprites.get(head, "")
+	if _crowns.has(path):
+		return _crowns[path]
+	var img := head_texture(head).get_image()
+	if img.is_compressed():
+		img.decompress()
+	var r := img.get_used_rect()
+	var top := r.position.y
+	while top < r.end.y - 1 and _solid_span(img, top, r).x < 0:
+		top += 1  # faint specks above the hair
+	var span := _solid_span(img, mini(top + int(r.size.x * 0.15), r.end.y - 1), r)
+	var c := Vector2((span.x + span.y + 1) / 2.0, top) - Vector2(img.get_size()) / 2.0
+	_crowns[path] = c
+	return c
+
+static var _crowns := {}
+
+
+## The first and last solid pixel of a row within `r`, or (-1, -1).
+static func _solid_span(img: Image, y: int, r: Rect2i) -> Vector2i:
+	var out := Vector2i(-1, -1)
+	for x in range(r.position.x, r.end.x):
+		if img.get_pixel(x, y).a > 0.5:
+			if out.x < 0:
+				out.x = x
+			out.y = x
+	return out
 
 
 func set_worn_fit(prop: String, head: String, at: Vector2, height: float, layer := "front") -> void:

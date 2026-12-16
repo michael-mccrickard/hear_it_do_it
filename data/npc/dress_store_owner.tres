@@ -726,7 +726,6 @@ prop_fits = {
 }
 worn_fits = {
 "old_woman_hat_facing_top": {
-"Amused": [Vector2(15.438816, -286.4), 0.383769567992842, "front"],
 "Neutral": [Vector2(7, -286.4), 0.32728684737202807, "front"]
 }
 }

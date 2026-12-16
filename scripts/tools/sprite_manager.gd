@@ -18,7 +18,10 @@ extends Node
 ##       Accept are red until their hand spot is set.
 ##       Worn props (art/props/worn) sit on the head and follow it onto every
 ##       body (worn_fits): place one on Neutral and the other front faces use
-##       it; profile heads use ProfileSilent's. Faces with neither are red.
+##       it, at the same size and against the top of each head; profile heads
+##       use ProfileSilent's. SET DEFAULT makes the shown one's width and place
+##       the start for the NPC's others (worn_default). Faces with none of
+##       these are red.
 ##       On an NPC drawn whole they're fitted pose by pose.
 ##       BEHIND draws it under the NPC; CLEAR FIT drops the prop's own fit.
 ## In those two views the arrows go by where the mouse is: over a list, up and
@@ -76,6 +79,7 @@ var _prop_list: ItemList
 var _prop_buttons: Control  # HAND SPOT ... CLEAR FIT
 var _hand_btn: Button
 var _own_btn: Button
+var _default_btn: Button
 var _behind_btn: Button
 var _clear_btn: Button
 var _ask: ConfirmationDialog
@@ -108,6 +112,7 @@ func _show_npc(npc: String) -> void:
 		_data.prop_offsets = saved.prop_offsets.duplicate(true)
 		_data.prop_fits = saved.prop_fits.duplicate(true)
 		_data.worn_fits = saved.worn_fits.duplicate(true)
+		_data.worn_default = saved.worn_default.duplicate(true)
 	_sprites["head"] = _data.head_sprites
 	_sprites["body"] = _data.body_sprites
 	_sprites["full"] = _data.full_sprites
@@ -353,6 +358,10 @@ func _on_head() -> bool:
 	return _is_worn(_prop) and _figure_kind() == "body"
 
 
+func _prop_tex() -> Texture2D:
+	return _texture(_sprites["prop"][_prop])
+
+
 func _has_own_fit() -> bool:
 	if _on_head():
 		return _data.worn_fits.get(_prop_key(), {}).has(_head)
@@ -379,7 +388,7 @@ func _drop_hand_changes() -> void:
 	_data.prop_offsets = saved.prop_offsets.duplicate(true)
 	_message.text = "Hand spot put back: the move wasn't saved."
 	_dirty = false
-	for part in ["head_offsets", "head_scales", "prop_fits", "worn_fits"]:
+	for part in ["head_offsets", "head_scales", "prop_fits", "worn_fits", "worn_default"]:
 		if _data.get(part) != saved.get(part):
 			_dirty = true
 
@@ -410,11 +419,13 @@ func _hand_spot() -> Vector2:
 	return _data.prop_offset(body)
 
 
-## The shown prop's [center, height, layer], in the body's pixels, or in the
-## head's for a worn one.
+## The shown prop's [center, height, layer] in the body's pixels, the height as
+## a fraction of the body sprite's.
 func _shown_fit() -> Array:
 	if _on_head():
-		return _data.worn_fit(_prop_key(), _head)
+		var worn := _data.worn_place(_prop_key(), _prop_tex(), _head, _body())
+		worn[1] /= _fig_body.texture.get_height()
+		return worn
 	var fit := _data.prop_fit(_prop_key(), _body())
 	if _hand_mode or not (_is_worn(_prop) or _has_own_fit()):
 		fit[0] = _hand_spot()
@@ -426,18 +437,14 @@ func _shown_fit() -> Array:
 func _show_prop_fit() -> void:
 	var body := _body()
 	_draw_figure()
-	var tex := _texture(_sprites["prop"][_prop])
 	var fit := _shown_fit()
-	_fig_prop.texture = tex
-	if _on_head():
-		var s := _fig_head.scale.x
-		_fig_prop.position = _fig_head.position + fit[0] * s
-		_fig_prop.scale = Vector2.ONE * (fit[1] * _fig_head.texture.get_height() * s / tex.get_height())
-	else:
-		_fig_prop.position = fit[0]
-		_fig_prop.scale = Vector2.ONE * (fit[1] * _fig_body.texture.get_height() / tex.get_height())
+	_fig_prop.texture = _prop_tex()
+	_fig_prop.position = fit[0]
+	_fig_prop.scale = Vector2.ONE * (fit[1] * _fig_body.texture.get_height() / _fig_prop.texture.get_height())
 	_fig.move_child(_fig_prop, 0 if fit[2] == "behind" else -1)
 
+	_hand_btn.visible = not _on_head()
+	_default_btn.visible = _on_head()
 	_hand_btn.disabled = _is_worn(_prop)
 	_hand_btn.set_pressed_no_signal(_hand_mode)
 	_own_btn.set_pressed_no_signal(not _hand_mode)
@@ -457,8 +464,10 @@ func _show_prop_fit() -> void:
 			note = "     NOT SET yet" + (": starting from %s's" % other if _data.prop_offsets.has(other) else "")
 	elif _on_head():
 		var from := _data.worn_source(_prop_key(), _head)
-		if from == "" or not _worn_placed(_head):
+		if not _worn_placed(_head):
 			note = "     NOT PLACED on this head yet"
+		elif from == "":
+			note = "     using the default"
 		elif from != _head:
 			note = "     using the %s head's fit" % from
 	elif not _has_own_fit():
@@ -472,10 +481,12 @@ func _show_prop_fit() -> void:
 	_info.text = "%s     at (%d, %d)%s%s%s" % [what, roundi(fit[0].x), roundi(fit[0].y), size, note, "     UNSAVED" if _dirty else ""]
 
 
-## Whether the worn prop has a fit made for this kind of head: a profile
-## head isn't placed by the Neutral one's.
+## Whether the worn prop has a fit, or the NPC a default, made for this kind of
+## head: a profile head isn't placed by the Neutral one's.
 func _worn_placed(head: String) -> bool:
 	var from := _data.worn_source(_prop_key(), head)
+	if from == "":
+		from = _data._worn_head(_data.worn_default, head)
 	return from != "" and head.begins_with("Profile") == from.begins_with("Profile")
 
 
@@ -491,10 +502,19 @@ func _change_prop(move: Vector2, factor := 1.0, to_layer := "") -> void:
 		var fit := _shown_fit()
 		var layer: String = fit[2] if to_layer == "" else to_layer
 		if _on_head():
-			_data.set_worn_fit(_prop_key(), _head, fit[0] + move / _fig_head.scale.x, fit[1] * factor, layer)
+			var own := _data.worn_fit_at(_head, _body(), fit[0] + move, fit[1] * factor * _fig_body.texture.get_height())
+			_data.set_worn_fit(_prop_key(), _head, own[0], own[1], layer)
 		else:
 			_data.set_prop_fit(_prop_key(), _body(), fit[0] + move, fit[1] * factor, layer)
 	_dirty = true
+	_show_prop_fit()
+
+
+func _set_default() -> void:
+	var tex := _prop_tex()
+	_data.set_worn_default(_head, _body(), _fig_prop.position, _fig_prop.scale.x * tex.get_width())
+	_dirty = true
+	_message.text = "%s's other worn props now start at this size and place on %s." % [_npc, "the profile heads" if _head.begins_with("Profile") else "the front faces"]
 	_show_prop_fit()
 
 
@@ -525,6 +545,7 @@ func _save() -> bool:
 	saved.prop_offsets = _data.prop_offsets.duplicate(true)
 	saved.prop_fits = _data.prop_fits.duplicate(true)
 	saved.worn_fits = _data.worn_fits.duplicate(true)
+	saved.worn_default = _data.worn_default.duplicate(true)
 	var new_poses := saved.missing_poses(true)
 	saved.fill_standard_poses()
 	var path := NPC_Data.DATA_DIR + _npc + ".tres"
@@ -648,6 +669,8 @@ func _build_ui() -> void:
 	layer.add_child(_prop_buttons)
 	_hand_btn = _button(_prop_buttons, "HAND SPOT", Rect2(16, 626, 175, 34), _set_hand_mode.bind(true))
 	_hand_btn.tooltip_text = "Move this body's hand spot, for every held prop"
+	_default_btn = _button(_prop_buttons, "SET DEFAULT", Rect2(16, 626, 175, 34), _set_default)
+	_default_btn.tooltip_text = "Start this NPC's other worn props at this size and place"
 	_own_btn = _button(_prop_buttons, "THIS PROP ONLY", Rect2(199, 626, 175, 34), _set_hand_mode.bind(false))
 	_behind_btn = _button(_prop_buttons, "BEHIND", Rect2(16, 670, 80, 34),
 		func(): _change_prop(Vector2.ZERO, 1.0, "behind" if _behind_btn.button_pressed else "front"))

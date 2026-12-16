@@ -297,10 +297,10 @@ head_offsets = {
 }
 head_scales = {
 "Sad": {
-"Neutral": 0.9523809523809523
+"Neutral": 0.9523809523809524
 },
 "Sick": {
-"Neutral": 0.9523809523809523
+"Neutral": 0.9523809523809524
 },
 "Startled": {
 "Neutral": 1.0499999636695498
@@ -316,8 +316,12 @@ worn_fits = {
 "Neutral": [Vector2(-3, -33), 0.4917, "front"]
 },
 "Bowler_hat_isometric": {
-"Neutral": [Vector2(-3, -32), 0.4917, "front"]
+"Neutral": [Vector2(-3, -32), 0.49169999999999997, "front"],
+"Worried": [Vector2(-2.5, -29), 0.49169999999999997, "front"]
 }
+}
+worn_default = {
+"Neutral": [Vector2(-3, -32), 0.7620559685370502]
 }
 poses = {
 "annoyed": ["ArmsCrossed", "Mad", "TalkMad"],
