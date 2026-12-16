@@ -295,6 +295,17 @@ head_offsets = {
 "Wave": Vector2(1, -63)
 }
 }
+head_scales = {
+"Sad": {
+"Neutral": 0.9523809523809523
+},
+"Sick": {
+"Neutral": 0.9523809523809523
+},
+"Startled": {
+"Neutral": 1.0499999636695498
+}
+}
 prop_offsets = {
 "Accept": Vector2(86, -10),
 "ArmsCrossed": Vector2(0, 0),
@@ -311,6 +322,7 @@ prop_fits = {
 }
 }
 poses = {
+"annoyed": ["ArmsCrossed", "Mad", "TalkMad"],
 "arms_crossed": ["ArmsCrossed", "Neutral", "TalkNeutral"],
 "asking": ["Accept", "Neutral", "TalkNeutral"],
 "asleep": ["Neutral", "Asleep", "Asleep"],
@@ -321,6 +333,7 @@ poses = {
 "introducing": ["PointAtSelf", "Happy", "TalkHappy"],
 "laughing": ["Neutral", "Laughing", "Laughing"],
 "oops": ["Shrug", "Startled", "TalkNeutral"],
+"outraged": ["Shrug", "Mad", "TalkMad"],
 "pleased": ["Joy", "Happy", "TalkHappy"],
 "pointing": ["SidePoint", "Neutral", "TalkNeutral"],
 "pointing_down": ["PointDown", "Neutral", "TalkNeutral"],

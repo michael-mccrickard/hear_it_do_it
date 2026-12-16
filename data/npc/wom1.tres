@@ -60,6 +60,8 @@ head_offsets = {
 "SideNeutral": Vector2(0, -84),
 "SidePoint": Vector2(0, -83),
 "Sit": Vector2(51, -68),
+"SitIsometric": Vector2(51, -69),
+"SitProfile": Vector2(36, -71),
 "Wave": Vector2(9, -76)
 },
 "Angry": {
@@ -76,10 +78,12 @@ head_offsets = {
 "SideNeutral": Vector2(0, -84),
 "SidePoint": Vector2(0, -83),
 "Sit": Vector2(51, -68),
+"SitIsometric": Vector2(51, -69),
 "Wave": Vector2(9, -76)
 },
 "Asleep": {
-"Accept": Vector2(9, -89)
+"Accept": Vector2(9, -89),
+"SitIsometric": Vector2(51, -69)
 },
 "Happy": {
 "Accept": Vector2(12, -87),
@@ -95,6 +99,7 @@ head_offsets = {
 "SideNeutral": Vector2(0, -84),
 "SidePoint": Vector2(0, -83),
 "Sit": Vector2(51, -68),
+"SitIsometric": Vector2(51, -69),
 "Wave": Vector2(9, -76)
 },
 "Laughing": {
@@ -111,6 +116,7 @@ head_offsets = {
 "SideNeutral": Vector2(0, -84),
 "SidePoint": Vector2(0, -83),
 "Sit": Vector2(51, -68),
+"SitIsometric": Vector2(51, -69),
 "Wave": Vector2(9, -76)
 },
 "Mad": {
@@ -127,6 +133,7 @@ head_offsets = {
 "SideNeutral": Vector2(0, -84),
 "SidePoint": Vector2(0, -83),
 "Sit": Vector2(51, -68),
+"SitIsometric": Vector2(51, -69),
 "Wave": Vector2(9, -76)
 },
 "Mischief": {
@@ -143,6 +150,7 @@ head_offsets = {
 "SideNeutral": Vector2(0, -84),
 "SidePoint": Vector2(0, -83),
 "Sit": Vector2(51, -68),
+"SitIsometric": Vector2(51, -69),
 "Wave": Vector2(9, -76)
 },
 "Neutral": {
@@ -159,21 +167,24 @@ head_offsets = {
 "SideNeutral": Vector2(0, -84),
 "SidePoint": Vector2(0, -83),
 "Sit": Vector2(51, -68),
-"SitFacing": Vector2(6, -63),
-"SitIsometric": Vector2(51, -65),
+"SitFacing": Vector2(7, -66),
+"SitIsometric": Vector2(51, -69),
 "SitProfile": Vector2(36, -70),
 "Wave": Vector2(9, -76)
 },
 "ProfileSilent": {
 "Accept": Vector2(6, -77),
 "Neutral": Vector2(3, -77),
-"SitFacing": Vector2(5, -61),
+"SitFacing": Vector2(4, -63),
+"SitIsometric": Vector2(51, -64),
 "SitProfile": Vector2(33, -63)
 },
 "ProfileTalk": {
 "Accept": Vector2(7, -76),
-"SitFacing": Vector2(6, -60),
-"SitProfile": Vector2(34, -63)
+"SitFacing": Vector2(5, -64),
+"SitIsometric": Vector2(51, -64),
+"SitProfile": Vector2(34, -65),
+"Wave": Vector2(8, -75)
 },
 "Sad": {
 "Accept": Vector2(12, -87),
@@ -189,6 +200,7 @@ head_offsets = {
 "SideNeutral": Vector2(0, -84),
 "SidePoint": Vector2(0, -83),
 "Sit": Vector2(51, -68),
+"SitIsometric": Vector2(51, -69),
 "Wave": Vector2(9, -76)
 },
 "Sick": {
@@ -205,7 +217,11 @@ head_offsets = {
 "SideNeutral": Vector2(0, -84),
 "SidePoint": Vector2(0, -83),
 "Sit": Vector2(51, -68),
+"SitIsometric": Vector2(51, -69),
 "Wave": Vector2(9, -76)
+},
+"Startled": {
+"SitIsometric": Vector2(51, -69)
 },
 "TalkHappy": {
 "Accept": Vector2(12, -87),
@@ -221,6 +237,7 @@ head_offsets = {
 "SideNeutral": Vector2(0, -84),
 "SidePoint": Vector2(0, -83),
 "Sit": Vector2(51, -68),
+"SitIsometric": Vector2(51, -69),
 "Wave": Vector2(9, -76)
 },
 "TalkMad": {
@@ -237,6 +254,7 @@ head_offsets = {
 "SideNeutral": Vector2(0, -84),
 "SidePoint": Vector2(0, -83),
 "Sit": Vector2(51, -68),
+"SitIsometric": Vector2(51, -69),
 "Wave": Vector2(9, -76)
 },
 "TalkNeutral": {
@@ -253,6 +271,7 @@ head_offsets = {
 "SideNeutral": Vector2(0, -84),
 "SidePoint": Vector2(0, -83),
 "Sit": Vector2(51, -68),
+"SitIsometric": Vector2(51, -69),
 "Wave": Vector2(9, -76)
 },
 "Tired": {
@@ -269,6 +288,7 @@ head_offsets = {
 "SideNeutral": Vector2(0, -84),
 "SidePoint": Vector2(0, -83),
 "Sit": Vector2(51, -68),
+"SitIsometric": Vector2(51, -69),
 "Wave": Vector2(9, -76)
 },
 "Worried": {
@@ -285,7 +305,66 @@ head_offsets = {
 "SideNeutral": Vector2(0, -84),
 "SidePoint": Vector2(0, -83),
 "Sit": Vector2(51, -68),
+"SitIsometric": Vector2(51, -69),
 "Wave": Vector2(9, -76)
+}
+}
+head_scales = {
+"Amused": {
+"SitIsometric": 1.0
+},
+"Angry": {
+"SitIsometric": 1.0
+},
+"Asleep": {
+"SitIsometric": 0.9802960523284308
+},
+"Happy": {
+"SitIsometric": 1.040603984594345
+},
+"Laughing": {
+"SitIsometric": 1.0
+},
+"Mad": {
+"SitIsometric": 1.0
+},
+"Mischief": {
+"SitIsometric": 1.0
+},
+"Neutral": {
+"SitIsometric": 1.0
+},
+"ProfileSilent": {
+"SitIsometric": 1.0615201127529144,
+"SitProfile": 1.1024999499320984
+},
+"ProfileTalk": {
+"SitIsometric": 1.0615201127529144,
+"SitProfile": 1.1024999499320984
+},
+"Sad": {
+"SitIsometric": 1.0
+},
+"Sick": {
+"SitIsometric": 1.0
+},
+"Startled": {
+"SitIsometric": 1.0
+},
+"TalkHappy": {
+"SitIsometric": 1.0
+},
+"TalkMad": {
+"SitIsometric": 1.0
+},
+"TalkNeutral": {
+"SitIsometric": 1.0
+},
+"Tired": {
+"SitIsometric": 1.0
+},
+"Worried": {
+"SitIsometric": 1.0
 }
 }
 prop_offsets = {
