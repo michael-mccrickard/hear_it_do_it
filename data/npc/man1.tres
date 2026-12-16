@@ -311,14 +311,12 @@ prop_offsets = {
 "ArmsCrossed": Vector2(0, 0),
 "Give": Vector2(96, 0)
 }
-prop_fits = {
+worn_fits = {
 "Bowler_hat_facing": {
-"Neutral": [Vector2(0, -88), 0.16326530612244894, "front"],
-"SitFacing": [Vector2(0, -96), 0.16326530612244894, "front"]
+"Neutral": [Vector2(-3, -33), 0.4917, "front"]
 },
 "Bowler_hat_isometric": {
-"Neutral": [Vector2(-1, -90), 0.14808644546253869, "front"],
-"SitIsometric": [Vector2(23, -88), 0.16326530612244894, "front"]
+"Neutral": [Vector2(-3, -32), 0.4917, "front"]
 }
 }
 poses = {

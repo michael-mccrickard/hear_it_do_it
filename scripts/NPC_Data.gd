@@ -48,6 +48,12 @@ const ART_DIR := "res://art/npc/"
 ## head), its height a fraction of the pose sprite's height, its layer "front"
 ## (drawn over the NPC) or "behind" (under it). See prop_fit().
 @export var prop_fits: Dictionary = {}
+## worn prop (file name in art/props/worn: hats, glasses) -> {head pose ->
+## [Vector2 center, float height, String layer]}: where it sits on that head,
+## from the head's center in the head sprite's own pixels, its height a
+## fraction of the head sprite's. It follows the head onto every body. See
+## worn_fit(). An NPC drawn whole has no heads: its worn props are prop_fits.
+@export var worn_fits: Dictionary = {}
 ## pose name -> [body or full pose, closed-mouth head, talking head] (see above)
 @export var poses: Dictionary = {}
 
@@ -342,6 +348,19 @@ func set_head_scale(head: String, body: String, s: float) -> void:
 	head_scales[head][body] = s
 
 
+## Props are held, unless they're in art/props/worn/.
+const PROPS_DIR := "res://art/props/"
+const WORN_DIR := "res://art/props/worn/"
+
+## The "<SitPose>" a whole sprite's seated variant belongs to ("SitFacing" for
+## "SitFacingTalkSad"), or the pose itself.
+static func base_pose(pose: String) -> String:
+	for sit in _SITS:
+		if pose.begins_with(sit):
+			return sit
+	return pose
+
+
 func prop_offset(pose: String) -> Vector2:
 	return prop_offsets.get(pose, Vector2.ZERO)
 
@@ -351,13 +370,15 @@ func prop_offset(pose: String) -> Vector2:
 const PROP_HEIGHT := 0.18
 
 ## [Vector2 center, float height, String layer] for `prop` in `pose`: its own
-## fit if saved, else the pose's held-prop spot at PROP_HEIGHT, in front.
+## fit if saved (a seated variant's falls back to the plain seated pose's),
+## else the pose's held-prop spot at PROP_HEIGHT, in front.
 ## (A fit saved before layers existed is in front.)
 func prop_fit(prop: String, pose: String) -> Array:
 	var f: Dictionary = prop_fits.get(prop, {})
-	if f.has(pose):
-		var fit: Array = f[pose]
-		return [fit[0], fit[1], fit[2] if fit.size() > 2 else "front"]
+	for p in [pose, base_pose(pose)]:
+		if f.has(p):
+			var fit: Array = f[p]
+			return [fit[0], fit[1], fit[2] if fit.size() > 2 else "front"]
 	return [prop_offset(pose), PROP_HEIGHT, "front"]
 
 
@@ -369,6 +390,36 @@ func set_prop_fit(prop: String, pose: String, at: Vector2, height: float, layer 
 	if not prop_fits.has(prop):
 		prop_fits[prop] = {}
 	prop_fits[prop][pose] = [at, height, layer]
+
+
+## A worn prop's size and spot on a head that has nothing saved for it: on top.
+const WORN_DEFAULT := [0.45, -0.4]
+
+## The head whose saved fit `head` uses for `prop`: its own, else (a profile
+## head) ProfileSilent's, else Neutral's; "" if none is saved.
+func worn_source(prop: String, head: String) -> String:
+	var f: Dictionary = worn_fits.get(prop, {})
+	for h in ([head, "ProfileSilent", "Neutral"] if head.begins_with("Profile") else [head, "Neutral"]):
+		if f.has(h):
+			return h
+	return ""
+
+
+## [Vector2 center, float height, String layer] for a worn `prop` on `head`:
+## from the head's center, in the head sprite's pixels (multiply by
+## head_scale), its height a fraction of the head sprite's.
+func worn_fit(prop: String, head: String) -> Array:
+	var from := worn_source(prop, head)
+	if from != "":
+		return worn_fits[prop][from].duplicate()
+	var tex := head_texture(head)
+	return [Vector2(0, tex.get_height() * WORN_DEFAULT[1] if tex else 0.0), WORN_DEFAULT[0], "front"]
+
+
+func set_worn_fit(prop: String, head: String, at: Vector2, height: float, layer := "front") -> void:
+	if not worn_fits.has(prop):
+		worn_fits[prop] = {}
+	worn_fits[prop][head] = [at, height, layer]
 
 
 ## Rebuilds the three sprite lists from the NPC's art folder (editor only:

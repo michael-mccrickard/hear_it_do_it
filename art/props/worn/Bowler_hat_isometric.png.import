@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bc1ju2u351cbi"
-path="res://.godot/imported/Bowler_hat_isometric.png-a2b30160f01fe632b5d71b7f174b8172.ctex"
+path="res://.godot/imported/Bowler_hat_isometric.png-680a600e788b9f51f2397732a073f6e5.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://art/props/Bowler_hat_isometric.png"
-dest_files=["res://.godot/imported/Bowler_hat_isometric.png-a2b30160f01fe632b5d71b7f174b8172.ctex"]
+source_file="res://art/props/worn/Bowler_hat_isometric.png"
+dest_files=["res://.godot/imported/Bowler_hat_isometric.png-680a600e788b9f51f2397732a073f6e5.ctex"]
 
 [params]
 

@@ -536,7 +536,7 @@ head_scales = {
 "SideNeutral": 0.7462,
 "SidePoint": 0.7462,
 "SitFacing": 0.7462,
-"SitIsometric": 0.7462,
+"SitIsometric": 0.8242691284418107,
 "SitProfile": 0.7462,
 "Wave": 0.7462
 },
@@ -554,7 +554,7 @@ head_scales = {
 "SideNeutral": 0.8227,
 "SidePoint": 0.8227,
 "SitFacing": 0.8227,
-"SitIsometric": 0.8227,
+"SitIsometric": 0.8733125847578049,
 "SitProfile": 0.8227,
 "Wave": 0.8227
 },
@@ -701,6 +701,33 @@ head_scales = {
 "SitIsometric": 0.818,
 "SitProfile": 0.818,
 "Wave": 0.818
+}
+}
+prop_offsets = {
+"Accept": Vector2(-380, -249),
+"Give": Vector2(-567, -120)
+}
+prop_fits = {
+"Fruit_Sprites_0000_Cherry": {
+"Give": [Vector2(-567, -152), 0.18, "front"]
+},
+"Fruit_Sprites_0003_GreenPear": {
+"Give": [Vector2(-567, -96), 0.18, "front"]
+},
+"GreenApple_prop": {
+"Give": [Vector2(-567, -89), 0.18, "front"]
+},
+"Orange_prop": {
+"Give": [Vector2(-567, -101), 0.18, "front"]
+},
+"RedApple_prop": {
+"Give": [Vector2(-567, -85), 0.18, "front"]
+}
+}
+worn_fits = {
+"old_woman_hat_facing_top": {
+"Amused": [Vector2(15.438816, -286.4), 0.383769567992842, "front"],
+"Neutral": [Vector2(7, -286.4), 0.32728684737202807, "front"]
 }
 }
 poses = {

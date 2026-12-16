@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bqy5olctrbykk"
-path="res://.godot/imported/old_woman_hat_facing_away_top.png-fa7cf7e08ea57b166fc2eaac0ed7bd62.ctex"
+uid="uid://bimtlc3g10sry"
+path="res://.godot/imported/Bowler_hat_facing.png-cebcd02009bd3d8d635cef915300e0c9.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://art/props/old_woman_hat_facing_away_top.png"
-dest_files=["res://.godot/imported/old_woman_hat_facing_away_top.png-fa7cf7e08ea57b166fc2eaac0ed7bd62.ctex"]
+source_file="res://art/props/worn/Bowler_hat_facing.png"
+dest_files=["res://.godot/imported/Bowler_hat_facing.png-cebcd02009bd3d8d635cef915300e0c9.ctex"]
 
 [params]
 

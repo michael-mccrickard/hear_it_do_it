@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cl4w7dqejjom8"
-path="res://.godot/imported/old_woman_hat_isometric.png-9c604575a5207112eb5ac33fa51b8959.ctex"
+uid="uid://dqi48kgoyu04d"
+path="res://.godot/imported/old_woman_hat_facing_top.png-4378ba88bc40a1309696d5e9e079e91e.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://art/props/old_woman_hat_isometric.png"
-dest_files=["res://.godot/imported/old_woman_hat_isometric.png-9c604575a5207112eb5ac33fa51b8959.ctex"]
+source_file="res://art/props/worn/old_woman_hat_facing_top.png"
+dest_files=["res://.godot/imported/old_woman_hat_facing_top.png-4378ba88bc40a1309696d5e9e079e91e.ctex"]
 
 [params]
 

@@ -208,8 +208,8 @@ head_offsets = {
 "Shrug": Vector2(58, -463),
 "SideNeutral": Vector2(58, -463),
 "SidePoint": Vector2(58, -463),
-"SitFacing": Vector2(58, -424),
-"SitIsometric": Vector2(58, -430),
+"SitFacing": Vector2(45, -396),
+"SitIsometric": Vector2(44, -407),
 "SitProfile": Vector2(59, -386),
 "Wave": Vector2(58, -463)
 },
@@ -226,8 +226,8 @@ head_offsets = {
 "Shrug": Vector2(54, -477),
 "SideNeutral": Vector2(54, -477),
 "SidePoint": Vector2(54, -477),
-"SitFacing": Vector2(54, -438),
-"SitIsometric": Vector2(54, -444),
+"SitFacing": Vector2(44, -408),
+"SitIsometric": Vector2(50, -421),
 "SitProfile": Vector2(55, -400),
 "Wave": Vector2(54, -477)
 },
@@ -535,7 +535,7 @@ head_scales = {
 "SideNeutral": 0.907,
 "SidePoint": 0.907,
 "SitFacing": 0.907,
-"SitIsometric": 0.907,
+"SitIsometric": 0.9317914448162117,
 "SitProfile": 0.907,
 "Wave": 0.907
 },
@@ -700,6 +700,41 @@ head_scales = {
 "SitIsometric": 0.925,
 "SitProfile": 0.925,
 "Wave": 0.925
+}
+}
+prop_offsets = {
+"Accept": Vector2(437, -144),
+"Give": Vector2(467, -24)
+}
+prop_fits = {
+"Fruit_Sprites_0000_Cherry": {
+"Give": [Vector2(481, -46), 0.18, "front"]
+},
+"Fruit_Sprites_0001_RedPear": {
+"Give": [Vector2(477, 17), 0.18, "front"]
+},
+"Fruit_Sprites_0003_GreenPear": {
+"Give": [Vector2(467, -3), 0.18, "front"]
+},
+"GreenApple_prop": {
+"Give": [Vector2(467, -3), 0.18, "front"]
+},
+"Orange_prop": {
+"Give": [Vector2(467, -12), 0.18, "front"]
+},
+"RedApple_prop": {
+"Give": [Vector2(467, 6), 0.18, "front"]
+}
+}
+worn_fits = {
+"Bowler_hat_facing": {
+"Neutral": [Vector2(0, -174), 0.6648549497050783, "front"]
+},
+"Bowler_hat_isometric": {
+"Neutral": [Vector2(0, -171), 0.6311596437763081, "front"]
+},
+"Bowler_hat_side": {
+"ProfileSilent": [Vector2(-30.870998, -198.8), 0.5224360299164995, "front"]
 }
 }
 poses = {
