@@ -113,6 +113,7 @@ func _show_npc(npc: String) -> void:
 		_data.prop_fits = saved.prop_fits.duplicate(true)
 		_data.worn_fits = saved.worn_fits.duplicate(true)
 		_data.worn_default = saved.worn_default.duplicate(true)
+		_data.flipped_props = saved.flipped_props
 	_sprites["head"] = _data.head_sprites
 	_sprites["body"] = _data.body_sprites
 	_sprites["full"] = _data.full_sprites
@@ -439,6 +440,7 @@ func _show_prop_fit() -> void:
 	_draw_figure()
 	var fit := _shown_fit()
 	_fig_prop.texture = _prop_tex()
+	_fig_prop.flip_h = _data.is_flipped(_prop_key())
 	_fig_prop.position = fit[0]
 	_fig_prop.scale = Vector2.ONE * (fit[1] * _fig_body.texture.get_height() / _fig_prop.texture.get_height())
 	_fig.move_child(_fig_prop, 0 if fit[2] == "behind" else -1)
@@ -478,6 +480,8 @@ func _show_prop_fit() -> void:
 		else:
 			note = "     NOT PLACED here yet"
 	var size := "" if _hand_mode else ", size %.3f, %s" % [fit[1], fit[2]]
+	if _fig_prop.flip_h:
+		size += ", flipped"
 	_info.text = "%s     at (%d, %d)%s%s%s" % [what, roundi(fit[0].x), roundi(fit[0].y), size, note, "     UNSAVED" if _dirty else ""]
 
 

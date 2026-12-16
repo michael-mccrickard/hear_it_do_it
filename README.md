@@ -214,6 +214,8 @@ Images directly in an NPC's folder are ignored. Files are named `<folder>_<Pose>
 
 In both toggles the arrow keys go by where the mouse is: over one of the lists, up and down pick the next or previous item (left and right do nothing); anywhere else, they move the head or prop.
 
+A prop drawn facing the other way from an NPC's heads goes in that NPC's `flipped_props` (names without the extension, e.g. `"old_woman_hat_isometric"`), which mirrors it on that NPC. It isn't in the Sprite Manager, which draws the flip and says `flipped` in the status line: add names in the `.tres` (the editor's Inspector, or as text) with the game closed, since a SAVE from a running Sprite Manager would write the old list back.
+
 BEHIND draws the prop under the NPC, CLEAR FIT drops its own fit. Nothing in the game draws `prop_fits` or `worn_fits` yet. `NPC_Data`: `prop_offset`, `prop_fit`, `worn_place`.
 
 **The old Sprite Manager** (it had NORMALIZE and RUN SCRIPT...) is in git at `aa26bce`: `git checkout aa26bce -- scripts/tools/sprite_manager.gd README.md` brings it and its instructions back (it doesn't know `worn/`). Where this README says NORMALIZE or RUN SCRIPT, it means that version; scripts run the same from Terminal. `SpriteNormalizer` and `ScriptRunner` are still in `scripts/tools/`, unused for now.

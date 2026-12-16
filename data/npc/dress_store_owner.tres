@@ -729,6 +729,7 @@ worn_fits = {
 "Neutral": [Vector2(7, -286.4), 0.32728684737202807, "front"]
 }
 }
+flipped_props = Array[String](["old_woman_hat_isometric", "old_woman_hat_isometric_top", "young_woman_hat_isometric"])
 poses = {
 "annoyed": ["ArmsCrossed", "Mad", "TalkMad"],
 "arms_crossed": ["ArmsCrossed", "Neutral", "TalkNeutral"],

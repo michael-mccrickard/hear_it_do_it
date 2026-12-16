@@ -58,6 +58,11 @@ const ART_DIR := "res://art/npc/"
 ## faces) and "ProfileSilent" (profiles) -> [Vector2 center, float width], as
 ## in worn_fits but by width. See set_worn_default().
 @export var worn_default: Dictionary = {}
+## Props drawn mirrored left to right on this NPC, by name ("old_woman_hat_
+## isometric"): ones drawn facing the other way from the NPC's heads. Not in
+## the Sprite Manager (it draws and keeps them): edit the list here, with the
+## game closed.
+@export var flipped_props: Array[String] = []
 ## pose name -> [body or full pose, closed-mouth head, talking head] (see above)
 @export var poses: Dictionary = {}
 
@@ -498,6 +503,10 @@ func set_worn_fit(prop: String, head: String, at: Vector2, height: float, layer 
 	if not worn_fits.has(prop):
 		worn_fits[prop] = {}
 	worn_fits[prop][head] = [at, height, layer]
+
+
+func is_flipped(prop: String) -> bool:
+	return prop in flipped_props
 
 
 ## Rebuilds the three sprite lists from the NPC's art folder (editor only:
