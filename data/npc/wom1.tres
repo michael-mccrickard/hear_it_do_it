@@ -160,16 +160,20 @@ head_offsets = {
 "SidePoint": Vector2(0, -83),
 "Sit": Vector2(51, -68),
 "SitFacing": Vector2(6, -63),
+"SitIsometric": Vector2(51, -65),
+"SitProfile": Vector2(36, -70),
 "Wave": Vector2(9, -76)
 },
 "ProfileSilent": {
 "Accept": Vector2(6, -77),
 "Neutral": Vector2(3, -77),
-"SitFacing": Vector2(5, -61)
+"SitFacing": Vector2(5, -61),
+"SitProfile": Vector2(33, -63)
 },
 "ProfileTalk": {
 "Accept": Vector2(7, -76),
-"SitFacing": Vector2(6, -60)
+"SitFacing": Vector2(6, -60),
+"SitProfile": Vector2(34, -63)
 },
 "Sad": {
 "Accept": Vector2(12, -87),
@@ -291,6 +295,7 @@ prop_offsets = {
 }
 poses = {
 "amused": ["Neutral", "Amused", "TalkHappy"],
+"annoyed": ["ArmsCrossed", "Mad", "TalkMad"],
 "arms_crossed": ["ArmsCrossed", "Neutral", "TalkNeutral"],
 "asking": ["Accept", "Neutral", "TalkNeutral"],
 "asleep": ["Neutral", "Asleep", "Asleep"],
@@ -303,6 +308,7 @@ poses = {
 "joy": ["Joy", "Happy", "TalkHappy"],
 "laughing": ["Neutral", "Laughing", "Laughing"],
 "oops": ["Shrug", "Startled", "TalkNeutral"],
+"outraged": ["Shrug", "Mad", "TalkMad"],
 "pleading": ["Neutral", "Worried", "Sick"],
 "pleased": ["Joy", "Happy", "TalkHappy"],
 "pointing": ["Point", "Neutral", "TalkNeutral"],
