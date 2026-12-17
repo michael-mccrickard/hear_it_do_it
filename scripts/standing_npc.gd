@@ -41,6 +41,11 @@ func set_face(head: String, talk := "") -> void:
 	_figure.set_face(head, talk)
 
 
+## Colors the shirt and pants (NpcFigure.set_clothes).
+func set_clothes(top := Outfit.AS_DRAWN, bottom := Outfit.AS_DRAWN) -> void:
+	_figure.set_clothes(top, bottom)
+
+
 func set_talking(on: bool) -> void:
 	_figure.set_talking(on)
 

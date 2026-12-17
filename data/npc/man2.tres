@@ -29,6 +29,21 @@ prop_fits = {
 "Happy": [Vector2(0, -774), 0.18, "front"]
 }
 }
+clothes = {
+"full/SitFacing": {
+"bottom": [Vector2(-105.4, 325.1)],
+"top": [Vector2(-90.4, -295), Vector2(90.4, -295), Vector2(-113, -201), Vector2(113, -201), Vector2(-241, -39.5), Vector2(214.6, -39.5)]
+},
+"full/SitIsometric": {
+"bottom": [Vector2(-26.2, 290.4)],
+"top": [Vector2(-127.7, -254.3), Vector2(29.5, -257.6), Vector2(-196.4, -195.2), Vector2(58.9, -192), Vector2(121.1, -21.3), Vector2(-245.5, 21.3), Vector2(-239, 136.2)]
+},
+"full/SitProfile": {
+"bottom": [Vector2(139.2, 241)],
+"keep": [Vector2(219, 523)],
+"top": [Vector2(-145.7, -276.5), Vector2(-220.2, 124.5), Vector2(-45.3, -260.4), Vector2(-22.7, -186), Vector2(-3.2, -53.4), Vector2(-119.8, 30.7)]
+}
+}
 poses = {
 "sit_facing": ["SitFacing", "", ""],
 "sit_facing_happy": ["SitFacingHappy", "", ""],

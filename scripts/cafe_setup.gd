@@ -45,9 +45,9 @@ const COMPLETE_SOUND := "res://audio/effects_common/complete1.mp3"
 ## Gabriel's first look at Julia's arrangement: how long his hands stay on
 ## his head before he says anything.
 @export var reaction_s := 0.9
-@export var solo_position := Vector2(175, 715)
-@export var julia_pair_position := Vector2(95, 715)
-@export var gabe_pair_position := Vector2(255, 715)
+@export var solo_position := Vector2(120, 715)
+@export var julia_pair_position := Vector2(10, 715)
+@export var gabe_pair_position := Vector2(155, 715)
 @export var offstage_x := -240.0
 @export var walk_s := 1.1
 ## Pauses (s): between lines of a beat, and before the reaction to a move.

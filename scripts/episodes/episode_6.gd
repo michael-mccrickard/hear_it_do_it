@@ -228,6 +228,7 @@ func reset() -> void:
 	kitchen_index = 0
 	service_index = 0
 	dining_index = 0
+	test_clothes = false
 	complained = false
 	help.level = 0
 	super.reset()
@@ -919,7 +920,7 @@ func debug_text() -> String:
 func debug_jumps() -> Array[Callable]:
 	if not PHONE_ORDERS:
 		if DINING:
-			return [debug_kitchen, debug_last_kitchen, debug_dining, debug_finale]
+			return [debug_kitchen, debug_last_kitchen, debug_dining, debug_finale, debug_dining_clothes]
 		return [debug_kitchen, debug_last_kitchen, debug_finale]
 	return [debug_calls, debug_last_call, debug_kitchen, debug_service, debug_finale]
 
@@ -976,6 +977,14 @@ func debug_dining() -> void:
 		kitchen_index = kitchen.size()
 		dining_index = 0
 		phase = "dining")
+
+## The dining room with the diners' clothes colored (key 5): a test of
+## Outfit, nothing in the episode uses the colors yet.
+func debug_dining_clothes() -> void:
+	debug_dining()
+	test_clothes = true
+
+var test_clothes := false
 
 ## The end (key 5; key 3 with the phone orders parked, 4 with DINING).
 func debug_finale() -> void:

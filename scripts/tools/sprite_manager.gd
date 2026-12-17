@@ -24,11 +24,18 @@ extends Node
 ##       these are red.
 ##       On an NPC drawn whole they're fitted pose by pose.
 ##       BEHIND draws it under the NPC; CLEAR FIT drops the prop's own fit.
-## In those two views the arrows go by where the mouse is: over a list, up and
+##   CLOTHES (also a toggle): says where the clothes are, for coloring them in
+##       the game (Outfit; NPC_Data.clothes). Pick TOP or BOTTOM and click
+##       each piece of it on the figure: it fills up to the lines, red for the
+##       top, blue for the bottom. Click a filled piece to take it off.
+##       On clothes drawn black the thin white fold lines are colored over;
+##       if fingers or shoelaces get taken for folds, right-click them
+##       (right-click the ring to undo). Bodies with no clothes yet are red.
+## In the head and prop views the arrows go by where the mouse is: over a list, up and
 ## down pick the next or previous item (left and right do nothing); anywhere
 ## else they move the head or prop.
 ## Only SAVE (or Ctrl/Cmd+S) writes anything: data/npc/<name>.tres, the head
-## and prop spots and sizes plus any sprites new in the folders, with the standard
+## and prop spots and sizes and the clothes, plus any sprites new in the folders, with the standard
 ## poses they make possible. Switching NPC or Esc asks first if changes aren't
 ## saved.
 
@@ -39,7 +46,9 @@ const PREVIEW := Rect2(390, 16, 874, 640)
 const MARGIN := 12.0
 const FIT := "fit"  # the HEAD ON BODY view (_kind)
 const PROP_FIT := "propfit"  # the PROP ON BODY view
-const TOGGLES := [FIT, PROP_FIT]
+const CLOTHES := "clothes"  # the CLOTHES view
+const TOGGLES := [FIT, PROP_FIT, CLOTHES]
+const CLOTHES_COLORS := {"top": Color("e2463c"), "bottom": Color("3f74d8")}
 const HAND_POSES := ["Give", "Accept"]  # the bodies that need a hand spot
 const FACES_X := 1084.0  # PROP ON BODY's face list, over the preview's right side
 const NOT_PLACED := Color(1.0, 0.45, 0.4)
@@ -59,6 +68,8 @@ var _hand_before: Variant = null
 ## The NPC as shown: sprites from the folders, and a copy of the saved head
 ## and prop spots and sizes, so unsaved changes never reach the game.
 var _data: NPC_Data
+var _part := "top"  # the garment CLOTHES clicks go to
+var _clothes_made := {}  # Outfit.build's result for the shown pose ({}: none)
 var _dirty := false
 var _after_ask: Callable  # what the unsaved-changes question was holding up
 var _sprites := {}  # kind -> {pose or prop name -> path}
@@ -83,6 +94,11 @@ var _default_btn: Button
 var _behind_btn: Button
 var _clear_btn: Button
 var _ask: ConfirmationDialog
+var _preview_bg: ColorRect
+var _clothes_buttons: Control  # TOP, BOTTOM, CLEAR
+var _part_buttons := {}
+var _clear_clothes_btn: Button
+var _marks: Node2D  # the seeds and keep points, drawn on the figure
 
 
 func _ready() -> void:
@@ -114,6 +130,7 @@ func _show_npc(npc: String) -> void:
 		_data.worn_fits = saved.worn_fits.duplicate(true)
 		_data.worn_default = saved.worn_default.duplicate(true)
 		_data.flipped_props = saved.flipped_props
+		_data.clothes = saved.clothes.duplicate(true)
 	_sprites["head"] = _data.head_sprites
 	_sprites["body"] = _data.body_sprites
 	_sprites["full"] = _data.full_sprites
@@ -127,7 +144,7 @@ func _show_npc(npc: String) -> void:
 	var has_want := true
 	if _want_kind == FIT:
 		has_want = can_fit
-	elif _want_kind != PROP_FIT:
+	elif not _want_kind in TOGGLES:
 		has_want = not _sprites[_want_kind].is_empty()
 	_show_kind(_want_kind if has_want else "full")
 
@@ -177,18 +194,23 @@ func _show_kind(kind: String) -> void:
 		_kind_buttons[k].set_pressed_no_signal(k == kind)
 	var fit := kind in TOGGLES
 	var props := kind == PROP_FIT
+	var clothes := kind == CLOTHES
 	_fig.visible = fit
 	_preview.visible = not fit
 	_fig_prop.visible = props
 	_prop_list.visible = props
 	_prop_buttons.visible = props
-	_head_list.visible = fit and not _data.head_sprites.is_empty()
+	_clothes_buttons.visible = clothes
+	_marks.visible = clothes
+	_head_list.visible = fit and not clothes and not _data.head_sprites.is_empty()
 	_head_list.position = Vector2(FACES_X, 24) if props else Vector2(199, 176)
 	_head_list.size = Vector2(172, 624) if props else Vector2(175, 480)
-	_all_heads.visible = not props
+	_all_heads.visible = not props and not clothes
 	_all_heads.disabled = not fit
 	_list.size = Vector2(358, 480)
-	if fit:
+	if clothes:
+		_list.size = Vector2(358, 440)
+	elif fit:
 		_list.size = Vector2(130, 440) if props else Vector2(175, 480)
 	_list.fixed_icon_size = Vector2i(32, 32) if props else Vector2i(56, 56)
 	_list.add_theme_font_size_override("font_size", 12 if props else 16)
@@ -237,6 +259,10 @@ func _show_sprite(i: int) -> void:
 	if _kind == PROP_FIT:
 		_show_prop_fit()
 		return
+	if _kind == CLOTHES:
+		_message.text = ""
+		_show_clothes()
+		return
 	var path: String = _sprites[_kind][_list.get_item_text(i)]
 	var tex := _texture(path)
 	_preview.texture = tex
@@ -283,6 +309,7 @@ func _frame_fig() -> void:
 
 func _draw_figure() -> void:
 	var body := _body()
+	_fig_body.material = null
 	_fig_body.texture = _texture(_sprites[_figure_kind()][body])
 	_fig_head.visible = _figure_kind() == "body"
 	if _fig_head.visible:
@@ -389,7 +416,7 @@ func _drop_hand_changes() -> void:
 	_data.prop_offsets = saved.prop_offsets.duplicate(true)
 	_message.text = "Hand spot put back: the move wasn't saved."
 	_dirty = false
-	for part in ["head_offsets", "head_scales", "prop_fits", "worn_fits", "worn_default"]:
+	for part in ["head_offsets", "head_scales", "prop_fits", "worn_fits", "worn_default", "clothes"]:
 		if _data.get(part) != saved.get(part):
 			_dirty = true
 
@@ -533,6 +560,117 @@ func _clear_fit() -> void:
 	_show_prop_fit()
 
 
+# --- clothes --------------------------------------------------------------------
+
+func _clothes_key() -> String:
+	return NPC_Data.clothes_key(_body(), _figure_kind() == "full")
+
+
+func _clothes_here() -> Dictionary:
+	return _data.clothes_for(_body(), _figure_kind() == "full")
+
+
+func _show_clothes() -> void:
+	_draw_figure()
+	var here := _clothes_here()
+	_clothes_made = {}
+	if not here.is_empty():
+		_clothes_made = Outfit.build(_fig_body.texture.get_image(), here)
+		_fig_body.material = Outfit.make_material(_clothes_made, CLOTHES_COLORS["top"], CLOTHES_COLORS["bottom"])
+	_marks.queue_redraw()
+	for p in _part_buttons:
+		_part_buttons[p].set_pressed_no_signal(p == _part)
+	_clear_clothes_btn.disabled = here.get(_part, []).is_empty()
+	var full := _figure_kind() == "full"
+	_mark(_list, func(b): return not _data.clothes_for(b, full).is_empty())
+	var note := "     no clothes yet: click them on the figure"
+	if not here.is_empty():
+		note = "     top: %d seeds, bottom: %d" % [here.get("top", []).size(), here.get("bottom", []).size()]
+		if not _data.clothes.has(_clothes_key()):
+			note += "     using %s's" % NPC_Data.base_pose(_body())
+	_info.text = "Clothes on %s%s%s" % [_body(), note, "     UNSAVED" if _dirty else ""]
+
+
+func _draw_marks() -> void:
+	var here := _clothes_here()
+	var px := 1.0 / _fig.scale.x  # a screen pixel
+	for p in Outfit.PARTS:
+		for at: Vector2 in here.get(p, []):
+			_marks.draw_circle(at, 5.0 * px, Color.BLACK)
+			_marks.draw_circle(at, 3.5 * px, Color.WHITE)
+	for at: Vector2 in here.get("keep", []):
+		_marks.draw_arc(at, Outfit.KEEP * _fig_body.texture.get_height(), 0.0, TAU, 32, Color(1.0, 0.55, 0.1), 2.5 * px)
+
+
+## Which garment of `made` (Outfit.build) is at `at`, or "".
+func _part_at(made: Dictionary, at: Vector2) -> String:
+	if made.is_empty():
+		return ""
+	var mask: Image = made["mask"].get_image()
+	var size := _fig_body.texture.get_size()
+	var c := mask.get_pixelv(Vector2i((at + size / 2.0) / size * Vector2(mask.get_size())))
+	return "top" if c.r > 0.5 else ("bottom" if c.g > 0.5 else "")
+
+
+## A click on the figure, `at` from its center: fills the piece there as part
+## of TOP or BOTTOM, or takes it off if it's already in it. `keep`: adds or
+## takes off a keep point instead.
+func _click_clothes(at: Vector2, keep: bool) -> void:
+	var tex := _fig_body.texture
+	if not Rect2(-tex.get_size() / 2.0, tex.get_size()).has_point(at):
+		return
+	_message.text = ""
+	var img := tex.get_image()
+	if img.get_pixelv(Vector2i(at + tex.get_size() / 2.0)).a < 0.5:
+		return
+	at = at.round()
+	var next := _clothes_here().duplicate(true)
+	if keep:
+		var points: Array = next.get("keep", [])
+		var near := points.filter(func(k): return k.distance_to(at) <= Outfit.KEEP * tex.get_height())
+		if near.is_empty():
+			points.append(at)
+		else:
+			points.erase(near[0])
+		next["keep"] = points
+	else:
+		var was := _part_at(_clothes_made, at)
+		if was != "":  # off whichever garment has it
+			next[was] = next[was].filter(func(s): return _part_at(Outfit.build(img, {was: [s], "keep": next.get("keep", [])}), at) == "")
+		if was != _part:
+			var spots: Array = next.get(_part, [])
+			if not spots.is_empty() and Outfit.is_dark(img, spots[0]) != Outfit.is_dark(img, at):
+				_message.text = "The rest of the %s is drawn %s: a garment has to be all one or the other." % [_part, "black" if Outfit.is_dark(img, spots[0]) else "white"]
+				return
+			spots.append(at)
+			next[_part] = spots
+			if _part_at(Outfit.build(img, next), at) != _part:
+				_message.text = "That's on a line, or right at an edge. Click inside the piece."
+				return
+	_set_clothes(next)
+
+
+func _set_clothes(next: Dictionary) -> void:
+	for k in next.keys():
+		if next[k].is_empty():
+			next.erase(k)
+	if next.is_empty():
+		_data.clothes.erase(_clothes_key())
+	else:
+		_data.clothes[_clothes_key()] = next
+	_dirty = true
+	_show_clothes()
+
+
+func _clear_clothes() -> void:
+	var next := _clothes_here().duplicate(true)
+	next.erase(_part)
+	if not (next.has("top") or next.has("bottom")):
+		next = {}
+	_message.text = ""
+	_set_clothes(next)
+
+
 # --- saving ---------------------------------------------------------------------
 
 ## Writes the NPC's data file. False (and nothing lost on screen) if it fails.
@@ -550,6 +688,7 @@ func _save() -> bool:
 	saved.prop_fits = _data.prop_fits.duplicate(true)
 	saved.worn_fits = _data.worn_fits.duplicate(true)
 	saved.worn_default = _data.worn_default.duplicate(true)
+	saved.clothes = _data.clothes.duplicate(true)
 	var new_poses := saved.missing_poses(true)
 	saved.fill_standard_poses()
 	var path := NPC_Data.DATA_DIR + _npc + ".tres"
@@ -571,6 +710,8 @@ func _save() -> bool:
 	elif _kind == PROP_FIT:
 		_hand_before = _data.prop_offsets.get(_body())  # a saved spot is meant
 		_show_prop_fit()
+	elif _kind == CLOTHES:
+		_show_clothes()
 	return true
 
 
@@ -610,7 +751,7 @@ func _build_ui() -> void:
 	layer.layer = LAYER
 	add_child(layer)
 	_add_rect(layer, Rect2(0, 0, 1280, 720), Color(0.16, 0.17, 0.19))
-	_add_rect(layer, PREVIEW, Color(0.93, 0.92, 0.88))
+	_preview_bg = _add_rect(layer, PREVIEW, Color(0.93, 0.92, 0.88))
 
 	_npc_menu = OptionButton.new()
 	_npc_menu.position = Vector2(16, 16)
@@ -632,8 +773,9 @@ func _build_ui() -> void:
 		b.pressed.connect(_on_kind_pressed.bind(k))
 		grid.add_child(b)
 		_kind_buttons[k] = b
-	for spec in [[FIT, "HEAD ON BODY", 16], [PROP_FIT, "PROP ON BODY", 199]]:
-		var t := _button(layer, spec[1], Rect2(spec[2], 134, 175, 0), _on_toggle_pressed.bind(spec[0]))
+	for spec in [[FIT, "HEAD ON BODY", 16], [PROP_FIT, "PROP ON BODY", 142], [CLOTHES, "CLOTHES", 268]]:
+		var t := _button(layer, spec[1], Rect2(spec[2], 134, 120 if spec[0] != CLOTHES else 106, 31), _on_toggle_pressed.bind(spec[0]))
+		t.add_theme_font_size_override("font_size", 14)
 		t.toggle_mode = true
 		_kind_buttons[spec[0]] = t
 
@@ -687,6 +829,22 @@ func _build_ui() -> void:
 		b.add_theme_color_override("font_pressed_color", Color.YELLOW)
 		b.add_theme_color_override("font_hover_pressed_color", Color.YELLOW)
 
+	_clothes_buttons = Control.new()
+	_clothes_buttons.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	layer.add_child(_clothes_buttons)
+	for spec in [["top", "TOP", 16], ["bottom", "BOTTOM", 199]]:
+		var b := _button(_clothes_buttons, spec[1], Rect2(spec[2], 626, 175, 34), func():
+			_part = spec[0]
+			_message.text = ""
+			_show_clothes())
+		b.toggle_mode = true
+		b.tooltip_text = "Clicks on the figure go to the %s" % spec[0]
+		for c in ["font_pressed_color", "font_hover_pressed_color"]:
+			b.add_theme_color_override(c, CLOTHES_COLORS[spec[0]].lightened(0.35))
+		_part_buttons[spec[0]] = b
+	_clear_clothes_btn = _button(_clothes_buttons, "CLEAR", Rect2(16, 670, 175, 34), _clear_clothes)
+	_clear_clothes_btn.tooltip_text = "Take off the whole garment (TOP or BOTTOM) on this body"
+
 	_preview = TextureRect.new()
 	_preview.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	_preview.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
@@ -701,6 +859,9 @@ func _build_ui() -> void:
 	_fig.add_child(_fig_head)
 	_fig_prop = Sprite2D.new()
 	_fig.add_child(_fig_prop)
+	_marks = Node2D.new()
+	_marks.draw.connect(_draw_marks)
+	_fig.add_child(_marks)
 	layer.add_child(_head_list)  # over the figure, where PROP ON BODY puts it
 
 	_info = Label.new()
@@ -736,15 +897,22 @@ func _button(parent: Node, text: String, rect: Rect2, on_pressed: Callable) -> B
 	return b
 
 
-func _add_rect(parent: Node, rect: Rect2, color: Color) -> void:
+func _add_rect(parent: Node, rect: Rect2, color: Color) -> ColorRect:
 	var r := ColorRect.new()
 	r.position = rect.position
 	r.size = rect.size
 	r.color = color
 	parent.add_child(r)
+	return r
 
 
 func _input(event: InputEvent) -> void:
+	if _kind == CLOTHES and event is InputEventMouseButton and event.pressed and not _ask.visible \
+			and event.button_index in [MOUSE_BUTTON_LEFT, MOUSE_BUTTON_RIGHT] \
+			and get_viewport().gui_get_hovered_control() == _preview_bg:
+		get_viewport().set_input_as_handled()
+		_click_clothes(_fig.transform.affine_inverse() * event.position, event.button_index == MOUSE_BUTTON_RIGHT)
+		return
 	if not (event is InputEventKey and event.pressed) or _ask.visible or _npc_menu.get_popup().visible:
 		return
 	var k: int = event.keycode
@@ -791,7 +959,10 @@ func _step_list(list: ItemList, by: int) -> void:
 
 
 func _change(move: Vector2, factor: float) -> void:
-	if _kind == FIT:
+	if _kind == CLOTHES:
+		if move.y != 0.0:
+			_step_list(_list, int(signf(move.y)))
+	elif _kind == FIT:
 		_change_head(move, factor)
 	else:
 		_change_prop(move, factor)

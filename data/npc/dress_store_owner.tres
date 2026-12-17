@@ -730,6 +730,20 @@ worn_fits = {
 }
 }
 flipped_props = Array[String](["old_woman_hat_isometric", "old_woman_hat_isometric_top", "young_woman_hat_isometric"])
+clothes = {
+"body/SitFacing": {
+"bottom": [Vector2(107, 218)],
+"top": [Vector2(1.9, -116.5)]
+},
+"body/SitIsometric": {
+"bottom": [Vector2(182.1, 221.7), Vector2(-92, 169.1)],
+"top": [Vector2(20.7, -101.5)]
+},
+"body/SitProfile": {
+"bottom": [Vector2(-20.7, 176.6), Vector2(-230.9, 165.4)],
+"top": [Vector2(50.7, -225.5)]
+}
+}
 poses = {
 "annoyed": ["ArmsCrossed", "Mad", "TalkMad"],
 "arms_crossed": ["ArmsCrossed", "Neutral", "TalkNeutral"],

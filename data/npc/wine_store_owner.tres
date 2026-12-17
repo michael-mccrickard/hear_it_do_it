@@ -504,6 +504,20 @@ head_scales = {
 "SitProfile": 1.0
 }
 }
+clothes = {
+"body/SitFacing": {
+"bottom": [Vector2(-115, 381.8)],
+"top": [Vector2(62.6, 50.5)]
+},
+"body/SitIsometric": {
+"bottom": [Vector2(183.7, 288.9), Vector2(50.5, 345.4)],
+"top": [Vector2(-90.8, 78.8), Vector2(159.4, 103)]
+},
+"body/SitProfile": {
+"bottom": [Vector2(179.6, 369.7)],
+"top": [Vector2(-54.5, -74.7)]
+}
+}
 poses = {
 "arms_crossed": ["ArmsCrossed", "Neutral", "TalkNeutral"],
 "asking": ["Accept", "Neutral", "TalkNeutral"],

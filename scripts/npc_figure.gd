@@ -16,6 +16,8 @@ extends Node2D
 ##                      clear_face(), goes back to the pose's own heads. A head
 ##                      with no saved spot on that body gets a warning (it's
 ##                      drawn at the Neutral head's spot).
+##   set_clothes(top, bottom)  colors the shirt and pants (Outfit), in every
+##                      pose that has clothes seeds; no arguments: as drawn
 ##   set_talking(on)    the talking head while a line plays (callers wrap
 ##                      their lines in it)
 ##   set_flipped(on)    faces away from its resting orientation (`mirrored`)
@@ -73,6 +75,9 @@ var _pose_serial := 0
 var _talking := false
 ## set_face's [resting head, talking head], or [] for the pose's own.
 var _face: Array = []
+## set_clothes' colors.
+var _top := Outfit.AS_DRAWN
+var _bottom := Outfit.AS_DRAWN
 
 
 func _ready() -> void:
@@ -221,9 +226,24 @@ func set_pose(new_pose: String, instant := false) -> void:
 	if full and _body.texture and _body.texture.get_size() != canvas:
 		var sz := _body.texture.get_size()
 		_body.position = Vector2((canvas.x - sz.x) / 2.0, _data.feet_y() - sz.y)
+	_dress()
 	_update_head()
 	if p[0] == "Joy":
 		_settle_after_joy(_pose_serial)
+
+
+## Colors the clothes, in this pose and the ones after it: the top (shirt,
+## jacket), the bottom (pants). Outfit.AS_DRAWN leaves one the way it's drawn.
+func set_clothes(top := Outfit.AS_DRAWN, bottom := Outfit.AS_DRAWN) -> void:
+	_top = top
+	_bottom = bottom
+	if pose != "":
+		_dress()
+
+
+func _dress() -> void:
+	var p: Array = _poses[pose]
+	Outfit.wear(_body, _data, p[0], _data.entry_is_full(p), _top, _bottom)
 
 
 ## Shows `head` (a head sprite's name: "Angry", "Sad"...) on the current pose's
@@ -278,6 +298,7 @@ func _dissolve(instant: bool) -> void:
 func _snapshot() -> void:
 	_old_body.texture = _body.texture
 	_old_body.position = _body.position
+	_old_body.material = _body.material
 	_old_head.texture = _head.texture
 	_old_head.position = _head.position
 	_old_head.scale = _head.scale

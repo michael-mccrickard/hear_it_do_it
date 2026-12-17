@@ -41,6 +41,21 @@ prop_fits = {
 "SitProfileTalkSad": [Vector2(-142, -616), 0.1615175416789085, "front"]
 }
 }
+clothes = {
+"full/SitFacing": {
+"bottom": [Vector2(97.5, 324.8)],
+"top": [Vector2(-82.5, -99.5)]
+},
+"full/SitIsometric": {
+"bottom": [Vector2(181.9, 244.5), Vector2(43.3, 268.8)],
+"top": [Vector2(-91.8, -91.9)]
+},
+"full/SitProfile": {
+"bottom": [Vector2(-88.4, 216), Vector2(210.8, 216)],
+"keep": [Vector2(136, 131)],
+"top": [Vector2(-224.4, -144.5)]
+}
+}
 poses = {
 "sit_facing": ["SitFacing", "", ""],
 "sit_facing_happy": ["SitFacingHappy", "", ""],

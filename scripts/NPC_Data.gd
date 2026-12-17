@@ -63,6 +63,15 @@ const ART_DIR := "res://art/npc/"
 ## the Sprite Manager (it draws and keeps them): edit the list here, with the
 ## game closed.
 @export var flipped_props: Array[String] = []
+## Where the clothes are, for coloring them (Outfit): "body/<Pose>" or
+## "full/<Pose>" -> {"top": [Vector2...], "bottom": [Vector2...]}. Each Vector2
+## is a seed, a point inside a piece of the garment (a sleeve, a pocket), from
+## the sprite's center: the piece is flood-filled from there up to its lines.
+## Optional "keep": [Vector2...], for clothes drawn black: their thin white
+## fold lines are colored over, but not the small white pieces near these
+## points (fingers, shoelaces).
+## Edited in the Sprite Manager's CLOTHES view. See clothes_for().
+@export var clothes: Dictionary = {}
 ## pose name -> [body or full pose, closed-mouth head, talking head] (see above)
 @export var poses: Dictionary = {}
 
@@ -503,6 +512,20 @@ func set_worn_fit(prop: String, head: String, at: Vector2, height: float, layer 
 	if not worn_fits.has(prop):
 		worn_fits[prop] = {}
 	worn_fits[prop][head] = [at, height, layer]
+
+
+static func clothes_key(pose: String, full: bool) -> String:
+	return ("full/" if full else "body/") + pose
+
+
+## The clothes seeds for a body or full pose, or {} if it has none. A seated
+## variant (SitFacingHappy) uses the plain seated pose's: only its face differs.
+func clothes_for(pose: String, full: bool) -> Dictionary:
+	for p in [pose, base_pose(pose)]:
+		var c: Dictionary = clothes.get(clothes_key(p, full), {})
+		if not c.is_empty():
+			return c
+	return {}
 
 
 func is_flipped(prop: String) -> bool:

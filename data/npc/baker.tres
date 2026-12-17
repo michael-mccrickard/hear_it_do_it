@@ -737,6 +737,20 @@ worn_fits = {
 "ProfileSilent": [Vector2(-30.870998, -198.8), 0.5224360299164995, "front"]
 }
 }
+clothes = {
+"body/SitFacing": {
+"bottom": [Vector2(-111.7, 289.1)],
+"top": [Vector2(-75.1, -157.3)]
+},
+"body/SitIsometric": {
+"bottom": [Vector2(173.9, 245.2), Vector2(16.5, 281.7)],
+"top": [Vector2(-42.1, -161)]
+},
+"body/SitProfile": {
+"bottom": [Vector2(-38.4, 219.5)],
+"top": [Vector2(-16.5, -135.4)]
+}
+}
 poses = {
 "annoyed": ["ArmsCrossed", "Mad", "TalkNeutral"],
 "arms_crossed": ["ArmsCrossed", "Neutral", "TalkNeutral"],

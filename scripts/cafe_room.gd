@@ -24,10 +24,12 @@ const NONE := Vector2i(-1, -1)
 @export var floor_line_color := Color(0.7, 0.55, 0.39)
 @export var window_color := Color(0.78, 0.9, 0.98)
 ## The grid: x of the middle column, each row's floor y, its column spacing
-## and its drawing scale (back row first).
-@export var grid_center_x := 820.0
-@export var row_y: Array[float] = [280.0, 450.0, 640.0]
-@export var row_spacing: Array[float] = [260.0, 290.0, 315.0]
+## and its drawing scale (back row first). Wide enough that two neighboring
+## tables with six chairs each don't touch. The back row is as high as it
+## can go with its diners' heads, and a hat, below the captions.
+@export var grid_center_x := 800.0
+@export var row_y: Array[float] = [290.0, 455.0, 640.0]
+@export var row_spacing: Array[float] = [313.0, 352.0, 392.0]
 @export var row_scale: Array[float] = [1.11, 1.25, 1.39]
 ## The furniture's size on top of row_scale (the spot markers grow with it).
 @export var furniture_scale := 1.5

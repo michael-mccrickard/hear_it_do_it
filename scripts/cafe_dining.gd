@@ -38,7 +38,7 @@ signal _picked(key: String)
 
 ## Julia (whole sprite): her height and where she stands (bottom center).
 @export var npc_height := 287.0
-@export var julia_position := Vector2(175, 715)
+@export var julia_position := Vector2(120, 715)
 ## A seated diner's height (times the row's scale, room.cell_scale /
 ## furniture_scale) and their feet from the back chair's floor spot.
 @export var diner_height := 150.0
@@ -72,6 +72,9 @@ const SEAT_POSE := {
 	210.0: ["sit_isometric", true],   # back left: facing down-right
 	330.0: ["sit_isometric", false],  # back right: facing down-left
 }
+
+## The clothes test (Episode 6, key 5): each diner in a different top and bottom.
+const TEST_CLOTHES := [Color("d8342c"), Color("2f5fc4"), Color("3f9b48"), Color("f2c230"), Color("8a4fb0")]
 
 var place: Node2D
 var e6: Episode6Story
@@ -132,6 +135,11 @@ func _ready() -> void:
 		# And alone at a table without chairs, facing us (on her own stool).
 		var bare: Array = CafeRoom.all_cells().filter(func(c): return not c in Episode6Story.DINING_CHAIR_CELLS)
 		_seat("lucia", e6.tables[e6.pick(bare)], 270.0)
+	if e6.test_clothes:
+		var n := 0
+		for d in _diners:
+			_diners[d].set_clothes(TEST_CLOTHES[n % TEST_CLOTHES.size()], TEST_CLOTHES[(n + 2) % TEST_CLOTHES.size()])
+			n += 1
 	# The orders already served stay on their tables.
 	for k in mini(e6.dining_index, e6.dining_orders.size()):
 		var o: Dictionary = e6.dining_orders[k]
@@ -478,7 +486,10 @@ func _zoom_to(t: CafeTable) -> void:
 	var focus := place.to_local(t.global_position) + Vector2(0, -zoom_focus_lift * k)
 	var s := Episode.WORLD_SCALE * maxf(zoom, 1.0 / Episode.WORLD_SCALE)
 	var pos := Vector2(640.0, Episode.BAR_TOP / 2.0) - focus * s
-	pos.x = clampf(pos.x, 1280.0 - 1280.0 * s, 0.0)
+	# Not past the sides of the whole-room view, which shows a little more
+	# than 0 to 1280.
+	var left := -Episode.WORLD_OFFSET_X / Episode.WORLD_SCALE
+	pos.x = clampf(pos.x, 1280.0 - (1280.0 - left) * s, -left * s)
 	pos.y = clampf(pos.y, Episode.BAR_TOP - 720.0 * s, 0.0)
 	_move_view(s, pos)
 
@@ -672,6 +683,8 @@ class _Diner extends Node2D:
 	var flipped := false
 	var _figure: NpcFigure
 	var _body: Sprite2D
+	var _top := Outfit.AS_DRAWN
+	var _bottom := Outfit.AS_DRAWN
 	var _ref_h := 0.0  # the sit_facing sprite's height: `height` is drawn at its scale
 
 	func _init(speaker: String, h: float, pose := "sit_facing", flip := false) -> void:
@@ -713,6 +726,15 @@ class _Diner extends Node2D:
 		else:
 			_show()
 
+	## Colors the shirt and pants (Outfit), in every mood.
+	func set_clothes(top := Outfit.AS_DRAWN, bottom := Outfit.AS_DRAWN) -> void:
+		_top = top
+		_bottom = bottom
+		if _figure:
+			_figure.set_clothes(top, bottom)
+		else:
+			_show()
+
 	func _show() -> void:
 		if _figure:
 			_figure.set_pose("sit_facing")
@@ -735,6 +757,7 @@ class _Diner extends Node2D:
 					if tex and _ref_h > 0.0:
 						h = height * tex.get_height() / _ref_h
 					Cast.dress(_body, who, p, h)
+					Outfit.wear(_body, d, d.pose_entry(p)[0], true, _top, _bottom)
 					break
 
 	## A little hop. Only the drawing moves, not the node: the node's y is

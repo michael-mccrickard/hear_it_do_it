@@ -29,9 +29,9 @@ extends Node2D
 signal _picked(key: String)
 
 @export var npc_height := 287.0
-@export var julia_position := Vector2(175, 715)
-@export var gabe_position := Vector2(330, 715)
-@export var counter_position := Vector2(310, 715)
+@export var julia_position := Vector2(10, 715)
+@export var gabe_position := Vector2(155, 715)
+@export var counter_position := Vector2(155, 715)
 @export var offstage_x := -240.0
 @export var walk_s := 1.1
 ## A seated customer's height (times the row's scale) and where they sit

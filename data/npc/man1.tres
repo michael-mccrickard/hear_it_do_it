@@ -323,6 +323,20 @@ worn_fits = {
 worn_default = {
 "Neutral": [Vector2(-3, -32), 0.7620559685370502]
 }
+clothes = {
+"body/SitFacing": {
+"bottom": [Vector2(-18.5, 61.5)],
+"top": [Vector2(-10.5, -38.5), Vector2(17.5, -39.5), Vector2(19.5, -16.5), Vector2(-8.5, 14.5), Vector2(-12.5, -10.5), Vector2(-28.5, 23.5), Vector2(34.5, 23.5)]
+},
+"body/SitIsometric": {
+"bottom": [Vector2(20.5, 68.5)],
+"top": [Vector2(34.5, -25.5), Vector2(12.5, -27.5), Vector2(33.5, 11.5), Vector2(8.5, 20.5), Vector2(6.5, -2.5), Vector2(-8.5, 29.5), Vector2(36.5, 36.5)]
+},
+"body/SitProfile": {
+"bottom": [Vector2(-46.5, 50.5)],
+"top": [Vector2(-24.5, -31.5), Vector2(-43.5, -9.5), Vector2(-18.5, -5.5), Vector2(-12.5, 35.5)]
+}
+}
 poses = {
 "annoyed": ["ArmsCrossed", "Mad", "TalkMad"],
 "arms_crossed": ["ArmsCrossed", "Neutral", "TalkNeutral"],
