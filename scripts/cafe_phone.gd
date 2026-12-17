@@ -175,7 +175,7 @@ func _call(o: Dictionary) -> bool:
 	await _wait(0.3)
 	if not await _caller([[e6.hi_line(c)]]):
 		return false
-	_write_name(Cafe6Phrases.CALLER_NAMES[c])
+	_write_name(Cafe6Phrases.name_of(c, Episode.language))
 	_slip_open = true
 	await _wait(0.4)
 	var turns: Array = []
@@ -883,7 +883,7 @@ class _MiniSlip extends Control:
 		draw_rect(r, CafePhone.PAPER)
 		draw_rect(r, Color(0.6, 0.5, 0.35), false, 2.0)
 		var f := Cafe6Art.hand_font()
-		draw_string(f, Vector2(6, 24), Cafe6Phrases.CALLER_NAMES[order["caller"]], HORIZONTAL_ALIGNMENT_LEFT, -1, 22, Color(0.1, 0.12, 0.35))
+		draw_string(f, Vector2(6, 24), Cafe6Phrases.name_of(order["caller"], Episode.language), HORIZONTAL_ALIGNMENT_LEFT, -1, 22, Color(0.1, 0.12, 0.35))
 		draw_string(ThemeDB.fallback_font, Vector2(size.x - 52, 24), Cafe6Phrases.clock_text(order["time"]), HORIZONTAL_ALIGNMENT_LEFT, -1, 16, Color(0.8, 0.3, 0.15))
 		var x := 16.0
 		for l in order["lines"]:

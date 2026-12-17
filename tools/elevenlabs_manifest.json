@@ -6929,16 +6929,6 @@
   "voice_id": "bhgqRDLyu59DnGyrLFoz",
   "voice_name": "Patricia"
  },
- "es/dress_owner/e6p_for_sofia": {
-  "bytes": 21776,
-  "created": "2026-12-12T14:59:59",
-  "hash": "92a5cc5cfa4e",
-  "model_id": "eleven_multilingual_v2",
-  "request_id": "Cw0V10IBiedLvdJAVX2R",
-  "text": "Es para Sofía.",
-  "voice_id": "bhgqRDLyu59DnGyrLFoz",
-  "voice_name": "Patricia"
- },
  "es/dress_owner/e6p_for_wine_seller": {
   "bytes": 21776,
   "created": "2026-12-08T13:21:26",
@@ -7148,6 +7138,606 @@
   "text": "¡Gracias por las naranjas y la manzana!",
   "voice_id": "bhgqRDLyu59DnGyrLFoz",
   "voice_name": "Patricia"
+ },
+ "es/isabella/e6_c_missing": {
+  "bytes": 22612,
+  "created": "2026-12-12T17:37:58",
+  "hash": "666a559cffad",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "cpWenzTrX7Q824E2orl4",
+  "text": "Me falta",
+  "voice_id": "aYQAm4rWuigkeuRA5i92",
+  "voice_name": "grandma aurora"
+ },
+ "es/isabella/e6_c_wrong": {
+  "bytes": 54377,
+  "created": "2026-12-12T17:37:58",
+  "hash": "08bf9df59d29",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "RZx4kcFPOtezTISxbwSp",
+  "text": "Esto no es lo que pedí. Pedí",
+  "voice_id": "aYQAm4rWuigkeuRA5i92",
+  "voice_name": "grandma aurora"
+ },
+ "es/isabella/e6_fixed": {
+  "bytes": 33061,
+  "created": "2026-12-12T17:37:58",
+  "hash": "87fb27b29db3",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "KlKImF8Yrt39grbm5p44",
+  "text": "¡Ahora sí, gracias!",
+  "voice_id": "aYQAm4rWuigkeuRA5i92",
+  "voice_name": "grandma aurora"
+ },
+ "es/isabella/e6_hmm": {
+  "bytes": 30554,
+  "created": "2026-12-12T17:55:12",
+  "hash": "ae2dd3a52553",
+  "model_id": "eleven_v3",
+  "request_id": "gp96ZemxFm8PWpQYPJdc",
+  "text": "[sighs, disappointed] Mmm...",
+  "voice_id": "aYQAm4rWuigkeuRA5i92",
+  "voice_name": "grandma aurora"
+ },
+ "es/isabella/e6_no": {
+  "bytes": 10910,
+  "created": "2026-12-12T17:37:58",
+  "hash": "7d29ac4510e4",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "p54KcvjTWmLr0zQnbsUy",
+  "text": "No,",
+  "voice_id": "aYQAm4rWuigkeuRA5i92",
+  "voice_name": "grandma aurora"
+ },
+ "es/isabella/e6_nono": {
+  "bytes": 14253,
+  "created": "2026-12-12T17:37:58",
+  "hash": "b99dd182a5e8",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "pXEHQcP8THCledPwwiVd",
+  "text": "No, no.",
+  "voice_id": "aYQAm4rWuigkeuRA5i92",
+  "voice_name": "grandma aurora"
+ },
+ "es/isabella/e6_pr_excellent": {
+  "bytes": 20523,
+  "created": "2026-12-12T17:49:27",
+  "hash": "5f9ef804d5f1",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "jmuBB6zWEwPe4hYsMEaE",
+  "text": "¡Excelente!",
+  "voice_id": "aYQAm4rWuigkeuRA5i92",
+  "voice_name": "grandma aurora"
+ },
+ "es/isabella/e6_pr_good": {
+  "bytes": 20941,
+  "created": "2026-12-12T17:49:27",
+  "hash": "6abda0f1d19b",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "w4BKS9dZ9aIODz0z115J",
+  "text": "¡Muy bueno!",
+  "voice_id": "aYQAm4rWuigkeuRA5i92",
+  "voice_name": "grandma aurora"
+ },
+ "es/isabella/e6_pr_marvelous": {
+  "bytes": 27628,
+  "created": "2026-12-12T17:49:27",
+  "hash": "7c5f38d3fd5d",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "Ye46C5QQUgEpcIbRB2Bb",
+  "text": "¡Maravilloso!",
+  "voice_id": "aYQAm4rWuigkeuRA5i92",
+  "voice_name": "grandma aurora"
+ },
+ "es/isabella/e6_uy": {
+  "bytes": 33061,
+  "created": "2026-12-12T17:55:12",
+  "hash": "34a3386cb40f",
+  "model_id": "eleven_v3",
+  "request_id": "XFwMAZxSqq1zsUOWgbTu",
+  "text": "[sighs, disappointed] Uy, no...",
+  "voice_id": "aYQAm4rWuigkeuRA5i92",
+  "voice_name": "grandma aurora"
+ },
+ "es/isabella/e6_what": {
+  "bytes": 18851,
+  "created": "2026-12-12T17:37:58",
+  "hash": "4e5bfccf061b",
+  "model_id": "eleven_v3",
+  "request_id": "h73gXZFyGOUq1wLdZV2A",
+  "text": "[very puzzled, confused] ¿Cómooo?",
+  "voice_id": "aYQAm4rWuigkeuRA5i92",
+  "voice_name": "grandma aurora"
+ },
+ "es/isabella/e6p_i_agua_solo": {
+  "bytes": 17597,
+  "created": "2026-12-12T17:38:02",
+  "hash": "2eeb6d0037ab",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "4fsDzzVWRVGXNLI1hIwO",
+  "text": "un agua.",
+  "voice_id": "aYQAm4rWuigkeuRA5i92",
+  "voice_name": "grandma aurora"
+ },
+ "es/isabella/e6p_i_cafe_solo": {
+  "bytes": 17597,
+  "created": "2026-12-12T17:37:59",
+  "hash": "c844b79084bd",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "Va5AfFYzBIFqXVsmGxY6",
+  "text": "un café.",
+  "voice_id": "aYQAm4rWuigkeuRA5i92",
+  "voice_name": "grandma aurora"
+ },
+ "es/isabella/e6p_i_cerveza_solo": {
+  "bytes": 23448,
+  "created": "2026-12-12T17:38:00",
+  "hash": "2a9f0d89b0b6",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "zp18qxdZ0Hnm2Jp7AhhU",
+  "text": "una cerveza.",
+  "voice_id": "aYQAm4rWuigkeuRA5i92",
+  "voice_name": "grandma aurora"
+ },
+ "es/isabella/e6p_i_chocolate_solo": {
+  "bytes": 35987,
+  "created": "2026-12-12T17:38:01",
+  "hash": "91e02a99e018",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "SPhoV7lj7iCCwCByW8TO",
+  "text": "un chocolate caliente.",
+  "voice_id": "aYQAm4rWuigkeuRA5i92",
+  "voice_name": "grandma aurora"
+ },
+ "es/isabella/e6p_i_ensalada_solo": {
+  "bytes": 22612,
+  "created": "2026-12-12T17:37:59",
+  "hash": "2270d88fb116",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "oHBfuwZK20gG1ob5WK4p",
+  "text": "una ensalada.",
+  "voice_id": "aYQAm4rWuigkeuRA5i92",
+  "voice_name": "grandma aurora"
+ },
+ "es/isabella/e6p_i_jugo_solo": {
+  "bytes": 33061,
+  "created": "2026-12-12T17:38:01",
+  "hash": "a8bfa5b08278",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "FExWDzU5YCfSxhAsuezc",
+  "text": "un jugo de naranja.",
+  "voice_id": "aYQAm4rWuigkeuRA5i92",
+  "voice_name": "grandma aurora"
+ },
+ "es/isabella/e6p_i_medialuna_solo": {
+  "bytes": 27628,
+  "created": "2026-12-12T17:37:58",
+  "hash": "c4c6b6a0e4ee",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "E75UH92yIZC71E5kol59",
+  "text": "una medialuna.",
+  "voice_id": "aYQAm4rWuigkeuRA5i92",
+  "voice_name": "grandma aurora"
+ },
+ "es/isabella/e6p_i_pastel_solo": {
+  "bytes": 21776,
+  "created": "2026-12-12T17:37:59",
+  "hash": "92480a34af5f",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "dDxJwmJPdRsEXXKDB3AX",
+  "text": "un pastel.",
+  "voice_id": "aYQAm4rWuigkeuRA5i92",
+  "voice_name": "grandma aurora"
+ },
+ "es/isabella/e6p_i_sandwich_solo": {
+  "bytes": 24702,
+  "created": "2026-12-12T17:37:59",
+  "hash": "fdb0aacc8aca",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "8v8ZPA6DtbwklMLuxeKP",
+  "text": "un sándwich.",
+  "voice_id": "aYQAm4rWuigkeuRA5i92",
+  "voice_name": "grandma aurora"
+ },
+ "es/isabella/e6p_i_sopa_solo": {
+  "bytes": 22612,
+  "created": "2026-12-12T17:37:59",
+  "hash": "069df2d36e9a",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "4B4lqsfXpxKFkRlUsoNY",
+  "text": "una sopa.",
+  "voice_id": "aYQAm4rWuigkeuRA5i92",
+  "voice_name": "grandma aurora"
+ },
+ "es/isabella/e6p_i_te_solo": {
+  "bytes": 14253,
+  "created": "2026-12-12T17:38:00",
+  "hash": "bd3ab950548a",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "cO4o7N8Jtgn104lxyl11",
+  "text": "un té.",
+  "voice_id": "aYQAm4rWuigkeuRA5i92",
+  "voice_name": "grandma aurora"
+ },
+ "es/isabella/e6p_i_tostada_solo": {
+  "bytes": 21776,
+  "created": "2026-12-12T17:37:59",
+  "hash": "0a5b5138cfd6",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "Y6ARjNQ3EVJC2vJHeEA3",
+  "text": "una tostada.",
+  "voice_id": "aYQAm4rWuigkeuRA5i92",
+  "voice_name": "grandma aurora"
+ },
+ "es/isabella/e6p_not_agua": {
+  "bytes": 23448,
+  "created": "2026-12-12T17:49:29",
+  "hash": "78849f477cf9",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "Hfy0NrSMt7D9JlpIQd2R",
+  "text": "no un agua.",
+  "voice_id": "aYQAm4rWuigkeuRA5i92",
+  "voice_name": "grandma aurora"
+ },
+ "es/isabella/e6p_not_cafe": {
+  "bytes": 23448,
+  "created": "2026-12-12T17:49:27",
+  "hash": "806c5d99cbf1",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "0LDryvde0zfQrcm92xOt",
+  "text": "no un café.",
+  "voice_id": "aYQAm4rWuigkeuRA5i92",
+  "voice_name": "grandma aurora"
+ },
+ "es/isabella/e6p_not_cerveza": {
+  "bytes": 24702,
+  "created": "2026-12-12T17:49:28",
+  "hash": "6668f81ca742",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "joQdXLsef7o1niOBI0EC",
+  "text": "no una cerveza.",
+  "voice_id": "aYQAm4rWuigkeuRA5i92",
+  "voice_name": "grandma aurora"
+ },
+ "es/isabella/e6p_not_chocolate": {
+  "bytes": 35987,
+  "created": "2026-12-12T17:49:29",
+  "hash": "cac3681887ee",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "9ByQPb9eGtYrnO53ElKC",
+  "text": "no un chocolate caliente.",
+  "voice_id": "aYQAm4rWuigkeuRA5i92",
+  "voice_name": "grandma aurora"
+ },
+ "es/isabella/e6p_not_ensalada": {
+  "bytes": 27628,
+  "created": "2026-12-12T17:49:31",
+  "hash": "6b8f5d21d466",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "avPQpU8UwySD7tYnsHJ8",
+  "text": "no una ensalada.",
+  "voice_id": "aYQAm4rWuigkeuRA5i92",
+  "voice_name": "grandma aurora"
+ },
+ "es/isabella/e6p_not_jugo": {
+  "bytes": 35151,
+  "created": "2026-12-12T17:49:29",
+  "hash": "f59b4fa38c2b",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "RaXDP6C4dVmUi1Of2rGc",
+  "text": "no un jugo de naranja.",
+  "voice_id": "aYQAm4rWuigkeuRA5i92",
+  "voice_name": "grandma aurora"
+ },
+ "es/isabella/e6p_not_medialuna": {
+  "bytes": 30136,
+  "created": "2026-12-12T17:49:30",
+  "hash": "4aa923adb369",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "VafxRhG3Dw8c6VnPHR9O",
+  "text": "no una medialuna.",
+  "voice_id": "aYQAm4rWuigkeuRA5i92",
+  "voice_name": "grandma aurora"
+ },
+ "es/isabella/e6p_not_pastel": {
+  "bytes": 24284,
+  "created": "2026-12-12T17:49:31",
+  "hash": "a88c0df4fca1",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "a9pFzQz4dBE1egQU1Dkx",
+  "text": "no un pastel.",
+  "voice_id": "aYQAm4rWuigkeuRA5i92",
+  "voice_name": "grandma aurora"
+ },
+ "es/isabella/e6p_not_sandwich": {
+  "bytes": 24702,
+  "created": "2026-12-12T17:49:30",
+  "hash": "5bbe601a85cd",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "yCGtH5saUoVeyalSlTHZ",
+  "text": "no un sándwich.",
+  "voice_id": "aYQAm4rWuigkeuRA5i92",
+  "voice_name": "grandma aurora"
+ },
+ "es/isabella/e6p_not_sopa": {
+  "bytes": 23448,
+  "created": "2026-12-12T17:49:31",
+  "hash": "80dcb31a115e",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "8EVAWH6hYQm2tzyMwAu0",
+  "text": "no una sopa.",
+  "voice_id": "aYQAm4rWuigkeuRA5i92",
+  "voice_name": "grandma aurora"
+ },
+ "es/isabella/e6p_not_te": {
+  "bytes": 20523,
+  "created": "2026-12-12T17:49:28",
+  "hash": "40350b14a4c8",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "exj4G81zoTBbaIVXwBrC",
+  "text": "no un té.",
+  "voice_id": "aYQAm4rWuigkeuRA5i92",
+  "voice_name": "grandma aurora"
+ },
+ "es/isabella/e6p_not_tostada": {
+  "bytes": 27210,
+  "created": "2026-12-12T17:49:30",
+  "hash": "fc18825f9d73",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "VltbxoSuO7EmR1spFpJu",
+  "text": "no una tostada.",
+  "voice_id": "aYQAm4rWuigkeuRA5i92",
+  "voice_name": "grandma aurora"
+ },
+ "es/isabella/e6p_ordered_agua": {
+  "bytes": 26374,
+  "created": "2026-12-12T17:49:29",
+  "hash": "00b4b27e2684",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "cJMVgB7L4j6KiCBMmvDj",
+  "text": "Pedí un agua,",
+  "voice_id": "aYQAm4rWuigkeuRA5i92",
+  "voice_name": "grandma aurora"
+ },
+ "es/isabella/e6p_ordered_cafe": {
+  "bytes": 25538,
+  "created": "2026-12-12T17:49:28",
+  "hash": "d69466e8bf98",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "QvM20uBcOGpMdKTwYZZw",
+  "text": "Pedí un café,",
+  "voice_id": "aYQAm4rWuigkeuRA5i92",
+  "voice_name": "grandma aurora"
+ },
+ "es/isabella/e6p_ordered_cerveza": {
+  "bytes": 30972,
+  "created": "2026-12-12T17:49:28",
+  "hash": "61cc445ae7e3",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "qSqEp1BUaJm1fCeS57PX",
+  "text": "Pedí una cerveza,",
+  "voice_id": "aYQAm4rWuigkeuRA5i92",
+  "voice_name": "grandma aurora"
+ },
+ "es/isabella/e6p_ordered_chocolate": {
+  "bytes": 41838,
+  "created": "2026-12-12T17:49:29",
+  "hash": "cd5e73e6d857",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "AwGQ9tjiOaFUdrK8kT1R",
+  "text": "Pedí un chocolate caliente,",
+  "voice_id": "aYQAm4rWuigkeuRA5i92",
+  "voice_name": "grandma aurora"
+ },
+ "es/isabella/e6p_ordered_ensalada": {
+  "bytes": 29300,
+  "created": "2026-12-12T17:49:31",
+  "hash": "dfb757f87a41",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "IQK1DxWxZLFcU4EAKLy5",
+  "text": "Pedí una ensalada,",
+  "voice_id": "aYQAm4rWuigkeuRA5i92",
+  "voice_name": "grandma aurora"
+ },
+ "es/isabella/e6p_ordered_jugo": {
+  "bytes": 40585,
+  "created": "2026-12-12T17:49:29",
+  "hash": "2642d3259da9",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "N1KPTD9bTj1l3D8Kd6s8",
+  "text": "Pedí un jugo de naranja,",
+  "voice_id": "aYQAm4rWuigkeuRA5i92",
+  "voice_name": "grandma aurora"
+ },
+ "es/isabella/e6p_ordered_medialuna": {
+  "bytes": 33897,
+  "created": "2026-12-12T17:49:30",
+  "hash": "404fe5c62db7",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "fDBsGMOpMbImEvHmB10M",
+  "text": "Pedí una medialuna,",
+  "voice_id": "aYQAm4rWuigkeuRA5i92",
+  "voice_name": "grandma aurora"
+ },
+ "es/isabella/e6p_ordered_pastel": {
+  "bytes": 28464,
+  "created": "2026-12-12T17:49:31",
+  "hash": "0f47c06cb951",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "nSQlXAgslNlVJGi00CDG",
+  "text": "Pedí un pastel,",
+  "voice_id": "aYQAm4rWuigkeuRA5i92",
+  "voice_name": "grandma aurora"
+ },
+ "es/isabella/e6p_ordered_sandwich": {
+  "bytes": 26374,
+  "created": "2026-12-12T17:49:30",
+  "hash": "9400d6d182df",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "dkBxD8lGM7DsKuah9xGU",
+  "text": "Pedí un sándwich,",
+  "voice_id": "aYQAm4rWuigkeuRA5i92",
+  "voice_name": "grandma aurora"
+ },
+ "es/isabella/e6p_ordered_sopa": {
+  "bytes": 27628,
+  "created": "2026-12-12T17:49:31",
+  "hash": "4c4fa69d0fac",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "vwnbeQAHMGvyEbMXxsrl",
+  "text": "Pedí una sopa,",
+  "voice_id": "aYQAm4rWuigkeuRA5i92",
+  "voice_name": "grandma aurora"
+ },
+ "es/isabella/e6p_ordered_te": {
+  "bytes": 22612,
+  "created": "2026-12-12T17:49:28",
+  "hash": "697ee1f84ac5",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "eb0TySAi0aAisepDvLJp",
+  "text": "Pedí un té,",
+  "voice_id": "aYQAm4rWuigkeuRA5i92",
+  "voice_name": "grandma aurora"
+ },
+ "es/isabella/e6p_ordered_tostada": {
+  "bytes": 31390,
+  "created": "2026-12-12T17:49:30",
+  "hash": "f2b32a64544c",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "XkTfw8oBKXFfLkNbp4vp",
+  "text": "Pedí una tostada,",
+  "voice_id": "aYQAm4rWuigkeuRA5i92",
+  "voice_name": "grandma aurora"
+ },
+ "es/isabella/e6p_the_agua_big": {
+  "bytes": 26374,
+  "created": "2026-12-12T17:38:02",
+  "hash": "366f65ed6956",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "CXTGnrHViH0woJk627TD",
+  "text": "El agua grande.",
+  "voice_id": "aYQAm4rWuigkeuRA5i92",
+  "voice_name": "grandma aurora"
+ },
+ "es/isabella/e6p_the_agua_small": {
+  "bytes": 30972,
+  "created": "2026-12-12T17:38:02",
+  "hash": "4de24176ffd2",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "SVOyX9bdquJAghnMe80U",
+  "text": "El agua pequeña.",
+  "voice_id": "aYQAm4rWuigkeuRA5i92",
+  "voice_name": "grandma aurora"
+ },
+ "es/isabella/e6p_the_cafe_big": {
+  "bytes": 28464,
+  "created": "2026-12-12T17:38:00",
+  "hash": "b853921bfbf9",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "2nt3QJrBNDxvX98F38ir",
+  "text": "El café grande.",
+  "voice_id": "aYQAm4rWuigkeuRA5i92",
+  "voice_name": "grandma aurora"
+ },
+ "es/isabella/e6p_the_cafe_small": {
+  "bytes": 28464,
+  "created": "2026-12-12T17:37:59",
+  "hash": "831fc9d189e8",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "UUPB4qx3SpN2QRyq18Wo",
+  "text": "El café pequeño.",
+  "voice_id": "aYQAm4rWuigkeuRA5i92",
+  "voice_name": "grandma aurora"
+ },
+ "es/isabella/e6p_the_cerveza_big": {
+  "bytes": 31390,
+  "created": "2026-12-12T17:38:00",
+  "hash": "7abc6b116fa2",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "KXIZYSk64YJXkpEtKvwm",
+  "text": "La cerveza grande.",
+  "voice_id": "aYQAm4rWuigkeuRA5i92",
+  "voice_name": "grandma aurora"
+ },
+ "es/isabella/e6p_the_cerveza_small": {
+  "bytes": 36823,
+  "created": "2026-12-12T17:38:00",
+  "hash": "134f83ddb473",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "zwpaTXxxpl9mJsGYoXEa",
+  "text": "La cerveza pequeña.",
+  "voice_id": "aYQAm4rWuigkeuRA5i92",
+  "voice_name": "grandma aurora"
+ },
+ "es/isabella/e6p_the_chocolate_big": {
+  "bytes": 54377,
+  "created": "2026-12-12T17:38:01",
+  "hash": "3d86ef29e90a",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "emBjVJChGAMyP2oElObI",
+  "text": "El chocolate caliente grande.",
+  "voice_id": "aYQAm4rWuigkeuRA5i92",
+  "voice_name": "grandma aurora"
+ },
+ "es/isabella/e6p_the_chocolate_small": {
+  "bytes": 41003,
+  "created": "2026-12-12T17:38:01",
+  "hash": "315c7196b925",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "ac6UYgXmejuoZ3lzpkZe",
+  "text": "El chocolate caliente pequeño.",
+  "voice_id": "aYQAm4rWuigkeuRA5i92",
+  "voice_name": "grandma aurora"
+ },
+ "es/isabella/e6p_the_jugo_big": {
+  "bytes": 44346,
+  "created": "2026-12-12T17:38:02",
+  "hash": "c007e3ba8c5d",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "BWtpuIrls4E7zpEFKX6g",
+  "text": "El jugo de naranja grande.",
+  "voice_id": "aYQAm4rWuigkeuRA5i92",
+  "voice_name": "grandma aurora"
+ },
+ "es/isabella/e6p_the_jugo_small": {
+  "bytes": 44764,
+  "created": "2026-12-12T17:38:01",
+  "hash": "1a15e6198bd0",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "RNeg8zUrgeAXlcjIthNc",
+  "text": "El jugo de naranja pequeño.",
+  "voice_id": "aYQAm4rWuigkeuRA5i92",
+  "voice_name": "grandma aurora"
+ },
+ "es/isabella/e6p_the_te_big": {
+  "bytes": 26374,
+  "created": "2026-12-12T17:38:01",
+  "hash": "b9f850ee6148",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "xMmTL0g2GGi64gMGvpcr",
+  "text": "El té grande.",
+  "voice_id": "aYQAm4rWuigkeuRA5i92",
+  "voice_name": "grandma aurora"
+ },
+ "es/isabella/e6p_the_te_small": {
+  "bytes": 32225,
+  "created": "2026-12-12T17:38:00",
+  "hash": "6b630d5e7376",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "BmH2avukVvMuGKmQiCBr",
+  "text": "El té pequeño.",
+  "voice_id": "aYQAm4rWuigkeuRA5i92",
+  "voice_name": "grandma aurora"
+ },
+ "es/isabella/r1": {
+  "bytes": 19687,
+  "created": "2026-12-12T14:59:58",
+  "hash": "42774be6bbeb",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "0BiDlNkY4wg6OdJ3CFa0",
+  "text": "¡Gracias!",
+  "voice_id": "aYQAm4rWuigkeuRA5i92",
+  "voice_name": "grandma aurora"
  },
  "es/jorge/e2_c1": {
   "bytes": 24284,
@@ -13668,616 +14258,6 @@
   "text": "Lleva esto a la tienda de bebidas.",
   "voice_id": "FXGrCtY3PEyfqczBAlqm",
   "voice_name": "FXGrCtY3PEyfqczBAlqm"
- },
- "es/sofia/e6_c_missing": {
-  "bytes": 22612,
-  "created": "2026-12-12T17:37:58",
-  "hash": "666a559cffad",
-  "model_id": "eleven_multilingual_v2",
-  "request_id": "cpWenzTrX7Q824E2orl4",
-  "text": "Me falta",
-  "voice_id": "aYQAm4rWuigkeuRA5i92",
-  "voice_name": "grandma aurora"
- },
- "es/sofia/e6_c_wrong": {
-  "bytes": 54377,
-  "created": "2026-12-12T17:37:58",
-  "hash": "08bf9df59d29",
-  "model_id": "eleven_multilingual_v2",
-  "request_id": "RZx4kcFPOtezTISxbwSp",
-  "text": "Esto no es lo que pedí. Pedí",
-  "voice_id": "aYQAm4rWuigkeuRA5i92",
-  "voice_name": "grandma aurora"
- },
- "es/sofia/e6_fixed": {
-  "bytes": 33061,
-  "created": "2026-12-12T17:37:58",
-  "hash": "87fb27b29db3",
-  "model_id": "eleven_multilingual_v2",
-  "request_id": "KlKImF8Yrt39grbm5p44",
-  "text": "¡Ahora sí, gracias!",
-  "voice_id": "aYQAm4rWuigkeuRA5i92",
-  "voice_name": "grandma aurora"
- },
- "es/sofia/e6_hmm": {
-  "bytes": 30554,
-  "created": "2026-12-12T17:55:12",
-  "hash": "ae2dd3a52553",
-  "model_id": "eleven_v3",
-  "request_id": "gp96ZemxFm8PWpQYPJdc",
-  "text": "[sighs, disappointed] Mmm...",
-  "voice_id": "aYQAm4rWuigkeuRA5i92",
-  "voice_name": "grandma aurora"
- },
- "es/sofia/e6_no": {
-  "bytes": 10910,
-  "created": "2026-12-12T17:37:58",
-  "hash": "7d29ac4510e4",
-  "model_id": "eleven_multilingual_v2",
-  "request_id": "p54KcvjTWmLr0zQnbsUy",
-  "text": "No,",
-  "voice_id": "aYQAm4rWuigkeuRA5i92",
-  "voice_name": "grandma aurora"
- },
- "es/sofia/e6_nono": {
-  "bytes": 14253,
-  "created": "2026-12-12T17:37:58",
-  "hash": "b99dd182a5e8",
-  "model_id": "eleven_multilingual_v2",
-  "request_id": "pXEHQcP8THCledPwwiVd",
-  "text": "No, no.",
-  "voice_id": "aYQAm4rWuigkeuRA5i92",
-  "voice_name": "grandma aurora"
- },
- "es/sofia/e6_notmine_sofia": {
-  "bytes": 56049,
-  "created": "2026-12-12T14:59:58",
-  "hash": "90c0874e6830",
-  "model_id": "eleven_multilingual_v2",
-  "request_id": "v6z14LBHf0ZBN9BahQfP",
-  "text": "No, ese no es mío. Soy Sofía.",
-  "voice_id": "aYQAm4rWuigkeuRA5i92",
-  "voice_name": "grandma aurora"
- },
- "es/sofia/e6_pr_excellent": {
-  "bytes": 20523,
-  "created": "2026-12-12T17:49:27",
-  "hash": "5f9ef804d5f1",
-  "model_id": "eleven_multilingual_v2",
-  "request_id": "jmuBB6zWEwPe4hYsMEaE",
-  "text": "¡Excelente!",
-  "voice_id": "aYQAm4rWuigkeuRA5i92",
-  "voice_name": "grandma aurora"
- },
- "es/sofia/e6_pr_good": {
-  "bytes": 20941,
-  "created": "2026-12-12T17:49:27",
-  "hash": "6abda0f1d19b",
-  "model_id": "eleven_multilingual_v2",
-  "request_id": "w4BKS9dZ9aIODz0z115J",
-  "text": "¡Muy bueno!",
-  "voice_id": "aYQAm4rWuigkeuRA5i92",
-  "voice_name": "grandma aurora"
- },
- "es/sofia/e6_pr_marvelous": {
-  "bytes": 27628,
-  "created": "2026-12-12T17:49:27",
-  "hash": "7c5f38d3fd5d",
-  "model_id": "eleven_multilingual_v2",
-  "request_id": "Ye46C5QQUgEpcIbRB2Bb",
-  "text": "¡Maravilloso!",
-  "voice_id": "aYQAm4rWuigkeuRA5i92",
-  "voice_name": "grandma aurora"
- },
- "es/sofia/e6_uy": {
-  "bytes": 33061,
-  "created": "2026-12-12T17:55:12",
-  "hash": "34a3386cb40f",
-  "model_id": "eleven_v3",
-  "request_id": "XFwMAZxSqq1zsUOWgbTu",
-  "text": "[sighs, disappointed] Uy, no...",
-  "voice_id": "aYQAm4rWuigkeuRA5i92",
-  "voice_name": "grandma aurora"
- },
- "es/sofia/e6_what": {
-  "bytes": 18851,
-  "created": "2026-12-12T17:37:58",
-  "hash": "4e5bfccf061b",
-  "model_id": "eleven_v3",
-  "request_id": "h73gXZFyGOUq1wLdZV2A",
-  "text": "[very puzzled, confused] ¿Cómooo?",
-  "voice_id": "aYQAm4rWuigkeuRA5i92",
-  "voice_name": "grandma aurora"
- },
- "es/sofia/e6p_i_agua_solo": {
-  "bytes": 17597,
-  "created": "2026-12-12T17:38:02",
-  "hash": "2eeb6d0037ab",
-  "model_id": "eleven_multilingual_v2",
-  "request_id": "4fsDzzVWRVGXNLI1hIwO",
-  "text": "un agua.",
-  "voice_id": "aYQAm4rWuigkeuRA5i92",
-  "voice_name": "grandma aurora"
- },
- "es/sofia/e6p_i_cafe_solo": {
-  "bytes": 17597,
-  "created": "2026-12-12T17:37:59",
-  "hash": "c844b79084bd",
-  "model_id": "eleven_multilingual_v2",
-  "request_id": "Va5AfFYzBIFqXVsmGxY6",
-  "text": "un café.",
-  "voice_id": "aYQAm4rWuigkeuRA5i92",
-  "voice_name": "grandma aurora"
- },
- "es/sofia/e6p_i_cerveza_solo": {
-  "bytes": 23448,
-  "created": "2026-12-12T17:38:00",
-  "hash": "2a9f0d89b0b6",
-  "model_id": "eleven_multilingual_v2",
-  "request_id": "zp18qxdZ0Hnm2Jp7AhhU",
-  "text": "una cerveza.",
-  "voice_id": "aYQAm4rWuigkeuRA5i92",
-  "voice_name": "grandma aurora"
- },
- "es/sofia/e6p_i_chocolate_solo": {
-  "bytes": 35987,
-  "created": "2026-12-12T17:38:01",
-  "hash": "91e02a99e018",
-  "model_id": "eleven_multilingual_v2",
-  "request_id": "SPhoV7lj7iCCwCByW8TO",
-  "text": "un chocolate caliente.",
-  "voice_id": "aYQAm4rWuigkeuRA5i92",
-  "voice_name": "grandma aurora"
- },
- "es/sofia/e6p_i_ensalada_solo": {
-  "bytes": 22612,
-  "created": "2026-12-12T17:37:59",
-  "hash": "2270d88fb116",
-  "model_id": "eleven_multilingual_v2",
-  "request_id": "oHBfuwZK20gG1ob5WK4p",
-  "text": "una ensalada.",
-  "voice_id": "aYQAm4rWuigkeuRA5i92",
-  "voice_name": "grandma aurora"
- },
- "es/sofia/e6p_i_jugo_solo": {
-  "bytes": 33061,
-  "created": "2026-12-12T17:38:01",
-  "hash": "a8bfa5b08278",
-  "model_id": "eleven_multilingual_v2",
-  "request_id": "FExWDzU5YCfSxhAsuezc",
-  "text": "un jugo de naranja.",
-  "voice_id": "aYQAm4rWuigkeuRA5i92",
-  "voice_name": "grandma aurora"
- },
- "es/sofia/e6p_i_medialuna_solo": {
-  "bytes": 27628,
-  "created": "2026-12-12T17:37:58",
-  "hash": "c4c6b6a0e4ee",
-  "model_id": "eleven_multilingual_v2",
-  "request_id": "E75UH92yIZC71E5kol59",
-  "text": "una medialuna.",
-  "voice_id": "aYQAm4rWuigkeuRA5i92",
-  "voice_name": "grandma aurora"
- },
- "es/sofia/e6p_i_pastel_solo": {
-  "bytes": 21776,
-  "created": "2026-12-12T17:37:59",
-  "hash": "92480a34af5f",
-  "model_id": "eleven_multilingual_v2",
-  "request_id": "dDxJwmJPdRsEXXKDB3AX",
-  "text": "un pastel.",
-  "voice_id": "aYQAm4rWuigkeuRA5i92",
-  "voice_name": "grandma aurora"
- },
- "es/sofia/e6p_i_sandwich_solo": {
-  "bytes": 24702,
-  "created": "2026-12-12T17:37:59",
-  "hash": "fdb0aacc8aca",
-  "model_id": "eleven_multilingual_v2",
-  "request_id": "8v8ZPA6DtbwklMLuxeKP",
-  "text": "un sándwich.",
-  "voice_id": "aYQAm4rWuigkeuRA5i92",
-  "voice_name": "grandma aurora"
- },
- "es/sofia/e6p_i_sopa_solo": {
-  "bytes": 22612,
-  "created": "2026-12-12T17:37:59",
-  "hash": "069df2d36e9a",
-  "model_id": "eleven_multilingual_v2",
-  "request_id": "4B4lqsfXpxKFkRlUsoNY",
-  "text": "una sopa.",
-  "voice_id": "aYQAm4rWuigkeuRA5i92",
-  "voice_name": "grandma aurora"
- },
- "es/sofia/e6p_i_te_solo": {
-  "bytes": 14253,
-  "created": "2026-12-12T17:38:00",
-  "hash": "bd3ab950548a",
-  "model_id": "eleven_multilingual_v2",
-  "request_id": "cO4o7N8Jtgn104lxyl11",
-  "text": "un té.",
-  "voice_id": "aYQAm4rWuigkeuRA5i92",
-  "voice_name": "grandma aurora"
- },
- "es/sofia/e6p_i_tostada_solo": {
-  "bytes": 21776,
-  "created": "2026-12-12T17:37:59",
-  "hash": "0a5b5138cfd6",
-  "model_id": "eleven_multilingual_v2",
-  "request_id": "Y6ARjNQ3EVJC2vJHeEA3",
-  "text": "una tostada.",
-  "voice_id": "aYQAm4rWuigkeuRA5i92",
-  "voice_name": "grandma aurora"
- },
- "es/sofia/e6p_not_agua": {
-  "bytes": 23448,
-  "created": "2026-12-12T17:49:29",
-  "hash": "78849f477cf9",
-  "model_id": "eleven_multilingual_v2",
-  "request_id": "Hfy0NrSMt7D9JlpIQd2R",
-  "text": "no un agua.",
-  "voice_id": "aYQAm4rWuigkeuRA5i92",
-  "voice_name": "grandma aurora"
- },
- "es/sofia/e6p_not_cafe": {
-  "bytes": 23448,
-  "created": "2026-12-12T17:49:27",
-  "hash": "806c5d99cbf1",
-  "model_id": "eleven_multilingual_v2",
-  "request_id": "0LDryvde0zfQrcm92xOt",
-  "text": "no un café.",
-  "voice_id": "aYQAm4rWuigkeuRA5i92",
-  "voice_name": "grandma aurora"
- },
- "es/sofia/e6p_not_cerveza": {
-  "bytes": 24702,
-  "created": "2026-12-12T17:49:28",
-  "hash": "6668f81ca742",
-  "model_id": "eleven_multilingual_v2",
-  "request_id": "joQdXLsef7o1niOBI0EC",
-  "text": "no una cerveza.",
-  "voice_id": "aYQAm4rWuigkeuRA5i92",
-  "voice_name": "grandma aurora"
- },
- "es/sofia/e6p_not_chocolate": {
-  "bytes": 35987,
-  "created": "2026-12-12T17:49:29",
-  "hash": "cac3681887ee",
-  "model_id": "eleven_multilingual_v2",
-  "request_id": "9ByQPb9eGtYrnO53ElKC",
-  "text": "no un chocolate caliente.",
-  "voice_id": "aYQAm4rWuigkeuRA5i92",
-  "voice_name": "grandma aurora"
- },
- "es/sofia/e6p_not_ensalada": {
-  "bytes": 27628,
-  "created": "2026-12-12T17:49:31",
-  "hash": "6b8f5d21d466",
-  "model_id": "eleven_multilingual_v2",
-  "request_id": "avPQpU8UwySD7tYnsHJ8",
-  "text": "no una ensalada.",
-  "voice_id": "aYQAm4rWuigkeuRA5i92",
-  "voice_name": "grandma aurora"
- },
- "es/sofia/e6p_not_jugo": {
-  "bytes": 35151,
-  "created": "2026-12-12T17:49:29",
-  "hash": "f59b4fa38c2b",
-  "model_id": "eleven_multilingual_v2",
-  "request_id": "RaXDP6C4dVmUi1Of2rGc",
-  "text": "no un jugo de naranja.",
-  "voice_id": "aYQAm4rWuigkeuRA5i92",
-  "voice_name": "grandma aurora"
- },
- "es/sofia/e6p_not_medialuna": {
-  "bytes": 30136,
-  "created": "2026-12-12T17:49:30",
-  "hash": "4aa923adb369",
-  "model_id": "eleven_multilingual_v2",
-  "request_id": "VafxRhG3Dw8c6VnPHR9O",
-  "text": "no una medialuna.",
-  "voice_id": "aYQAm4rWuigkeuRA5i92",
-  "voice_name": "grandma aurora"
- },
- "es/sofia/e6p_not_pastel": {
-  "bytes": 24284,
-  "created": "2026-12-12T17:49:31",
-  "hash": "a88c0df4fca1",
-  "model_id": "eleven_multilingual_v2",
-  "request_id": "a9pFzQz4dBE1egQU1Dkx",
-  "text": "no un pastel.",
-  "voice_id": "aYQAm4rWuigkeuRA5i92",
-  "voice_name": "grandma aurora"
- },
- "es/sofia/e6p_not_sandwich": {
-  "bytes": 24702,
-  "created": "2026-12-12T17:49:30",
-  "hash": "5bbe601a85cd",
-  "model_id": "eleven_multilingual_v2",
-  "request_id": "yCGtH5saUoVeyalSlTHZ",
-  "text": "no un sándwich.",
-  "voice_id": "aYQAm4rWuigkeuRA5i92",
-  "voice_name": "grandma aurora"
- },
- "es/sofia/e6p_not_sopa": {
-  "bytes": 23448,
-  "created": "2026-12-12T17:49:31",
-  "hash": "80dcb31a115e",
-  "model_id": "eleven_multilingual_v2",
-  "request_id": "8EVAWH6hYQm2tzyMwAu0",
-  "text": "no una sopa.",
-  "voice_id": "aYQAm4rWuigkeuRA5i92",
-  "voice_name": "grandma aurora"
- },
- "es/sofia/e6p_not_te": {
-  "bytes": 20523,
-  "created": "2026-12-12T17:49:28",
-  "hash": "40350b14a4c8",
-  "model_id": "eleven_multilingual_v2",
-  "request_id": "exj4G81zoTBbaIVXwBrC",
-  "text": "no un té.",
-  "voice_id": "aYQAm4rWuigkeuRA5i92",
-  "voice_name": "grandma aurora"
- },
- "es/sofia/e6p_not_tostada": {
-  "bytes": 27210,
-  "created": "2026-12-12T17:49:30",
-  "hash": "fc18825f9d73",
-  "model_id": "eleven_multilingual_v2",
-  "request_id": "VltbxoSuO7EmR1spFpJu",
-  "text": "no una tostada.",
-  "voice_id": "aYQAm4rWuigkeuRA5i92",
-  "voice_name": "grandma aurora"
- },
- "es/sofia/e6p_ordered_agua": {
-  "bytes": 26374,
-  "created": "2026-12-12T17:49:29",
-  "hash": "00b4b27e2684",
-  "model_id": "eleven_multilingual_v2",
-  "request_id": "cJMVgB7L4j6KiCBMmvDj",
-  "text": "Pedí un agua,",
-  "voice_id": "aYQAm4rWuigkeuRA5i92",
-  "voice_name": "grandma aurora"
- },
- "es/sofia/e6p_ordered_cafe": {
-  "bytes": 25538,
-  "created": "2026-12-12T17:49:28",
-  "hash": "d69466e8bf98",
-  "model_id": "eleven_multilingual_v2",
-  "request_id": "QvM20uBcOGpMdKTwYZZw",
-  "text": "Pedí un café,",
-  "voice_id": "aYQAm4rWuigkeuRA5i92",
-  "voice_name": "grandma aurora"
- },
- "es/sofia/e6p_ordered_cerveza": {
-  "bytes": 30972,
-  "created": "2026-12-12T17:49:28",
-  "hash": "61cc445ae7e3",
-  "model_id": "eleven_multilingual_v2",
-  "request_id": "qSqEp1BUaJm1fCeS57PX",
-  "text": "Pedí una cerveza,",
-  "voice_id": "aYQAm4rWuigkeuRA5i92",
-  "voice_name": "grandma aurora"
- },
- "es/sofia/e6p_ordered_chocolate": {
-  "bytes": 41838,
-  "created": "2026-12-12T17:49:29",
-  "hash": "cd5e73e6d857",
-  "model_id": "eleven_multilingual_v2",
-  "request_id": "AwGQ9tjiOaFUdrK8kT1R",
-  "text": "Pedí un chocolate caliente,",
-  "voice_id": "aYQAm4rWuigkeuRA5i92",
-  "voice_name": "grandma aurora"
- },
- "es/sofia/e6p_ordered_ensalada": {
-  "bytes": 29300,
-  "created": "2026-12-12T17:49:31",
-  "hash": "dfb757f87a41",
-  "model_id": "eleven_multilingual_v2",
-  "request_id": "IQK1DxWxZLFcU4EAKLy5",
-  "text": "Pedí una ensalada,",
-  "voice_id": "aYQAm4rWuigkeuRA5i92",
-  "voice_name": "grandma aurora"
- },
- "es/sofia/e6p_ordered_jugo": {
-  "bytes": 40585,
-  "created": "2026-12-12T17:49:29",
-  "hash": "2642d3259da9",
-  "model_id": "eleven_multilingual_v2",
-  "request_id": "N1KPTD9bTj1l3D8Kd6s8",
-  "text": "Pedí un jugo de naranja,",
-  "voice_id": "aYQAm4rWuigkeuRA5i92",
-  "voice_name": "grandma aurora"
- },
- "es/sofia/e6p_ordered_medialuna": {
-  "bytes": 33897,
-  "created": "2026-12-12T17:49:30",
-  "hash": "404fe5c62db7",
-  "model_id": "eleven_multilingual_v2",
-  "request_id": "fDBsGMOpMbImEvHmB10M",
-  "text": "Pedí una medialuna,",
-  "voice_id": "aYQAm4rWuigkeuRA5i92",
-  "voice_name": "grandma aurora"
- },
- "es/sofia/e6p_ordered_pastel": {
-  "bytes": 28464,
-  "created": "2026-12-12T17:49:31",
-  "hash": "0f47c06cb951",
-  "model_id": "eleven_multilingual_v2",
-  "request_id": "nSQlXAgslNlVJGi00CDG",
-  "text": "Pedí un pastel,",
-  "voice_id": "aYQAm4rWuigkeuRA5i92",
-  "voice_name": "grandma aurora"
- },
- "es/sofia/e6p_ordered_sandwich": {
-  "bytes": 26374,
-  "created": "2026-12-12T17:49:30",
-  "hash": "9400d6d182df",
-  "model_id": "eleven_multilingual_v2",
-  "request_id": "dkBxD8lGM7DsKuah9xGU",
-  "text": "Pedí un sándwich,",
-  "voice_id": "aYQAm4rWuigkeuRA5i92",
-  "voice_name": "grandma aurora"
- },
- "es/sofia/e6p_ordered_sopa": {
-  "bytes": 27628,
-  "created": "2026-12-12T17:49:31",
-  "hash": "4c4fa69d0fac",
-  "model_id": "eleven_multilingual_v2",
-  "request_id": "vwnbeQAHMGvyEbMXxsrl",
-  "text": "Pedí una sopa,",
-  "voice_id": "aYQAm4rWuigkeuRA5i92",
-  "voice_name": "grandma aurora"
- },
- "es/sofia/e6p_ordered_te": {
-  "bytes": 22612,
-  "created": "2026-12-12T17:49:28",
-  "hash": "697ee1f84ac5",
-  "model_id": "eleven_multilingual_v2",
-  "request_id": "eb0TySAi0aAisepDvLJp",
-  "text": "Pedí un té,",
-  "voice_id": "aYQAm4rWuigkeuRA5i92",
-  "voice_name": "grandma aurora"
- },
- "es/sofia/e6p_ordered_tostada": {
-  "bytes": 31390,
-  "created": "2026-12-12T17:49:30",
-  "hash": "f2b32a64544c",
-  "model_id": "eleven_multilingual_v2",
-  "request_id": "XkTfw8oBKXFfLkNbp4vp",
-  "text": "Pedí una tostada,",
-  "voice_id": "aYQAm4rWuigkeuRA5i92",
-  "voice_name": "grandma aurora"
- },
- "es/sofia/e6p_the_agua_big": {
-  "bytes": 26374,
-  "created": "2026-12-12T17:38:02",
-  "hash": "366f65ed6956",
-  "model_id": "eleven_multilingual_v2",
-  "request_id": "CXTGnrHViH0woJk627TD",
-  "text": "El agua grande.",
-  "voice_id": "aYQAm4rWuigkeuRA5i92",
-  "voice_name": "grandma aurora"
- },
- "es/sofia/e6p_the_agua_small": {
-  "bytes": 30972,
-  "created": "2026-12-12T17:38:02",
-  "hash": "4de24176ffd2",
-  "model_id": "eleven_multilingual_v2",
-  "request_id": "SVOyX9bdquJAghnMe80U",
-  "text": "El agua pequeña.",
-  "voice_id": "aYQAm4rWuigkeuRA5i92",
-  "voice_name": "grandma aurora"
- },
- "es/sofia/e6p_the_cafe_big": {
-  "bytes": 28464,
-  "created": "2026-12-12T17:38:00",
-  "hash": "b853921bfbf9",
-  "model_id": "eleven_multilingual_v2",
-  "request_id": "2nt3QJrBNDxvX98F38ir",
-  "text": "El café grande.",
-  "voice_id": "aYQAm4rWuigkeuRA5i92",
-  "voice_name": "grandma aurora"
- },
- "es/sofia/e6p_the_cafe_small": {
-  "bytes": 28464,
-  "created": "2026-12-12T17:37:59",
-  "hash": "831fc9d189e8",
-  "model_id": "eleven_multilingual_v2",
-  "request_id": "UUPB4qx3SpN2QRyq18Wo",
-  "text": "El café pequeño.",
-  "voice_id": "aYQAm4rWuigkeuRA5i92",
-  "voice_name": "grandma aurora"
- },
- "es/sofia/e6p_the_cerveza_big": {
-  "bytes": 31390,
-  "created": "2026-12-12T17:38:00",
-  "hash": "7abc6b116fa2",
-  "model_id": "eleven_multilingual_v2",
-  "request_id": "KXIZYSk64YJXkpEtKvwm",
-  "text": "La cerveza grande.",
-  "voice_id": "aYQAm4rWuigkeuRA5i92",
-  "voice_name": "grandma aurora"
- },
- "es/sofia/e6p_the_cerveza_small": {
-  "bytes": 36823,
-  "created": "2026-12-12T17:38:00",
-  "hash": "134f83ddb473",
-  "model_id": "eleven_multilingual_v2",
-  "request_id": "zwpaTXxxpl9mJsGYoXEa",
-  "text": "La cerveza pequeña.",
-  "voice_id": "aYQAm4rWuigkeuRA5i92",
-  "voice_name": "grandma aurora"
- },
- "es/sofia/e6p_the_chocolate_big": {
-  "bytes": 54377,
-  "created": "2026-12-12T17:38:01",
-  "hash": "3d86ef29e90a",
-  "model_id": "eleven_multilingual_v2",
-  "request_id": "emBjVJChGAMyP2oElObI",
-  "text": "El chocolate caliente grande.",
-  "voice_id": "aYQAm4rWuigkeuRA5i92",
-  "voice_name": "grandma aurora"
- },
- "es/sofia/e6p_the_chocolate_small": {
-  "bytes": 41003,
-  "created": "2026-12-12T17:38:01",
-  "hash": "315c7196b925",
-  "model_id": "eleven_multilingual_v2",
-  "request_id": "ac6UYgXmejuoZ3lzpkZe",
-  "text": "El chocolate caliente pequeño.",
-  "voice_id": "aYQAm4rWuigkeuRA5i92",
-  "voice_name": "grandma aurora"
- },
- "es/sofia/e6p_the_jugo_big": {
-  "bytes": 44346,
-  "created": "2026-12-12T17:38:02",
-  "hash": "c007e3ba8c5d",
-  "model_id": "eleven_multilingual_v2",
-  "request_id": "BWtpuIrls4E7zpEFKX6g",
-  "text": "El jugo de naranja grande.",
-  "voice_id": "aYQAm4rWuigkeuRA5i92",
-  "voice_name": "grandma aurora"
- },
- "es/sofia/e6p_the_jugo_small": {
-  "bytes": 44764,
-  "created": "2026-12-12T17:38:01",
-  "hash": "1a15e6198bd0",
-  "model_id": "eleven_multilingual_v2",
-  "request_id": "RNeg8zUrgeAXlcjIthNc",
-  "text": "El jugo de naranja pequeño.",
-  "voice_id": "aYQAm4rWuigkeuRA5i92",
-  "voice_name": "grandma aurora"
- },
- "es/sofia/e6p_the_te_big": {
-  "bytes": 26374,
-  "created": "2026-12-12T17:38:01",
-  "hash": "b9f850ee6148",
-  "model_id": "eleven_multilingual_v2",
-  "request_id": "xMmTL0g2GGi64gMGvpcr",
-  "text": "El té grande.",
-  "voice_id": "aYQAm4rWuigkeuRA5i92",
-  "voice_name": "grandma aurora"
- },
- "es/sofia/e6p_the_te_small": {
-  "bytes": 32225,
-  "created": "2026-12-12T17:38:00",
-  "hash": "6b630d5e7376",
-  "model_id": "eleven_multilingual_v2",
-  "request_id": "BmH2avukVvMuGKmQiCBr",
-  "text": "El té pequeño.",
-  "voice_id": "aYQAm4rWuigkeuRA5i92",
-  "voice_name": "grandma aurora"
- },
- "es/sofia/r1": {
-  "bytes": 19687,
-  "created": "2026-12-12T14:59:58",
-  "hash": "42774be6bbeb",
-  "model_id": "eleven_multilingual_v2",
-  "request_id": "0BiDlNkY4wg6OdJ3CFa0",
-  "text": "¡Gracias!",
-  "voice_id": "aYQAm4rWuigkeuRA5i92",
-  "voice_name": "grandma aurora"
  },
  "es/wine_seller/e2_m3": {
   "bytes": 19687,

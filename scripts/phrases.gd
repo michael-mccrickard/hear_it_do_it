@@ -321,7 +321,8 @@ const TEXT := {
 		"e6_hi_lucia": "Hola, buenos días, soy Lucía.",
 		"e6_pick_lucia": "Hola, soy Lucía. Vengo a buscar mi pedido.",
 		"e6_notmine_lucia": "No, ese no es mío. Soy Lucía.",
-		"e6_notmine_sofia": "No, ese no es mío. Soy Sofía.",
+		"e6_notmine_isabella": "No, ese no es mío. Soy Isabella.",
+		"e6_notmine_juan": "No, ese no es mío. Soy Juan.",
 	},
 	"en": {
 		"h1": "Hello. My name is Jorge. Are you ready?",
@@ -505,7 +506,7 @@ const TEXT := {
 		"e4_x1": "Oops, that's too much.",
 		"e4_l1": "All right. One box for Ana in Guatemala.",
 		"e4_l2": "All right. One box for Luis in Colombia.",
-		"e4_l3": "All right. One box for Sofía in the United States.",
+		"e4_l3": "All right. One box for Sophie in the United States.",
 		"e4_l4": "All right. One box for Tomás in Argentina.",
 		"e4_l5": "All right. One box for Elena in Spain.",
 		"e4_p4": "Four dollars, please.",
@@ -625,10 +626,11 @@ const TEXT := {
 		"e6_hi_maria": "Hello, good morning, this is María.",
 		"e6_pick_maria": "Hi, I'm María. I'm here to pick up my order.",
 		"e6_notmine_maria": "No, that one isn't mine. I'm María.",
-		"e6_hi_lucia": "Hello, good morning, this is Lucía.",
-		"e6_pick_lucia": "Hi, I'm Lucía. I'm here to pick up my order.",
-		"e6_notmine_lucia": "No, that one isn't mine. I'm Lucía.",
-		"e6_notmine_sofia": "No, that one isn't mine. I'm Sofía.",
+		"e6_hi_lucia": "Hello, good morning, this is Lucy.",
+		"e6_pick_lucia": "Hi, I'm Lucy. I'm here to pick up my order.",
+		"e6_notmine_lucia": "No, that one isn't mine. I'm Lucy.",
+		"e6_notmine_isabella": "No, that one isn't mine. I'm Elizabeth.",
+		"e6_notmine_juan": "No, that one isn't mine. I'm John.",
 	},
 }
 
@@ -701,6 +703,11 @@ const TRANSLATION := {
 }
 
 
+## Characters who go by another name in English: Spanish name -> English. A
+## caption's translation keeps the name that was spoken.
+const NAMES := {"Lucía": "Lucy", "Isabella": "Elizabeth", "Juan": "John", "Sofía": "Sophie"}
+
+
 ## A line's translation into `lang` (L1), for the caption a player clicks:
 ## TRANSLATION, then the line's text in `lang`. Each language's track uses its
 ## own currency (pesos in Spanish, dollars in English), so a price is
@@ -713,4 +720,10 @@ static func translation(lang: String, id: String) -> String:
 		s = s.replace("dollars", "pesos")
 	elif lang == "es" and s.contains("pesos") and text("en", id).contains("dollars"):
 		s = s.replace("pesos", "dólares")
+	# The name the player heard, too: "It's for Lucía", not Lucy.
+	for es in NAMES:
+		if lang == "en":
+			s = s.replace(NAMES[es], es)
+		else:
+			s = s.replace(es, NAMES[es])
 	return s

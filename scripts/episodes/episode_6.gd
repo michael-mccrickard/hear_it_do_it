@@ -44,7 +44,7 @@ const NINTH_TABLE_COLOR := "pink"
 ## The dining room's diners (speaker ids), one for-here order each. All but
 ## SOLO_DINER sit at the DINING_CHAIR_CELLS tables (back chair); SOLO_DINER
 ## sits alone at a table without chairs (on her own, no chair drawn).
-const DINERS := ["rosa", "jorge", "wine_seller", "sofia", "lucia"]
+const DINERS := ["rosa", "jorge", "wine_seller", "isabella", "lucia"]
 const SOLO_DINER := "lucia"
 ## The diners' orders, in the order they come: drinks and foods (plain items,
 ## a drink in a random size). DINING_MISTAKES of them come out of the kitchen
@@ -845,7 +845,7 @@ func bag_names() -> Array:
 	for k in service_order.slice(service_index):
 		var o: Dictionary = orders[k]
 		if not o["here"]:
-			names.append(Cafe6Phrases.CALLER_NAMES[o["caller"]])
+			names.append(Cafe6Phrases.name_of(o["caller"], Episode.language))
 	var me: Dictionary = current_pickup()
 	var extra: Array = []
 	if not me.is_empty() and LOOKALIKES.has(me["caller"]):

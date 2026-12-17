@@ -45,7 +45,7 @@ const CUSTOMERS := [
 	{"name": "Luis", "flag": "CO", "tier": "middle", "label": "e4_l2",
 		"face": {"skin": Color(0.72, 0.52, 0.38), "hair": Color(0.1, 0.08, 0.07), "style": "short", "extra": "mustache",
 			"shirt": Color(0.3, 0.55, 0.35), "bg": Color(0.98, 0.93, 0.8)}},
-	{"name": "Sofía", "flag": "US", "tier": "middle",
+	{"name": "Sofía", "name_en": "Sophie", "flag": "US", "tier": "middle",
 		"label": "e4_l3",
 		"face": {"skin": Color(0.96, 0.8, 0.68), "hair": Color(0.9, 0.75, 0.38), "style": "ponytail", "extra": "",
 			"shirt": Color(0.35, 0.45, 0.85), "bg": Color(0.9, 0.95, 0.88)}},
@@ -56,6 +56,12 @@ const CUSTOMERS := [
 		"face": {"skin": Color(0.88, 0.68, 0.52), "hair": Color(0.55, 0.2, 0.1), "style": "curly", "extra": "",
 			"shirt": Color(0.9, 0.7, 0.2), "bg": Color(0.88, 0.9, 0.98)}},
 ]
+
+## A customer's name in a language ("name_<lang>" where it differs).
+static func customer_name(c: Dictionary, lang: String) -> String:
+	return c.get("name_" + lang, c.get("name", ""))
+
+
 ## Price ranges in pesos, by how far the country is from Mexico.
 const TIERS := {"near": [4, 9], "middle": [10, 14], "far": [15, 20]}
 
@@ -1175,10 +1181,10 @@ func _build_list(i: int) -> void:
 		c.queue_free()
 	_list.cells.clear()
 	var head := Label.new()
-	head.text = "%s %s" % [UiText.t("name_label", Episode.language), CUSTOMERS[i]["name"]]
+	head.text = "%s %s" % [UiText.t("name_label", Episode.language), customer_name(CUSTOMERS[i], Episode.language)]
 	head.position = Vector2(18, 8)
 	head.size = Vector2(list_rect.size.x - 36.0, list_header_font_size * 1.4)
-	var who: String = CUSTOMERS[i]["name"]
+	var who := customer_name(CUSTOMERS[i], Episode.language)
 	head.set_meta(HoverNames.META_TRANSLATE, func():
 		return "%s %s" % [UiText.t("name_label", Episode.l1()), who])
 	head.add_theme_font_size_override("font_size", list_header_font_size)

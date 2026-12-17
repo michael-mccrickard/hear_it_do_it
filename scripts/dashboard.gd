@@ -38,12 +38,14 @@ const VOICES := {
 	"wine_seller": {"es": ["es-US", "Carlos"], "en": ["en-US", "Kenneth"]},
 	"maria": {"es": ["es-US", "Penelope"], "en": ["en-US", "Kimberly"]},
 	"lucia": {"es": ["es-MX", "Mia"], "en": ["en-US", "Salli"]},
-	"sofia": {"es": ["es-US", "Lupe"], "en": ["en-US", "Kimberly"]},
+	"isabella": {"es": ["es-US", "Lupe"], "en": ["en-US", "Kimberly"]},
+	"juan": {"es": ["es-MX", "Andres"], "en": ["en-US", "Stephen"]},
 	"you": {"es": ["es-ES", "Lucia"], "en": ["en-US", "Danielle"]},
 }
 ## Speaker folders in panel order, with the names the panel shows.
 const NPCS := [["jorge", "Jorge"], ["rosa", "Rosa"], ["baker", "Gabriel"],
-	["dress_owner", "Julia"], ["wine_seller", "Carlos"], ["maria", "María"], ["lucia", "Lucía"], ["sofia", "Sofía"],
+	["dress_owner", "Julia"], ["wine_seller", "Carlos"], ["maria", "María"], ["lucia", "Lucía"], ["isabella", "Isabella"],
+	["juan", "Juan"],
 	["you", "You (player)"]]
 const LANGS := ["es", "en"]
 const EL_VOICES := "res://tools/elevenlabs_voices.json"

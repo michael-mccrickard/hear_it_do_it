@@ -1,4 +1,6 @@
 {
+ "es/isabella/e6_notmine_isabella": "No, ese no es mío. Soy Isabela.",
+ "es/dress_owner/e6p_for_isabella": "Es para Isabela.",
  "es/jorge/e4_n11": "Ónse.",
  "es/jorge/e4_n12": "Dóse.",
  "es/jorge/e4_n13": {
@@ -655,14 +657,14 @@
    "stability": 0.0
   }
  },
- "es/sofia/e6_what": {
+ "es/isabella/e6_what": {
   "text": "[very puzzled, confused] ¿Cómooo?",
   "model_id": "eleven_v3",
   "voice_settings": {
    "stability": 0.0
   }
  },
- "en/sofia/e6_what": {
+ "en/isabella/e6_what": {
   "text": "[very puzzled, confused] Sorryyy?",
   "model_id": "eleven_v3",
   "voice_settings": {
@@ -795,28 +797,28 @@
    "stability": 0.0
   }
  },
- "es/sofia/e6_hmm": {
+ "es/isabella/e6_hmm": {
   "text": "[sighs, disappointed] Mmm...",
   "model_id": "eleven_v3",
   "voice_settings": {
    "stability": 0.0
   }
  },
- "es/sofia/e6_uy": {
+ "es/isabella/e6_uy": {
   "text": "[sighs, disappointed] Uy, no...",
   "model_id": "eleven_v3",
   "voice_settings": {
    "stability": 0.0
   }
  },
- "en/sofia/e6_hmm": {
+ "en/isabella/e6_hmm": {
   "text": "[sighs, disappointed] Hmm...",
   "model_id": "eleven_v3",
   "voice_settings": {
    "stability": 0.0
   }
  },
- "en/sofia/e6_uy": {
+ "en/isabella/e6_uy": {
   "text": "[sighs, disappointed] Oh, no...",
   "model_id": "eleven_v3",
   "voice_settings": {

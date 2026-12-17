@@ -22,7 +22,8 @@ const CAST := {
 	"wine_seller": {"npc": "wine_store_owner", "name": "person_carlos"},
 	"maria": {"npc": "", "name": "person_maria"},
 	"lucia": {"npc": "wom2", "name": "person_lucia"},
-	"sofia": {"npc": "granny", "name": "person_sofia"},
+	"isabella": {"npc": "granny", "name": "person_isabella"},
+	"juan": {"npc": "man2", "name": "person_juan"},
 }
 
 

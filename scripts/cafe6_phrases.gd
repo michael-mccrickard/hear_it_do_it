@@ -128,10 +128,12 @@ static func mods(id: String) -> Dictionary:
 
 const SIZES := ["small", "big"]
 
-## The five callers (speaker folders) and their names.
+## The five callers (speaker folders).
 const CALLERS := ["rosa", "jorge", "wine_seller", "maria", "lucia"]
-const CALLER_NAMES := {"rosa": "Rosa", "jorge": "Jorge", "wine_seller": "Carlos",
-	"maria": "María", "lucia": "Lucía", "sofia": "Sofía"}
+
+## A character's name in a language (Lucía is Lucy in English): UiText's.
+static func name_of(speaker: String, lang: String) -> String:
+	return UiText.t(Cast.name_id(speaker), lang)
 
 
 # --- ids ----------------------------------------------------------------------------------
@@ -309,8 +311,8 @@ static func text(lang: String, id: String) -> String:
 		return ("no %s." % ITEM_ES[nid][0]) if es else ("not %s." % ITEM_EN[nid][0])
 	if p.begins_with("for_"):
 		var c := p.trim_prefix("for_")
-		if CALLER_NAMES.has(c):
-			return ("Es para %s." if es else "It's for %s.") % CALLER_NAMES[c]
+		if Cast.name_id(c) != "":
+			return ("Es para %s." if es else "It's for %s.") % name_of(c, lang)
 		return ""
 	if p.begins_with("t_"):
 		var hhmm := int(p.trim_prefix("t_"))

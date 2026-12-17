@@ -4,7 +4,7 @@ extends Node2D
 ## it's in the café's coordinates, under the room). A table in each of the
 ## nine cells (Episode6Story.tables), chairs only at DINING_CHAIR_ANGLES and
 ## only at the DINING_CHAIR_CELLS tables, a diner in each of those tables'
-## back chair (Episode6Story.dining_seats: Rosa, Jorge, Carlos, Sofía).
+## back chair (Episode6Story.dining_seats: Rosa, Jorge, Carlos, Isabella).
 ##
 ## Each diner's order in turn (Episode6Story.dining_orders; three of the five
 ## come out of the kitchen wrong): the serving tray comes up in the bar with

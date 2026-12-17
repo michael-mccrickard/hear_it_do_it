@@ -74,7 +74,7 @@ const TEXT := {
 	# here so nothing is missing.
 	"ep7_intro_title": {"en": "Dance Test", "es": "Prueba de baile"},
 	"ep7_intro_body": {
-		"en": "Jorge, Rosa and Lucía dance.",
+		"en": "Jorge, Rosa and Lucy dance.",
 		"es": "Jorge, Rosa y Lucía bailan.",
 	},
 	# Episode 6's order slip button (L2, translated on mouseover).
@@ -125,15 +125,17 @@ const TEXT := {
 
 	# --- names on mouseover (hover_names.gd): L2, and L1 too with captions on ------------
 	# Bare nouns: no colors, sizes or flavors (that's what the player listens for).
-	# Spanish with its article, for the gender. "person_" ids are proper names.
+	# Spanish with its article, for the gender. "person_" ids are proper names
+	# (some characters go by another name in English).
 	"person_jorge": {"es": "Jorge", "en": "Jorge"},
 	"person_rosa": {"es": "Rosa", "en": "Rosa"},
 	"person_gabriel": {"es": "Gabriel", "en": "Gabriel"},
 	"person_julia": {"es": "Julia", "en": "Julia"},
 	"person_carlos": {"es": "Carlos", "en": "Carlos"},
 	"person_maria": {"es": "María", "en": "María"},
-	"person_lucia": {"es": "Lucía", "en": "Lucía"},
-	"person_sofia": {"es": "Sofía", "en": "Sofía"},
+	"person_lucia": {"es": "Lucía", "en": "Lucy"},
+	"person_isabella": {"es": "Isabella", "en": "Elizabeth"},
+	"person_juan": {"es": "Juan", "en": "John"},
 	"name_e6_cafe": {"es": "el café", "en": "coffee"},
 	"name_e6_cerveza": {"es": "la cerveza", "en": "beer"},
 	"name_e6_te": {"es": "el té", "en": "tea"},
@@ -224,8 +226,9 @@ const TEXT := {
 	"speaker_dress_owner": {"en": "Julia", "es": "Julia"},
 	"speaker_wine_seller": {"en": "Carlos", "es": "Carlos"},
 	"speaker_maria": {"en": "María", "es": "María"},
-	"speaker_lucia": {"en": "Lucía", "es": "Lucía"},
-	"speaker_sofia": {"en": "Sofía", "es": "Sofía"},
+	"speaker_lucia": {"en": "Lucy", "es": "Lucía"},
+	"speaker_isabella": {"en": "Elizabeth", "es": "Isabella"},
+	"speaker_juan": {"en": "John", "es": "Juan"},
 	"speaker_you": {"en": "You", "es": "Tú"},
 }
 

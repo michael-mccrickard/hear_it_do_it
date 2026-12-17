@@ -33,9 +33,13 @@
 		"es": {"voice_id": "g10k86KeEUyBqW9lcKYg", "voice_name": "lizy"},
 		"en": {"voice_id": "FILL_lucia_en", "voice_name": ""}
 	},
-	"sofia": {
+	"isabella": {
 		"es": {"voice_id": "aYQAm4rWuigkeuRA5i92", "voice_name": "grandma aurora"},
-		"en": {"voice_id": "FILL_sofia_en", "voice_name": ""}
+		"en": {"voice_id": "FILL_isabella_en", "voice_name": ""}
+	},
+	"juan": {
+		"es": {"voice_id": "FILL_juan_es", "voice_name": ""},
+		"en": {"voice_id": "FILL_juan_en", "voice_name": ""}
 	},
 	"you": {
 		"es": {"voice_id": "ByzPpv6d6pT90CCpgb7k", "voice_name": "luisa"},

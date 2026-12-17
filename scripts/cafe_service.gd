@@ -207,7 +207,7 @@ func _deliver_here(o: Dictionary) -> bool:
 
 
 func _deliver_togo(o: Dictionary, who: Cafe6Art.Person) -> bool:
-	var me: String = Cafe6Phrases.CALLER_NAMES[o["caller"]]
+	var me: String = Cafe6Phrases.name_of(o["caller"], Episode.language)
 	var bags := {}
 	for name in e6.bag_names():
 		var ic := _bar_icon("tool", "bag", Vector2(130, 92))

@@ -436,7 +436,8 @@ var _last_line := {}
 const PERSON_SPEAKER := {
 	"person_jorge": "jorge", "person_rosa": "rosa", "person_gabriel": "baker",
 	"person_julia": "dress_owner", "person_carlos": "wine_seller",
-	"person_maria": "maria", "person_lucia": "lucia", "person_sofia": "sofia",
+	"person_maria": "maria", "person_lucia": "lucia", "person_isabella": "isabella",
+	"person_juan": "juan",
 }
 
 
