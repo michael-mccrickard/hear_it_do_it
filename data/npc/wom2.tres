@@ -476,6 +476,14 @@ head_scales = {
 "SitProfile": 1.0
 }
 }
+worn_fits = {
+"young_woman_hat_facing": {
+"Neutral": [Vector2(0, -155.155), 0.62, "front"]
+},
+"young_woman_hat_isometric": {
+"Neutral": [Vector2(0, -155.155), 0.66, "front"]
+}
+}
 clothes = {
 "body/SitFacing": {
 "bottom": [Vector2(-103.9, 307.7)],

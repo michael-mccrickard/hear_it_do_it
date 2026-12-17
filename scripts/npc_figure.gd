@@ -18,6 +18,10 @@ extends Node2D
 ##                      drawn at the Neutral head's spot).
 ##   set_clothes(top, bottom)  colors the shirt and pants (Outfit), in every
 ##                      pose that has clothes seeds; no arguments: as drawn
+##   set_hat(prop, color)  a hat (art/props/worn, by file name without the
+##                      extension) tinted `color`, placed by the data file
+##                      (NPC_Data.worn_place); "" takes it off. It follows
+##                      the head; a full-sprite pose shows none.
 ##   set_talking(on)    the talking head while a line plays (callers wrap
 ##                      their lines in it)
 ##   set_flipped(on)    faces away from its resting orientation (`mirrored`)
@@ -78,6 +82,9 @@ var _face: Array = []
 ## set_clothes' colors.
 var _top := Outfit.AS_DRAWN
 var _bottom := Outfit.AS_DRAWN
+var _hat := ""
+var _hat_sprite: Sprite2D
+var _old_hat: Sprite2D
 
 
 func _ready() -> void:
@@ -106,9 +113,13 @@ func _build_nodes() -> void:
 	_figure = _part("Figure")
 	_body = _sprite(_figure, "Body")
 	_head = _sprite(_figure, "Head")
+	_hat_sprite = _sprite(_figure, "Hat")
+	_hat_sprite.visible = false
 	_old = _part("FigureOld")
 	_old_body = _sprite(_old, "Body")
 	_old_head = _sprite(_old, "Head")
+	_old_hat = _sprite(_old, "Hat")
+	_old_hat.visible = false
 	_hand = get_node_or_null("Hand")
 	if _hand == null:
 		_hand = Marker2D.new()
@@ -182,7 +193,7 @@ func stand_at(feet: Vector2, height: float, sized_by := "waiting") -> void:
 
 ## True if a point (global coordinates) is on the figure's opaque pixels.
 func is_on(global: Vector2) -> bool:
-	for s: Sprite2D in [_body, _head]:
+	for s: Sprite2D in [_body, _head, _hat_sprite]:
 		if s.visible and s.texture:
 			var p := s.to_local(global)
 			if s.get_rect().has_point(p) and s.is_pixel_opaque(p):
@@ -239,6 +250,14 @@ func set_clothes(top := Outfit.AS_DRAWN, bottom := Outfit.AS_DRAWN) -> void:
 	_bottom = bottom
 	if pose != "":
 		_dress()
+
+
+func set_hat(prop: String, color := Color.WHITE) -> void:
+	_hat = prop
+	_hat_sprite.texture = load(NPC_Data.WORN_DIR + prop + ".png") if prop != "" else null
+	_hat_sprite.modulate = color
+	if pose != "":
+		_update_head()
 
 
 func _dress() -> void:
@@ -303,6 +322,12 @@ func _snapshot() -> void:
 	_old_head.position = _head.position
 	_old_head.scale = _head.scale
 	_old_head.visible = _head.visible
+	_old_hat.texture = _hat_sprite.texture
+	_old_hat.position = _hat_sprite.position
+	_old_hat.scale = _hat_sprite.scale
+	_old_hat.flip_h = _hat_sprite.flip_h
+	_old_hat.visible = _hat_sprite.visible
+	_old_hat.modulate = _hat_sprite.modulate
 	_orient(_old, _facing_mirrored())
 	_old.modulate.a = 1.0
 
@@ -362,6 +387,7 @@ func _update_head() -> void:
 	var p: Array = _poses[pose]
 	# A full sprite (head included, e.g. "distressed") has no head.
 	_head.visible = p[1] != "" and not _data.entry_is_full(p)
+	_hat_sprite.visible = _head.visible and _hat != ""
 	if not _head.visible:
 		return
 	var heads: Array = _face if not _face.is_empty() else [p[1], p[2]]
@@ -369,6 +395,11 @@ func _update_head() -> void:
 	_head.texture = _data.head_texture(head)
 	_head.position = canvas / 2.0 + _data.head_offset(head, p[0])
 	_head.scale = Vector2.ONE * _data.head_scale(head, p[0])
+	if _hat != "":
+		var at: Array = _data.worn_place(_hat, _hat_sprite.texture, head, p[0])
+		_hat_sprite.position = canvas / 2.0 + at[0]
+		_hat_sprite.scale = Vector2.ONE * (at[1] / _hat_sprite.texture.get_height())
+		_hat_sprite.flip_h = _data.is_flipped(_hat)
 
 
 func _on_tap_input(_viewport: Node, event: InputEvent, _shape_idx: int) -> void:

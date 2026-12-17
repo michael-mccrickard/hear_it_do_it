@@ -1,5 +1,9 @@
 class_name CafeDining
 extends Node2D
+## PARKED (Episode6Story.DINING_ORDERS): one order per diner, by name, some of
+## them wrong and fixed in CafeRepair. The dining room now plays CafeTables,
+## which extends this for the room, the bar, the help ladder and the camera.
+##
 ## Episode 6, phase 2: the dining room after the kitchen (CafeShift adds it;
 ## it's in the café's coordinates, under the room). A table in each of the
 ## nine cells (Episode6Story.tables), chairs only at DINING_CHAIR_ANGLES and
@@ -73,9 +77,6 @@ const SEAT_POSE := {
 	330.0: ["sit_isometric", false],  # back right: facing down-left
 }
 
-## The clothes test (Episode 6, key 5): each diner in a different top and bottom.
-const TEST_CLOTHES := [Color("d8342c"), Color("2f5fc4"), Color("3f9b48"), Color("f2c230"), Color("8a4fb0")]
-
 var place: Node2D
 var e6: Episode6Story
 var room: CafeRoom
@@ -83,7 +84,10 @@ var room: CafeRoom
 var _furniture: Node2D
 var _tables := {}   # color -> CafeTable
 var _diners := {}   # speaker -> _Diner
-var _julia: StandingNpc
+## Who runs the room (Julia; Gabriel in CafeTables' second scene): the figure,
+## and their speaker id.
+var _host: StandingNpc
+var _host_id := Episode6Story.JULIA
 var _bar: CanvasLayer
 var _bar_row: HBoxContainer
 var _tray: _Tray = null
@@ -108,13 +112,7 @@ var _reply_again: Array = []
 
 
 func _ready() -> void:
-	e6 = Episode.story() as Episode6Story
-	room = place.room
-	_help.window_s = e6.response_window_s
-	_furniture = Node2D.new()
-	_furniture.y_sort_enabled = true
-	_furniture.z_index = 1  # over the room
-	add_child(_furniture)
+	_setup()
 	for cell in e6.tables:
 		var t := CafeTable.new()
 		t.color = e6.tables[cell]
@@ -125,8 +123,6 @@ func _ready() -> void:
 		if cell in Episode6Story.DINING_CHAIR_CELLS:
 			t.chair_angles = Episode6Story.DINING_CHAIR_ANGLES
 		_tables[t.color] = t
-	room.occupied = e6.tables.keys()
-	room.show_spots = false
 	for d in e6.dining_seats:
 		_diners[d] = _seat(d, e6.dining_seats[d], 270.0)
 	if test_extras:
@@ -135,25 +131,38 @@ func _ready() -> void:
 		# And alone at a table without chairs, facing us (on her own stool).
 		var bare: Array = CafeRoom.all_cells().filter(func(c): return not c in Episode6Story.DINING_CHAIR_CELLS)
 		_seat("lucia", e6.tables[e6.pick(bare)], 270.0)
-	if e6.test_clothes:
-		var n := 0
-		for d in _diners:
-			_diners[d].set_clothes(TEST_CLOTHES[n % TEST_CLOTHES.size()], TEST_CLOTHES[(n + 2) % TEST_CLOTHES.size()])
-			n += 1
 	# The orders already served stay on their tables.
 	for k in mini(e6.dining_index, e6.dining_orders.size()):
 		var o: Dictionary = e6.dining_orders[k]
 		_tables[o["table"]].dishes = o["lines"]
 		_diners[o["diner"]].set_mood("happy")
-	_julia = StandingNpc.new()
-	_julia.speaker = e6.JULIA
-	_julia.height = npc_height
-	_julia.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
-	_julia.z_index = Layers.FRONT
-	_julia.position = julia_position
-	add_child(_julia)
-	_face_julia("neutral")
+
+
+## The room, Julia and the bar (CafeTables uses it too).
+func _setup() -> void:
+	e6 = Episode.story() as Episode6Story
+	room = place.room
+	room.occupied = e6.tables.keys()
+	room.show_spots = false
+	_help.window_s = e6.response_window_s
+	_furniture = Node2D.new()
+	_furniture.y_sort_enabled = true
+	_furniture.z_index = 1  # over the room
+	add_child(_furniture)
+	_host = _make_host(e6.JULIA, npc_height)
+	_face_host("neutral")
 	_build_bar()
+
+
+func _make_host(sp: String, h: float) -> StandingNpc:
+	var n := StandingNpc.new()
+	n.speaker = sp
+	n.height = h
+	n.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
+	n.z_index = Layers.FRONT
+	n.position = julia_position
+	add_child(n)
+	return n
 
 
 ## The phase: each order in turn, then Julia's thanks. False if cut off.
@@ -169,8 +178,8 @@ func run() -> bool:
 	_busy = true
 	if not await _say_turns([[e6.J_END]], e6.JULIA):
 		return false
-	_face_julia("happy")
-	Fx.hop(_julia, 18.0, 2)
+	_face_host("happy")
+	Fx.hop(_host, 18.0, 2)
 	await _wait(1.0)
 	e6.phase = "done"
 	e6.changed.emit()
@@ -218,7 +227,7 @@ func _serve(o: Dictionary) -> bool:
 			if not await _say_turns([[Episode6Story.not_mine_line(who.who)]], who.who):
 				return false
 		else:
-			Fx.shake(_julia, 0.04, 3, 0.09)
+			Fx.shake(_host, 0.04, 3, 0.09)
 			if not await _say_turns([[e6.WRONG_LINE]], e6.JULIA):
 				return false
 		t.dishes = []
@@ -464,7 +473,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		get_viewport().set_input_as_handled()
 		_pick("table:" + best.color)
 		return
-	if _accepting and not _busy and _julia.hit_screen(pos) and not _last.is_empty():
+	if _accepting and not _busy and _host.hit_screen(pos) and not _last.is_empty():
 		get_viewport().set_input_as_handled()
 		_help.cancel()
 		_busy = true
@@ -566,8 +575,8 @@ func _seat(who: String, color: String, angle: float) -> _Diner:
 	return d
 
 
-func _face_julia(face: String) -> void:
-	_julia.set_pose(face)
+func _face_host(face: String) -> void:
+	_host.set_pose(face)
 
 
 # --- speech ------------------------------------------------------------------------------------
@@ -578,15 +587,15 @@ func _say_turns(turns: Array, sp: String) -> bool:
 	_last = [turns, sp]
 	var d: _Diner = _diners.get(sp)
 	var talk := 0
-	if sp == e6.JULIA:
-		_face_julia("happy")
-		talk = _julia.start_talking()
+	if sp == _host_id:
+		_face_host("happy")
+		talk = _host.start_talking()
 	elif d:
 		d.set_talking(true)
 	var ok: bool = await e6.play_turns(turns, sp)
-	if sp == e6.JULIA and is_instance_valid(_julia):
-		if _julia.stop_talking(talk):
-			_face_julia("neutral")
+	if sp == _host_id and is_instance_valid(_host):
+		if _host.stop_talking(talk):
+			_face_host("neutral")
 	elif d and is_instance_valid(d):
 		d.set_talking(false)
 	return ok
@@ -683,8 +692,6 @@ class _Diner extends Node2D:
 	var flipped := false
 	var _figure: NpcFigure
 	var _body: Sprite2D
-	var _top := Outfit.AS_DRAWN
-	var _bottom := Outfit.AS_DRAWN
 	var _ref_h := 0.0  # the sit_facing sprite's height: `height` is drawn at its scale
 
 	func _init(speaker: String, h: float, pose := "sit_facing", flip := false) -> void:
@@ -726,15 +733,6 @@ class _Diner extends Node2D:
 		else:
 			_show()
 
-	## Colors the shirt and pants (Outfit), in every mood.
-	func set_clothes(top := Outfit.AS_DRAWN, bottom := Outfit.AS_DRAWN) -> void:
-		_top = top
-		_bottom = bottom
-		if _figure:
-			_figure.set_clothes(top, bottom)
-		else:
-			_show()
-
 	func _show() -> void:
 		if _figure:
 			_figure.set_pose("sit_facing")
@@ -757,7 +755,6 @@ class _Diner extends Node2D:
 					if tex and _ref_h > 0.0:
 						h = height * tex.get_height() / _ref_h
 					Cast.dress(_body, who, p, h)
-					Outfit.wear(_body, d, d.pose_entry(p)[0], true, _top, _bottom)
 					break
 
 	## A little hop. Only the drawing moves, not the node: the node's y is

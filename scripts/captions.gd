@@ -28,6 +28,9 @@ var caption_center_y := 52.0  # lined up with the buttons' middle
 var max_width := 1280.0 - 174.0 - 16.0
 var pad := Vector2(16, 8)
 var font_size := 26
+## A long line is drawn smaller to stay on one line (so it doesn't hang down
+## over the room), but no smaller than this; past that it wraps.
+var min_font_size := 20
 var corner_radius := 10
 
 var hide_after_s := 6.0
@@ -184,12 +187,17 @@ func _render() -> void:
 	_style.bg_color = bg_l1 if _translated else bg_l2
 	var font: Font = _label.get_theme_font("font")
 	var inner := max_width - 2.0 * pad.x
-	var w := font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size).x
-	var h := font.get_height(font_size)
+	var fs := font_size
+	var w := font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x
+	while w > inner and fs > min_font_size:
+		fs -= 1
+		w = font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x
+	_label.add_theme_font_size_override("font_size", fs)
+	var h := font.get_height(fs)
 	if w > inner:
 		_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		w = inner
-		h = font.get_multiline_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, inner, font_size).y
+		h = font.get_multiline_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, inner, fs).y
 	else:
 		_label.autowrap_mode = TextServer.AUTOWRAP_OFF
 	w = ceilf(w) + 2.0

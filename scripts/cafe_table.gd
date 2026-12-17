@@ -40,6 +40,23 @@ var dishes: Array = []:
 	set(v):
 		dishes = v.duplicate()
 		_redraw_pieces()
+## Food and drinks at each seat (Episode 6's shared tables): chair angle ->
+## [item, …], drinks standing back and food in front, before that seat.
+var places: Dictionary = {}:
+	set(v):
+		places = v
+		_redraw_pieces()
+var places_alpha := 1.0:  # for fading what's on the table
+	set(v):
+		places_alpha = v
+		_redraw_pieces()
+## Where a seat's things stand, from the middle of the top at s = 1.
+const PLACE_X := {210.0: -33.0, 270.0: 0.0, 330.0: 33.0}
+const PLACE_DRINK := Vector2(-8, -2)
+const PLACE_FOOD := Vector2(5, 12)
+const PLACE_FOOD_2 := Vector2(-11, 9)  # a second one
+const PLACE_FOOD_HEIGHT := 17.0
+const PLACE_DRINK_HEIGHT := 19.0
 ## A dish's height on the table at s = 1 (design px; a drink's is scaled by
 ## its size, DISH_SIZE), and how much of the table's width they spread over.
 const DISH_HEIGHT := 26.0
@@ -152,6 +169,24 @@ static func draw_dishes(ci: CanvasItem, top: Vector2, s: float, list: Array) -> 
 		ci.draw_texture_rect(tex, r, false)
 
 
+static func draw_places(ci: CanvasItem, top: Vector2, s: float, at: Dictionary, alpha := 1.0) -> void:
+	for want_drink in [true, false]:
+		for angle in at:
+			var foods := 0
+			for id in at[angle]:
+				var drink: bool = id in Cafe6Phrases.DRINKS
+				var tex: Texture2D = Cafe6Art.item_texture(id, "kitchen")
+				if drink != want_drink or tex == null:
+					continue
+				var h := (PLACE_DRINK_HEIGHT if drink else PLACE_FOOD_HEIGHT) * s
+				var off: Vector2 = PLACE_DRINK if drink else (PLACE_FOOD if foods == 0 else PLACE_FOOD_2)
+				foods += 0 if drink else 1
+				var foot: Vector2 = top + (Vector2(PLACE_X.get(angle, 0.0), 0) + off) * s
+				var r := Cafe6Art.fit_rect(tex, Rect2(foot - Vector2(15.0 * s, h), Vector2(30.0 * s, h)))
+				r.position.y = foot.y - r.size.y
+				ci.draw_texture_rect(tex, r, false, Color(1, 1, 1, alpha))
+
+
 ## One piece of the table, drawn at its own floor spot (its position).
 class _Piece extends Node2D:
 	var table: CafeTable
@@ -173,6 +208,7 @@ class _Piece extends Node2D:
 				CafeArt.draw_table_sprite(self, lift, s, CafeArt.TINT.get(table.color, Color.WHITE))
 				if not table.dishes.is_empty():
 					CafeTable.draw_dishes(self, lift + Vector2(0, -CafeArt.TABLE_TOP_HEIGHT * s), s, table.dishes)
+				CafeTable.draw_places(self, lift + Vector2(0, -CafeArt.TABLE_TOP_HEIGHT * s), s, table.places, table.places_alpha)
 			"vase":
 				CafeArt.draw_vase_sprite(self, lift + Vector2(0, -CafeArt.TABLE_TOP_HEIGHT * s), s)
 			"chair":

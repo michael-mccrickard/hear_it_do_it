@@ -372,6 +372,14 @@ prop_offsets = {
 "Give": Vector2(-80, -9),
 "Sit": Vector2(0, 0)
 }
+worn_fits = {
+"young_woman_hat_facing": {
+"Neutral": [Vector2(1.5, -31), 0.56, "front"]
+},
+"young_woman_hat_isometric": {
+"Neutral": [Vector2(1.5, -31), 0.6, "front"]
+}
+}
 clothes = {
 "body/SitFacing": {
 "bottom": [Vector2(-17.5, 58.5)],

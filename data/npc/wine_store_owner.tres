@@ -504,6 +504,14 @@ head_scales = {
 "SitProfile": 1.0
 }
 }
+worn_fits = {
+"Bowler_hat_facing": {
+"Neutral": [Vector2(0, -175.32), 0.54, "front"]
+},
+"Bowler_hat_isometric": {
+"Neutral": [Vector2(0, -175.32), 0.54, "front"]
+}
+}
 clothes = {
 "body/SitFacing": {
 "bottom": [Vector2(-115, 381.8)],

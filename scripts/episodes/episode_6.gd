@@ -32,8 +32,11 @@ extends Story
 ## episode opens in the kitchen and ends after Gabriel's last order.
 const PHONE_ORDERS := false
 ## The dining room after the kitchen (Julia's part; with the phone orders
-## parked). For now it's only the room: CafeDining.
+## parked): CafeTables, drawn by _draw_tables().
 const DINING := true
+## The older dining room (CafeDining: one order per diner, by name, with
+## mistakes to fix), parked. Its tables are the next few constants.
+const DINING_ORDERS := false
 ## The dining room: a table in each of the nine cells, chairs only at these
 ## spots (CafeArt.CHAIR_ORDER degrees) and only at these tables (back
 ## center, middle left, middle right, front center).
@@ -59,6 +62,24 @@ const DINING_RAMP := [
 ]
 const DINING_MISTAKES := ["size", "wrong", "missing"]
 
+## The dining room (CafeTables): six characters, each there twice in different
+## colors, three at each of four tables. Julia never uses a name.
+const SERVE_CAST := {"m": ["jorge", "wine_seller", "juan"], "f": ["rosa", "lucia", "isabella"]}
+## An outfit is one color, top and bottom; hats use the same eight.
+const SERVE_COLORS := CafePhrases.TABLE_COLORS
+## The seats: the three chairs behind the table (everyone's face shows).
+const SERVE_SEATS := [210.0, 270.0, 330.0]
+## Commands per act: A (a tray of drinks for a table), B (to someone by their
+## outfit), C (by outfit and hat). B and C show four food trays.
+const SERVE_B := 3
+const SERVE_C := 3
+## The second scene (Gabriel's): this many of its food orders come out of the
+## kitchen with one mistake (half of them), at least one of each kind:
+##   "wrong"    another food   "Pedí una sopa, no un pastel."
+##   "missing"  a food left off  "Me falta una sopa."
+const SERVE_MISTAKES := 3
+const NOT_MINE_LINE := "s1"        # C: No, no es para mí.
+
 const JULIA := "dress_owner"
 const GABE := "baker"
 const YOU := "you"
@@ -76,6 +97,8 @@ const J_TO_BACK := "e6_j3"         # J: Muy bien. Voy a la cocina.
 const J_KITCHEN := "e6_j4"         # J: Gabriel necesita ayuda en la cocina.
 const J_PICKUPS := "e6_j5"         # J: Ahora vienen los pedidos de esta mañana.
 const J_END := "e6_j6"             # J: ¡Qué día! Muchas gracias.
+const J_LEAVE := "e6_j7"           # J: Con permiso. Tengo que ir a la cocina.
+const G_MORE := "e6_g6"            # G: ¡Hola! Hay más clientes.
 const G_HELP := "e6_g1"            # G: ¡Hola! Necesito tu ayuda aquí.
 const G_DONE := "e6_g2"            # G: ¡Gracias! Ahora preparo los pedidos de esta mañana.
 const G_SORRY := "e6_g3"           # G: ¡Ay, perdón!
@@ -105,6 +128,13 @@ const C_PRAISE := ["e6_pr_marvelous", "e6_pr_excellent", "e6_pr_good"]  # ¡Mara
 ## A diner's sigh before saying what's wrong with an order (voiced with a
 ## sigh: elevenlabs_performance.json): one of these, a pause, the complaint.
 const C_SIGH := ["e6_hmm", "e6_uy"]  # Mmm... / Uy, no...
+## Quiet reactions for any of the diners, with no exclamation marks: pleased
+## ("calm and friendly, relieved") and not ("quietly disapproving", with a
+## sigh or a tongue click: elevenlabs_performance.json). In the second scene,
+## where orders have problems: the others at the table, after a complaint and
+## after it's put right.
+const C_GOOD := ["e6_ok_yes", "e6_ok_good", "e6_ok_thatsit", "e6_ok_great"]  # Sí, sí. / Bien, bien. / Eso es. / Qué bien.
+const C_BAD := ["e6_bad_pity", "e6_bad_toobad", "e6_bad_unlucky", "e6_bad_no"]  # Qué pena. / Qué lástima. / Qué mala suerte. / No, no.
 const C_COMPLAINTS := {
 	"wrong": "e6_c_wrong",         # Esto no es lo que pedí. Pedí (+ an item)
 	"missing": "e6_c_missing",     # Me falta (+ an item)
@@ -228,7 +258,7 @@ func reset() -> void:
 	kitchen_index = 0
 	service_index = 0
 	dining_index = 0
-	test_clothes = false
+	serve_round = 0
 	complained = false
 	help.level = 0
 	super.reset()
@@ -260,7 +290,21 @@ func speaker_lines() -> Dictionary:
 	out[GABE] = [HELLO_LINE, WRONG_LINE, PERFECT_LINE, THANKS_LINE, C_NO, G_HELP, G_MAKE] \
 		+ Cafe6Phrases.gabe_ids(k_forms())
 	if not PHONE_ORDERS:
-		if DINING:
+		if DINING and not DINING_ORDERS:
+			# What can be said about a wrong tray: a food that's missing or not
+			# what was ordered, instead of anything on the menu.
+			var about: Array = [C_FIXED, C_COMPLAINTS["missing"], C_NONO] + C_SIGH
+			for id in _foods():
+				about += [Cafe6Phrases.ordered(id), Cafe6Phrases.item(id, 1, "solo")]
+			about += Cafe6Phrases.ITEMS.map(Cafe6Phrases.not_item)
+			for g in SERVE_CAST:
+				for d in SERVE_CAST[g]:
+					out[d] = [THANKS_LINE, NOT_MINE_LINE] + C_PRAISE + C_GOOD + C_BAD + about
+			var serve := Cafe6Phrases.serve_ids(_foods(), SERVE_COLORS, _serve_table_colors())
+			out[JULIA] = [J_LEAVE, J_END] + serve
+			out[GABE] += [G_MORE, G_END] + serve
+			out[YOU] = [R_SORRY]
+		elif DINING:
 			var julia: Array = [WRONG_LINE, J_END, Cafe6Phrases.ESTA]
 			for c in CafePhrases.TABLE_COLORS + [NINTH_TABLE_COLOR]:
 				julia.append(CafePhrases.at_table(c))
@@ -345,8 +389,217 @@ func _draw_all() -> void:
 	if PHONE_ORDERS:
 		_draw_calls()
 		_draw_service()
-	elif DINING:
+	elif DINING and DINING_ORDERS:
 		_draw_dining()
+	elif DINING:
+		_draw_tables()
+
+
+# The dining room's draw. `people` (12): {who, gender, table (color), seat
+# (chair angle), clothes, hat, pair: "" / "clothes" / "hat"}. The two tricky
+# tables each have a pair only one detail tells apart:
+#   "clothes"  two of one gender in the same color, different hats
+#   "hat"      two of the other gender in the same hat, different clothes
+# `steps`: {act: 0–2, item, table, person (index, or -1 for a whole table)}.
+# `serve_trays`: each act's trays (items, left to right).
+# All that twice: `serve_rounds` holds Julia's scene and Gabriel's (the same
+# tables, new people); these are the one being played (`serve_round`).
+# In Gabriel's, SERVE_MISTAKES of the food steps also have "lines" (what the
+# person ordered), "served" (what came out of the kitchen) and "mistake".
+var serve_rounds: Array = []
+var serve_round := 0
+var people: Array = []
+var steps: Array = []
+var serve_trays: Array = []
+
+
+static func _serve_table_colors() -> Array:
+	return CafePhrases.TABLE_COLORS + [NINTH_TABLE_COLOR]
+
+
+func _draw_tables() -> void:
+	var colors: Array = shuffled(_serve_table_colors()).slice(0, 4)
+	tables = {}
+	var cells := _serve_cells()
+	for i in 4:
+		tables[cells[i]] = colors[i]
+	serve_rounds = []
+	for n in 2:
+		var tries := 0
+		while not _try_people(shuffled(colors)):
+			tries += 1
+			if tries > 2000:
+				push_error("Episode 6: no dining room fits the rules")
+				break
+		if n == 1:
+			_draw_mistakes()
+		serve_rounds.append({"people": people, "steps": steps, "trays": serve_trays})
+	set_serve_round(0)
+
+
+func set_serve_round(n: int) -> void:
+	serve_round = n
+	dining_index = 0
+	people = serve_rounds[n]["people"]
+	steps = serve_rounds[n]["steps"]
+	serve_trays = serve_rounds[n]["trays"]
+
+
+## Who runs the dining room in this scene.
+func serve_host() -> String:
+	return [JULIA, GABE][serve_round]
+
+
+## Spoils SERVE_MISTAKES of the food steps. The food that's wanted instead (or
+## as well) isn't on any of that act's trays: it has to come from the kitchen.
+func _draw_mistakes() -> void:
+	var food: Array = range(steps.size()).filter(func(i): return steps[i]["act"] > 0)
+	var kinds: Array = ["wrong", "missing"]
+	while kinds.size() < SERVE_MISTAKES:
+		kinds.append(pick(["wrong", "missing"]))
+	kinds = shuffled(kinds)
+	var bad: Array = shuffled(food).slice(0, SERVE_MISTAKES)
+	for i in bad.size():
+		var s: Dictionary = steps[bad[i]]
+		var item: String = s["item"]
+		var want: String = pick(_foods().filter(func(f): return not f in serve_trays[s["act"]]))
+		s["served"] = [_plain(item)]
+		s["lines"] = [_plain(want)] if kinds[i] == "wrong" else [_plain(item), _plain(want)]
+		s["mistake"] = {"kind": kinds[i], "item": want, "size": ""}
+		if kinds[i] == "wrong":
+			s["mistake"]["got"] = item
+
+
+static func _plain(id: String) -> Dictionary:
+	return {"item": id, "size": "", "con": [], "sin": [], "hot": false}
+
+
+## What a step leaves on the table once it's done.
+static func step_items(s: Dictionary) -> Array:
+	return s["lines"].map(func(l): return l["item"]) if s.has("lines") else [s["item"]]
+
+
+## One try at the people and their orders (false: a rule can't be met).
+func _try_people(colors: Array) -> bool:
+	# Everyone twice. The tricky pairs first, then the rest fill the tables.
+	var g: String = pick(["m", "f"])
+	var other := "f" if g == "m" else "m"
+	var seated := [[], [], [], []]  # by table: [who, gender, pair]
+	var left := {"m": SERVE_CAST["m"] + SERVE_CAST["m"], "f": SERVE_CAST["f"] + SERVE_CAST["f"]}
+	for t in 2:
+		var sex: String = [g, other][t]
+		for who in shuffled(SERVE_CAST[sex]).slice(0, 2):
+			seated[t].append([who, sex, ["clothes", "hat"][t]])
+			left[sex].erase(who)
+	var rest: Array = []
+	for sex in left:
+		for who in left[sex]:
+			rest.append([who, sex, ""])
+	rest = shuffled(rest)
+	for t in [0, 1, 2, 2, 2, 3, 3, 3]:
+		seated[t].append(rest.pop_back())
+	for t in 4:
+		var whos: Array = seated[t].map(func(p): return p[0])
+		var sexes: Array = seated[t].map(func(p): return p[1])
+		for who in whos:  # nobody beside their own double
+			if whos.count(who) > 1:
+				return false
+		if t >= 2 and not ("m" in sexes and "f" in sexes):
+			return false
+	# Colors. Nobody's hat matches their outfit.
+	var c: Array = shuffled(SERVE_COLORS)
+	var pair_clothes: Array = [c[0], c[0], c[1], c[2]]
+	if rng.randf() < 0.4:  # the second pair may share the first one's color
+		pair_clothes[2] = c[0]
+	var h1: Array = shuffled(SERVE_COLORS.filter(func(x): return x != c[0]))
+	var shared: String = pick(SERVE_COLORS.filter(func(x): return not x in pair_clothes.slice(2)))
+	var pair_hats: Array = [h1[0], h1[1], shared, shared]
+	people = []
+	for t in 4:
+		var seats: Array = shuffled(SERVE_SEATS)
+		var looks: Array = []
+		for i in 3:
+			var p: Array = seated[t][i]
+			var clothes: String
+			var hat: String
+			if p[2] != "":
+				clothes = pair_clothes[t * 2 + i]
+				hat = pair_hats[t * 2 + i]
+			else:
+				clothes = pick(SERVE_COLORS)
+				hat = pick(SERVE_COLORS.filter(func(x): return x != clothes))
+			var look := [p[1], clothes, hat]
+			if look in looks:
+				return false  # two alike at one table
+			looks.append(look)
+			people.append({"who": p[0], "gender": p[1], "table": colors[t], "seat": seats[i],
+				"clothes": clothes, "hat": hat, "pair": p[2]})
+	return _draw_steps(colors, pair_clothes)
+
+
+## The commands. False if the room hasn't enough people to single out.
+func _draw_steps(colors: Array, pair_clothes: Array) -> bool:
+	steps = []
+	# A: each drink to a table.
+	var drinks: Array = shuffled(Cafe6Phrases.SERVE_DRINKS)
+	var to: Array = shuffled(colors)
+	for i in 4:
+		steps.append({"act": 0, "item": drinks[i], "table": to[i], "person": -1})
+	# B: "the man in red", so nobody else in the room fits. Not the tricky
+	# pairs, nor anyone in their colors.
+	var alone: Array = range(people.size()).filter(func(i):
+		var p: Dictionary = people[i]
+		return p["pair"] == "" and not p["clothes"] in pair_clothes and people.filter(func(q):
+			return q["gender"] == p["gender"] and q["clothes"] == p["clothes"]).size() == 1)
+	if alone.size() < SERVE_B:
+		return false
+	var b: Array = shuffled(alone).slice(0, SERVE_B)
+	var food_b: Array = shuffled(_foods()).slice(0, 4)
+	for i in SERVE_B:
+		steps.append({"act": 1, "item": food_b[i], "table": people[b[i]]["table"], "person": b[i]})
+	# C: "the man in red with the green hat", one from each tricky pair and
+	# others not served yet. Nobody else in the room looks the same.
+	var one_look: Array = range(people.size()).filter(func(i):
+		var p: Dictionary = people[i]
+		var look := [p["gender"], p["clothes"], p["hat"]]
+		return people.filter(func(q): return [q["gender"], q["clothes"], q["hat"]] == look).size() == 1)
+	var who: Array = []
+	for pair in ["clothes", "hat"]:
+		var of_pair: Array = one_look.filter(func(i): return people[i]["pair"] == pair)
+		if of_pair.is_empty():
+			return false
+		who.append(pick(of_pair))
+	var others: Array = one_look.filter(func(i): return people[i]["pair"] == "" and not i in b)
+	if others.size() < SERVE_C - 2:
+		return false
+	who += shuffled(others).slice(0, SERVE_C - 2)
+	who = shuffled(who)
+	var food_c: Array = shuffled(_foods()).slice(0, 4)
+	for i in SERVE_C:
+		steps.append({"act": 2, "item": food_c[i], "table": people[who[i]]["table"], "person": who[i]})
+	serve_trays = [shuffled(drinks), shuffled(food_b), shuffled(food_c)]
+	return true
+
+
+## Four cells for the tables, none right in front of another (a diner's head
+## would cover the table behind).
+func _serve_cells() -> Array:
+	while true:
+		var cells: Array = shuffled(CafeRoom.all_cells()).slice(0, 4)
+		if cells.all(func(a): return not (a + Vector2i(0, 1)) in cells):
+			return cells
+	return []
+
+
+## Julia's command for a step, in pieces.
+func serve_pieces(s: Dictionary) -> Array:
+	if s["act"] == 0:
+		return [Cafe6Phrases.take_all(s["item"]), Cafe6Phrases.to_table(s["table"])]
+	var p: Dictionary = people[s["person"]]
+	if s["act"] == 1:
+		return [Cafe6Phrases.take(s["item"]), Cafe6Phrases.to_person(p["gender"], p["clothes"], true)]
+	return [Cafe6Phrases.take(s["item"]), Cafe6Phrases.to_person(p["gender"], p["clothes"], false),
+		Cafe6Phrases.with_hat(p["hat"])]
 
 
 ## The dining phase's room: the eight colors and the ninth table on the nine
@@ -920,7 +1173,7 @@ func debug_text() -> String:
 func debug_jumps() -> Array[Callable]:
 	if not PHONE_ORDERS:
 		if DINING:
-			return [debug_kitchen, debug_last_kitchen, debug_dining, debug_finale, debug_dining_clothes]
+			return [debug_kitchen, debug_last_kitchen, debug_dining, debug_serve.bind(0, 1), debug_serve.bind(0, 2), debug_serve.bind(0, 3), debug_serve.bind(1, 1), debug_finale]
 		return [debug_kitchen, debug_last_kitchen, debug_finale]
 	return [debug_calls, debug_last_call, debug_kitchen, debug_service, debug_finale]
 
@@ -978,15 +1231,17 @@ func debug_dining() -> void:
 		dining_index = 0
 		phase = "dining")
 
-## The dining room with the diners' clothes colored (key 5): a test of
-## Outfit, nothing in the episode uses the colors yet.
-func debug_dining_clothes() -> void:
-	debug_dining()
-	test_clothes = true
+## The dining room from a later point: an act of scene `n` (0 or 1), or with
+## act 3 the end of it (keys 4 to 7).
+func debug_serve(n: int, act: int) -> void:
+	_debug_go(func():
+		kitchen_index = kitchen.size()
+		set_serve_round(n)
+		while dining_index < steps.size() and steps[dining_index]["act"] < act:
+			dining_index += 1
+		phase = "dining")
 
-var test_clothes := false
-
-## The end (key 5; key 3 with the phone orders parked, 4 with DINING).
+## The end (key 5; key 3 with the phone orders parked, 8 with DINING).
 func debug_finale() -> void:
 	_debug_go(func():
 		for o in orders:
@@ -995,4 +1250,7 @@ func debug_finale() -> void:
 		call_index = orders.size()
 		kitchen_index = kitchen.size()
 		service_index = service_order.size()
+		if not serve_rounds.is_empty():
+			set_serve_round(serve_rounds.size() - 1)
+			dining_index = steps.size()
 		phase = "finale" if PHONE_ORDERS else "done")

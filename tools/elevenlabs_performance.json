@@ -1,4 +1,810 @@
 {
+ "es/baker/e6p_take_cerveza_all": "Lleva las cervezas,",
+ "es/baker/e6p_take_cafe_all": "Lleva los cafés,",
+ "es/baker/e6p_take_agua_all": "Lleva las aguas,",
+ "es/baker/e6p_take_jugo_all": "Lleva los jugos,",
+ "es/baker/e6p_take_medialuna": "Lleva la medialuna,",
+ "es/baker/e6p_take_tostada": "Lleva la tostada,",
+ "es/baker/e6p_take_sandwich": "Lleva el sándwich,",
+ "es/baker/e6p_take_sopa": "Lleva la sopa,",
+ "es/baker/e6p_take_ensalada": "Lleva la ensalada,",
+ "es/baker/e6p_take_pastel": "Lleva el pastel,",
+ "es/baker/e6p_inl_m_red": "al hombre de rojo,",
+ "es/baker/e6p_inl_f_red": "a la mujer de rojo,",
+ "es/baker/e6p_inl_m_blue": "al hombre de azul,",
+ "es/baker/e6p_inl_f_blue": "a la mujer de azul,",
+ "es/baker/e6p_inl_m_green": "al hombre de verde,",
+ "es/baker/e6p_inl_f_green": "a la mujer de verde,",
+ "es/baker/e6p_inl_m_yellow": "al hombre de amarillo,",
+ "es/baker/e6p_inl_f_yellow": "a la mujer de amarillo,",
+ "es/baker/e6p_inl_m_white": "al hombre de blanco,",
+ "es/baker/e6p_inl_f_white": "a la mujer de blanco,",
+ "es/baker/e6p_inl_m_black": "al hombre de negro,",
+ "es/baker/e6p_inl_f_black": "a la mujer de negro,",
+ "es/baker/e6p_inl_m_purple": "al hombre de morado,",
+ "es/baker/e6p_inl_f_purple": "a la mujer de morado,",
+ "es/baker/e6p_inl_m_orange": "al hombre de anaranjado,",
+ "es/baker/e6p_inl_f_orange": "a la mujer de anaranjado,",
+ "en/baker/e6p_take_cerveza_all": "Take the beers,",
+ "en/baker/e6p_take_cafe_all": "Take the coffees,",
+ "en/baker/e6p_take_agua_all": "Take the waters,",
+ "en/baker/e6p_take_jugo_all": "Take the juices,",
+ "en/baker/e6p_take_medialuna": "Take the croissant,",
+ "en/baker/e6p_take_tostada": "Take the toast,",
+ "en/baker/e6p_take_sandwich": "Take the sandwich,",
+ "en/baker/e6p_take_sopa": "Take the soup,",
+ "en/baker/e6p_take_ensalada": "Take the salad,",
+ "en/baker/e6p_take_pastel": "Take the cake,",
+ "en/baker/e6p_inl_m_red": "to the man in red,",
+ "en/baker/e6p_inl_f_red": "to the woman in red,",
+ "en/baker/e6p_inl_m_blue": "to the man in blue,",
+ "en/baker/e6p_inl_f_blue": "to the woman in blue,",
+ "en/baker/e6p_inl_m_green": "to the man in green,",
+ "en/baker/e6p_inl_f_green": "to the woman in green,",
+ "en/baker/e6p_inl_m_yellow": "to the man in yellow,",
+ "en/baker/e6p_inl_f_yellow": "to the woman in yellow,",
+ "en/baker/e6p_inl_m_white": "to the man in white,",
+ "en/baker/e6p_inl_f_white": "to the woman in white,",
+ "en/baker/e6p_inl_m_black": "to the man in black,",
+ "en/baker/e6p_inl_f_black": "to the woman in black,",
+ "en/baker/e6p_inl_m_purple": "to the man in purple,",
+ "en/baker/e6p_inl_f_purple": "to the woman in purple,",
+ "en/baker/e6p_inl_m_orange": "to the man in orange,",
+ "en/baker/e6p_inl_f_orange": "to the woman in orange,",
+ "es/juan/e6_c_missing": "Me falta,",
+ "en/juan/e6_c_missing": "I'm missing,",
+ "es/juan/e6_hmm": {
+  "text": "[sighs, disappointed] Mmm...",
+  "model_id": "eleven_v3",
+  "voice_settings": {
+   "stability": 0.0
+  }
+ },
+ "es/juan/e6_uy": {
+  "text": "[sighs, disappointed] Uy, no...",
+  "model_id": "eleven_v3",
+  "voice_settings": {
+   "stability": 0.0
+  }
+ },
+ "en/juan/e6_hmm": {
+  "text": "[sighs, disappointed] Hmm...",
+  "model_id": "eleven_v3",
+  "voice_settings": {
+   "stability": 0.0
+  }
+ },
+ "en/juan/e6_uy": {
+  "text": "[sighs, disappointed] Oh, no...",
+  "model_id": "eleven_v3",
+  "voice_settings": {
+   "stability": 0.0
+  }
+ },
+ "es/jorge/e6_ok_yes": {
+  "text": "[calm and friendly, relieved] Sí, sí.",
+  "model_id": "eleven_v3",
+  "voice_settings": {
+   "stability": 0.0
+  }
+ },
+ "en/jorge/e6_ok_yes": {
+  "text": "[calm and friendly, relieved] Yes, yes.",
+  "model_id": "eleven_v3",
+  "voice_settings": {
+   "stability": 0.0
+  }
+ },
+ "es/jorge/e6_ok_good": {
+  "text": "[calm and friendly, relieved] Bien, bien.",
+  "model_id": "eleven_v3",
+  "voice_settings": {
+   "stability": 0.0
+  }
+ },
+ "en/jorge/e6_ok_good": {
+  "text": "[calm and friendly, relieved] Good, good.",
+  "model_id": "eleven_v3",
+  "voice_settings": {
+   "stability": 0.0
+  }
+ },
+ "es/jorge/e6_ok_thatsit": {
+  "text": "[calm and friendly, relieved] Eso es.",
+  "model_id": "eleven_v3",
+  "voice_settings": {
+   "stability": 0.0
+  }
+ },
+ "en/jorge/e6_ok_thatsit": {
+  "text": "[calm and friendly, relieved] That's it.",
+  "model_id": "eleven_v3",
+  "voice_settings": {
+   "stability": 0.0
+  }
+ },
+ "es/jorge/e6_ok_great": {
+  "text": "[calm and friendly, relieved] Qué bien.",
+  "model_id": "eleven_v3",
+  "voice_settings": {
+   "stability": 0.0
+  }
+ },
+ "en/jorge/e6_ok_great": {
+  "text": "[calm and friendly, relieved] Great.",
+  "model_id": "eleven_v3",
+  "voice_settings": {
+   "stability": 0.0
+  }
+ },
+ "es/jorge/e6_bad_pity": {
+  "text": "[sighs] [quietly disapproving] Qué pena.",
+  "model_id": "eleven_v3",
+  "voice_settings": {
+   "stability": 0.0
+  }
+ },
+ "en/jorge/e6_bad_pity": {
+  "text": "[sighs] [quietly disapproving] What a pity.",
+  "model_id": "eleven_v3",
+  "voice_settings": {
+   "stability": 0.0
+  }
+ },
+ "es/jorge/e6_bad_toobad": {
+  "text": "[clicks tongue, tsk tsk] [quietly disapproving] Qué lástima.",
+  "model_id": "eleven_v3",
+  "voice_settings": {
+   "stability": 0.0
+  }
+ },
+ "en/jorge/e6_bad_toobad": {
+  "text": "[clicks tongue, tsk tsk] [quietly disapproving] Too bad.",
+  "model_id": "eleven_v3",
+  "voice_settings": {
+   "stability": 0.0
+  }
+ },
+ "es/jorge/e6_bad_unlucky": {
+  "text": "[sighs softly] [quietly disapproving] Qué mala suerte.",
+  "model_id": "eleven_v3",
+  "voice_settings": {
+   "stability": 0.0
+  }
+ },
+ "en/jorge/e6_bad_unlucky": {
+  "text": "[sighs softly] [quietly disapproving] So unfortunate.",
+  "model_id": "eleven_v3",
+  "voice_settings": {
+   "stability": 0.0
+  }
+ },
+ "es/jorge/e6_bad_no": {
+  "text": "[clicks tongue, tsk tsk] [quietly disapproving] No, no.",
+  "model_id": "eleven_v3",
+  "voice_settings": {
+   "stability": 0.0
+  }
+ },
+ "en/jorge/e6_bad_no": {
+  "text": "[clicks tongue, tsk tsk] [quietly disapproving] No, no.",
+  "model_id": "eleven_v3",
+  "voice_settings": {
+   "stability": 0.0
+  }
+ },
+ "es/wine_seller/e6_ok_yes": {
+  "text": "[calm and friendly, relieved] Sí, sí.",
+  "model_id": "eleven_v3",
+  "voice_settings": {
+   "stability": 0.0
+  }
+ },
+ "en/wine_seller/e6_ok_yes": {
+  "text": "[calm and friendly, relieved] Yes, yes.",
+  "model_id": "eleven_v3",
+  "voice_settings": {
+   "stability": 0.0
+  }
+ },
+ "es/wine_seller/e6_ok_good": {
+  "text": "[calm and friendly, relieved] Bien, bien.",
+  "model_id": "eleven_v3",
+  "voice_settings": {
+   "stability": 0.0
+  }
+ },
+ "en/wine_seller/e6_ok_good": {
+  "text": "[calm and friendly, relieved] Good, good.",
+  "model_id": "eleven_v3",
+  "voice_settings": {
+   "stability": 0.0
+  }
+ },
+ "es/wine_seller/e6_ok_thatsit": {
+  "text": "[calm and friendly, relieved] Eso es.",
+  "model_id": "eleven_v3",
+  "voice_settings": {
+   "stability": 0.0
+  }
+ },
+ "en/wine_seller/e6_ok_thatsit": {
+  "text": "[calm and friendly, relieved] That's it.",
+  "model_id": "eleven_v3",
+  "voice_settings": {
+   "stability": 0.0
+  }
+ },
+ "es/wine_seller/e6_ok_great": {
+  "text": "[calm and friendly, relieved] Qué bien.",
+  "model_id": "eleven_v3",
+  "voice_settings": {
+   "stability": 0.0
+  }
+ },
+ "en/wine_seller/e6_ok_great": {
+  "text": "[calm and friendly, relieved] Great.",
+  "model_id": "eleven_v3",
+  "voice_settings": {
+   "stability": 0.0
+  }
+ },
+ "es/wine_seller/e6_bad_pity": {
+  "text": "[sighs] [quietly disapproving] Qué pena.",
+  "model_id": "eleven_v3",
+  "voice_settings": {
+   "stability": 0.0
+  }
+ },
+ "en/wine_seller/e6_bad_pity": {
+  "text": "[sighs] [quietly disapproving] What a pity.",
+  "model_id": "eleven_v3",
+  "voice_settings": {
+   "stability": 0.0
+  }
+ },
+ "es/wine_seller/e6_bad_toobad": {
+  "text": "[clicks tongue, tsk tsk] [quietly disapproving] Qué lástima.",
+  "model_id": "eleven_v3",
+  "voice_settings": {
+   "stability": 0.0
+  }
+ },
+ "en/wine_seller/e6_bad_toobad": {
+  "text": "[clicks tongue, tsk tsk] [quietly disapproving] Too bad.",
+  "model_id": "eleven_v3",
+  "voice_settings": {
+   "stability": 0.0
+  }
+ },
+ "es/wine_seller/e6_bad_unlucky": {
+  "text": "[sighs softly] [quietly disapproving] Qué mala suerte.",
+  "model_id": "eleven_v3",
+  "voice_settings": {
+   "stability": 0.0
+  }
+ },
+ "en/wine_seller/e6_bad_unlucky": {
+  "text": "[sighs softly] [quietly disapproving] So unfortunate.",
+  "model_id": "eleven_v3",
+  "voice_settings": {
+   "stability": 0.0
+  }
+ },
+ "es/wine_seller/e6_bad_no": {
+  "text": "[clicks tongue, tsk tsk] [quietly disapproving] No, no.",
+  "model_id": "eleven_v3",
+  "voice_settings": {
+   "stability": 0.0
+  }
+ },
+ "en/wine_seller/e6_bad_no": {
+  "text": "[clicks tongue, tsk tsk] [quietly disapproving] No, no.",
+  "model_id": "eleven_v3",
+  "voice_settings": {
+   "stability": 0.0
+  }
+ },
+ "es/juan/e6_ok_yes": {
+  "text": "[calm and friendly, relieved] Sí, sí.",
+  "model_id": "eleven_v3",
+  "voice_settings": {
+   "stability": 0.0
+  }
+ },
+ "en/juan/e6_ok_yes": {
+  "text": "[calm and friendly, relieved] Yes, yes.",
+  "model_id": "eleven_v3",
+  "voice_settings": {
+   "stability": 0.0
+  }
+ },
+ "es/juan/e6_ok_good": {
+  "text": "[calm and friendly, relieved] Bien, bien.",
+  "model_id": "eleven_v3",
+  "voice_settings": {
+   "stability": 0.0
+  }
+ },
+ "en/juan/e6_ok_good": {
+  "text": "[calm and friendly, relieved] Good, good.",
+  "model_id": "eleven_v3",
+  "voice_settings": {
+   "stability": 0.0
+  }
+ },
+ "es/juan/e6_ok_thatsit": {
+  "text": "[calm and friendly, relieved] Eso es.",
+  "model_id": "eleven_v3",
+  "voice_settings": {
+   "stability": 0.0
+  }
+ },
+ "en/juan/e6_ok_thatsit": {
+  "text": "[calm and friendly, relieved] That's it.",
+  "model_id": "eleven_v3",
+  "voice_settings": {
+   "stability": 0.0
+  }
+ },
+ "es/juan/e6_ok_great": {
+  "text": "[calm and friendly, relieved] Qué bien.",
+  "model_id": "eleven_v3",
+  "voice_settings": {
+   "stability": 0.0
+  }
+ },
+ "en/juan/e6_ok_great": {
+  "text": "[calm and friendly, relieved] Great.",
+  "model_id": "eleven_v3",
+  "voice_settings": {
+   "stability": 0.0
+  }
+ },
+ "es/juan/e6_bad_pity": {
+  "text": "[sighs] [quietly disapproving] Qué pena.",
+  "model_id": "eleven_v3",
+  "voice_settings": {
+   "stability": 0.0
+  }
+ },
+ "en/juan/e6_bad_pity": {
+  "text": "[sighs] [quietly disapproving] What a pity.",
+  "model_id": "eleven_v3",
+  "voice_settings": {
+   "stability": 0.0
+  }
+ },
+ "es/juan/e6_bad_toobad": {
+  "text": "[clicks tongue, tsk tsk] [quietly disapproving] Qué lástima.",
+  "model_id": "eleven_v3",
+  "voice_settings": {
+   "stability": 0.0
+  }
+ },
+ "en/juan/e6_bad_toobad": {
+  "text": "[clicks tongue, tsk tsk] [quietly disapproving] Too bad.",
+  "model_id": "eleven_v3",
+  "voice_settings": {
+   "stability": 0.0
+  }
+ },
+ "es/juan/e6_bad_unlucky": {
+  "text": "[sighs softly] [quietly disapproving] Qué mala suerte.",
+  "model_id": "eleven_v3",
+  "voice_settings": {
+   "stability": 0.0
+  }
+ },
+ "en/juan/e6_bad_unlucky": {
+  "text": "[sighs softly] [quietly disapproving] So unfortunate.",
+  "model_id": "eleven_v3",
+  "voice_settings": {
+   "stability": 0.0
+  }
+ },
+ "es/juan/e6_bad_no": {
+  "text": "[clicks tongue, tsk tsk] [quietly disapproving] No, no.",
+  "model_id": "eleven_v3",
+  "voice_settings": {
+   "stability": 0.0
+  }
+ },
+ "en/juan/e6_bad_no": {
+  "text": "[clicks tongue, tsk tsk] [quietly disapproving] No, no.",
+  "model_id": "eleven_v3",
+  "voice_settings": {
+   "stability": 0.0
+  }
+ },
+ "es/rosa/e6_ok_yes": {
+  "text": "[calm and friendly, relieved] Sí, sí.",
+  "model_id": "eleven_v3",
+  "voice_settings": {
+   "stability": 0.0
+  }
+ },
+ "en/rosa/e6_ok_yes": {
+  "text": "[calm and friendly, relieved] Yes, yes.",
+  "model_id": "eleven_v3",
+  "voice_settings": {
+   "stability": 0.0
+  }
+ },
+ "es/rosa/e6_ok_good": {
+  "text": "[calm and friendly, relieved] Bien, bien.",
+  "model_id": "eleven_v3",
+  "voice_settings": {
+   "stability": 0.0
+  }
+ },
+ "en/rosa/e6_ok_good": {
+  "text": "[calm and friendly, relieved] Good, good.",
+  "model_id": "eleven_v3",
+  "voice_settings": {
+   "stability": 0.0
+  }
+ },
+ "es/rosa/e6_ok_thatsit": {
+  "text": "[calm and friendly, relieved] Eso es.",
+  "model_id": "eleven_v3",
+  "voice_settings": {
+   "stability": 0.0
+  }
+ },
+ "en/rosa/e6_ok_thatsit": {
+  "text": "[calm and friendly, relieved] That's it.",
+  "model_id": "eleven_v3",
+  "voice_settings": {
+   "stability": 0.0
+  }
+ },
+ "es/rosa/e6_ok_great": {
+  "text": "[calm and friendly, relieved] Qué bien.",
+  "model_id": "eleven_v3",
+  "voice_settings": {
+   "stability": 0.0
+  }
+ },
+ "en/rosa/e6_ok_great": {
+  "text": "[calm and friendly, relieved] Great.",
+  "model_id": "eleven_v3",
+  "voice_settings": {
+   "stability": 0.0
+  }
+ },
+ "es/rosa/e6_bad_pity": {
+  "text": "[sighs] [quietly disapproving] Qué pena.",
+  "model_id": "eleven_v3",
+  "voice_settings": {
+   "stability": 0.0
+  }
+ },
+ "en/rosa/e6_bad_pity": {
+  "text": "[sighs] [quietly disapproving] What a pity.",
+  "model_id": "eleven_v3",
+  "voice_settings": {
+   "stability": 0.0
+  }
+ },
+ "es/rosa/e6_bad_toobad": {
+  "text": "[clicks tongue, tsk tsk] [quietly disapproving] Qué lástima.",
+  "model_id": "eleven_v3",
+  "voice_settings": {
+   "stability": 0.0
+  }
+ },
+ "en/rosa/e6_bad_toobad": {
+  "text": "[clicks tongue, tsk tsk] [quietly disapproving] Too bad.",
+  "model_id": "eleven_v3",
+  "voice_settings": {
+   "stability": 0.0
+  }
+ },
+ "es/rosa/e6_bad_unlucky": {
+  "text": "[sighs softly] [quietly disapproving] Qué mala suerte.",
+  "model_id": "eleven_v3",
+  "voice_settings": {
+   "stability": 0.0
+  }
+ },
+ "en/rosa/e6_bad_unlucky": {
+  "text": "[sighs softly] [quietly disapproving] So unfortunate.",
+  "model_id": "eleven_v3",
+  "voice_settings": {
+   "stability": 0.0
+  }
+ },
+ "es/rosa/e6_bad_no": {
+  "text": "[clicks tongue, tsk tsk] [quietly disapproving] No, no.",
+  "model_id": "eleven_v3",
+  "voice_settings": {
+   "stability": 0.0
+  }
+ },
+ "en/rosa/e6_bad_no": {
+  "text": "[clicks tongue, tsk tsk] [quietly disapproving] No, no.",
+  "model_id": "eleven_v3",
+  "voice_settings": {
+   "stability": 0.0
+  }
+ },
+ "es/lucia/e6_ok_yes": {
+  "text": "[calm and friendly, relieved] Sí, sí.",
+  "model_id": "eleven_v3",
+  "voice_settings": {
+   "stability": 0.0
+  }
+ },
+ "en/lucia/e6_ok_yes": {
+  "text": "[calm and friendly, relieved] Yes, yes.",
+  "model_id": "eleven_v3",
+  "voice_settings": {
+   "stability": 0.0
+  }
+ },
+ "es/lucia/e6_ok_good": {
+  "text": "[calm and friendly, relieved] Bien, bien.",
+  "model_id": "eleven_v3",
+  "voice_settings": {
+   "stability": 0.0
+  }
+ },
+ "en/lucia/e6_ok_good": {
+  "text": "[calm and friendly, relieved] Good, good.",
+  "model_id": "eleven_v3",
+  "voice_settings": {
+   "stability": 0.0
+  }
+ },
+ "es/lucia/e6_ok_thatsit": {
+  "text": "[calm and friendly, relieved] Eso es.",
+  "model_id": "eleven_v3",
+  "voice_settings": {
+   "stability": 0.0
+  }
+ },
+ "en/lucia/e6_ok_thatsit": {
+  "text": "[calm and friendly, relieved] That's it.",
+  "model_id": "eleven_v3",
+  "voice_settings": {
+   "stability": 0.0
+  }
+ },
+ "es/lucia/e6_ok_great": {
+  "text": "[calm and friendly, relieved] Qué bien.",
+  "model_id": "eleven_v3",
+  "voice_settings": {
+   "stability": 0.0
+  }
+ },
+ "en/lucia/e6_ok_great": {
+  "text": "[calm and friendly, relieved] Great.",
+  "model_id": "eleven_v3",
+  "voice_settings": {
+   "stability": 0.0
+  }
+ },
+ "es/lucia/e6_bad_pity": {
+  "text": "[sighs] [quietly disapproving] Qué pena.",
+  "model_id": "eleven_v3",
+  "voice_settings": {
+   "stability": 0.0
+  }
+ },
+ "en/lucia/e6_bad_pity": {
+  "text": "[sighs] [quietly disapproving] What a pity.",
+  "model_id": "eleven_v3",
+  "voice_settings": {
+   "stability": 0.0
+  }
+ },
+ "es/lucia/e6_bad_toobad": {
+  "text": "[clicks tongue, tsk tsk] [quietly disapproving] Qué lástima.",
+  "model_id": "eleven_v3",
+  "voice_settings": {
+   "stability": 0.0
+  }
+ },
+ "en/lucia/e6_bad_toobad": {
+  "text": "[clicks tongue, tsk tsk] [quietly disapproving] Too bad.",
+  "model_id": "eleven_v3",
+  "voice_settings": {
+   "stability": 0.0
+  }
+ },
+ "es/lucia/e6_bad_unlucky": {
+  "text": "[sighs softly] [quietly disapproving] Qué mala suerte.",
+  "model_id": "eleven_v3",
+  "voice_settings": {
+   "stability": 0.0
+  }
+ },
+ "en/lucia/e6_bad_unlucky": {
+  "text": "[sighs softly] [quietly disapproving] So unfortunate.",
+  "model_id": "eleven_v3",
+  "voice_settings": {
+   "stability": 0.0
+  }
+ },
+ "es/lucia/e6_bad_no": {
+  "text": "[clicks tongue, tsk tsk] [quietly disapproving] No, no.",
+  "model_id": "eleven_v3",
+  "voice_settings": {
+   "stability": 0.0
+  }
+ },
+ "en/lucia/e6_bad_no": {
+  "text": "[clicks tongue, tsk tsk] [quietly disapproving] No, no.",
+  "model_id": "eleven_v3",
+  "voice_settings": {
+   "stability": 0.0
+  }
+ },
+ "es/isabella/e6_ok_yes": {
+  "text": "[calm and friendly, relieved] Sí, sí.",
+  "model_id": "eleven_v3",
+  "voice_settings": {
+   "stability": 0.0
+  }
+ },
+ "en/isabella/e6_ok_yes": {
+  "text": "[calm and friendly, relieved] Yes, yes.",
+  "model_id": "eleven_v3",
+  "voice_settings": {
+   "stability": 0.0
+  }
+ },
+ "es/isabella/e6_ok_good": {
+  "text": "[calm and friendly, relieved] Bien, bien.",
+  "model_id": "eleven_v3",
+  "voice_settings": {
+   "stability": 0.0
+  }
+ },
+ "en/isabella/e6_ok_good": {
+  "text": "[calm and friendly, relieved] Good, good.",
+  "model_id": "eleven_v3",
+  "voice_settings": {
+   "stability": 0.0
+  }
+ },
+ "es/isabella/e6_ok_thatsit": {
+  "text": "[calm and friendly, relieved] Eso es.",
+  "model_id": "eleven_v3",
+  "voice_settings": {
+   "stability": 0.0
+  }
+ },
+ "en/isabella/e6_ok_thatsit": {
+  "text": "[calm and friendly, relieved] That's it.",
+  "model_id": "eleven_v3",
+  "voice_settings": {
+   "stability": 0.0
+  }
+ },
+ "es/isabella/e6_ok_great": {
+  "text": "[calm and friendly, relieved] Qué bien.",
+  "model_id": "eleven_v3",
+  "voice_settings": {
+   "stability": 0.0
+  }
+ },
+ "en/isabella/e6_ok_great": {
+  "text": "[calm and friendly, relieved] Great.",
+  "model_id": "eleven_v3",
+  "voice_settings": {
+   "stability": 0.0
+  }
+ },
+ "es/isabella/e6_bad_pity": {
+  "text": "[sighs] [quietly disapproving] Qué pena.",
+  "model_id": "eleven_v3",
+  "voice_settings": {
+   "stability": 0.0
+  }
+ },
+ "en/isabella/e6_bad_pity": {
+  "text": "[sighs] [quietly disapproving] What a pity.",
+  "model_id": "eleven_v3",
+  "voice_settings": {
+   "stability": 0.0
+  }
+ },
+ "es/isabella/e6_bad_toobad": {
+  "text": "[clicks tongue, tsk tsk] [quietly disapproving] Qué lástima.",
+  "model_id": "eleven_v3",
+  "voice_settings": {
+   "stability": 0.0
+  }
+ },
+ "en/isabella/e6_bad_toobad": {
+  "text": "[clicks tongue, tsk tsk] [quietly disapproving] Too bad.",
+  "model_id": "eleven_v3",
+  "voice_settings": {
+   "stability": 0.0
+  }
+ },
+ "es/isabella/e6_bad_unlucky": {
+  "text": "[sighs softly] [quietly disapproving] Qué mala suerte.",
+  "model_id": "eleven_v3",
+  "voice_settings": {
+   "stability": 0.0
+  }
+ },
+ "en/isabella/e6_bad_unlucky": {
+  "text": "[sighs softly] [quietly disapproving] So unfortunate.",
+  "model_id": "eleven_v3",
+  "voice_settings": {
+   "stability": 0.0
+  }
+ },
+ "es/isabella/e6_bad_no": {
+  "text": "[clicks tongue, tsk tsk] [quietly disapproving] No, no.",
+  "model_id": "eleven_v3",
+  "voice_settings": {
+   "stability": 0.0
+  }
+ },
+ "en/isabella/e6_bad_no": {
+  "text": "[clicks tongue, tsk tsk] [quietly disapproving] No, no.",
+  "model_id": "eleven_v3",
+  "voice_settings": {
+   "stability": 0.0
+  }
+ },
+ "es/dress_owner/e6p_take_cerveza_all": "Lleva las cervezas,",
+ "es/dress_owner/e6p_take_cafe_all": "Lleva los cafés,",
+ "es/dress_owner/e6p_take_agua_all": "Lleva las aguas,",
+ "es/dress_owner/e6p_take_jugo_all": "Lleva los jugos,",
+ "es/dress_owner/e6p_take_medialuna": "Lleva la medialuna,",
+ "es/dress_owner/e6p_take_tostada": "Lleva la tostada,",
+ "es/dress_owner/e6p_take_sandwich": "Lleva el sándwich,",
+ "es/dress_owner/e6p_take_sopa": "Lleva la sopa,",
+ "es/dress_owner/e6p_take_ensalada": "Lleva la ensalada,",
+ "es/dress_owner/e6p_take_pastel": "Lleva el pastel,",
+ "es/dress_owner/e6p_inl_m_red": "al hombre de rojo,",
+ "es/dress_owner/e6p_inl_f_red": "a la mujer de rojo,",
+ "es/dress_owner/e6p_inl_m_blue": "al hombre de azul,",
+ "es/dress_owner/e6p_inl_f_blue": "a la mujer de azul,",
+ "es/dress_owner/e6p_inl_m_green": "al hombre de verde,",
+ "es/dress_owner/e6p_inl_f_green": "a la mujer de verde,",
+ "es/dress_owner/e6p_inl_m_yellow": "al hombre de amarillo,",
+ "es/dress_owner/e6p_inl_f_yellow": "a la mujer de amarillo,",
+ "es/dress_owner/e6p_inl_m_white": "al hombre de blanco,",
+ "es/dress_owner/e6p_inl_f_white": "a la mujer de blanco,",
+ "es/dress_owner/e6p_inl_m_black": "al hombre de negro,",
+ "es/dress_owner/e6p_inl_f_black": "a la mujer de negro,",
+ "es/dress_owner/e6p_inl_m_purple": "al hombre de morado,",
+ "es/dress_owner/e6p_inl_f_purple": "a la mujer de morado,",
+ "es/dress_owner/e6p_inl_m_orange": "al hombre de anaranjado,",
+ "es/dress_owner/e6p_inl_f_orange": "a la mujer de anaranjado,",
+ "en/dress_owner/e6p_take_cerveza_all": "Take the beers,",
+ "en/dress_owner/e6p_take_cafe_all": "Take the coffees,",
+ "en/dress_owner/e6p_take_agua_all": "Take the waters,",
+ "en/dress_owner/e6p_take_jugo_all": "Take the juices,",
+ "en/dress_owner/e6p_take_medialuna": "Take the croissant,",
+ "en/dress_owner/e6p_take_tostada": "Take the toast,",
+ "en/dress_owner/e6p_take_sandwich": "Take the sandwich,",
+ "en/dress_owner/e6p_take_sopa": "Take the soup,",
+ "en/dress_owner/e6p_take_ensalada": "Take the salad,",
+ "en/dress_owner/e6p_take_pastel": "Take the cake,",
+ "en/dress_owner/e6p_inl_m_red": "to the man in red,",
+ "en/dress_owner/e6p_inl_f_red": "to the woman in red,",
+ "en/dress_owner/e6p_inl_m_blue": "to the man in blue,",
+ "en/dress_owner/e6p_inl_f_blue": "to the woman in blue,",
+ "en/dress_owner/e6p_inl_m_green": "to the man in green,",
+ "en/dress_owner/e6p_inl_f_green": "to the woman in green,",
+ "en/dress_owner/e6p_inl_m_yellow": "to the man in yellow,",
+ "en/dress_owner/e6p_inl_f_yellow": "to the woman in yellow,",
+ "en/dress_owner/e6p_inl_m_white": "to the man in white,",
+ "en/dress_owner/e6p_inl_f_white": "to the woman in white,",
+ "en/dress_owner/e6p_inl_m_black": "to the man in black,",
+ "en/dress_owner/e6p_inl_f_black": "to the woman in black,",
+ "en/dress_owner/e6p_inl_m_purple": "to the man in purple,",
+ "en/dress_owner/e6p_inl_f_purple": "to the woman in purple,",
+ "en/dress_owner/e6p_inl_m_orange": "to the man in orange,",
+ "en/dress_owner/e6p_inl_f_orange": "to the woman in orange,",
  "es/isabella/e6_notmine_isabella": "No, ese no es mío. Soy Isabela.",
  "es/dress_owner/e6p_for_isabella": "Es para Isabela.",
  "es/jorge/e4_n11": "Ónse.",

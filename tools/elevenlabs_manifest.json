@@ -6939,6 +6939,596 @@
   "voice_id": "bhgqRDLyu59DnGyrLFoz",
   "voice_name": "Patricia"
  },
+ "es/dress_owner/e6p_hat_black": {
+  "bytes": 24702,
+  "created": "2026-12-17T13:28:32",
+  "hash": "f95b235f9916",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "CyvQI56lBEg5hNI6hJZg",
+  "text": "con el sombrero negro.",
+  "voice_id": "bhgqRDLyu59DnGyrLFoz",
+  "voice_name": "Patricia"
+ },
+ "es/dress_owner/e6p_hat_blue": {
+  "bytes": 24702,
+  "created": "2026-12-17T13:28:32",
+  "hash": "b91eaa8818da",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "dNr0AM3DMrgmo9bffAAw",
+  "text": "con el sombrero azul.",
+  "voice_id": "bhgqRDLyu59DnGyrLFoz",
+  "voice_name": "Patricia"
+ },
+ "es/dress_owner/e6p_hat_green": {
+  "bytes": 24284,
+  "created": "2026-12-17T13:28:32",
+  "hash": "4e596e6ee163",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "fbqmulg3HJ6GEn2OPAEP",
+  "text": "con el sombrero verde.",
+  "voice_id": "bhgqRDLyu59DnGyrLFoz",
+  "voice_name": "Patricia"
+ },
+ "es/dress_owner/e6p_hat_orange": {
+  "bytes": 28464,
+  "created": "2026-12-17T13:28:33",
+  "hash": "02e0d30d9cee",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "NQfJARx2xgiYJ1jxbxoC",
+  "text": "con el sombrero anaranjado.",
+  "voice_id": "bhgqRDLyu59DnGyrLFoz",
+  "voice_name": "Patricia"
+ },
+ "es/dress_owner/e6p_hat_purple": {
+  "bytes": 24702,
+  "created": "2026-12-17T13:28:33",
+  "hash": "5d3e8cce0ef0",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "RaplDYlaTxEMFuwTh9nF",
+  "text": "con el sombrero morado.",
+  "voice_id": "bhgqRDLyu59DnGyrLFoz",
+  "voice_name": "Patricia"
+ },
+ "es/dress_owner/e6p_hat_red": {
+  "bytes": 25538,
+  "created": "2026-12-17T13:28:31",
+  "hash": "7deea55b62b7",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "IFvlI6bYIiuehpbE75lM",
+  "text": "con el sombrero rojo.",
+  "voice_id": "bhgqRDLyu59DnGyrLFoz",
+  "voice_name": "Patricia"
+ },
+ "es/dress_owner/e6p_hat_white": {
+  "bytes": 26374,
+  "created": "2026-12-17T13:28:32",
+  "hash": "8420fe988937",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "mp1wBiSttcy3CqA1ePdH",
+  "text": "con el sombrero blanco.",
+  "voice_id": "bhgqRDLyu59DnGyrLFoz",
+  "voice_name": "Patricia"
+ },
+ "es/dress_owner/e6p_hat_yellow": {
+  "bytes": 26374,
+  "created": "2026-12-17T13:28:32",
+  "hash": "427f8a8ca209",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "INk9jhQGl8UOE0eFiglQ",
+  "text": "con el sombrero amarillo.",
+  "voice_id": "bhgqRDLyu59DnGyrLFoz",
+  "voice_name": "Patricia"
+ },
+ "es/dress_owner/e6p_in_f_black": {
+  "bytes": 24284,
+  "created": "2026-12-17T12:49:05",
+  "hash": "402c0bf7d197",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "ymqnalOZsevNXVscQrvs",
+  "text": "a la mujer de negro.",
+  "voice_id": "bhgqRDLyu59DnGyrLFoz",
+  "voice_name": "Patricia"
+ },
+ "es/dress_owner/e6p_in_f_blue": {
+  "bytes": 24284,
+  "created": "2026-12-17T12:49:04",
+  "hash": "964190518ba9",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "UqWsr4Y4bxKPUdyMxxh4",
+  "text": "a la mujer de azul.",
+  "voice_id": "bhgqRDLyu59DnGyrLFoz",
+  "voice_name": "Patricia"
+ },
+ "es/dress_owner/e6p_in_f_green": {
+  "bytes": 23448,
+  "created": "2026-12-17T12:49:04",
+  "hash": "6ff0cfa7f118",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "KI4ChvBcWRFhIwGMJhkv",
+  "text": "a la mujer de verde.",
+  "voice_id": "bhgqRDLyu59DnGyrLFoz",
+  "voice_name": "Patricia"
+ },
+ "es/dress_owner/e6p_in_f_orange": {
+  "bytes": 27628,
+  "created": "2026-12-17T12:49:06",
+  "hash": "135cd5057854",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "vUHrt4xO3fgZK18sUiks",
+  "text": "a la mujer de anaranjado.",
+  "voice_id": "bhgqRDLyu59DnGyrLFoz",
+  "voice_name": "Patricia"
+ },
+ "es/dress_owner/e6p_in_f_purple": {
+  "bytes": 24284,
+  "created": "2026-12-17T12:49:06",
+  "hash": "9d1d333e1106",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "Q8pyfD9lMrh2vP6HS2mr",
+  "text": "a la mujer de morado.",
+  "voice_id": "bhgqRDLyu59DnGyrLFoz",
+  "voice_name": "Patricia"
+ },
+ "es/dress_owner/e6p_in_f_red": {
+  "bytes": 22612,
+  "created": "2026-12-17T12:49:04",
+  "hash": "6bb30b0e27fd",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "MqIyZ3JGolBLuoeW4ah1",
+  "text": "a la mujer de rojo.",
+  "voice_id": "bhgqRDLyu59DnGyrLFoz",
+  "voice_name": "Patricia"
+ },
+ "es/dress_owner/e6p_in_f_white": {
+  "bytes": 24284,
+  "created": "2026-12-17T12:49:05",
+  "hash": "39129b1f5316",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "yUyQKuw3kY6feOdJwrdt",
+  "text": "a la mujer de blanco.",
+  "voice_id": "bhgqRDLyu59DnGyrLFoz",
+  "voice_name": "Patricia"
+ },
+ "es/dress_owner/e6p_in_f_yellow": {
+  "bytes": 23448,
+  "created": "2026-12-17T12:49:05",
+  "hash": "85542f9fe53d",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "0nRqDlzrIHfBkx9qg2GM",
+  "text": "a la mujer de amarillo.",
+  "voice_id": "bhgqRDLyu59DnGyrLFoz",
+  "voice_name": "Patricia"
+ },
+ "es/dress_owner/e6p_in_m_black": {
+  "bytes": 21776,
+  "created": "2026-12-17T12:49:02",
+  "hash": "6f0a898f3756",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "Eaa9fo2BW0YjfnXQ8GBs",
+  "text": "al hombre de negro.",
+  "voice_id": "bhgqRDLyu59DnGyrLFoz",
+  "voice_name": "Patricia"
+ },
+ "es/dress_owner/e6p_in_m_blue": {
+  "bytes": 21776,
+  "created": "2026-12-17T12:49:01",
+  "hash": "3b6ec5c03a11",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "s4P6qwVBK1XmrMBXF1Hz",
+  "text": "al hombre de azul.",
+  "voice_id": "bhgqRDLyu59DnGyrLFoz",
+  "voice_name": "Patricia"
+ },
+ "es/dress_owner/e6p_in_m_green": {
+  "bytes": 22612,
+  "created": "2026-12-17T12:49:01",
+  "hash": "8fea7b1873b7",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "5larhOLTFxbAPIiVx1rY",
+  "text": "al hombre de verde.",
+  "voice_id": "bhgqRDLyu59DnGyrLFoz",
+  "voice_name": "Patricia"
+ },
+ "es/dress_owner/e6p_in_m_orange": {
+  "bytes": 24702,
+  "created": "2026-12-17T12:49:03",
+  "hash": "a11a0a488458",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "U8f6LmVajnicEbh34mvu",
+  "text": "al hombre de anaranjado.",
+  "voice_id": "bhgqRDLyu59DnGyrLFoz",
+  "voice_name": "Patricia"
+ },
+ "es/dress_owner/e6p_in_m_purple": {
+  "bytes": 20941,
+  "created": "2026-12-17T12:49:03",
+  "hash": "737e475352e2",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "dXu1NgjpxXMMArXDqiQL",
+  "text": "al hombre de morado.",
+  "voice_id": "bhgqRDLyu59DnGyrLFoz",
+  "voice_name": "Patricia"
+ },
+ "es/dress_owner/e6p_in_m_red": {
+  "bytes": 23448,
+  "created": "2026-12-17T12:49:01",
+  "hash": "fec6eeacb40d",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "Fqsgq1ktN4J12oAlrryK",
+  "text": "al hombre de rojo.",
+  "voice_id": "bhgqRDLyu59DnGyrLFoz",
+  "voice_name": "Patricia"
+ },
+ "es/dress_owner/e6p_in_m_white": {
+  "bytes": 22612,
+  "created": "2026-12-17T12:49:02",
+  "hash": "fe9805fdf268",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "WOLEnBSz0wzurSy8PmKo",
+  "text": "al hombre de blanco.",
+  "voice_id": "bhgqRDLyu59DnGyrLFoz",
+  "voice_name": "Patricia"
+ },
+ "es/dress_owner/e6p_in_m_yellow": {
+  "bytes": 23448,
+  "created": "2026-12-17T12:49:02",
+  "hash": "71c6c3d6b079",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "VOZ834rQvxSfzYd9YVYq",
+  "text": "al hombre de amarillo.",
+  "voice_id": "bhgqRDLyu59DnGyrLFoz",
+  "voice_name": "Patricia"
+ },
+ "es/dress_owner/e6p_inl_f_black": {
+  "bytes": 24702,
+  "created": "2026-12-17T12:49:05",
+  "hash": "1752c4f5157f",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "2epiYnEzpllWJlrwCFs9",
+  "text": "a la mujer de negro,",
+  "voice_id": "bhgqRDLyu59DnGyrLFoz",
+  "voice_name": "Patricia"
+ },
+ "es/dress_owner/e6p_inl_f_blue": {
+  "bytes": 23448,
+  "created": "2026-12-17T12:49:04",
+  "hash": "46ac8e822d20",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "rSFQJaeUACzLiH4AU9kS",
+  "text": "a la mujer de azul,",
+  "voice_id": "bhgqRDLyu59DnGyrLFoz",
+  "voice_name": "Patricia"
+ },
+ "es/dress_owner/e6p_inl_f_green": {
+  "bytes": 23448,
+  "created": "2026-12-17T12:49:05",
+  "hash": "ed627d9f5c29",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "ENTRLzhSnvFQ0VmQkSwN",
+  "text": "a la mujer de verde,",
+  "voice_id": "bhgqRDLyu59DnGyrLFoz",
+  "voice_name": "Patricia"
+ },
+ "es/dress_owner/e6p_inl_f_orange": {
+  "bytes": 28464,
+  "created": "2026-12-17T12:49:06",
+  "hash": "138c8aab835e",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "jOZegAu30UbSIOelxG6B",
+  "text": "a la mujer de anaranjado,",
+  "voice_id": "bhgqRDLyu59DnGyrLFoz",
+  "voice_name": "Patricia"
+ },
+ "es/dress_owner/e6p_inl_f_purple": {
+  "bytes": 23448,
+  "created": "2026-12-17T12:49:06",
+  "hash": "15696498c446",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "EQ13gGhtOOUbmas5VV1v",
+  "text": "a la mujer de morado,",
+  "voice_id": "bhgqRDLyu59DnGyrLFoz",
+  "voice_name": "Patricia"
+ },
+ "es/dress_owner/e6p_inl_f_red": {
+  "bytes": 24284,
+  "created": "2026-12-17T12:49:04",
+  "hash": "09b78a9077f5",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "z34PEgod2ATym9xsYPj2",
+  "text": "a la mujer de rojo,",
+  "voice_id": "bhgqRDLyu59DnGyrLFoz",
+  "voice_name": "Patricia"
+ },
+ "es/dress_owner/e6p_inl_f_white": {
+  "bytes": 24702,
+  "created": "2026-12-17T12:49:05",
+  "hash": "f82fd3aa5f52",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "45FqW8dJQLjPwi573JNs",
+  "text": "a la mujer de blanco,",
+  "voice_id": "bhgqRDLyu59DnGyrLFoz",
+  "voice_name": "Patricia"
+ },
+ "es/dress_owner/e6p_inl_f_yellow": {
+  "bytes": 26374,
+  "created": "2026-12-17T12:49:05",
+  "hash": "f1d090134375",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "X8yJkb4kZyx3YbrfCROG",
+  "text": "a la mujer de amarillo,",
+  "voice_id": "bhgqRDLyu59DnGyrLFoz",
+  "voice_name": "Patricia"
+ },
+ "es/dress_owner/e6p_inl_m_black": {
+  "bytes": 20523,
+  "created": "2026-12-17T12:49:02",
+  "hash": "32e6a12ff755",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "UCmnquWYG1uFR3YHSxBu",
+  "text": "al hombre de negro,",
+  "voice_id": "bhgqRDLyu59DnGyrLFoz",
+  "voice_name": "Patricia"
+ },
+ "es/dress_owner/e6p_inl_m_blue": {
+  "bytes": 22612,
+  "created": "2026-12-17T12:49:01",
+  "hash": "b5b4ce09cda2",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "oqTs0kAr3CGffdu3Kbt9",
+  "text": "al hombre de azul,",
+  "voice_id": "bhgqRDLyu59DnGyrLFoz",
+  "voice_name": "Patricia"
+ },
+ "es/dress_owner/e6p_inl_m_green": {
+  "bytes": 23448,
+  "created": "2026-12-17T12:49:01",
+  "hash": "5e369066a50e",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "GjKSsgtgrO1lAILvtNHC",
+  "text": "al hombre de verde,",
+  "voice_id": "bhgqRDLyu59DnGyrLFoz",
+  "voice_name": "Patricia"
+ },
+ "es/dress_owner/e6p_inl_m_orange": {
+  "bytes": 28464,
+  "created": "2026-12-17T12:49:04",
+  "hash": "fe1b3113326a",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "8qaFp5OOmGkbEj5xVoBm",
+  "text": "al hombre de anaranjado,",
+  "voice_id": "bhgqRDLyu59DnGyrLFoz",
+  "voice_name": "Patricia"
+ },
+ "es/dress_owner/e6p_inl_m_purple": {
+  "bytes": 21776,
+  "created": "2026-12-17T12:49:03",
+  "hash": "2471c8c9c75a",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "h4UcpaPC8hl8ICWl6zZG",
+  "text": "al hombre de morado,",
+  "voice_id": "bhgqRDLyu59DnGyrLFoz",
+  "voice_name": "Patricia"
+ },
+ "es/dress_owner/e6p_inl_m_red": {
+  "bytes": 23448,
+  "created": "2026-12-17T12:49:01",
+  "hash": "9889c7fad3a9",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "XaRN9o8nW4GiFuVrmXRm",
+  "text": "al hombre de rojo,",
+  "voice_id": "bhgqRDLyu59DnGyrLFoz",
+  "voice_name": "Patricia"
+ },
+ "es/dress_owner/e6p_inl_m_white": {
+  "bytes": 24284,
+  "created": "2026-12-17T12:49:02",
+  "hash": "26a42eedfc35",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "R1wV7ZSm4VcPuB7harGq",
+  "text": "al hombre de blanco,",
+  "voice_id": "bhgqRDLyu59DnGyrLFoz",
+  "voice_name": "Patricia"
+ },
+ "es/dress_owner/e6p_inl_m_yellow": {
+  "bytes": 24284,
+  "created": "2026-12-17T12:49:02",
+  "hash": "52ec34cf32f9",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "SGGhNYRjW4gKvtMzOPpE",
+  "text": "al hombre de amarillo,",
+  "voice_id": "bhgqRDLyu59DnGyrLFoz",
+  "voice_name": "Patricia"
+ },
+ "es/dress_owner/e6p_take_agua_all": {
+  "bytes": 23448,
+  "created": "2026-12-17T12:48:58",
+  "hash": "435e073e7131",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "GtOf8C1vWxFkRmWUhjZi",
+  "text": "Lleva las aguas,",
+  "voice_id": "bhgqRDLyu59DnGyrLFoz",
+  "voice_name": "Patricia"
+ },
+ "es/dress_owner/e6p_take_cafe_all": {
+  "bytes": 22612,
+  "created": "2026-12-17T12:48:58",
+  "hash": "24071c66bd7d",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "TFJVrR1XO8963TiWzLkn",
+  "text": "Lleva los cafés,",
+  "voice_id": "bhgqRDLyu59DnGyrLFoz",
+  "voice_name": "Patricia"
+ },
+ "es/dress_owner/e6p_take_cerveza_all": {
+  "bytes": 24284,
+  "created": "2026-12-17T12:48:58",
+  "hash": "4b6552d72202",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "ZnVvazW59uNQjGLpOkDz",
+  "text": "Lleva las cervezas,",
+  "voice_id": "bhgqRDLyu59DnGyrLFoz",
+  "voice_name": "Patricia"
+ },
+ "es/dress_owner/e6p_take_ensalada": {
+  "bytes": 21776,
+  "created": "2026-12-17T12:48:59",
+  "hash": "da54aeede68f",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "zgTNPsElECxWCBSoAAlU",
+  "text": "Lleva la ensalada,",
+  "voice_id": "bhgqRDLyu59DnGyrLFoz",
+  "voice_name": "Patricia"
+ },
+ "es/dress_owner/e6p_take_jugo_all": {
+  "bytes": 23448,
+  "created": "2026-12-17T12:48:58",
+  "hash": "6189476265af",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "vCHO6C8bLcFybIYOdtzq",
+  "text": "Lleva los jugos,",
+  "voice_id": "bhgqRDLyu59DnGyrLFoz",
+  "voice_name": "Patricia"
+ },
+ "es/dress_owner/e6p_take_medialuna": {
+  "bytes": 24284,
+  "created": "2026-12-17T12:48:58",
+  "hash": "1e3b9abcc7be",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "IJSzowj6SGerdgMnG5Zl",
+  "text": "Lleva la medialuna,",
+  "voice_id": "bhgqRDLyu59DnGyrLFoz",
+  "voice_name": "Patricia"
+ },
+ "es/dress_owner/e6p_take_pastel": {
+  "bytes": 23448,
+  "created": "2026-12-17T12:48:59",
+  "hash": "d303534a1736",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "LbdCBmB7nL5nkWBa2rQX",
+  "text": "Lleva el pastel,",
+  "voice_id": "bhgqRDLyu59DnGyrLFoz",
+  "voice_name": "Patricia"
+ },
+ "es/dress_owner/e6p_take_sandwich": {
+  "bytes": 23448,
+  "created": "2026-12-17T12:48:59",
+  "hash": "ce8a3f7c2146",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "6LCUczsfRfTK9CAgWN8l",
+  "text": "Lleva el sándwich,",
+  "voice_id": "bhgqRDLyu59DnGyrLFoz",
+  "voice_name": "Patricia"
+ },
+ "es/dress_owner/e6p_take_sopa": {
+  "bytes": 20523,
+  "created": "2026-12-17T12:48:59",
+  "hash": "1e6ca8a497c5",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "uih8svV5ohIcVGjxysyG",
+  "text": "Lleva la sopa,",
+  "voice_id": "bhgqRDLyu59DnGyrLFoz",
+  "voice_name": "Patricia"
+ },
+ "es/dress_owner/e6p_take_tostada": {
+  "bytes": 24284,
+  "created": "2026-12-17T12:48:58",
+  "hash": "c224fa17545e",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "tWjvgjHmXCGeQ1AnwHJk",
+  "text": "Lleva la tostada,",
+  "voice_id": "bhgqRDLyu59DnGyrLFoz",
+  "voice_name": "Patricia"
+ },
+ "es/dress_owner/e6p_to_black": {
+  "bytes": 20523,
+  "created": "2026-12-17T12:49:00",
+  "hash": "d7aa43afe5a3",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "HtQ7CwTlq1smemDzOVOH",
+  "text": "a la mesa negra.",
+  "voice_id": "bhgqRDLyu59DnGyrLFoz",
+  "voice_name": "Patricia"
+ },
+ "es/dress_owner/e6p_to_blue": {
+  "bytes": 20941,
+  "created": "2026-12-17T12:48:59",
+  "hash": "369a275c288d",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "ZnwYGCOXSlw5brztMSp8",
+  "text": "a la mesa azul.",
+  "voice_id": "bhgqRDLyu59DnGyrLFoz",
+  "voice_name": "Patricia"
+ },
+ "es/dress_owner/e6p_to_green": {
+  "bytes": 20941,
+  "created": "2026-12-17T12:48:59",
+  "hash": "e8213c13c71b",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "H2ypKsgJFecbLCDwzsZS",
+  "text": "a la mesa verde.",
+  "voice_id": "bhgqRDLyu59DnGyrLFoz",
+  "voice_name": "Patricia"
+ },
+ "es/dress_owner/e6p_to_orange": {
+  "bytes": 25538,
+  "created": "2026-12-17T12:49:00",
+  "hash": "2fb81bd7ad04",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "tw5PcnWm9fgvbyeeYQtk",
+  "text": "a la mesa anaranjada.",
+  "voice_id": "bhgqRDLyu59DnGyrLFoz",
+  "voice_name": "Patricia"
+ },
+ "es/dress_owner/e6p_to_pink": {
+  "bytes": 25538,
+  "created": "2026-12-17T12:49:00",
+  "hash": "e1055849f9e0",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "uJt2SKwzaNi4P0i5GJJ9",
+  "text": "a la mesa rosada.",
+  "voice_id": "bhgqRDLyu59DnGyrLFoz",
+  "voice_name": "Patricia"
+ },
+ "es/dress_owner/e6p_to_purple": {
+  "bytes": 23448,
+  "created": "2026-12-17T12:49:00",
+  "hash": "8a645e3c9530",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "OpyfdWVPa3FpgKfrEJ1C",
+  "text": "a la mesa morada.",
+  "voice_id": "bhgqRDLyu59DnGyrLFoz",
+  "voice_name": "Patricia"
+ },
+ "es/dress_owner/e6p_to_red": {
+  "bytes": 23448,
+  "created": "2026-12-17T12:48:59",
+  "hash": "368adeb45bba",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "4sTUQkj6p99gpWiYC2hb",
+  "text": "a la mesa roja.",
+  "voice_id": "bhgqRDLyu59DnGyrLFoz",
+  "voice_name": "Patricia"
+ },
+ "es/dress_owner/e6p_to_white": {
+  "bytes": 21776,
+  "created": "2026-12-17T12:49:00",
+  "hash": "f7825fa3f2d6",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "ubNwExOtidUDwHUe26Vf",
+  "text": "a la mesa blanca.",
+  "voice_id": "bhgqRDLyu59DnGyrLFoz",
+  "voice_name": "Patricia"
+ },
+ "es/dress_owner/e6p_to_yellow": {
+  "bytes": 23448,
+  "created": "2026-12-17T12:49:00",
+  "hash": "2821600dfa4a",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "IfRlC6AxYcUssugSEzS9",
+  "text": "a la mesa amarilla.",
+  "voice_id": "bhgqRDLyu59DnGyrLFoz",
+  "voice_name": "Patricia"
+ },
  "es/dress_owner/g1": {
   "bytes": 15089,
   "created": "2026-12-07T09:19:37",
@@ -7139,6 +7729,46 @@
   "voice_id": "bhgqRDLyu59DnGyrLFoz",
   "voice_name": "Patricia"
  },
+ "es/isabella/e6_bad_no": {
+  "bytes": 26792,
+  "created": "2026-12-17T13:28:32",
+  "hash": "2748ce3bb592",
+  "model_id": "eleven_v3",
+  "request_id": "cEHDR9UFtefKoZSVUcwV",
+  "text": "[clicks tongue, tsk tsk] [quietly disapproving] No, no.",
+  "voice_id": "aYQAm4rWuigkeuRA5i92",
+  "voice_name": "grandma aurora"
+ },
+ "es/isabella/e6_bad_pity": {
+  "bytes": 31807,
+  "created": "2026-12-17T13:28:31",
+  "hash": "25f00737c74b",
+  "model_id": "eleven_v3",
+  "request_id": "nEfdrtDHMDHf2bwGpLdl",
+  "text": "[sighs] [quietly disapproving] Qué pena.",
+  "voice_id": "aYQAm4rWuigkeuRA5i92",
+  "voice_name": "grandma aurora"
+ },
+ "es/isabella/e6_bad_toobad": {
+  "bytes": 29300,
+  "created": "2026-12-17T13:28:31",
+  "hash": "873ae2852f91",
+  "model_id": "eleven_v3",
+  "request_id": "pijui6Lf6XJ3in7TL6F4",
+  "text": "[clicks tongue, tsk tsk] [quietly disapproving] Qué lástima.",
+  "voice_id": "aYQAm4rWuigkeuRA5i92",
+  "voice_name": "grandma aurora"
+ },
+ "es/isabella/e6_bad_unlucky": {
+  "bytes": 36823,
+  "created": "2026-12-17T13:28:31",
+  "hash": "4eb2a1cf6ff4",
+  "model_id": "eleven_v3",
+  "request_id": "dyGhUKLhPRnEzHB0gaOV",
+  "text": "[sighs softly] [quietly disapproving] Qué mala suerte.",
+  "voice_id": "aYQAm4rWuigkeuRA5i92",
+  "voice_name": "grandma aurora"
+ },
  "es/isabella/e6_c_missing": {
   "bytes": 22612,
   "created": "2026-12-12T17:37:58",
@@ -7196,6 +7826,46 @@
   "model_id": "eleven_multilingual_v2",
   "request_id": "pXEHQcP8THCledPwwiVd",
   "text": "No, no.",
+  "voice_id": "aYQAm4rWuigkeuRA5i92",
+  "voice_name": "grandma aurora"
+ },
+ "es/isabella/e6_ok_good": {
+  "bytes": 24284,
+  "created": "2026-12-17T13:28:30",
+  "hash": "9dd36168408b",
+  "model_id": "eleven_v3",
+  "request_id": "DPGyh2KpNnK6nYbft18h",
+  "text": "[calm and friendly, relieved] Bien, bien.",
+  "voice_id": "aYQAm4rWuigkeuRA5i92",
+  "voice_name": "grandma aurora"
+ },
+ "es/isabella/e6_ok_great": {
+  "bytes": 25538,
+  "created": "2026-12-17T13:28:30",
+  "hash": "b37f77a5b96e",
+  "model_id": "eleven_v3",
+  "request_id": "Dl5Nq8joAPIRrHI48O6Q",
+  "text": "[calm and friendly, relieved] Qué bien.",
+  "voice_id": "aYQAm4rWuigkeuRA5i92",
+  "voice_name": "grandma aurora"
+ },
+ "es/isabella/e6_ok_thatsit": {
+  "bytes": 23030,
+  "created": "2026-12-17T13:28:29",
+  "hash": "2b83592ecf22",
+  "model_id": "eleven_v3",
+  "request_id": "3QoBpQaL5JMYYB7k5ij7",
+  "text": "[calm and friendly, relieved] Eso es.",
+  "voice_id": "aYQAm4rWuigkeuRA5i92",
+  "voice_name": "grandma aurora"
+ },
+ "es/isabella/e6_ok_yes": {
+  "bytes": 26792,
+  "created": "2026-12-17T13:28:28",
+  "hash": "ef4c31801525",
+  "model_id": "eleven_v3",
+  "request_id": "I62pRINhBfLmPxfTxLAM",
+  "text": "[calm and friendly, relieved] Sí, sí.",
   "voice_id": "aYQAm4rWuigkeuRA5i92",
   "voice_name": "grandma aurora"
  },
@@ -7736,6 +8406,16 @@
   "model_id": "eleven_multilingual_v2",
   "request_id": "0BiDlNkY4wg6OdJ3CFa0",
   "text": "¡Gracias!",
+  "voice_id": "aYQAm4rWuigkeuRA5i92",
+  "voice_name": "grandma aurora"
+ },
+ "es/isabella/s1": {
+  "bytes": 30136,
+  "created": "2026-12-17T12:48:57",
+  "hash": "44847a831663",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "Pbm8l0zXFp0S9PsBTl14",
+  "text": "No, no es para mí.",
   "voice_id": "aYQAm4rWuigkeuRA5i92",
   "voice_name": "grandma aurora"
  },
@@ -8299,6 +8979,46 @@
   "voice_id": "PyiXdGfy8z7Qvqtx4ruL",
   "voice_name": "Brian"
  },
+ "es/jorge/e6_bad_no": {
+  "bytes": 34315,
+  "created": "2026-12-17T13:28:17",
+  "hash": "b93bf7f23722",
+  "model_id": "eleven_v3",
+  "request_id": "Dk3uRSAdNJEW8ARoeMJd",
+  "text": "[clicks tongue, tsk tsk] [quietly disapproving] No, no.",
+  "voice_id": "PyiXdGfy8z7Qvqtx4ruL",
+  "voice_name": "Brian"
+ },
+ "es/jorge/e6_bad_pity": {
+  "bytes": 34315,
+  "created": "2026-12-17T13:28:15",
+  "hash": "21c60c56c579",
+  "model_id": "eleven_v3",
+  "request_id": "Q6svdiIuebMljbkAp5UQ",
+  "text": "[sighs] [quietly disapproving] Qué pena.",
+  "voice_id": "PyiXdGfy8z7Qvqtx4ruL",
+  "voice_name": "Brian"
+ },
+ "es/jorge/e6_bad_toobad": {
+  "bytes": 26792,
+  "created": "2026-12-17T13:28:16",
+  "hash": "15da0f4fffa0",
+  "model_id": "eleven_v3",
+  "request_id": "XcMx0ppq8ktXOjv3ioVh",
+  "text": "[clicks tongue, tsk tsk] [quietly disapproving] Qué lástima.",
+  "voice_id": "PyiXdGfy8z7Qvqtx4ruL",
+  "voice_name": "Brian"
+ },
+ "es/jorge/e6_bad_unlucky": {
+  "bytes": 31807,
+  "created": "2026-12-17T13:28:16",
+  "hash": "ef5619ae2bd4",
+  "model_id": "eleven_v3",
+  "request_id": "d5vqXZWgsALYB1F4RTot",
+  "text": "[sighs softly] [quietly disapproving] Qué mala suerte.",
+  "voice_id": "PyiXdGfy8z7Qvqtx4ruL",
+  "voice_name": "Brian"
+ },
  "es/jorge/e6_bye": {
   "bytes": 49362,
   "created": "2026-12-08T13:21:07",
@@ -8496,6 +9216,46 @@
   "model_id": "eleven_multilingual_v2",
   "request_id": "ZUcHuxeBWAdK7F0J6Jvt",
   "text": "No, ese no es mío. Soy Jorge.",
+  "voice_id": "PyiXdGfy8z7Qvqtx4ruL",
+  "voice_name": "Brian"
+ },
+ "es/jorge/e6_ok_good": {
+  "bytes": 20105,
+  "created": "2026-12-17T13:28:14",
+  "hash": "b28d5521c8de",
+  "model_id": "eleven_v3",
+  "request_id": "lj4TKK7Y2YV9EtSPyeNT",
+  "text": "[calm and friendly, relieved] Bien, bien.",
+  "voice_id": "PyiXdGfy8z7Qvqtx4ruL",
+  "voice_name": "Brian"
+ },
+ "es/jorge/e6_ok_great": {
+  "bytes": 28046,
+  "created": "2026-12-17T13:28:15",
+  "hash": "84b739ac4f3f",
+  "model_id": "eleven_v3",
+  "request_id": "Jf5T05owOvmMpOBLwMY9",
+  "text": "[calm and friendly, relieved] Qué bien.",
+  "voice_id": "PyiXdGfy8z7Qvqtx4ruL",
+  "voice_name": "Brian"
+ },
+ "es/jorge/e6_ok_thatsit": {
+  "bytes": 21358,
+  "created": "2026-12-17T13:28:14",
+  "hash": "6fdede19f580",
+  "model_id": "eleven_v3",
+  "request_id": "p52NMcK2WIge86kvqbAe",
+  "text": "[calm and friendly, relieved] Eso es.",
+  "voice_id": "PyiXdGfy8z7Qvqtx4ruL",
+  "voice_name": "Brian"
+ },
+ "es/jorge/e6_ok_yes": {
+  "bytes": 33061,
+  "created": "2026-12-17T13:28:15",
+  "hash": "e6ccbf286d8d",
+  "model_id": "eleven_v3",
+  "request_id": "fC0bO9CrjL2UFOuREHis",
+  "text": "[calm and friendly, relieved] Sí, sí.",
   "voice_id": "PyiXdGfy8z7Qvqtx4ruL",
   "voice_name": "Brian"
  },
@@ -9919,6 +10679,16 @@
   "voice_id": "PyiXdGfy8z7Qvqtx4ruL",
   "voice_name": "PyiXdGfy8z7Qvqtx4ruL"
  },
+ "es/jorge/s1": {
+  "bytes": 24702,
+  "created": "2026-12-17T12:48:52",
+  "hash": "6c04e9046ca5",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "1tlFb8efa2NCGxP488iP",
+  "text": "No, no es para mí.",
+  "voice_id": "PyiXdGfy8z7Qvqtx4ruL",
+  "voice_name": "Brian"
+ },
  "es/jorge/t1": {
   "bytes": 25538,
   "created": "2026-12-06T13:35:12",
@@ -9949,6 +10719,136 @@
   "voice_id": "PyiXdGfy8z7Qvqtx4ruL",
   "voice_name": "PyiXdGfy8z7Qvqtx4ruL"
  },
+ "es/juan/e6_bad_no": {
+  "bytes": 30554,
+  "created": "2026-12-17T13:28:23",
+  "hash": "9fb3e6eac810",
+  "model_id": "eleven_v3",
+  "request_id": "L0jQaBVJyaH3EbdxBkHB",
+  "text": "[clicks tongue, tsk tsk] [quietly disapproving] No, no.",
+  "voice_id": "qISX2J5G5SLRVbFM18YS",
+  "voice_name": "Ricardo Malaga"
+ },
+ "es/juan/e6_bad_pity": {
+  "bytes": 30554,
+  "created": "2026-12-17T13:28:22",
+  "hash": "1231fd9be140",
+  "model_id": "eleven_v3",
+  "request_id": "CnI9SWcHEl0mn91fwpH7",
+  "text": "[sighs] [quietly disapproving] Qué pena.",
+  "voice_id": "qISX2J5G5SLRVbFM18YS",
+  "voice_name": "Ricardo Malaga"
+ },
+ "es/juan/e6_bad_toobad": {
+  "bytes": 21358,
+  "created": "2026-12-17T13:28:22",
+  "hash": "cf4ad82e69fc",
+  "model_id": "eleven_v3",
+  "request_id": "1S1pUhc8Ex8QDdHU7PIs",
+  "text": "[clicks tongue, tsk tsk] [quietly disapproving] Qué lástima.",
+  "voice_id": "qISX2J5G5SLRVbFM18YS",
+  "voice_name": "Ricardo Malaga"
+ },
+ "es/juan/e6_bad_unlucky": {
+  "bytes": 33061,
+  "created": "2026-12-17T13:28:22",
+  "hash": "a319a6e597db",
+  "model_id": "eleven_v3",
+  "request_id": "IFOGqsUVZ5ygXIJZ0uIw",
+  "text": "[sighs softly] [quietly disapproving] Qué mala suerte.",
+  "voice_id": "qISX2J5G5SLRVbFM18YS",
+  "voice_name": "Ricardo Malaga"
+ },
+ "es/juan/e6_ok_good": {
+  "bytes": 18851,
+  "created": "2026-12-17T13:28:21",
+  "hash": "57f679a09c37",
+  "model_id": "eleven_v3",
+  "request_id": "8eZLb1dGoLIojbmtAWiK",
+  "text": "[calm and friendly, relieved] Bien, bien.",
+  "voice_id": "qISX2J5G5SLRVbFM18YS",
+  "voice_name": "Ricardo Malaga"
+ },
+ "es/juan/e6_ok_great": {
+  "bytes": 11327,
+  "created": "2026-12-17T13:28:21",
+  "hash": "656939185358",
+  "model_id": "eleven_v3",
+  "request_id": "V82F0Z7V1My4vXafFYJ6",
+  "text": "[calm and friendly, relieved] Qué bien.",
+  "voice_id": "qISX2J5G5SLRVbFM18YS",
+  "voice_name": "Ricardo Malaga"
+ },
+ "es/juan/e6_ok_thatsit": {
+  "bytes": 20105,
+  "created": "2026-12-17T13:28:21",
+  "hash": "16733a8c44f5",
+  "model_id": "eleven_v3",
+  "request_id": "7xuio3Em01fhVrn88dlb",
+  "text": "[calm and friendly, relieved] Eso es.",
+  "voice_id": "qISX2J5G5SLRVbFM18YS",
+  "voice_name": "Ricardo Malaga"
+ },
+ "es/juan/e6_ok_yes": {
+  "bytes": 15089,
+  "created": "2026-12-17T13:28:20",
+  "hash": "e47c5a708126",
+  "model_id": "eleven_v3",
+  "request_id": "hXkMjqnnnY8SSGgH3Ovx",
+  "text": "[calm and friendly, relieved] Sí, sí.",
+  "voice_id": "qISX2J5G5SLRVbFM18YS",
+  "voice_name": "Ricardo Malaga"
+ },
+ "es/juan/e6_pr_excellent": {
+  "bytes": 19687,
+  "created": "2026-12-17T12:48:57",
+  "hash": "af4552e46928",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "Ewqt1PYS7NSl7HxKvBio",
+  "text": "¡Excelente!",
+  "voice_id": "qISX2J5G5SLRVbFM18YS",
+  "voice_name": "Ricardo Malaga"
+ },
+ "es/juan/e6_pr_good": {
+  "bytes": 18015,
+  "created": "2026-12-17T12:48:57",
+  "hash": "364bd32ded4b",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "2BiTeyw9GcMEpb9BJzzN",
+  "text": "¡Muy bueno!",
+  "voice_id": "qISX2J5G5SLRVbFM18YS",
+  "voice_name": "Ricardo Malaga"
+ },
+ "es/juan/e6_pr_marvelous": {
+  "bytes": 21776,
+  "created": "2026-12-17T12:48:56",
+  "hash": "7ff89e344c99",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "It8ahLB9ehaLZaUJ5V7j",
+  "text": "¡Maravilloso!",
+  "voice_id": "qISX2J5G5SLRVbFM18YS",
+  "voice_name": "Ricardo Malaga"
+ },
+ "es/juan/r1": {
+  "bytes": 18851,
+  "created": "2026-12-17T12:48:57",
+  "hash": "4019b22c0802",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "uNSB4bzIwBODp3BRCVkt",
+  "text": "¡Gracias!",
+  "voice_id": "qISX2J5G5SLRVbFM18YS",
+  "voice_name": "Ricardo Malaga"
+ },
+ "es/juan/s1": {
+  "bytes": 27628,
+  "created": "2026-12-17T12:48:56",
+  "hash": "70596b72ad5a",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "CdR3lCRfeLV3Y0lCduIr",
+  "text": "No, no es para mí.",
+  "voice_id": "qISX2J5G5SLRVbFM18YS",
+  "voice_name": "Ricardo Malaga"
+ },
  "es/lucia/e6_also": {
   "bytes": 20941,
   "created": "2026-12-08T13:29:07",
@@ -9966,6 +10866,46 @@
   "model_id": "eleven_multilingual_v2",
   "request_id": "Htqz7nKs9qdjNcIZ5S1k",
   "text": "Llego,",
+  "voice_id": "g10k86KeEUyBqW9lcKYg",
+  "voice_name": "lizy"
+ },
+ "es/lucia/e6_bad_no": {
+  "bytes": 25538,
+  "created": "2026-12-17T13:28:29",
+  "hash": "cc88ab78476b",
+  "model_id": "eleven_v3",
+  "request_id": "0sEQDyUGSzzzK9TknRjd",
+  "text": "[clicks tongue, tsk tsk] [quietly disapproving] No, no.",
+  "voice_id": "g10k86KeEUyBqW9lcKYg",
+  "voice_name": "lizy"
+ },
+ "es/lucia/e6_bad_pity": {
+  "bytes": 35569,
+  "created": "2026-12-17T13:28:27",
+  "hash": "75aab082b852",
+  "model_id": "eleven_v3",
+  "request_id": "0RoqF6mqVKnKN5BdZyHn",
+  "text": "[sighs] [quietly disapproving] Qué pena.",
+  "voice_id": "g10k86KeEUyBqW9lcKYg",
+  "voice_name": "lizy"
+ },
+ "es/lucia/e6_bad_toobad": {
+  "bytes": 28046,
+  "created": "2026-12-17T13:28:27",
+  "hash": "c5878dd6d03e",
+  "model_id": "eleven_v3",
+  "request_id": "GoimN7Eieg2e00asPXEb",
+  "text": "[clicks tongue, tsk tsk] [quietly disapproving] Qué lástima.",
+  "voice_id": "g10k86KeEUyBqW9lcKYg",
+  "voice_name": "lizy"
+ },
+ "es/lucia/e6_bad_unlucky": {
+  "bytes": 34315,
+  "created": "2026-12-17T13:28:28",
+  "hash": "14b520699e7a",
+  "model_id": "eleven_v3",
+  "request_id": "SC7kvS37nqIbj1IbZHHj",
+  "text": "[sighs softly] [quietly disapproving] Qué mala suerte.",
   "voice_id": "g10k86KeEUyBqW9lcKYg",
   "voice_name": "lizy"
  },
@@ -10166,6 +11106,46 @@
   "model_id": "eleven_multilingual_v2",
   "request_id": "CuPUHDQAkfj71dVUoiLo",
   "text": "No, ese no es mío. Soy Lucía.",
+  "voice_id": "g10k86KeEUyBqW9lcKYg",
+  "voice_name": "lizy"
+ },
+ "es/lucia/e6_ok_good": {
+  "bytes": 30554,
+  "created": "2026-12-17T13:28:26",
+  "hash": "cfeeede5c785",
+  "model_id": "eleven_v3",
+  "request_id": "b8baP2yxB3iqXDCBYYah",
+  "text": "[calm and friendly, relieved] Bien, bien.",
+  "voice_id": "g10k86KeEUyBqW9lcKYg",
+  "voice_name": "lizy"
+ },
+ "es/lucia/e6_ok_great": {
+  "bytes": 20105,
+  "created": "2026-12-17T13:28:27",
+  "hash": "a944bb16a9d8",
+  "model_id": "eleven_v3",
+  "request_id": "7otU3F91WUMqEg6gXxtK",
+  "text": "[calm and friendly, relieved] Qué bien.",
+  "voice_id": "g10k86KeEUyBqW9lcKYg",
+  "voice_name": "lizy"
+ },
+ "es/lucia/e6_ok_thatsit": {
+  "bytes": 24284,
+  "created": "2026-12-17T13:28:26",
+  "hash": "2dabada624f3",
+  "model_id": "eleven_v3",
+  "request_id": "SoDRxIuicbOwI0H2jiKX",
+  "text": "[calm and friendly, relieved] Eso es.",
+  "voice_id": "g10k86KeEUyBqW9lcKYg",
+  "voice_name": "lizy"
+ },
+ "es/lucia/e6_ok_yes": {
+  "bytes": 23030,
+  "created": "2026-12-17T13:28:26",
+  "hash": "95f17f0294f7",
+  "model_id": "eleven_v3",
+  "request_id": "RnhhxbuxpCxtg2G9MXfH",
+  "text": "[calm and friendly, relieved] Sí, sí.",
   "voice_id": "g10k86KeEUyBqW9lcKYg",
   "voice_name": "lizy"
  },
@@ -11326,6 +12306,16 @@
   "model_id": "eleven_multilingual_v2",
   "request_id": "Qrlwxbazgw7rQ4neVSSl",
   "text": "¡Gracias!",
+  "voice_id": "g10k86KeEUyBqW9lcKYg",
+  "voice_name": "lizy"
+ },
+ "es/lucia/s1": {
+  "bytes": 20941,
+  "created": "2026-12-17T12:48:57",
+  "hash": "79511b69b67b",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "JOxw3rREmGEc4DUwTi8j",
+  "text": "No, no es para mí.",
   "voice_id": "g10k86KeEUyBqW9lcKYg",
   "voice_name": "lizy"
  },
@@ -12699,6 +13689,46 @@
   "voice_id": "FXGrCtY3PEyfqczBAlqm",
   "voice_name": "Jhenny"
  },
+ "es/rosa/e6_bad_no": {
+  "bytes": 43510,
+  "created": "2026-12-17T13:28:26",
+  "hash": "c8690c44b720",
+  "model_id": "eleven_v3",
+  "request_id": "NTNwSnbci3aNWIFMWBqt",
+  "text": "[clicks tongue, tsk tsk] [quietly disapproving] No, no.",
+  "voice_id": "FXGrCtY3PEyfqczBAlqm",
+  "voice_name": "Jhenny"
+ },
+ "es/rosa/e6_bad_pity": {
+  "bytes": 28046,
+  "created": "2026-12-17T13:28:24",
+  "hash": "47b21efbdfa5",
+  "model_id": "eleven_v3",
+  "request_id": "s0ACzhMllp6CFXU9pmSy",
+  "text": "[sighs] [quietly disapproving] Qué pena.",
+  "voice_id": "FXGrCtY3PEyfqczBAlqm",
+  "voice_name": "Jhenny"
+ },
+ "es/rosa/e6_bad_toobad": {
+  "bytes": 26792,
+  "created": "2026-12-17T13:28:25",
+  "hash": "929e5e818a90",
+  "model_id": "eleven_v3",
+  "request_id": "bA9Ro30xPViN3yON0IyA",
+  "text": "[clicks tongue, tsk tsk] [quietly disapproving] Qué lástima.",
+  "voice_id": "FXGrCtY3PEyfqczBAlqm",
+  "voice_name": "Jhenny"
+ },
+ "es/rosa/e6_bad_unlucky": {
+  "bytes": 30554,
+  "created": "2026-12-17T13:28:25",
+  "hash": "12c8675ffbdc",
+  "model_id": "eleven_v3",
+  "request_id": "TYenOLv4YCoryj1tJhHr",
+  "text": "[sighs softly] [quietly disapproving] Qué mala suerte.",
+  "voice_id": "FXGrCtY3PEyfqczBAlqm",
+  "voice_name": "Jhenny"
+ },
  "es/rosa/e6_bye": {
   "bytes": 33897,
   "created": "2026-12-08T13:20:51",
@@ -12896,6 +13926,46 @@
   "model_id": "eleven_multilingual_v2",
   "request_id": "6FNzUAs8j1Qc4ydIOygB",
   "text": "No, ese no es mío. Soy Rosa.",
+  "voice_id": "FXGrCtY3PEyfqczBAlqm",
+  "voice_name": "Jhenny"
+ },
+ "es/rosa/e6_ok_good": {
+  "bytes": 16343,
+  "created": "2026-12-17T13:28:23",
+  "hash": "0589f4808484",
+  "model_id": "eleven_v3",
+  "request_id": "xADY9VtGDEvr5GBqCVoy",
+  "text": "[calm and friendly, relieved] Bien, bien.",
+  "voice_id": "FXGrCtY3PEyfqczBAlqm",
+  "voice_name": "Jhenny"
+ },
+ "es/rosa/e6_ok_great": {
+  "bytes": 11327,
+  "created": "2026-12-17T13:28:23",
+  "hash": "5bbf623c89f3",
+  "model_id": "eleven_v3",
+  "request_id": "ragdBWWV6fYb4BSvKEps",
+  "text": "[calm and friendly, relieved] Qué bien.",
+  "voice_id": "FXGrCtY3PEyfqczBAlqm",
+  "voice_name": "Jhenny"
+ },
+ "es/rosa/e6_ok_thatsit": {
+  "bytes": 23030,
+  "created": "2026-12-17T13:28:23",
+  "hash": "68c846a4b48d",
+  "model_id": "eleven_v3",
+  "request_id": "Vgwd6iTWWIxmapuECbxZ",
+  "text": "[calm and friendly, relieved] Eso es.",
+  "voice_id": "FXGrCtY3PEyfqczBAlqm",
+  "voice_name": "Jhenny"
+ },
+ "es/rosa/e6_ok_yes": {
+  "bytes": 20105,
+  "created": "2026-12-17T13:28:23",
+  "hash": "640a78a43a79",
+  "model_id": "eleven_v3",
+  "request_id": "1gs1W5tCBsYqCNC3W1cY",
+  "text": "[calm and friendly, relieved] Sí, sí.",
   "voice_id": "FXGrCtY3PEyfqczBAlqm",
   "voice_name": "Jhenny"
  },
@@ -14229,6 +15299,16 @@
   "voice_id": "FXGrCtY3PEyfqczBAlqm",
   "voice_name": "FXGrCtY3PEyfqczBAlqm"
  },
+ "es/rosa/s1": {
+  "bytes": 23448,
+  "created": "2026-12-17T12:48:57",
+  "hash": "267436f3ad27",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "UlEyFwUT0ECyqSqVWocw",
+  "text": "No, no es para mí.",
+  "voice_id": "FXGrCtY3PEyfqczBAlqm",
+  "voice_name": "Jhenny"
+ },
  "es/rosa/t1": {
   "bytes": 25538,
   "created": "2026-12-06T13:35:21",
@@ -14869,6 +15949,46 @@
   "voice_id": "vFfadXv092ei40kxCwlq",
   "voice_name": "George"
  },
+ "es/wine_seller/e6_bad_no": {
+  "bytes": 29300,
+  "created": "2026-12-17T13:28:20",
+  "hash": "cdb357d2ec5c",
+  "model_id": "eleven_v3",
+  "request_id": "Z7t12Vf5V0sZsBVrHBKM",
+  "text": "[clicks tongue, tsk tsk] [quietly disapproving] No, no.",
+  "voice_id": "vFfadXv092ei40kxCwlq",
+  "voice_name": "George"
+ },
+ "es/wine_seller/e6_bad_pity": {
+  "bytes": 28046,
+  "created": "2026-12-17T13:28:19",
+  "hash": "4cf85165f69c",
+  "model_id": "eleven_v3",
+  "request_id": "VyCtMHGChZeGjzUMmhVA",
+  "text": "[sighs] [quietly disapproving] Qué pena.",
+  "voice_id": "vFfadXv092ei40kxCwlq",
+  "voice_name": "George"
+ },
+ "es/wine_seller/e6_bad_toobad": {
+  "bytes": 23030,
+  "created": "2026-12-17T13:28:18",
+  "hash": "8f20f37d6b1a",
+  "model_id": "eleven_v3",
+  "request_id": "Y1J2RETgynFz68NuSa8f",
+  "text": "[clicks tongue, tsk tsk] [quietly disapproving] Qué lástima.",
+  "voice_id": "vFfadXv092ei40kxCwlq",
+  "voice_name": "George"
+ },
+ "es/wine_seller/e6_bad_unlucky": {
+  "bytes": 33061,
+  "created": "2026-12-17T13:28:19",
+  "hash": "b33452ca145f",
+  "model_id": "eleven_v3",
+  "request_id": "q3yTAurhw79Ebl7Es59C",
+  "text": "[sighs softly] [quietly disapproving] Qué mala suerte.",
+  "voice_id": "vFfadXv092ei40kxCwlq",
+  "voice_name": "George"
+ },
  "es/wine_seller/e6_bye": {
   "bytes": 37659,
   "created": "2026-12-08T13:21:21",
@@ -15066,6 +16186,46 @@
   "model_id": "eleven_multilingual_v2",
   "request_id": "acdQGsqCbn6tceempIpU",
   "text": "No, ese no es mío. Soy Carlos.",
+  "voice_id": "vFfadXv092ei40kxCwlq",
+  "voice_name": "George"
+ },
+ "es/wine_seller/e6_ok_good": {
+  "bytes": 18851,
+  "created": "2026-12-17T13:28:17",
+  "hash": "daa3a1231062",
+  "model_id": "eleven_v3",
+  "request_id": "CYbRwEw3pH0V1Rfbh1u3",
+  "text": "[calm and friendly, relieved] Bien, bien.",
+  "voice_id": "vFfadXv092ei40kxCwlq",
+  "voice_name": "George"
+ },
+ "es/wine_seller/e6_ok_great": {
+  "bytes": 15089,
+  "created": "2026-12-17T13:28:18",
+  "hash": "52bdd8c3b8c2",
+  "model_id": "eleven_v3",
+  "request_id": "YBVJ4FZ1pbZFUJGYudFm",
+  "text": "[calm and friendly, relieved] Qué bien.",
+  "voice_id": "vFfadXv092ei40kxCwlq",
+  "voice_name": "George"
+ },
+ "es/wine_seller/e6_ok_thatsit": {
+  "bytes": 21358,
+  "created": "2026-12-17T13:28:17",
+  "hash": "dffb1a2e3107",
+  "model_id": "eleven_v3",
+  "request_id": "5dCmEzDQrvBB1pdCSEnm",
+  "text": "[calm and friendly, relieved] Eso es.",
+  "voice_id": "vFfadXv092ei40kxCwlq",
+  "voice_name": "George"
+ },
+ "es/wine_seller/e6_ok_yes": {
+  "bytes": 38077,
+  "created": "2026-12-17T13:28:17",
+  "hash": "89175a320451",
+  "model_id": "eleven_v3",
+  "request_id": "WERXrhZhWj4a4x4eoU6p",
+  "text": "[calm and friendly, relieved] Sí, sí.",
   "voice_id": "vFfadXv092ei40kxCwlq",
   "voice_name": "George"
  },

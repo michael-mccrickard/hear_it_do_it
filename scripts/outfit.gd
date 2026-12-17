@@ -33,7 +33,9 @@ const FOLD := 0.0055
 ## pieces within it aren't folds.
 const KEEP := 0.04
 
-static var _masks := {}  # texture path + seeds -> {mask, dark}
+## Seeds + sprite size -> {mask, dark}. Not by file: a seated pose's variants
+## (SitFacingHappy) share its seeds and its clothes, so they share its mask.
+static var _masks := {}
 
 
 ## Dresses a Sprite2D showing the NPC's `pose` (a body or full pose; `full`
@@ -47,7 +49,7 @@ static func wear(s: Sprite2D, data: NPC_Data, pose: String, full: bool, top: Col
 	if seeds.is_empty():
 		push_warning("Outfit: no clothes seeds on %s (add them in the Sprite Manager, CLOTHES)" % s.texture.resource_path.get_file())
 		return
-	var key := s.texture.resource_path + str(seeds)
+	var key := str(s.texture.get_size()) + str(seeds)
 	if not _masks.has(key):
 		_masks[key] = build(s.texture.get_image(), seeds)
 	s.material = make_material(_masks[key], top, bottom)

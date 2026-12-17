@@ -15,6 +15,11 @@ extends RefCounted
 ##   e6p_for_rosa          "Es para Rosa."       whose order the tray is
 ##   e6p_esta              "Está"                + Episode 5's "en la mesa roja."
 ##   e6p_esta_mesa         "Está en la mesa"     + Episode 5's "a la derecha de la mesa verde."
+## Julia in the dining room (CafeTables), each command two or three pieces:
+##   e6p_take_cerveza_all  "Lleva las cervezas"  + e6p_to_red "a la mesa roja."
+##   e6p_take_sopa         "Lleva la sopa"       + e6p_in_m_red "al hombre de rojo."
+##   e6p_take_sopa + e6p_inl_m_red "al hombre de rojo" + e6p_hat_green "con el
+##       sombrero verde."
 ## Gabriel (the kitchen). An order is a list of 2–4 items, drinks first:
 ## "Un té grande con limón, una tostada y un sándwich sin tomate."
 ##   e6p_k_te_big_lead     "Un té grande"        the first item, its modifiers or "y …" next
@@ -154,6 +159,61 @@ static func not_item(id: String) -> String:
 
 static func for_name(caller: String) -> String:
 	return "e6p_for_" + caller
+
+## Julia's dining room pieces (the three kinds of command).
+const SERVE_DRINKS := ["cerveza", "cafe", "agua", "jugo"]
+const SERVE_ES := {"cerveza": "las cervezas", "cafe": "los cafés", "agua": "las aguas", "jugo": "los jugos"}
+const SERVE_EN := {"cerveza": "the beers", "cafe": "the coffees", "agua": "the waters", "jugo": "the juices"}
+## Colors as nouns and for a hat ("de rojo", "el sombrero rojo").
+const COLOR_ES := {"red": "rojo", "blue": "azul", "green": "verde", "yellow": "amarillo",
+	"white": "blanco", "black": "negro", "purple": "morado", "orange": "anaranjado"}
+
+static func take_all(drink: String) -> String:
+	return "e6p_take_%s_all" % drink
+
+static func take(id: String) -> String:
+	return "e6p_take_" + id
+
+static func to_table(color: String) -> String:
+	return "e6p_to_" + color
+
+## "al hombre de rojo": `last` if the sentence ends there. gender "m" / "f".
+static func to_person(gender: String, color: String, last: bool) -> String:
+	return "e6p_%s_%s_%s" % ["in" if last else "inl", gender, color]
+
+static func with_hat(color: String) -> String:
+	return "e6p_hat_" + color
+
+## Every dining room piece: `foods`, outfit and hat `colors`, `tables`' colors.
+static func serve_ids(foods: Array, colors: Array, table_colors: Array) -> Array:
+	var out: Array = SERVE_DRINKS.map(take_all) + foods.map(take) + table_colors.map(to_table)
+	for g in ["m", "f"]:
+		for c in colors:
+			out += [to_person(g, c, true), to_person(g, c, false)]
+	return out + colors.map(with_hat)
+
+
+static func _serve_text(es: bool, p: String) -> String:
+	var w := p.split("_")
+	match w[0]:
+		"take":
+			if w.size() == 3:
+				return ("Lleva " + SERVE_ES[w[1]]) if es else ("Take " + SERVE_EN[w[1]])
+			var the := _the_text(es, w[1])
+			return ("Lleva " if es else "Take ") + the.substr(0, 1).to_lower() + the.substr(1)
+		"to":
+			return ("a la mesa %s." % CafePhrases.COLOR_ES[w[1]][0]) if es else ("to the %s table." % w[1])
+		"in", "inl":
+			var s: String
+			if es:
+				s = ("al hombre de " if w[1] == "m" else "a la mujer de ") + COLOR_ES[w[2]]
+			else:
+				s = ("to the man in " if w[1] == "m" else "to the woman in ") + w[2]
+			return s + ("." if w[0] == "in" else "")
+		"hat":
+			return ("con el sombrero %s." % COLOR_ES[w[1]]) if es else ("with the %s hat." % w[1])
+	return ""
+
 
 const ESTA := "e6p_esta"
 const ESTA_MESA := "e6p_esta_mesa"
@@ -299,6 +359,8 @@ static func text(lang: String, id: String) -> String:
 		return ""
 	var es := lang == "es"
 	var p := id.trim_prefix("e6p_")
+	if p.get_slice("_", 0) in ["take", "to", "in", "inl", "hat"]:
+		return _serve_text(es, p)
 	if p == "esta":
 		return "Está" if es else "They're"
 	if p == "esta_mesa":

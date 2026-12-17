@@ -23,10 +23,12 @@ full_sprites = {
 }
 prop_fits = {
 "Bowler_hat_facing": {
-"Happy": [Vector2(0, -790), 0.18, "front"]
+"Happy": [Vector2(0, -790), 0.18, "front"],
+"SitFacing": [Vector2(-0.5, -691.5), 0.1679, "front"]
 },
 "Bowler_hat_isometric": {
-"Happy": [Vector2(0, -774), 0.18, "front"]
+"Happy": [Vector2(0, -774), 0.18, "front"],
+"SitIsometric": [Vector2(-49, -608), 0.1894, "front"]
 }
 }
 clothes = {

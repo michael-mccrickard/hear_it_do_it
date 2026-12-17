@@ -7,7 +7,8 @@ extends Node2D
 ##   CafePhone     the phone orders, at the counter (drawn over the room)
 ##   CafeKitchen   the kitchen shift (drawn over the room)
 ##   CafeService   the pickups, in the dining room (parked with the phone orders)
-##   CafeDining    the dining room after the kitchen (Episode6Story.DINING)
+##   CafeTables    the dining room after the kitchen (Episode6Story.DINING;
+##                 CafeDining is its older, parked version)
 ## Then RESTART / CONTINUE.
 
 var place: Node2D
@@ -21,6 +22,10 @@ func _ready() -> void:
 	add_child(_dialog)
 	await get_tree().create_timer(0.3).timeout
 	_run()
+
+
+func _dining_act() -> CafeDining:
+	return CafeDining.new() if Episode6Story.DINING_ORDERS else CafeTables.new()
 
 
 func _run() -> void:
@@ -48,7 +53,7 @@ func _run() -> void:
 					await Episode.end_episode(_dialog)
 				return
 			"dining":
-				var dining := CafeDining.new()
+				var dining := _dining_act()
 				dining.place = place
 				add_child(dining)
 				ok = await dining.run()
@@ -57,7 +62,7 @@ func _run() -> void:
 				return
 			"done":
 				if Episode6Story.DINING:  # the room stays up behind the buttons
-					var room_only := CafeDining.new()
+					var room_only := _dining_act()
 					room_only.place = place
 					add_child(room_only)
 				await Episode.end_episode(_dialog)

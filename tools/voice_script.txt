@@ -801,319 +801,377 @@
 [es/baker/e6p_the_jugo_big] El jugo de naranja grande.
 [es/baker/e6p_the_agua_small] El agua pequeña.
 [es/baker/e6p_the_agua_big] El agua grande.
-[es/rosa/e6_what] ¿Cómo?
-[es/rosa/e6_notmine_rosa] No, ese no es mío. Soy Rosa.
-[es/rosa/e6_c_wrong] Esto no es lo que pedí. Pedí
-[es/rosa/e6_c_missing] Me falta
-[es/rosa/e6_no] No,
-[es/rosa/e6_nono] No, no.
-[es/rosa/e6_fixed] ¡Ahora sí, gracias!
-[es/rosa/e6_pr_marvelous] ¡Maravilloso!
-[es/rosa/e6_pr_excellent] ¡Excelente!
-[es/rosa/e6_pr_good] ¡Muy bueno!
-[es/rosa/e6_hmm] Mmm...
-[es/rosa/e6_uy] Uy, no...
-[es/rosa/e6p_ordered_cafe] Pedí un café,
-[es/rosa/e6p_not_cafe] no un café.
-[es/rosa/e6p_ordered_cerveza] Pedí una cerveza,
-[es/rosa/e6p_not_cerveza] no una cerveza.
-[es/rosa/e6p_ordered_te] Pedí un té,
-[es/rosa/e6p_not_te] no un té.
-[es/rosa/e6p_ordered_chocolate] Pedí un chocolate caliente,
-[es/rosa/e6p_not_chocolate] no un chocolate caliente.
-[es/rosa/e6p_ordered_jugo] Pedí un jugo de naranja,
-[es/rosa/e6p_not_jugo] no un jugo de naranja.
-[es/rosa/e6p_ordered_agua] Pedí un agua,
-[es/rosa/e6p_not_agua] no un agua.
-[es/rosa/e6p_ordered_medialuna] Pedí una medialuna,
-[es/rosa/e6p_not_medialuna] no una medialuna.
-[es/rosa/e6p_ordered_tostada] Pedí una tostada,
-[es/rosa/e6p_not_tostada] no una tostada.
-[es/rosa/e6p_ordered_sandwich] Pedí un sándwich,
-[es/rosa/e6p_not_sandwich] no un sándwich.
-[es/rosa/e6p_ordered_sopa] Pedí una sopa,
-[es/rosa/e6p_not_sopa] no una sopa.
-[es/rosa/e6p_ordered_ensalada] Pedí una ensalada,
-[es/rosa/e6p_not_ensalada] no una ensalada.
-[es/rosa/e6p_ordered_pastel] Pedí un pastel,
-[es/rosa/e6p_not_pastel] no un pastel.
-[es/rosa/e6p_i_medialuna_solo] una medialuna.
-[es/rosa/e6p_i_tostada_solo] una tostada.
-[es/rosa/e6p_i_sandwich_solo] un sándwich.
-[es/rosa/e6p_i_sopa_solo] una sopa.
-[es/rosa/e6p_i_ensalada_solo] una ensalada.
-[es/rosa/e6p_i_pastel_solo] un pastel.
-[es/rosa/e6p_i_cafe_solo] un café.
-[es/rosa/e6p_the_cafe_small] El café pequeño.
-[es/rosa/e6p_the_cafe_big] El café grande.
-[es/rosa/e6p_i_cerveza_solo] una cerveza.
-[es/rosa/e6p_the_cerveza_small] La cerveza pequeña.
-[es/rosa/e6p_the_cerveza_big] La cerveza grande.
-[es/rosa/e6p_i_te_solo] un té.
-[es/rosa/e6p_the_te_small] El té pequeño.
-[es/rosa/e6p_the_te_big] El té grande.
-[es/rosa/e6p_i_chocolate_solo] un chocolate caliente.
-[es/rosa/e6p_the_chocolate_small] El chocolate caliente pequeño.
-[es/rosa/e6p_the_chocolate_big] El chocolate caliente grande.
-[es/rosa/e6p_i_jugo_solo] un jugo de naranja.
-[es/rosa/e6p_the_jugo_small] El jugo de naranja pequeño.
-[es/rosa/e6p_the_jugo_big] El jugo de naranja grande.
-[es/rosa/e6p_i_agua_solo] un agua.
-[es/rosa/e6p_the_agua_small] El agua pequeña.
-[es/rosa/e6p_the_agua_big] El agua grande.
-[es/jorge/e6_what] ¿Cómo?
-[es/jorge/e6_notmine_jorge] No, ese no es mío. Soy Jorge.
-[es/jorge/e6_c_wrong] Esto no es lo que pedí. Pedí
-[es/jorge/e6_c_missing] Me falta
-[es/jorge/e6_no] No,
-[es/jorge/e6_nono] No, no.
-[es/jorge/e6_fixed] ¡Ahora sí, gracias!
+[es/baker/e6_g6] ¡Hola! Hay más clientes.
+[es/baker/e6_g4] ¡Sí, muchas gracias!
+[es/baker/e6p_take_cerveza_all] Lleva las cervezas
+[es/baker/e6p_take_cafe_all] Lleva los cafés
+[es/baker/e6p_take_agua_all] Lleva las aguas
+[es/baker/e6p_take_jugo_all] Lleva los jugos
+[es/baker/e6p_take_medialuna] Lleva la medialuna
+[es/baker/e6p_take_tostada] Lleva la tostada
+[es/baker/e6p_take_sandwich] Lleva el sándwich
+[es/baker/e6p_take_sopa] Lleva la sopa
+[es/baker/e6p_take_ensalada] Lleva la ensalada
+[es/baker/e6p_take_pastel] Lleva el pastel
+[es/baker/e6p_to_red] a la mesa roja.
+[es/baker/e6p_to_blue] a la mesa azul.
+[es/baker/e6p_to_green] a la mesa verde.
+[es/baker/e6p_to_yellow] a la mesa amarilla.
+[es/baker/e6p_to_white] a la mesa blanca.
+[es/baker/e6p_to_black] a la mesa negra.
+[es/baker/e6p_to_purple] a la mesa morada.
+[es/baker/e6p_to_orange] a la mesa anaranjada.
+[es/baker/e6p_to_pink] a la mesa rosada.
+[es/baker/e6p_in_m_red] al hombre de rojo.
+[es/baker/e6p_inl_m_red] al hombre de rojo
+[es/baker/e6p_in_m_blue] al hombre de azul.
+[es/baker/e6p_inl_m_blue] al hombre de azul
+[es/baker/e6p_in_m_green] al hombre de verde.
+[es/baker/e6p_inl_m_green] al hombre de verde
+[es/baker/e6p_in_m_yellow] al hombre de amarillo.
+[es/baker/e6p_inl_m_yellow] al hombre de amarillo
+[es/baker/e6p_in_m_white] al hombre de blanco.
+[es/baker/e6p_inl_m_white] al hombre de blanco
+[es/baker/e6p_in_m_black] al hombre de negro.
+[es/baker/e6p_inl_m_black] al hombre de negro
+[es/baker/e6p_in_m_purple] al hombre de morado.
+[es/baker/e6p_inl_m_purple] al hombre de morado
+[es/baker/e6p_in_m_orange] al hombre de anaranjado.
+[es/baker/e6p_inl_m_orange] al hombre de anaranjado
+[es/baker/e6p_in_f_red] a la mujer de rojo.
+[es/baker/e6p_inl_f_red] a la mujer de rojo
+[es/baker/e6p_in_f_blue] a la mujer de azul.
+[es/baker/e6p_inl_f_blue] a la mujer de azul
+[es/baker/e6p_in_f_green] a la mujer de verde.
+[es/baker/e6p_inl_f_green] a la mujer de verde
+[es/baker/e6p_in_f_yellow] a la mujer de amarillo.
+[es/baker/e6p_inl_f_yellow] a la mujer de amarillo
+[es/baker/e6p_in_f_white] a la mujer de blanco.
+[es/baker/e6p_inl_f_white] a la mujer de blanco
+[es/baker/e6p_in_f_black] a la mujer de negro.
+[es/baker/e6p_inl_f_black] a la mujer de negro
+[es/baker/e6p_in_f_purple] a la mujer de morado.
+[es/baker/e6p_inl_f_purple] a la mujer de morado
+[es/baker/e6p_in_f_orange] a la mujer de anaranjado.
+[es/baker/e6p_inl_f_orange] a la mujer de anaranjado
+[es/baker/e6p_hat_red] con el sombrero rojo.
+[es/baker/e6p_hat_blue] con el sombrero azul.
+[es/baker/e6p_hat_green] con el sombrero verde.
+[es/baker/e6p_hat_yellow] con el sombrero amarillo.
+[es/baker/e6p_hat_white] con el sombrero blanco.
+[es/baker/e6p_hat_black] con el sombrero negro.
+[es/baker/e6p_hat_purple] con el sombrero morado.
+[es/baker/e6p_hat_orange] con el sombrero anaranjado.
+[es/jorge/s1] No, no es para mí.
 [es/jorge/e6_pr_marvelous] ¡Maravilloso!
 [es/jorge/e6_pr_excellent] ¡Excelente!
 [es/jorge/e6_pr_good] ¡Muy bueno!
+[es/jorge/e6_ok_yes] Sí, sí.
+[es/jorge/e6_ok_good] Bien, bien.
+[es/jorge/e6_ok_thatsit] Eso es.
+[es/jorge/e6_ok_great] Qué bien.
+[es/jorge/e6_bad_pity] Qué pena.
+[es/jorge/e6_bad_toobad] Qué lástima.
+[es/jorge/e6_bad_unlucky] Qué mala suerte.
+[es/jorge/e6_bad_no] No, no.
+[es/jorge/e6_fixed] ¡Ahora sí, gracias!
+[es/jorge/e6_c_missing] Me falta
+[es/jorge/e6_nono] No, no.
 [es/jorge/e6_hmm] Mmm...
 [es/jorge/e6_uy] Uy, no...
-[es/jorge/e6p_ordered_cafe] Pedí un café,
-[es/jorge/e6p_not_cafe] no un café.
-[es/jorge/e6p_ordered_cerveza] Pedí una cerveza,
-[es/jorge/e6p_not_cerveza] no una cerveza.
-[es/jorge/e6p_ordered_te] Pedí un té,
-[es/jorge/e6p_not_te] no un té.
-[es/jorge/e6p_ordered_chocolate] Pedí un chocolate caliente,
-[es/jorge/e6p_not_chocolate] no un chocolate caliente.
-[es/jorge/e6p_ordered_jugo] Pedí un jugo de naranja,
-[es/jorge/e6p_not_jugo] no un jugo de naranja.
-[es/jorge/e6p_ordered_agua] Pedí un agua,
-[es/jorge/e6p_not_agua] no un agua.
 [es/jorge/e6p_ordered_medialuna] Pedí una medialuna,
-[es/jorge/e6p_not_medialuna] no una medialuna.
-[es/jorge/e6p_ordered_tostada] Pedí una tostada,
-[es/jorge/e6p_not_tostada] no una tostada.
-[es/jorge/e6p_ordered_sandwich] Pedí un sándwich,
-[es/jorge/e6p_not_sandwich] no un sándwich.
-[es/jorge/e6p_ordered_sopa] Pedí una sopa,
-[es/jorge/e6p_not_sopa] no una sopa.
-[es/jorge/e6p_ordered_ensalada] Pedí una ensalada,
-[es/jorge/e6p_not_ensalada] no una ensalada.
-[es/jorge/e6p_ordered_pastel] Pedí un pastel,
-[es/jorge/e6p_not_pastel] no un pastel.
 [es/jorge/e6p_i_medialuna_solo] una medialuna.
+[es/jorge/e6p_ordered_tostada] Pedí una tostada,
 [es/jorge/e6p_i_tostada_solo] una tostada.
+[es/jorge/e6p_ordered_sandwich] Pedí un sándwich,
 [es/jorge/e6p_i_sandwich_solo] un sándwich.
+[es/jorge/e6p_ordered_sopa] Pedí una sopa,
 [es/jorge/e6p_i_sopa_solo] una sopa.
+[es/jorge/e6p_ordered_ensalada] Pedí una ensalada,
 [es/jorge/e6p_i_ensalada_solo] una ensalada.
+[es/jorge/e6p_ordered_pastel] Pedí un pastel,
 [es/jorge/e6p_i_pastel_solo] un pastel.
-[es/jorge/e6p_i_cafe_solo] un café.
-[es/jorge/e6p_the_cafe_small] El café pequeño.
-[es/jorge/e6p_the_cafe_big] El café grande.
-[es/jorge/e6p_i_cerveza_solo] una cerveza.
-[es/jorge/e6p_the_cerveza_small] La cerveza pequeña.
-[es/jorge/e6p_the_cerveza_big] La cerveza grande.
-[es/jorge/e6p_i_te_solo] un té.
-[es/jorge/e6p_the_te_small] El té pequeño.
-[es/jorge/e6p_the_te_big] El té grande.
-[es/jorge/e6p_i_chocolate_solo] un chocolate caliente.
-[es/jorge/e6p_the_chocolate_small] El chocolate caliente pequeño.
-[es/jorge/e6p_the_chocolate_big] El chocolate caliente grande.
-[es/jorge/e6p_i_jugo_solo] un jugo de naranja.
-[es/jorge/e6p_the_jugo_small] El jugo de naranja pequeño.
-[es/jorge/e6p_the_jugo_big] El jugo de naranja grande.
-[es/jorge/e6p_i_agua_solo] un agua.
-[es/jorge/e6p_the_agua_small] El agua pequeña.
-[es/jorge/e6p_the_agua_big] El agua grande.
-[es/wine_seller/e6_what] ¿Cómo?
-[es/wine_seller/e6_notmine_wine_seller] No, ese no es mío. Soy Carlos.
-[es/wine_seller/e6_c_wrong] Esto no es lo que pedí. Pedí
-[es/wine_seller/e6_c_missing] Me falta
-[es/wine_seller/e6_no] No,
-[es/wine_seller/e6_nono] No, no.
-[es/wine_seller/e6_fixed] ¡Ahora sí, gracias!
+[es/jorge/e6p_not_cafe] no un café.
+[es/jorge/e6p_not_cerveza] no una cerveza.
+[es/jorge/e6p_not_te] no un té.
+[es/jorge/e6p_not_chocolate] no un chocolate caliente.
+[es/jorge/e6p_not_jugo] no un jugo de naranja.
+[es/jorge/e6p_not_agua] no un agua.
+[es/jorge/e6p_not_medialuna] no una medialuna.
+[es/jorge/e6p_not_tostada] no una tostada.
+[es/jorge/e6p_not_sandwich] no un sándwich.
+[es/jorge/e6p_not_sopa] no una sopa.
+[es/jorge/e6p_not_ensalada] no una ensalada.
+[es/jorge/e6p_not_pastel] no un pastel.
 [es/wine_seller/e6_pr_marvelous] ¡Maravilloso!
 [es/wine_seller/e6_pr_excellent] ¡Excelente!
 [es/wine_seller/e6_pr_good] ¡Muy bueno!
+[es/wine_seller/e6_ok_yes] Sí, sí.
+[es/wine_seller/e6_ok_good] Bien, bien.
+[es/wine_seller/e6_ok_thatsit] Eso es.
+[es/wine_seller/e6_ok_great] Qué bien.
+[es/wine_seller/e6_bad_pity] Qué pena.
+[es/wine_seller/e6_bad_toobad] Qué lástima.
+[es/wine_seller/e6_bad_unlucky] Qué mala suerte.
+[es/wine_seller/e6_bad_no] No, no.
+[es/wine_seller/e6_fixed] ¡Ahora sí, gracias!
+[es/wine_seller/e6_c_missing] Me falta
+[es/wine_seller/e6_nono] No, no.
 [es/wine_seller/e6_hmm] Mmm...
 [es/wine_seller/e6_uy] Uy, no...
-[es/wine_seller/e6p_ordered_cafe] Pedí un café,
-[es/wine_seller/e6p_not_cafe] no un café.
-[es/wine_seller/e6p_ordered_cerveza] Pedí una cerveza,
-[es/wine_seller/e6p_not_cerveza] no una cerveza.
-[es/wine_seller/e6p_ordered_te] Pedí un té,
-[es/wine_seller/e6p_not_te] no un té.
-[es/wine_seller/e6p_ordered_chocolate] Pedí un chocolate caliente,
-[es/wine_seller/e6p_not_chocolate] no un chocolate caliente.
-[es/wine_seller/e6p_ordered_jugo] Pedí un jugo de naranja,
-[es/wine_seller/e6p_not_jugo] no un jugo de naranja.
-[es/wine_seller/e6p_ordered_agua] Pedí un agua,
-[es/wine_seller/e6p_not_agua] no un agua.
 [es/wine_seller/e6p_ordered_medialuna] Pedí una medialuna,
-[es/wine_seller/e6p_not_medialuna] no una medialuna.
-[es/wine_seller/e6p_ordered_tostada] Pedí una tostada,
-[es/wine_seller/e6p_not_tostada] no una tostada.
-[es/wine_seller/e6p_ordered_sandwich] Pedí un sándwich,
-[es/wine_seller/e6p_not_sandwich] no un sándwich.
-[es/wine_seller/e6p_ordered_sopa] Pedí una sopa,
-[es/wine_seller/e6p_not_sopa] no una sopa.
-[es/wine_seller/e6p_ordered_ensalada] Pedí una ensalada,
-[es/wine_seller/e6p_not_ensalada] no una ensalada.
-[es/wine_seller/e6p_ordered_pastel] Pedí un pastel,
-[es/wine_seller/e6p_not_pastel] no un pastel.
 [es/wine_seller/e6p_i_medialuna_solo] una medialuna.
+[es/wine_seller/e6p_ordered_tostada] Pedí una tostada,
 [es/wine_seller/e6p_i_tostada_solo] una tostada.
+[es/wine_seller/e6p_ordered_sandwich] Pedí un sándwich,
 [es/wine_seller/e6p_i_sandwich_solo] un sándwich.
+[es/wine_seller/e6p_ordered_sopa] Pedí una sopa,
 [es/wine_seller/e6p_i_sopa_solo] una sopa.
+[es/wine_seller/e6p_ordered_ensalada] Pedí una ensalada,
 [es/wine_seller/e6p_i_ensalada_solo] una ensalada.
+[es/wine_seller/e6p_ordered_pastel] Pedí un pastel,
 [es/wine_seller/e6p_i_pastel_solo] un pastel.
-[es/wine_seller/e6p_i_cafe_solo] un café.
-[es/wine_seller/e6p_the_cafe_small] El café pequeño.
-[es/wine_seller/e6p_the_cafe_big] El café grande.
-[es/wine_seller/e6p_i_cerveza_solo] una cerveza.
-[es/wine_seller/e6p_the_cerveza_small] La cerveza pequeña.
-[es/wine_seller/e6p_the_cerveza_big] La cerveza grande.
-[es/wine_seller/e6p_i_te_solo] un té.
-[es/wine_seller/e6p_the_te_small] El té pequeño.
-[es/wine_seller/e6p_the_te_big] El té grande.
-[es/wine_seller/e6p_i_chocolate_solo] un chocolate caliente.
-[es/wine_seller/e6p_the_chocolate_small] El chocolate caliente pequeño.
-[es/wine_seller/e6p_the_chocolate_big] El chocolate caliente grande.
-[es/wine_seller/e6p_i_jugo_solo] un jugo de naranja.
-[es/wine_seller/e6p_the_jugo_small] El jugo de naranja pequeño.
-[es/wine_seller/e6p_the_jugo_big] El jugo de naranja grande.
-[es/wine_seller/e6p_i_agua_solo] un agua.
-[es/wine_seller/e6p_the_agua_small] El agua pequeña.
-[es/wine_seller/e6p_the_agua_big] El agua grande.
-[es/isabella/r1] ¡Gracias!
-[es/isabella/e6_what] ¿Cómo?
-[es/isabella/e6_notmine_isabella] No, ese no es mío. Soy Isabella.
-[es/isabella/e6_c_wrong] Esto no es lo que pedí. Pedí
-[es/isabella/e6_c_missing] Me falta
-[es/isabella/e6_no] No,
-[es/isabella/e6_nono] No, no.
-[es/isabella/e6_fixed] ¡Ahora sí, gracias!
-[es/isabella/e6_pr_marvelous] ¡Maravilloso!
-[es/isabella/e6_pr_excellent] ¡Excelente!
-[es/isabella/e6_pr_good] ¡Muy bueno!
-[es/isabella/e6_hmm] Mmm...
-[es/isabella/e6_uy] Uy, no...
-[es/isabella/e6p_ordered_cafe] Pedí un café,
-[es/isabella/e6p_not_cafe] no un café.
-[es/isabella/e6p_ordered_cerveza] Pedí una cerveza,
-[es/isabella/e6p_not_cerveza] no una cerveza.
-[es/isabella/e6p_ordered_te] Pedí un té,
-[es/isabella/e6p_not_te] no un té.
-[es/isabella/e6p_ordered_chocolate] Pedí un chocolate caliente,
-[es/isabella/e6p_not_chocolate] no un chocolate caliente.
-[es/isabella/e6p_ordered_jugo] Pedí un jugo de naranja,
-[es/isabella/e6p_not_jugo] no un jugo de naranja.
-[es/isabella/e6p_ordered_agua] Pedí un agua,
-[es/isabella/e6p_not_agua] no un agua.
-[es/isabella/e6p_ordered_medialuna] Pedí una medialuna,
-[es/isabella/e6p_not_medialuna] no una medialuna.
-[es/isabella/e6p_ordered_tostada] Pedí una tostada,
-[es/isabella/e6p_not_tostada] no una tostada.
-[es/isabella/e6p_ordered_sandwich] Pedí un sándwich,
-[es/isabella/e6p_not_sandwich] no un sándwich.
-[es/isabella/e6p_ordered_sopa] Pedí una sopa,
-[es/isabella/e6p_not_sopa] no una sopa.
-[es/isabella/e6p_ordered_ensalada] Pedí una ensalada,
-[es/isabella/e6p_not_ensalada] no una ensalada.
-[es/isabella/e6p_ordered_pastel] Pedí un pastel,
-[es/isabella/e6p_not_pastel] no un pastel.
-[es/isabella/e6p_i_medialuna_solo] una medialuna.
-[es/isabella/e6p_i_tostada_solo] una tostada.
-[es/isabella/e6p_i_sandwich_solo] un sándwich.
-[es/isabella/e6p_i_sopa_solo] una sopa.
-[es/isabella/e6p_i_ensalada_solo] una ensalada.
-[es/isabella/e6p_i_pastel_solo] un pastel.
-[es/isabella/e6p_i_cafe_solo] un café.
-[es/isabella/e6p_the_cafe_small] El café pequeño.
-[es/isabella/e6p_the_cafe_big] El café grande.
-[es/isabella/e6p_i_cerveza_solo] una cerveza.
-[es/isabella/e6p_the_cerveza_small] La cerveza pequeña.
-[es/isabella/e6p_the_cerveza_big] La cerveza grande.
-[es/isabella/e6p_i_te_solo] un té.
-[es/isabella/e6p_the_te_small] El té pequeño.
-[es/isabella/e6p_the_te_big] El té grande.
-[es/isabella/e6p_i_chocolate_solo] un chocolate caliente.
-[es/isabella/e6p_the_chocolate_small] El chocolate caliente pequeño.
-[es/isabella/e6p_the_chocolate_big] El chocolate caliente grande.
-[es/isabella/e6p_i_jugo_solo] un jugo de naranja.
-[es/isabella/e6p_the_jugo_small] El jugo de naranja pequeño.
-[es/isabella/e6p_the_jugo_big] El jugo de naranja grande.
-[es/isabella/e6p_i_agua_solo] un agua.
-[es/isabella/e6p_the_agua_small] El agua pequeña.
-[es/isabella/e6p_the_agua_big] El agua grande.
+[es/wine_seller/e6p_not_cafe] no un café.
+[es/wine_seller/e6p_not_cerveza] no una cerveza.
+[es/wine_seller/e6p_not_te] no un té.
+[es/wine_seller/e6p_not_chocolate] no un chocolate caliente.
+[es/wine_seller/e6p_not_jugo] no un jugo de naranja.
+[es/wine_seller/e6p_not_agua] no un agua.
+[es/wine_seller/e6p_not_medialuna] no una medialuna.
+[es/wine_seller/e6p_not_tostada] no una tostada.
+[es/wine_seller/e6p_not_sandwich] no un sándwich.
+[es/wine_seller/e6p_not_sopa] no una sopa.
+[es/wine_seller/e6p_not_ensalada] no una ensalada.
+[es/wine_seller/e6p_not_pastel] no un pastel.
+[es/juan/r1] ¡Gracias!
+[es/juan/s1] No, no es para mí.
+[es/juan/e6_pr_marvelous] ¡Maravilloso!
+[es/juan/e6_pr_excellent] ¡Excelente!
+[es/juan/e6_pr_good] ¡Muy bueno!
+[es/juan/e6_ok_yes] Sí, sí.
+[es/juan/e6_ok_good] Bien, bien.
+[es/juan/e6_ok_thatsit] Eso es.
+[es/juan/e6_ok_great] Qué bien.
+[es/juan/e6_bad_pity] Qué pena.
+[es/juan/e6_bad_toobad] Qué lástima.
+[es/juan/e6_bad_unlucky] Qué mala suerte.
+[es/juan/e6_bad_no] No, no.
+[es/juan/e6_fixed] ¡Ahora sí, gracias!
+[es/juan/e6_c_missing] Me falta
+[es/juan/e6_nono] No, no.
+[es/juan/e6_hmm] Mmm...
+[es/juan/e6_uy] Uy, no...
+[es/juan/e6p_ordered_medialuna] Pedí una medialuna,
+[es/juan/e6p_i_medialuna_solo] una medialuna.
+[es/juan/e6p_ordered_tostada] Pedí una tostada,
+[es/juan/e6p_i_tostada_solo] una tostada.
+[es/juan/e6p_ordered_sandwich] Pedí un sándwich,
+[es/juan/e6p_i_sandwich_solo] un sándwich.
+[es/juan/e6p_ordered_sopa] Pedí una sopa,
+[es/juan/e6p_i_sopa_solo] una sopa.
+[es/juan/e6p_ordered_ensalada] Pedí una ensalada,
+[es/juan/e6p_i_ensalada_solo] una ensalada.
+[es/juan/e6p_ordered_pastel] Pedí un pastel,
+[es/juan/e6p_i_pastel_solo] un pastel.
+[es/juan/e6p_not_cafe] no un café.
+[es/juan/e6p_not_cerveza] no una cerveza.
+[es/juan/e6p_not_te] no un té.
+[es/juan/e6p_not_chocolate] no un chocolate caliente.
+[es/juan/e6p_not_jugo] no un jugo de naranja.
+[es/juan/e6p_not_agua] no un agua.
+[es/juan/e6p_not_medialuna] no una medialuna.
+[es/juan/e6p_not_tostada] no una tostada.
+[es/juan/e6p_not_sandwich] no un sándwich.
+[es/juan/e6p_not_sopa] no una sopa.
+[es/juan/e6p_not_ensalada] no una ensalada.
+[es/juan/e6p_not_pastel] no un pastel.
+[es/rosa/s1] No, no es para mí.
+[es/rosa/e6_pr_marvelous] ¡Maravilloso!
+[es/rosa/e6_pr_excellent] ¡Excelente!
+[es/rosa/e6_pr_good] ¡Muy bueno!
+[es/rosa/e6_ok_yes] Sí, sí.
+[es/rosa/e6_ok_good] Bien, bien.
+[es/rosa/e6_ok_thatsit] Eso es.
+[es/rosa/e6_ok_great] Qué bien.
+[es/rosa/e6_bad_pity] Qué pena.
+[es/rosa/e6_bad_toobad] Qué lástima.
+[es/rosa/e6_bad_unlucky] Qué mala suerte.
+[es/rosa/e6_bad_no] No, no.
+[es/rosa/e6_fixed] ¡Ahora sí, gracias!
+[es/rosa/e6_c_missing] Me falta
+[es/rosa/e6_nono] No, no.
+[es/rosa/e6_hmm] Mmm...
+[es/rosa/e6_uy] Uy, no...
+[es/rosa/e6p_ordered_medialuna] Pedí una medialuna,
+[es/rosa/e6p_i_medialuna_solo] una medialuna.
+[es/rosa/e6p_ordered_tostada] Pedí una tostada,
+[es/rosa/e6p_i_tostada_solo] una tostada.
+[es/rosa/e6p_ordered_sandwich] Pedí un sándwich,
+[es/rosa/e6p_i_sandwich_solo] un sándwich.
+[es/rosa/e6p_ordered_sopa] Pedí una sopa,
+[es/rosa/e6p_i_sopa_solo] una sopa.
+[es/rosa/e6p_ordered_ensalada] Pedí una ensalada,
+[es/rosa/e6p_i_ensalada_solo] una ensalada.
+[es/rosa/e6p_ordered_pastel] Pedí un pastel,
+[es/rosa/e6p_i_pastel_solo] un pastel.
+[es/rosa/e6p_not_cafe] no un café.
+[es/rosa/e6p_not_cerveza] no una cerveza.
+[es/rosa/e6p_not_te] no un té.
+[es/rosa/e6p_not_chocolate] no un chocolate caliente.
+[es/rosa/e6p_not_jugo] no un jugo de naranja.
+[es/rosa/e6p_not_agua] no un agua.
+[es/rosa/e6p_not_medialuna] no una medialuna.
+[es/rosa/e6p_not_tostada] no una tostada.
+[es/rosa/e6p_not_sandwich] no un sándwich.
+[es/rosa/e6p_not_sopa] no una sopa.
+[es/rosa/e6p_not_ensalada] no una ensalada.
+[es/rosa/e6p_not_pastel] no un pastel.
 [es/lucia/r1] ¡Gracias!
-[es/lucia/e6_what] ¿Cómo?
-[es/lucia/e6_notmine_lucia] No, ese no es mío. Soy Lucía.
-[es/lucia/e6_c_wrong] Esto no es lo que pedí. Pedí
-[es/lucia/e6_c_missing] Me falta
-[es/lucia/e6_no] No,
-[es/lucia/e6_nono] No, no.
-[es/lucia/e6_fixed] ¡Ahora sí, gracias!
+[es/lucia/s1] No, no es para mí.
 [es/lucia/e6_pr_marvelous] ¡Maravilloso!
 [es/lucia/e6_pr_excellent] ¡Excelente!
 [es/lucia/e6_pr_good] ¡Muy bueno!
+[es/lucia/e6_ok_yes] Sí, sí.
+[es/lucia/e6_ok_good] Bien, bien.
+[es/lucia/e6_ok_thatsit] Eso es.
+[es/lucia/e6_ok_great] Qué bien.
+[es/lucia/e6_bad_pity] Qué pena.
+[es/lucia/e6_bad_toobad] Qué lástima.
+[es/lucia/e6_bad_unlucky] Qué mala suerte.
+[es/lucia/e6_bad_no] No, no.
+[es/lucia/e6_fixed] ¡Ahora sí, gracias!
+[es/lucia/e6_c_missing] Me falta
+[es/lucia/e6_nono] No, no.
 [es/lucia/e6_hmm] Mmm...
 [es/lucia/e6_uy] Uy, no...
-[es/lucia/e6p_ordered_cafe] Pedí un café,
-[es/lucia/e6p_not_cafe] no un café.
-[es/lucia/e6p_ordered_cerveza] Pedí una cerveza,
-[es/lucia/e6p_not_cerveza] no una cerveza.
-[es/lucia/e6p_ordered_te] Pedí un té,
-[es/lucia/e6p_not_te] no un té.
-[es/lucia/e6p_ordered_chocolate] Pedí un chocolate caliente,
-[es/lucia/e6p_not_chocolate] no un chocolate caliente.
-[es/lucia/e6p_ordered_jugo] Pedí un jugo de naranja,
-[es/lucia/e6p_not_jugo] no un jugo de naranja.
-[es/lucia/e6p_ordered_agua] Pedí un agua,
-[es/lucia/e6p_not_agua] no un agua.
 [es/lucia/e6p_ordered_medialuna] Pedí una medialuna,
-[es/lucia/e6p_not_medialuna] no una medialuna.
-[es/lucia/e6p_ordered_tostada] Pedí una tostada,
-[es/lucia/e6p_not_tostada] no una tostada.
-[es/lucia/e6p_ordered_sandwich] Pedí un sándwich,
-[es/lucia/e6p_not_sandwich] no un sándwich.
-[es/lucia/e6p_ordered_sopa] Pedí una sopa,
-[es/lucia/e6p_not_sopa] no una sopa.
-[es/lucia/e6p_ordered_ensalada] Pedí una ensalada,
-[es/lucia/e6p_not_ensalada] no una ensalada.
-[es/lucia/e6p_ordered_pastel] Pedí un pastel,
-[es/lucia/e6p_not_pastel] no un pastel.
 [es/lucia/e6p_i_medialuna_solo] una medialuna.
+[es/lucia/e6p_ordered_tostada] Pedí una tostada,
 [es/lucia/e6p_i_tostada_solo] una tostada.
+[es/lucia/e6p_ordered_sandwich] Pedí un sándwich,
 [es/lucia/e6p_i_sandwich_solo] un sándwich.
+[es/lucia/e6p_ordered_sopa] Pedí una sopa,
 [es/lucia/e6p_i_sopa_solo] una sopa.
+[es/lucia/e6p_ordered_ensalada] Pedí una ensalada,
 [es/lucia/e6p_i_ensalada_solo] una ensalada.
+[es/lucia/e6p_ordered_pastel] Pedí un pastel,
 [es/lucia/e6p_i_pastel_solo] un pastel.
-[es/lucia/e6p_i_cafe_solo] un café.
-[es/lucia/e6p_the_cafe_small] El café pequeño.
-[es/lucia/e6p_the_cafe_big] El café grande.
-[es/lucia/e6p_i_cerveza_solo] una cerveza.
-[es/lucia/e6p_the_cerveza_small] La cerveza pequeña.
-[es/lucia/e6p_the_cerveza_big] La cerveza grande.
-[es/lucia/e6p_i_te_solo] un té.
-[es/lucia/e6p_the_te_small] El té pequeño.
-[es/lucia/e6p_the_te_big] El té grande.
-[es/lucia/e6p_i_chocolate_solo] un chocolate caliente.
-[es/lucia/e6p_the_chocolate_small] El chocolate caliente pequeño.
-[es/lucia/e6p_the_chocolate_big] El chocolate caliente grande.
-[es/lucia/e6p_i_jugo_solo] un jugo de naranja.
-[es/lucia/e6p_the_jugo_small] El jugo de naranja pequeño.
-[es/lucia/e6p_the_jugo_big] El jugo de naranja grande.
-[es/lucia/e6p_i_agua_solo] un agua.
-[es/lucia/e6p_the_agua_small] El agua pequeña.
-[es/lucia/e6p_the_agua_big] El agua grande.
+[es/lucia/e6p_not_cafe] no un café.
+[es/lucia/e6p_not_cerveza] no una cerveza.
+[es/lucia/e6p_not_te] no un té.
+[es/lucia/e6p_not_chocolate] no un chocolate caliente.
+[es/lucia/e6p_not_jugo] no un jugo de naranja.
+[es/lucia/e6p_not_agua] no un agua.
+[es/lucia/e6p_not_medialuna] no una medialuna.
+[es/lucia/e6p_not_tostada] no una tostada.
+[es/lucia/e6p_not_sandwich] no un sándwich.
+[es/lucia/e6p_not_sopa] no una sopa.
+[es/lucia/e6p_not_ensalada] no una ensalada.
+[es/lucia/e6p_not_pastel] no un pastel.
+[es/isabella/r1] ¡Gracias!
+[es/isabella/s1] No, no es para mí.
+[es/isabella/e6_pr_marvelous] ¡Maravilloso!
+[es/isabella/e6_pr_excellent] ¡Excelente!
+[es/isabella/e6_pr_good] ¡Muy bueno!
+[es/isabella/e6_ok_yes] Sí, sí.
+[es/isabella/e6_ok_good] Bien, bien.
+[es/isabella/e6_ok_thatsit] Eso es.
+[es/isabella/e6_ok_great] Qué bien.
+[es/isabella/e6_bad_pity] Qué pena.
+[es/isabella/e6_bad_toobad] Qué lástima.
+[es/isabella/e6_bad_unlucky] Qué mala suerte.
+[es/isabella/e6_bad_no] No, no.
+[es/isabella/e6_fixed] ¡Ahora sí, gracias!
+[es/isabella/e6_c_missing] Me falta
+[es/isabella/e6_nono] No, no.
+[es/isabella/e6_hmm] Mmm...
+[es/isabella/e6_uy] Uy, no...
+[es/isabella/e6p_ordered_medialuna] Pedí una medialuna,
+[es/isabella/e6p_i_medialuna_solo] una medialuna.
+[es/isabella/e6p_ordered_tostada] Pedí una tostada,
+[es/isabella/e6p_i_tostada_solo] una tostada.
+[es/isabella/e6p_ordered_sandwich] Pedí un sándwich,
+[es/isabella/e6p_i_sandwich_solo] un sándwich.
+[es/isabella/e6p_ordered_sopa] Pedí una sopa,
+[es/isabella/e6p_i_sopa_solo] una sopa.
+[es/isabella/e6p_ordered_ensalada] Pedí una ensalada,
+[es/isabella/e6p_i_ensalada_solo] una ensalada.
+[es/isabella/e6p_ordered_pastel] Pedí un pastel,
+[es/isabella/e6p_i_pastel_solo] un pastel.
+[es/isabella/e6p_not_cafe] no un café.
+[es/isabella/e6p_not_cerveza] no una cerveza.
+[es/isabella/e6p_not_te] no un té.
+[es/isabella/e6p_not_chocolate] no un chocolate caliente.
+[es/isabella/e6p_not_jugo] no un jugo de naranja.
+[es/isabella/e6p_not_agua] no un agua.
+[es/isabella/e6p_not_medialuna] no una medialuna.
+[es/isabella/e6p_not_tostada] no una tostada.
+[es/isabella/e6p_not_sandwich] no un sándwich.
+[es/isabella/e6p_not_sopa] no una sopa.
+[es/isabella/e6p_not_ensalada] no una ensalada.
+[es/isabella/e6p_not_pastel] no un pastel.
+[es/dress_owner/e6_j7] Con permiso. Tengo que ir a la cocina.
 [es/dress_owner/e6_j6] ¡Qué día! Muchas gracias.
-[es/dress_owner/e6p_esta] Está
-[es/dress_owner/e5_on_pink] en la mesa rosada.
-[es/dress_owner/e6p_for_rosa] Es para Rosa.
-[es/dress_owner/e6p_for_jorge] Es para Jorge.
-[es/dress_owner/e6p_for_wine_seller] Es para Carlos.
-[es/dress_owner/e6p_for_isabella] Es para Isabella.
-[es/dress_owner/e6p_for_lucia] Es para Lucía.
+[es/dress_owner/e6p_take_cerveza_all] Lleva las cervezas
+[es/dress_owner/e6p_take_cafe_all] Lleva los cafés
+[es/dress_owner/e6p_take_agua_all] Lleva las aguas
+[es/dress_owner/e6p_take_jugo_all] Lleva los jugos
+[es/dress_owner/e6p_take_medialuna] Lleva la medialuna
+[es/dress_owner/e6p_take_tostada] Lleva la tostada
+[es/dress_owner/e6p_take_sandwich] Lleva el sándwich
+[es/dress_owner/e6p_take_sopa] Lleva la sopa
+[es/dress_owner/e6p_take_ensalada] Lleva la ensalada
+[es/dress_owner/e6p_take_pastel] Lleva el pastel
+[es/dress_owner/e6p_to_red] a la mesa roja.
+[es/dress_owner/e6p_to_blue] a la mesa azul.
+[es/dress_owner/e6p_to_green] a la mesa verde.
+[es/dress_owner/e6p_to_yellow] a la mesa amarilla.
+[es/dress_owner/e6p_to_white] a la mesa blanca.
+[es/dress_owner/e6p_to_black] a la mesa negra.
+[es/dress_owner/e6p_to_purple] a la mesa morada.
+[es/dress_owner/e6p_to_orange] a la mesa anaranjada.
+[es/dress_owner/e6p_to_pink] a la mesa rosada.
+[es/dress_owner/e6p_in_m_red] al hombre de rojo.
+[es/dress_owner/e6p_inl_m_red] al hombre de rojo
+[es/dress_owner/e6p_in_m_blue] al hombre de azul.
+[es/dress_owner/e6p_inl_m_blue] al hombre de azul
+[es/dress_owner/e6p_in_m_green] al hombre de verde.
+[es/dress_owner/e6p_inl_m_green] al hombre de verde
+[es/dress_owner/e6p_in_m_yellow] al hombre de amarillo.
+[es/dress_owner/e6p_inl_m_yellow] al hombre de amarillo
+[es/dress_owner/e6p_in_m_white] al hombre de blanco.
+[es/dress_owner/e6p_inl_m_white] al hombre de blanco
+[es/dress_owner/e6p_in_m_black] al hombre de negro.
+[es/dress_owner/e6p_inl_m_black] al hombre de negro
+[es/dress_owner/e6p_in_m_purple] al hombre de morado.
+[es/dress_owner/e6p_inl_m_purple] al hombre de morado
+[es/dress_owner/e6p_in_m_orange] al hombre de anaranjado.
+[es/dress_owner/e6p_inl_m_orange] al hombre de anaranjado
+[es/dress_owner/e6p_in_f_red] a la mujer de rojo.
+[es/dress_owner/e6p_inl_f_red] a la mujer de rojo
+[es/dress_owner/e6p_in_f_blue] a la mujer de azul.
+[es/dress_owner/e6p_inl_f_blue] a la mujer de azul
+[es/dress_owner/e6p_in_f_green] a la mujer de verde.
+[es/dress_owner/e6p_inl_f_green] a la mujer de verde
+[es/dress_owner/e6p_in_f_yellow] a la mujer de amarillo.
+[es/dress_owner/e6p_inl_f_yellow] a la mujer de amarillo
+[es/dress_owner/e6p_in_f_white] a la mujer de blanco.
+[es/dress_owner/e6p_inl_f_white] a la mujer de blanco
+[es/dress_owner/e6p_in_f_black] a la mujer de negro.
+[es/dress_owner/e6p_inl_f_black] a la mujer de negro
+[es/dress_owner/e6p_in_f_purple] a la mujer de morado.
+[es/dress_owner/e6p_inl_f_purple] a la mujer de morado
+[es/dress_owner/e6p_in_f_orange] a la mujer de anaranjado.
+[es/dress_owner/e6p_inl_f_orange] a la mujer de anaranjado
+[es/dress_owner/e6p_hat_red] con el sombrero rojo.
+[es/dress_owner/e6p_hat_blue] con el sombrero azul.
+[es/dress_owner/e6p_hat_green] con el sombrero verde.
+[es/dress_owner/e6p_hat_yellow] con el sombrero amarillo.
+[es/dress_owner/e6p_hat_white] con el sombrero blanco.
+[es/dress_owner/e6p_hat_black] con el sombrero negro.
+[es/dress_owner/e6p_hat_purple] con el sombrero morado.
+[es/dress_owner/e6p_hat_orange] con el sombrero anaranjado.
 [es/you/e6_y_sorry] Lo siento, ahora lo cambio.
-[es/you/e6_y_give] Aquí tiene.
-[es/you/e6_y_welcome] De nada.
 [es/baker/e2_x1] ¡Dios mío! ¡Alto!
 [es/dress_owner/e2_x2] ¡No, no! ¡Perro malo!
 [es/wine_seller/e2_x3] ¡Fuera de aquí! ¡Ya!
@@ -1920,319 +1978,377 @@
 [en/baker/e6p_the_jugo_big] The big orange juice.
 [en/baker/e6p_the_agua_small] The small water.
 [en/baker/e6p_the_agua_big] The big water.
-[en/rosa/e6_what] Sorry?
-[en/rosa/e6_notmine_rosa] No, that one isn't mine. I'm Rosa.
-[en/rosa/e6_c_wrong] This isn't what I ordered. I ordered
-[en/rosa/e6_c_missing] I'm missing
-[en/rosa/e6_no] No,
-[en/rosa/e6_nono] No, no.
-[en/rosa/e6_fixed] That's more like it, thanks!
-[en/rosa/e6_pr_marvelous] Marvelous!
-[en/rosa/e6_pr_excellent] Excellent!
-[en/rosa/e6_pr_good] Very good!
-[en/rosa/e6_hmm] Hmm...
-[en/rosa/e6_uy] Oh, no...
-[en/rosa/e6p_ordered_cafe] I ordered a coffee,
-[en/rosa/e6p_not_cafe] not a coffee.
-[en/rosa/e6p_ordered_cerveza] I ordered a beer,
-[en/rosa/e6p_not_cerveza] not a beer.
-[en/rosa/e6p_ordered_te] I ordered a tea,
-[en/rosa/e6p_not_te] not a tea.
-[en/rosa/e6p_ordered_chocolate] I ordered a hot chocolate,
-[en/rosa/e6p_not_chocolate] not a hot chocolate.
-[en/rosa/e6p_ordered_jugo] I ordered an orange juice,
-[en/rosa/e6p_not_jugo] not an orange juice.
-[en/rosa/e6p_ordered_agua] I ordered a water,
-[en/rosa/e6p_not_agua] not a water.
-[en/rosa/e6p_ordered_medialuna] I ordered a croissant,
-[en/rosa/e6p_not_medialuna] not a croissant.
-[en/rosa/e6p_ordered_tostada] I ordered a piece of toast,
-[en/rosa/e6p_not_tostada] not a piece of toast.
-[en/rosa/e6p_ordered_sandwich] I ordered a sandwich,
-[en/rosa/e6p_not_sandwich] not a sandwich.
-[en/rosa/e6p_ordered_sopa] I ordered a soup,
-[en/rosa/e6p_not_sopa] not a soup.
-[en/rosa/e6p_ordered_ensalada] I ordered a salad,
-[en/rosa/e6p_not_ensalada] not a salad.
-[en/rosa/e6p_ordered_pastel] I ordered a piece of cake,
-[en/rosa/e6p_not_pastel] not a piece of cake.
-[en/rosa/e6p_i_medialuna_solo] a croissant.
-[en/rosa/e6p_i_tostada_solo] a piece of toast.
-[en/rosa/e6p_i_sandwich_solo] a sandwich.
-[en/rosa/e6p_i_sopa_solo] a soup.
-[en/rosa/e6p_i_ensalada_solo] a salad.
-[en/rosa/e6p_i_pastel_solo] a piece of cake.
-[en/rosa/e6p_i_cafe_solo] a coffee.
-[en/rosa/e6p_the_cafe_small] The small coffee.
-[en/rosa/e6p_the_cafe_big] The big coffee.
-[en/rosa/e6p_i_cerveza_solo] a beer.
-[en/rosa/e6p_the_cerveza_small] The small beer.
-[en/rosa/e6p_the_cerveza_big] The big beer.
-[en/rosa/e6p_i_te_solo] a tea.
-[en/rosa/e6p_the_te_small] The small tea.
-[en/rosa/e6p_the_te_big] The big tea.
-[en/rosa/e6p_i_chocolate_solo] a hot chocolate.
-[en/rosa/e6p_the_chocolate_small] The small hot chocolate.
-[en/rosa/e6p_the_chocolate_big] The big hot chocolate.
-[en/rosa/e6p_i_jugo_solo] an orange juice.
-[en/rosa/e6p_the_jugo_small] The small orange juice.
-[en/rosa/e6p_the_jugo_big] The big orange juice.
-[en/rosa/e6p_i_agua_solo] a water.
-[en/rosa/e6p_the_agua_small] The small water.
-[en/rosa/e6p_the_agua_big] The big water.
-[en/jorge/e6_what] Sorry?
-[en/jorge/e6_notmine_jorge] No, that one isn't mine. I'm Jorge.
-[en/jorge/e6_c_wrong] This isn't what I ordered. I ordered
-[en/jorge/e6_c_missing] I'm missing
-[en/jorge/e6_no] No,
-[en/jorge/e6_nono] No, no.
-[en/jorge/e6_fixed] That's more like it, thanks!
+[en/baker/e6_g6] Hi! There are more customers.
+[en/baker/e6_g4] Yes, thank you so much!
+[en/baker/e6p_take_cerveza_all] Take the beers
+[en/baker/e6p_take_cafe_all] Take the coffees
+[en/baker/e6p_take_agua_all] Take the waters
+[en/baker/e6p_take_jugo_all] Take the juices
+[en/baker/e6p_take_medialuna] Take the croissant
+[en/baker/e6p_take_tostada] Take the toast
+[en/baker/e6p_take_sandwich] Take the sandwich
+[en/baker/e6p_take_sopa] Take the soup
+[en/baker/e6p_take_ensalada] Take the salad
+[en/baker/e6p_take_pastel] Take the cake
+[en/baker/e6p_to_red] to the red table.
+[en/baker/e6p_to_blue] to the blue table.
+[en/baker/e6p_to_green] to the green table.
+[en/baker/e6p_to_yellow] to the yellow table.
+[en/baker/e6p_to_white] to the white table.
+[en/baker/e6p_to_black] to the black table.
+[en/baker/e6p_to_purple] to the purple table.
+[en/baker/e6p_to_orange] to the orange table.
+[en/baker/e6p_to_pink] to the pink table.
+[en/baker/e6p_in_m_red] to the man in red.
+[en/baker/e6p_inl_m_red] to the man in red
+[en/baker/e6p_in_m_blue] to the man in blue.
+[en/baker/e6p_inl_m_blue] to the man in blue
+[en/baker/e6p_in_m_green] to the man in green.
+[en/baker/e6p_inl_m_green] to the man in green
+[en/baker/e6p_in_m_yellow] to the man in yellow.
+[en/baker/e6p_inl_m_yellow] to the man in yellow
+[en/baker/e6p_in_m_white] to the man in white.
+[en/baker/e6p_inl_m_white] to the man in white
+[en/baker/e6p_in_m_black] to the man in black.
+[en/baker/e6p_inl_m_black] to the man in black
+[en/baker/e6p_in_m_purple] to the man in purple.
+[en/baker/e6p_inl_m_purple] to the man in purple
+[en/baker/e6p_in_m_orange] to the man in orange.
+[en/baker/e6p_inl_m_orange] to the man in orange
+[en/baker/e6p_in_f_red] to the woman in red.
+[en/baker/e6p_inl_f_red] to the woman in red
+[en/baker/e6p_in_f_blue] to the woman in blue.
+[en/baker/e6p_inl_f_blue] to the woman in blue
+[en/baker/e6p_in_f_green] to the woman in green.
+[en/baker/e6p_inl_f_green] to the woman in green
+[en/baker/e6p_in_f_yellow] to the woman in yellow.
+[en/baker/e6p_inl_f_yellow] to the woman in yellow
+[en/baker/e6p_in_f_white] to the woman in white.
+[en/baker/e6p_inl_f_white] to the woman in white
+[en/baker/e6p_in_f_black] to the woman in black.
+[en/baker/e6p_inl_f_black] to the woman in black
+[en/baker/e6p_in_f_purple] to the woman in purple.
+[en/baker/e6p_inl_f_purple] to the woman in purple
+[en/baker/e6p_in_f_orange] to the woman in orange.
+[en/baker/e6p_inl_f_orange] to the woman in orange
+[en/baker/e6p_hat_red] with the red hat.
+[en/baker/e6p_hat_blue] with the blue hat.
+[en/baker/e6p_hat_green] with the green hat.
+[en/baker/e6p_hat_yellow] with the yellow hat.
+[en/baker/e6p_hat_white] with the white hat.
+[en/baker/e6p_hat_black] with the black hat.
+[en/baker/e6p_hat_purple] with the purple hat.
+[en/baker/e6p_hat_orange] with the orange hat.
+[en/jorge/s1] No, that's not for me.
 [en/jorge/e6_pr_marvelous] Marvelous!
 [en/jorge/e6_pr_excellent] Excellent!
 [en/jorge/e6_pr_good] Very good!
+[en/jorge/e6_ok_yes] Yes, yes.
+[en/jorge/e6_ok_good] Good, good.
+[en/jorge/e6_ok_thatsit] That's it.
+[en/jorge/e6_ok_great] Great.
+[en/jorge/e6_bad_pity] What a pity.
+[en/jorge/e6_bad_toobad] Too bad.
+[en/jorge/e6_bad_unlucky] So unfortunate.
+[en/jorge/e6_bad_no] No, no.
+[en/jorge/e6_fixed] That's more like it, thanks!
+[en/jorge/e6_c_missing] I'm missing
+[en/jorge/e6_nono] No, no.
 [en/jorge/e6_hmm] Hmm...
 [en/jorge/e6_uy] Oh, no...
-[en/jorge/e6p_ordered_cafe] I ordered a coffee,
-[en/jorge/e6p_not_cafe] not a coffee.
-[en/jorge/e6p_ordered_cerveza] I ordered a beer,
-[en/jorge/e6p_not_cerveza] not a beer.
-[en/jorge/e6p_ordered_te] I ordered a tea,
-[en/jorge/e6p_not_te] not a tea.
-[en/jorge/e6p_ordered_chocolate] I ordered a hot chocolate,
-[en/jorge/e6p_not_chocolate] not a hot chocolate.
-[en/jorge/e6p_ordered_jugo] I ordered an orange juice,
-[en/jorge/e6p_not_jugo] not an orange juice.
-[en/jorge/e6p_ordered_agua] I ordered a water,
-[en/jorge/e6p_not_agua] not a water.
 [en/jorge/e6p_ordered_medialuna] I ordered a croissant,
-[en/jorge/e6p_not_medialuna] not a croissant.
-[en/jorge/e6p_ordered_tostada] I ordered a piece of toast,
-[en/jorge/e6p_not_tostada] not a piece of toast.
-[en/jorge/e6p_ordered_sandwich] I ordered a sandwich,
-[en/jorge/e6p_not_sandwich] not a sandwich.
-[en/jorge/e6p_ordered_sopa] I ordered a soup,
-[en/jorge/e6p_not_sopa] not a soup.
-[en/jorge/e6p_ordered_ensalada] I ordered a salad,
-[en/jorge/e6p_not_ensalada] not a salad.
-[en/jorge/e6p_ordered_pastel] I ordered a piece of cake,
-[en/jorge/e6p_not_pastel] not a piece of cake.
 [en/jorge/e6p_i_medialuna_solo] a croissant.
+[en/jorge/e6p_ordered_tostada] I ordered a piece of toast,
 [en/jorge/e6p_i_tostada_solo] a piece of toast.
+[en/jorge/e6p_ordered_sandwich] I ordered a sandwich,
 [en/jorge/e6p_i_sandwich_solo] a sandwich.
+[en/jorge/e6p_ordered_sopa] I ordered a soup,
 [en/jorge/e6p_i_sopa_solo] a soup.
+[en/jorge/e6p_ordered_ensalada] I ordered a salad,
 [en/jorge/e6p_i_ensalada_solo] a salad.
+[en/jorge/e6p_ordered_pastel] I ordered a piece of cake,
 [en/jorge/e6p_i_pastel_solo] a piece of cake.
-[en/jorge/e6p_i_cafe_solo] a coffee.
-[en/jorge/e6p_the_cafe_small] The small coffee.
-[en/jorge/e6p_the_cafe_big] The big coffee.
-[en/jorge/e6p_i_cerveza_solo] a beer.
-[en/jorge/e6p_the_cerveza_small] The small beer.
-[en/jorge/e6p_the_cerveza_big] The big beer.
-[en/jorge/e6p_i_te_solo] a tea.
-[en/jorge/e6p_the_te_small] The small tea.
-[en/jorge/e6p_the_te_big] The big tea.
-[en/jorge/e6p_i_chocolate_solo] a hot chocolate.
-[en/jorge/e6p_the_chocolate_small] The small hot chocolate.
-[en/jorge/e6p_the_chocolate_big] The big hot chocolate.
-[en/jorge/e6p_i_jugo_solo] an orange juice.
-[en/jorge/e6p_the_jugo_small] The small orange juice.
-[en/jorge/e6p_the_jugo_big] The big orange juice.
-[en/jorge/e6p_i_agua_solo] a water.
-[en/jorge/e6p_the_agua_small] The small water.
-[en/jorge/e6p_the_agua_big] The big water.
-[en/wine_seller/e6_what] Sorry?
-[en/wine_seller/e6_notmine_wine_seller] No, that one isn't mine. I'm Carlos.
-[en/wine_seller/e6_c_wrong] This isn't what I ordered. I ordered
-[en/wine_seller/e6_c_missing] I'm missing
-[en/wine_seller/e6_no] No,
-[en/wine_seller/e6_nono] No, no.
-[en/wine_seller/e6_fixed] That's more like it, thanks!
+[en/jorge/e6p_not_cafe] not a coffee.
+[en/jorge/e6p_not_cerveza] not a beer.
+[en/jorge/e6p_not_te] not a tea.
+[en/jorge/e6p_not_chocolate] not a hot chocolate.
+[en/jorge/e6p_not_jugo] not an orange juice.
+[en/jorge/e6p_not_agua] not a water.
+[en/jorge/e6p_not_medialuna] not a croissant.
+[en/jorge/e6p_not_tostada] not a piece of toast.
+[en/jorge/e6p_not_sandwich] not a sandwich.
+[en/jorge/e6p_not_sopa] not a soup.
+[en/jorge/e6p_not_ensalada] not a salad.
+[en/jorge/e6p_not_pastel] not a piece of cake.
 [en/wine_seller/e6_pr_marvelous] Marvelous!
 [en/wine_seller/e6_pr_excellent] Excellent!
 [en/wine_seller/e6_pr_good] Very good!
+[en/wine_seller/e6_ok_yes] Yes, yes.
+[en/wine_seller/e6_ok_good] Good, good.
+[en/wine_seller/e6_ok_thatsit] That's it.
+[en/wine_seller/e6_ok_great] Great.
+[en/wine_seller/e6_bad_pity] What a pity.
+[en/wine_seller/e6_bad_toobad] Too bad.
+[en/wine_seller/e6_bad_unlucky] So unfortunate.
+[en/wine_seller/e6_bad_no] No, no.
+[en/wine_seller/e6_fixed] That's more like it, thanks!
+[en/wine_seller/e6_c_missing] I'm missing
+[en/wine_seller/e6_nono] No, no.
 [en/wine_seller/e6_hmm] Hmm...
 [en/wine_seller/e6_uy] Oh, no...
-[en/wine_seller/e6p_ordered_cafe] I ordered a coffee,
-[en/wine_seller/e6p_not_cafe] not a coffee.
-[en/wine_seller/e6p_ordered_cerveza] I ordered a beer,
-[en/wine_seller/e6p_not_cerveza] not a beer.
-[en/wine_seller/e6p_ordered_te] I ordered a tea,
-[en/wine_seller/e6p_not_te] not a tea.
-[en/wine_seller/e6p_ordered_chocolate] I ordered a hot chocolate,
-[en/wine_seller/e6p_not_chocolate] not a hot chocolate.
-[en/wine_seller/e6p_ordered_jugo] I ordered an orange juice,
-[en/wine_seller/e6p_not_jugo] not an orange juice.
-[en/wine_seller/e6p_ordered_agua] I ordered a water,
-[en/wine_seller/e6p_not_agua] not a water.
 [en/wine_seller/e6p_ordered_medialuna] I ordered a croissant,
-[en/wine_seller/e6p_not_medialuna] not a croissant.
-[en/wine_seller/e6p_ordered_tostada] I ordered a piece of toast,
-[en/wine_seller/e6p_not_tostada] not a piece of toast.
-[en/wine_seller/e6p_ordered_sandwich] I ordered a sandwich,
-[en/wine_seller/e6p_not_sandwich] not a sandwich.
-[en/wine_seller/e6p_ordered_sopa] I ordered a soup,
-[en/wine_seller/e6p_not_sopa] not a soup.
-[en/wine_seller/e6p_ordered_ensalada] I ordered a salad,
-[en/wine_seller/e6p_not_ensalada] not a salad.
-[en/wine_seller/e6p_ordered_pastel] I ordered a piece of cake,
-[en/wine_seller/e6p_not_pastel] not a piece of cake.
 [en/wine_seller/e6p_i_medialuna_solo] a croissant.
+[en/wine_seller/e6p_ordered_tostada] I ordered a piece of toast,
 [en/wine_seller/e6p_i_tostada_solo] a piece of toast.
+[en/wine_seller/e6p_ordered_sandwich] I ordered a sandwich,
 [en/wine_seller/e6p_i_sandwich_solo] a sandwich.
+[en/wine_seller/e6p_ordered_sopa] I ordered a soup,
 [en/wine_seller/e6p_i_sopa_solo] a soup.
+[en/wine_seller/e6p_ordered_ensalada] I ordered a salad,
 [en/wine_seller/e6p_i_ensalada_solo] a salad.
+[en/wine_seller/e6p_ordered_pastel] I ordered a piece of cake,
 [en/wine_seller/e6p_i_pastel_solo] a piece of cake.
-[en/wine_seller/e6p_i_cafe_solo] a coffee.
-[en/wine_seller/e6p_the_cafe_small] The small coffee.
-[en/wine_seller/e6p_the_cafe_big] The big coffee.
-[en/wine_seller/e6p_i_cerveza_solo] a beer.
-[en/wine_seller/e6p_the_cerveza_small] The small beer.
-[en/wine_seller/e6p_the_cerveza_big] The big beer.
-[en/wine_seller/e6p_i_te_solo] a tea.
-[en/wine_seller/e6p_the_te_small] The small tea.
-[en/wine_seller/e6p_the_te_big] The big tea.
-[en/wine_seller/e6p_i_chocolate_solo] a hot chocolate.
-[en/wine_seller/e6p_the_chocolate_small] The small hot chocolate.
-[en/wine_seller/e6p_the_chocolate_big] The big hot chocolate.
-[en/wine_seller/e6p_i_jugo_solo] an orange juice.
-[en/wine_seller/e6p_the_jugo_small] The small orange juice.
-[en/wine_seller/e6p_the_jugo_big] The big orange juice.
-[en/wine_seller/e6p_i_agua_solo] a water.
-[en/wine_seller/e6p_the_agua_small] The small water.
-[en/wine_seller/e6p_the_agua_big] The big water.
-[en/isabella/r1] Thanks!
-[en/isabella/e6_what] Sorry?
-[en/isabella/e6_notmine_isabella] No, that one isn't mine. I'm Elizabeth.
-[en/isabella/e6_c_wrong] This isn't what I ordered. I ordered
-[en/isabella/e6_c_missing] I'm missing
-[en/isabella/e6_no] No,
-[en/isabella/e6_nono] No, no.
-[en/isabella/e6_fixed] That's more like it, thanks!
-[en/isabella/e6_pr_marvelous] Marvelous!
-[en/isabella/e6_pr_excellent] Excellent!
-[en/isabella/e6_pr_good] Very good!
-[en/isabella/e6_hmm] Hmm...
-[en/isabella/e6_uy] Oh, no...
-[en/isabella/e6p_ordered_cafe] I ordered a coffee,
-[en/isabella/e6p_not_cafe] not a coffee.
-[en/isabella/e6p_ordered_cerveza] I ordered a beer,
-[en/isabella/e6p_not_cerveza] not a beer.
-[en/isabella/e6p_ordered_te] I ordered a tea,
-[en/isabella/e6p_not_te] not a tea.
-[en/isabella/e6p_ordered_chocolate] I ordered a hot chocolate,
-[en/isabella/e6p_not_chocolate] not a hot chocolate.
-[en/isabella/e6p_ordered_jugo] I ordered an orange juice,
-[en/isabella/e6p_not_jugo] not an orange juice.
-[en/isabella/e6p_ordered_agua] I ordered a water,
-[en/isabella/e6p_not_agua] not a water.
-[en/isabella/e6p_ordered_medialuna] I ordered a croissant,
-[en/isabella/e6p_not_medialuna] not a croissant.
-[en/isabella/e6p_ordered_tostada] I ordered a piece of toast,
-[en/isabella/e6p_not_tostada] not a piece of toast.
-[en/isabella/e6p_ordered_sandwich] I ordered a sandwich,
-[en/isabella/e6p_not_sandwich] not a sandwich.
-[en/isabella/e6p_ordered_sopa] I ordered a soup,
-[en/isabella/e6p_not_sopa] not a soup.
-[en/isabella/e6p_ordered_ensalada] I ordered a salad,
-[en/isabella/e6p_not_ensalada] not a salad.
-[en/isabella/e6p_ordered_pastel] I ordered a piece of cake,
-[en/isabella/e6p_not_pastel] not a piece of cake.
-[en/isabella/e6p_i_medialuna_solo] a croissant.
-[en/isabella/e6p_i_tostada_solo] a piece of toast.
-[en/isabella/e6p_i_sandwich_solo] a sandwich.
-[en/isabella/e6p_i_sopa_solo] a soup.
-[en/isabella/e6p_i_ensalada_solo] a salad.
-[en/isabella/e6p_i_pastel_solo] a piece of cake.
-[en/isabella/e6p_i_cafe_solo] a coffee.
-[en/isabella/e6p_the_cafe_small] The small coffee.
-[en/isabella/e6p_the_cafe_big] The big coffee.
-[en/isabella/e6p_i_cerveza_solo] a beer.
-[en/isabella/e6p_the_cerveza_small] The small beer.
-[en/isabella/e6p_the_cerveza_big] The big beer.
-[en/isabella/e6p_i_te_solo] a tea.
-[en/isabella/e6p_the_te_small] The small tea.
-[en/isabella/e6p_the_te_big] The big tea.
-[en/isabella/e6p_i_chocolate_solo] a hot chocolate.
-[en/isabella/e6p_the_chocolate_small] The small hot chocolate.
-[en/isabella/e6p_the_chocolate_big] The big hot chocolate.
-[en/isabella/e6p_i_jugo_solo] an orange juice.
-[en/isabella/e6p_the_jugo_small] The small orange juice.
-[en/isabella/e6p_the_jugo_big] The big orange juice.
-[en/isabella/e6p_i_agua_solo] a water.
-[en/isabella/e6p_the_agua_small] The small water.
-[en/isabella/e6p_the_agua_big] The big water.
+[en/wine_seller/e6p_not_cafe] not a coffee.
+[en/wine_seller/e6p_not_cerveza] not a beer.
+[en/wine_seller/e6p_not_te] not a tea.
+[en/wine_seller/e6p_not_chocolate] not a hot chocolate.
+[en/wine_seller/e6p_not_jugo] not an orange juice.
+[en/wine_seller/e6p_not_agua] not a water.
+[en/wine_seller/e6p_not_medialuna] not a croissant.
+[en/wine_seller/e6p_not_tostada] not a piece of toast.
+[en/wine_seller/e6p_not_sandwich] not a sandwich.
+[en/wine_seller/e6p_not_sopa] not a soup.
+[en/wine_seller/e6p_not_ensalada] not a salad.
+[en/wine_seller/e6p_not_pastel] not a piece of cake.
+[en/juan/r1] Thanks!
+[en/juan/s1] No, that's not for me.
+[en/juan/e6_pr_marvelous] Marvelous!
+[en/juan/e6_pr_excellent] Excellent!
+[en/juan/e6_pr_good] Very good!
+[en/juan/e6_ok_yes] Yes, yes.
+[en/juan/e6_ok_good] Good, good.
+[en/juan/e6_ok_thatsit] That's it.
+[en/juan/e6_ok_great] Great.
+[en/juan/e6_bad_pity] What a pity.
+[en/juan/e6_bad_toobad] Too bad.
+[en/juan/e6_bad_unlucky] So unfortunate.
+[en/juan/e6_bad_no] No, no.
+[en/juan/e6_fixed] That's more like it, thanks!
+[en/juan/e6_c_missing] I'm missing
+[en/juan/e6_nono] No, no.
+[en/juan/e6_hmm] Hmm...
+[en/juan/e6_uy] Oh, no...
+[en/juan/e6p_ordered_medialuna] I ordered a croissant,
+[en/juan/e6p_i_medialuna_solo] a croissant.
+[en/juan/e6p_ordered_tostada] I ordered a piece of toast,
+[en/juan/e6p_i_tostada_solo] a piece of toast.
+[en/juan/e6p_ordered_sandwich] I ordered a sandwich,
+[en/juan/e6p_i_sandwich_solo] a sandwich.
+[en/juan/e6p_ordered_sopa] I ordered a soup,
+[en/juan/e6p_i_sopa_solo] a soup.
+[en/juan/e6p_ordered_ensalada] I ordered a salad,
+[en/juan/e6p_i_ensalada_solo] a salad.
+[en/juan/e6p_ordered_pastel] I ordered a piece of cake,
+[en/juan/e6p_i_pastel_solo] a piece of cake.
+[en/juan/e6p_not_cafe] not a coffee.
+[en/juan/e6p_not_cerveza] not a beer.
+[en/juan/e6p_not_te] not a tea.
+[en/juan/e6p_not_chocolate] not a hot chocolate.
+[en/juan/e6p_not_jugo] not an orange juice.
+[en/juan/e6p_not_agua] not a water.
+[en/juan/e6p_not_medialuna] not a croissant.
+[en/juan/e6p_not_tostada] not a piece of toast.
+[en/juan/e6p_not_sandwich] not a sandwich.
+[en/juan/e6p_not_sopa] not a soup.
+[en/juan/e6p_not_ensalada] not a salad.
+[en/juan/e6p_not_pastel] not a piece of cake.
+[en/rosa/s1] No, that's not for me.
+[en/rosa/e6_pr_marvelous] Marvelous!
+[en/rosa/e6_pr_excellent] Excellent!
+[en/rosa/e6_pr_good] Very good!
+[en/rosa/e6_ok_yes] Yes, yes.
+[en/rosa/e6_ok_good] Good, good.
+[en/rosa/e6_ok_thatsit] That's it.
+[en/rosa/e6_ok_great] Great.
+[en/rosa/e6_bad_pity] What a pity.
+[en/rosa/e6_bad_toobad] Too bad.
+[en/rosa/e6_bad_unlucky] So unfortunate.
+[en/rosa/e6_bad_no] No, no.
+[en/rosa/e6_fixed] That's more like it, thanks!
+[en/rosa/e6_c_missing] I'm missing
+[en/rosa/e6_nono] No, no.
+[en/rosa/e6_hmm] Hmm...
+[en/rosa/e6_uy] Oh, no...
+[en/rosa/e6p_ordered_medialuna] I ordered a croissant,
+[en/rosa/e6p_i_medialuna_solo] a croissant.
+[en/rosa/e6p_ordered_tostada] I ordered a piece of toast,
+[en/rosa/e6p_i_tostada_solo] a piece of toast.
+[en/rosa/e6p_ordered_sandwich] I ordered a sandwich,
+[en/rosa/e6p_i_sandwich_solo] a sandwich.
+[en/rosa/e6p_ordered_sopa] I ordered a soup,
+[en/rosa/e6p_i_sopa_solo] a soup.
+[en/rosa/e6p_ordered_ensalada] I ordered a salad,
+[en/rosa/e6p_i_ensalada_solo] a salad.
+[en/rosa/e6p_ordered_pastel] I ordered a piece of cake,
+[en/rosa/e6p_i_pastel_solo] a piece of cake.
+[en/rosa/e6p_not_cafe] not a coffee.
+[en/rosa/e6p_not_cerveza] not a beer.
+[en/rosa/e6p_not_te] not a tea.
+[en/rosa/e6p_not_chocolate] not a hot chocolate.
+[en/rosa/e6p_not_jugo] not an orange juice.
+[en/rosa/e6p_not_agua] not a water.
+[en/rosa/e6p_not_medialuna] not a croissant.
+[en/rosa/e6p_not_tostada] not a piece of toast.
+[en/rosa/e6p_not_sandwich] not a sandwich.
+[en/rosa/e6p_not_sopa] not a soup.
+[en/rosa/e6p_not_ensalada] not a salad.
+[en/rosa/e6p_not_pastel] not a piece of cake.
 [en/lucia/r1] Thanks!
-[en/lucia/e6_what] Sorry?
-[en/lucia/e6_notmine_lucia] No, that one isn't mine. I'm Lucy.
-[en/lucia/e6_c_wrong] This isn't what I ordered. I ordered
-[en/lucia/e6_c_missing] I'm missing
-[en/lucia/e6_no] No,
-[en/lucia/e6_nono] No, no.
-[en/lucia/e6_fixed] That's more like it, thanks!
+[en/lucia/s1] No, that's not for me.
 [en/lucia/e6_pr_marvelous] Marvelous!
 [en/lucia/e6_pr_excellent] Excellent!
 [en/lucia/e6_pr_good] Very good!
+[en/lucia/e6_ok_yes] Yes, yes.
+[en/lucia/e6_ok_good] Good, good.
+[en/lucia/e6_ok_thatsit] That's it.
+[en/lucia/e6_ok_great] Great.
+[en/lucia/e6_bad_pity] What a pity.
+[en/lucia/e6_bad_toobad] Too bad.
+[en/lucia/e6_bad_unlucky] So unfortunate.
+[en/lucia/e6_bad_no] No, no.
+[en/lucia/e6_fixed] That's more like it, thanks!
+[en/lucia/e6_c_missing] I'm missing
+[en/lucia/e6_nono] No, no.
 [en/lucia/e6_hmm] Hmm...
 [en/lucia/e6_uy] Oh, no...
-[en/lucia/e6p_ordered_cafe] I ordered a coffee,
-[en/lucia/e6p_not_cafe] not a coffee.
-[en/lucia/e6p_ordered_cerveza] I ordered a beer,
-[en/lucia/e6p_not_cerveza] not a beer.
-[en/lucia/e6p_ordered_te] I ordered a tea,
-[en/lucia/e6p_not_te] not a tea.
-[en/lucia/e6p_ordered_chocolate] I ordered a hot chocolate,
-[en/lucia/e6p_not_chocolate] not a hot chocolate.
-[en/lucia/e6p_ordered_jugo] I ordered an orange juice,
-[en/lucia/e6p_not_jugo] not an orange juice.
-[en/lucia/e6p_ordered_agua] I ordered a water,
-[en/lucia/e6p_not_agua] not a water.
 [en/lucia/e6p_ordered_medialuna] I ordered a croissant,
-[en/lucia/e6p_not_medialuna] not a croissant.
-[en/lucia/e6p_ordered_tostada] I ordered a piece of toast,
-[en/lucia/e6p_not_tostada] not a piece of toast.
-[en/lucia/e6p_ordered_sandwich] I ordered a sandwich,
-[en/lucia/e6p_not_sandwich] not a sandwich.
-[en/lucia/e6p_ordered_sopa] I ordered a soup,
-[en/lucia/e6p_not_sopa] not a soup.
-[en/lucia/e6p_ordered_ensalada] I ordered a salad,
-[en/lucia/e6p_not_ensalada] not a salad.
-[en/lucia/e6p_ordered_pastel] I ordered a piece of cake,
-[en/lucia/e6p_not_pastel] not a piece of cake.
 [en/lucia/e6p_i_medialuna_solo] a croissant.
+[en/lucia/e6p_ordered_tostada] I ordered a piece of toast,
 [en/lucia/e6p_i_tostada_solo] a piece of toast.
+[en/lucia/e6p_ordered_sandwich] I ordered a sandwich,
 [en/lucia/e6p_i_sandwich_solo] a sandwich.
+[en/lucia/e6p_ordered_sopa] I ordered a soup,
 [en/lucia/e6p_i_sopa_solo] a soup.
+[en/lucia/e6p_ordered_ensalada] I ordered a salad,
 [en/lucia/e6p_i_ensalada_solo] a salad.
+[en/lucia/e6p_ordered_pastel] I ordered a piece of cake,
 [en/lucia/e6p_i_pastel_solo] a piece of cake.
-[en/lucia/e6p_i_cafe_solo] a coffee.
-[en/lucia/e6p_the_cafe_small] The small coffee.
-[en/lucia/e6p_the_cafe_big] The big coffee.
-[en/lucia/e6p_i_cerveza_solo] a beer.
-[en/lucia/e6p_the_cerveza_small] The small beer.
-[en/lucia/e6p_the_cerveza_big] The big beer.
-[en/lucia/e6p_i_te_solo] a tea.
-[en/lucia/e6p_the_te_small] The small tea.
-[en/lucia/e6p_the_te_big] The big tea.
-[en/lucia/e6p_i_chocolate_solo] a hot chocolate.
-[en/lucia/e6p_the_chocolate_small] The small hot chocolate.
-[en/lucia/e6p_the_chocolate_big] The big hot chocolate.
-[en/lucia/e6p_i_jugo_solo] an orange juice.
-[en/lucia/e6p_the_jugo_small] The small orange juice.
-[en/lucia/e6p_the_jugo_big] The big orange juice.
-[en/lucia/e6p_i_agua_solo] a water.
-[en/lucia/e6p_the_agua_small] The small water.
-[en/lucia/e6p_the_agua_big] The big water.
+[en/lucia/e6p_not_cafe] not a coffee.
+[en/lucia/e6p_not_cerveza] not a beer.
+[en/lucia/e6p_not_te] not a tea.
+[en/lucia/e6p_not_chocolate] not a hot chocolate.
+[en/lucia/e6p_not_jugo] not an orange juice.
+[en/lucia/e6p_not_agua] not a water.
+[en/lucia/e6p_not_medialuna] not a croissant.
+[en/lucia/e6p_not_tostada] not a piece of toast.
+[en/lucia/e6p_not_sandwich] not a sandwich.
+[en/lucia/e6p_not_sopa] not a soup.
+[en/lucia/e6p_not_ensalada] not a salad.
+[en/lucia/e6p_not_pastel] not a piece of cake.
+[en/isabella/r1] Thanks!
+[en/isabella/s1] No, that's not for me.
+[en/isabella/e6_pr_marvelous] Marvelous!
+[en/isabella/e6_pr_excellent] Excellent!
+[en/isabella/e6_pr_good] Very good!
+[en/isabella/e6_ok_yes] Yes, yes.
+[en/isabella/e6_ok_good] Good, good.
+[en/isabella/e6_ok_thatsit] That's it.
+[en/isabella/e6_ok_great] Great.
+[en/isabella/e6_bad_pity] What a pity.
+[en/isabella/e6_bad_toobad] Too bad.
+[en/isabella/e6_bad_unlucky] So unfortunate.
+[en/isabella/e6_bad_no] No, no.
+[en/isabella/e6_fixed] That's more like it, thanks!
+[en/isabella/e6_c_missing] I'm missing
+[en/isabella/e6_nono] No, no.
+[en/isabella/e6_hmm] Hmm...
+[en/isabella/e6_uy] Oh, no...
+[en/isabella/e6p_ordered_medialuna] I ordered a croissant,
+[en/isabella/e6p_i_medialuna_solo] a croissant.
+[en/isabella/e6p_ordered_tostada] I ordered a piece of toast,
+[en/isabella/e6p_i_tostada_solo] a piece of toast.
+[en/isabella/e6p_ordered_sandwich] I ordered a sandwich,
+[en/isabella/e6p_i_sandwich_solo] a sandwich.
+[en/isabella/e6p_ordered_sopa] I ordered a soup,
+[en/isabella/e6p_i_sopa_solo] a soup.
+[en/isabella/e6p_ordered_ensalada] I ordered a salad,
+[en/isabella/e6p_i_ensalada_solo] a salad.
+[en/isabella/e6p_ordered_pastel] I ordered a piece of cake,
+[en/isabella/e6p_i_pastel_solo] a piece of cake.
+[en/isabella/e6p_not_cafe] not a coffee.
+[en/isabella/e6p_not_cerveza] not a beer.
+[en/isabella/e6p_not_te] not a tea.
+[en/isabella/e6p_not_chocolate] not a hot chocolate.
+[en/isabella/e6p_not_jugo] not an orange juice.
+[en/isabella/e6p_not_agua] not a water.
+[en/isabella/e6p_not_medialuna] not a croissant.
+[en/isabella/e6p_not_tostada] not a piece of toast.
+[en/isabella/e6p_not_sandwich] not a sandwich.
+[en/isabella/e6p_not_sopa] not a soup.
+[en/isabella/e6p_not_ensalada] not a salad.
+[en/isabella/e6p_not_pastel] not a piece of cake.
+[en/dress_owner/e6_j7] Excuse me. I have to go to the kitchen.
 [en/dress_owner/e6_j6] What a day! Thank you so much.
-[en/dress_owner/e6p_esta] They're
-[en/dress_owner/e5_on_pink] at the pink table.
-[en/dress_owner/e6p_for_rosa] It's for Rosa.
-[en/dress_owner/e6p_for_jorge] It's for Jorge.
-[en/dress_owner/e6p_for_wine_seller] It's for Carlos.
-[en/dress_owner/e6p_for_isabella] It's for Elizabeth.
-[en/dress_owner/e6p_for_lucia] It's for Lucy.
+[en/dress_owner/e6p_take_cerveza_all] Take the beers
+[en/dress_owner/e6p_take_cafe_all] Take the coffees
+[en/dress_owner/e6p_take_agua_all] Take the waters
+[en/dress_owner/e6p_take_jugo_all] Take the juices
+[en/dress_owner/e6p_take_medialuna] Take the croissant
+[en/dress_owner/e6p_take_tostada] Take the toast
+[en/dress_owner/e6p_take_sandwich] Take the sandwich
+[en/dress_owner/e6p_take_sopa] Take the soup
+[en/dress_owner/e6p_take_ensalada] Take the salad
+[en/dress_owner/e6p_take_pastel] Take the cake
+[en/dress_owner/e6p_to_red] to the red table.
+[en/dress_owner/e6p_to_blue] to the blue table.
+[en/dress_owner/e6p_to_green] to the green table.
+[en/dress_owner/e6p_to_yellow] to the yellow table.
+[en/dress_owner/e6p_to_white] to the white table.
+[en/dress_owner/e6p_to_black] to the black table.
+[en/dress_owner/e6p_to_purple] to the purple table.
+[en/dress_owner/e6p_to_orange] to the orange table.
+[en/dress_owner/e6p_to_pink] to the pink table.
+[en/dress_owner/e6p_in_m_red] to the man in red.
+[en/dress_owner/e6p_inl_m_red] to the man in red
+[en/dress_owner/e6p_in_m_blue] to the man in blue.
+[en/dress_owner/e6p_inl_m_blue] to the man in blue
+[en/dress_owner/e6p_in_m_green] to the man in green.
+[en/dress_owner/e6p_inl_m_green] to the man in green
+[en/dress_owner/e6p_in_m_yellow] to the man in yellow.
+[en/dress_owner/e6p_inl_m_yellow] to the man in yellow
+[en/dress_owner/e6p_in_m_white] to the man in white.
+[en/dress_owner/e6p_inl_m_white] to the man in white
+[en/dress_owner/e6p_in_m_black] to the man in black.
+[en/dress_owner/e6p_inl_m_black] to the man in black
+[en/dress_owner/e6p_in_m_purple] to the man in purple.
+[en/dress_owner/e6p_inl_m_purple] to the man in purple
+[en/dress_owner/e6p_in_m_orange] to the man in orange.
+[en/dress_owner/e6p_inl_m_orange] to the man in orange
+[en/dress_owner/e6p_in_f_red] to the woman in red.
+[en/dress_owner/e6p_inl_f_red] to the woman in red
+[en/dress_owner/e6p_in_f_blue] to the woman in blue.
+[en/dress_owner/e6p_inl_f_blue] to the woman in blue
+[en/dress_owner/e6p_in_f_green] to the woman in green.
+[en/dress_owner/e6p_inl_f_green] to the woman in green
+[en/dress_owner/e6p_in_f_yellow] to the woman in yellow.
+[en/dress_owner/e6p_inl_f_yellow] to the woman in yellow
+[en/dress_owner/e6p_in_f_white] to the woman in white.
+[en/dress_owner/e6p_inl_f_white] to the woman in white
+[en/dress_owner/e6p_in_f_black] to the woman in black.
+[en/dress_owner/e6p_inl_f_black] to the woman in black
+[en/dress_owner/e6p_in_f_purple] to the woman in purple.
+[en/dress_owner/e6p_inl_f_purple] to the woman in purple
+[en/dress_owner/e6p_in_f_orange] to the woman in orange.
+[en/dress_owner/e6p_inl_f_orange] to the woman in orange
+[en/dress_owner/e6p_hat_red] with the red hat.
+[en/dress_owner/e6p_hat_blue] with the blue hat.
+[en/dress_owner/e6p_hat_green] with the green hat.
+[en/dress_owner/e6p_hat_yellow] with the yellow hat.
+[en/dress_owner/e6p_hat_white] with the white hat.
+[en/dress_owner/e6p_hat_black] with the black hat.
+[en/dress_owner/e6p_hat_purple] with the purple hat.
+[en/dress_owner/e6p_hat_orange] with the orange hat.
 [en/you/e6_y_sorry] I'm sorry, I'll change it right away.
-[en/you/e6_y_give] Here you are.
-[en/you/e6_y_welcome] You're welcome.
 [en/baker/e2_x1] Oh my god! Stop!
 [en/dress_owner/e2_x2] No, no! Bad dog!
 [en/wine_seller/e2_x3] Get out of here! Now!
