@@ -622,11 +622,18 @@ func _wait(s: float) -> bool:
 
 
 ## The serving tray in the bar (the kitchen's tray art) with up to four
-## items on it, side by side. Click to pick it up (it lights up).
+## items on it, side by side; three stand in a triangle, one in front and
+## two behind (TRI_*). Click to pick it up (it lights up).
 class _Tray extends Control:
 	signal clicked
 	const TRAY_ART := "res://art/props/cafe_kitchen_tray.png"
 	const SIZE_H := {"small": 0.8, "big": 1.12}
+	## Three items: their size, and the back pair's and the front one's feet
+	## from the tray's middle (the pair TRI_DX either side).
+	const TRI_SCALE := 0.9
+	const TRI_BACK_Y := -4.0
+	const TRI_FRONT_Y := 9.0
+	const TRI_DX := 30.0
 	var items: Array = []  # [{item, size}, …]
 	var item_h := 52.0
 	var selected := false:
@@ -657,19 +664,28 @@ class _Tray extends Control:
 		if tray:
 			tray_r = Cafe6Art.fit_rect(tray, Rect2(Vector2(8, sz.y * 0.45), Vector2(sz.x - 16, sz.y * 0.55 - 2)))
 			draw_texture_rect(tray, tray_r, false)
-		# The items standing on the tray, a slot each.
+		# The items standing on the tray, a slot each (three in a triangle).
 		var n := items.size()
 		var slot := (sz.x - 40.0) / 4.0
 		var x0 := sz.x / 2.0 - n * slot / 2.0
 		var floor_y := tray_r.get_center().y + 4.0
+		var feet: Array = []
+		if n == 3:
+			var mid := tray_r.get_center()
+			feet = [mid + Vector2(-TRI_DX, TRI_BACK_Y), mid + Vector2(TRI_DX, TRI_BACK_Y), mid + Vector2(0, TRI_FRONT_Y)]
+		else:
+			for i in n:
+				feet.append(Vector2(x0 + (i + 0.5) * slot, floor_y))
+		var k := TRI_SCALE if n == 3 else 1.0
 		for i in n:
 			var d: Dictionary = items[i]
 			var tex: Texture2D = Cafe6Art.item_texture(d.get("item", ""), "kitchen")
 			if tex == null:
 				continue
-			var h: float = item_h * SIZE_H.get(d.get("size", ""), 1.0)
-			var r := Cafe6Art.fit_rect(tex, Rect2(Vector2(x0 + i * slot + 2, floor_y - h), Vector2(slot - 4, h)))
-			r.position.y = floor_y - r.size.y
+			var h: float = item_h * k * SIZE_H.get(d.get("size", ""), 1.0)
+			var foot: Vector2 = feet[i]
+			var r := Cafe6Art.fit_rect(tex, Rect2(Vector2(foot.x - slot / 2.0 + 2, foot.y - h), Vector2(slot - 4, h)))
+			r.position.y = foot.y - r.size.y
 			draw_texture_rect(tex, r, false)
 
 

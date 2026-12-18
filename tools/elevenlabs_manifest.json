@@ -8410,11 +8410,11 @@
   "voice_name": "grandma aurora"
  },
  "es/isabella/e6_hmm": {
-  "bytes": 28420,
-  "created": "2026-12-12T17:55:12",
+  "bytes": 41838,
+  "created": "2026-12-18T12:41:27",
   "hash": "ae2dd3a52553",
   "model_id": "eleven_v3",
-  "request_id": "gp96ZemxFm8PWpQYPJdc",
+  "request_id": "Kc5Ek76fQmhQcPmxPDV0",
   "text": "[sighs, disappointed] Mmm...",
   "voice_id": "aYQAm4rWuigkeuRA5i92",
   "voice_name": "grandma aurora"
@@ -9750,7 +9750,7 @@
   "voice_name": "Brian"
  },
  "es/jorge/e6_hmm": {
-  "bytes": 51034,
+  "bytes": 17180,
   "created": "2026-12-12T17:55:11",
   "hash": "596eb33a48e4",
   "model_id": "eleven_v3",
@@ -11930,11 +11930,11 @@
   "voice_name": "lizy"
  },
  "es/lucia/e6_hmm": {
-  "bytes": 31807,
-  "created": "2026-12-12T17:55:12",
+  "bytes": 29300,
+  "created": "2026-12-18T12:41:26",
   "hash": "010613867847",
   "model_id": "eleven_v3",
-  "request_id": "8unNGcgmZv7H4gz2qw8f",
+  "request_id": "zZztNwllEKtC1hXZgQUa",
   "text": "[sighs, disappointed] Mmm...",
   "voice_id": "g10k86KeEUyBqW9lcKYg",
   "voice_name": "lizy"

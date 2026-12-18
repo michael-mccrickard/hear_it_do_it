@@ -506,11 +506,17 @@ head_scales = {
 }
 worn_fits = {
 "Bowler_hat_facing": {
-"Neutral": [Vector2(0, -175.32), 0.54, "front"]
+"Neutral": [Vector2(-5.62, -162.73999), 0.5462301461305181, "front"]
 },
 "Bowler_hat_isometric": {
-"Neutral": [Vector2(0, -175.32), 0.54, "front"]
+"Neutral": [Vector2(-4.62, -157.73999), 0.5627814657884191, "front"]
+},
+"Bowler_hat_side": {
+"ProfileSilent": [Vector2(-15.119999, -171.23999), 0.4456523958768756, "front"]
 }
+}
+worn_default = {
+"Neutral": [Vector2(-4.62, -157.73999), 0.8722208060278295]
 }
 clothes = {
 "body/SitFacing": {
@@ -527,6 +533,7 @@ clothes = {
 }
 }
 poses = {
+"annoyed": ["ArmsCrossed", "Mad", "TalkMad"],
 "arms_crossed": ["ArmsCrossed", "Neutral", "TalkNeutral"],
 "asking": ["Accept", "Neutral", "TalkNeutral"],
 "asleep": ["Neutral", "Asleep", "Asleep"],
@@ -536,6 +543,7 @@ poses = {
 "introducing": ["PointAtSelf", "Happy", "TalkHappy"],
 "laughing": ["Neutral", "Laughing", "Laughing"],
 "oops": ["Shrug", "Startled", "TalkNeutral"],
+"outraged": ["Shrug", "Mad", "TalkMad"],
 "pleased": ["Joy", "Happy", "TalkHappy"],
 "pointing": ["Point", "Neutral", "TalkNeutral"],
 "pointing_down": ["PointDown", "Neutral", "TalkNeutral"],

@@ -41,7 +41,9 @@ var dishes: Array = []:
 		dishes = v.duplicate()
 		_redraw_pieces()
 ## Food and drinks at each seat (Episode 6's shared tables): chair angle ->
-## [item, …], drinks standing back and food in front, before that seat.
+## [item, …]. Each diner's food stands at their food spot, near the table's
+## edge in front of them (two foods side by side, centered on it), and their
+## drink at their drink spot, nearer the table's middle (PLACE_SPOTS).
 var places: Dictionary = {}:
 	set(v):
 		places = v
@@ -50,13 +52,18 @@ var places_alpha := 1.0:  # for fading what's on the table
 	set(v):
 		places_alpha = v
 		_redraw_pieces()
-## Where a seat's things stand, from the middle of the top at s = 1.
-const PLACE_X := {210.0: -33.0, 270.0: 0.0, 330.0: 33.0}
-const PLACE_DRINK := Vector2(-8, -2)
-const PLACE_FOOD := Vector2(5, 12)
-const PLACE_FOOD_2 := Vector2(-11, 9)  # a second one
-const PLACE_FOOD_HEIGHT := 17.0
-const PLACE_DRINK_HEIGHT := 19.0
+## Each seat's [food spot, drink spot], from the middle of the top at s = 1
+## (the top's ellipse is about 65 x 16 there). A seat not listed gets spots
+## on the line from the middle toward its chair (place_spots).
+const PLACE_SPOTS := {
+	210.0: [Vector2(-42, -3), Vector2(-22, 6)],
+	270.0: [Vector2(0, -9), Vector2(0, 7)],
+	330.0: [Vector2(42, -3), Vector2(22, 6)],
+}
+const PLACE_FOOD_GAP := 22.0  # between two foods at one seat
+const PLACE_WIDTH := 28.0  # each thing's box (it's fitted in, keeping its shape)
+const PLACE_FOOD_HEIGHT := 16.0
+const PLACE_DRINK_HEIGHT := 18.0
 ## A dish's height on the table at s = 1 (design px; a drink's is scaled by
 ## its size, DISH_SIZE), and how much of the table's width they spread over.
 const DISH_HEIGHT := 26.0
@@ -169,22 +176,41 @@ static func draw_dishes(ci: CanvasItem, top: Vector2, s: float, list: Array) -> 
 		ci.draw_texture_rect(tex, r, false)
 
 
+## A seat's [food spot, drink spot] (PLACE_SPOTS, s = 1).
+static func place_spots(angle: float) -> Array:
+	if PLACE_SPOTS.has(angle):
+		return PLACE_SPOTS[angle]
+	var a := deg_to_rad(angle)
+	var dir := Vector2(cos(a) * 65.0, sin(a) * 16.0)
+	return [dir * 0.68, dir * 0.3 + Vector2(0, 8)]
+
+
+## What's before each seat: foods at its food spot, drinks at its drink spot,
+## drawn back to front (by where they stand).
 static func draw_places(ci: CanvasItem, top: Vector2, s: float, at: Dictionary, alpha := 1.0) -> void:
-	for want_drink in [true, false]:
-		for angle in at:
-			var foods := 0
-			for id in at[angle]:
-				var drink: bool = id in Cafe6Phrases.DRINKS
-				var tex: Texture2D = Cafe6Art.item_texture(id, "kitchen")
-				if drink != want_drink or tex == null:
-					continue
-				var h := (PLACE_DRINK_HEIGHT if drink else PLACE_FOOD_HEIGHT) * s
-				var off: Vector2 = PLACE_DRINK if drink else (PLACE_FOOD if foods == 0 else PLACE_FOOD_2)
-				foods += 0 if drink else 1
-				var foot: Vector2 = top + (Vector2(PLACE_X.get(angle, 0.0), 0) + off) * s
-				var r := Cafe6Art.fit_rect(tex, Rect2(foot - Vector2(15.0 * s, h), Vector2(30.0 * s, h)))
-				r.position.y = foot.y - r.size.y
-				ci.draw_texture_rect(tex, r, false, Color(1, 1, 1, alpha))
+	var todo: Array = []  # [foot, texture, height]
+	for angle in at:
+		var spots := place_spots(angle)
+		var foods: Array = []
+		for id in at[angle]:
+			var tex: Texture2D = Cafe6Art.item_texture(id, "kitchen")
+			if tex == null:
+				continue
+			if id in Cafe6Phrases.DRINKS:
+				todo.append([top + spots[1] * s, tex, PLACE_DRINK_HEIGHT * s])
+			else:
+				foods.append(tex)
+		for i in foods.size():
+			var dx := (i - (foods.size() - 1) / 2.0) * PLACE_FOOD_GAP
+			todo.append([top + (spots[0] + Vector2(dx, 0)) * s, foods[i], PLACE_FOOD_HEIGHT * s])
+	todo.sort_custom(func(a, b): return a[0].y < b[0].y)
+	for t in todo:
+		var foot: Vector2 = t[0]
+		var h: float = t[2]
+		var w := PLACE_WIDTH * s
+		var r := Cafe6Art.fit_rect(t[1], Rect2(foot - Vector2(w / 2.0, h), Vector2(w, h)))
+		r.position.y = foot.y - r.size.y
+		ci.draw_texture_rect(t[1], r, false, Color(1, 1, 1, alpha))
 
 
 ## One piece of the table, drawn at its own floor spot (its position).

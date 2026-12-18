@@ -16,6 +16,11 @@ const HATS := {
 	"isabella": ["old_woman_hat_facing_top", "old_woman_hat_isometric_top"],
 }
 
+## Diners all come out the same size, how tall they look in the pose they sit
+## in (sit_facing or sit_isometric), apart from these, a fraction of it: Jorge
+## is on the short side.
+const SIZE := {"jorge": 0.96}
+
 var who := ""
 var height := 150.0
 var feet := Vector2.ZERO:
@@ -33,7 +38,7 @@ var hat_color := Color.WHITE
 var _figure: NpcFigure
 var _body: Sprite2D
 var _hat: Sprite2D  # a whole-sprite diner's (a figure draws its own)
-var _ref_h := 0.0  # the sit_facing sprite's height: `height` is drawn at its scale
+var _ref_h := 0.0  # the base pose sprite's height: `height` is drawn at its scale
 
 
 ## `facing`: "" (us), or at an angle, toward the "left" or "right".
@@ -61,7 +66,7 @@ func _ready() -> void:
 		_hat = Sprite2D.new()
 		_hat.texture = load(NPC_Data.WORN_DIR + _hat_name() + ".png")
 		_body.add_child(_hat)
-		var ref := Cast.texture(who, "sit_facing")
+		var ref := Cast.texture(who, base)  # sized by the pose they sit in
 		_ref_h = ref.get_height() if ref else 0.0
 	for n: CanvasItem in _sprites():
 		n.set_meta(HoverNames.META_ID, "")  # no name popups: they go by looks here
@@ -76,7 +81,7 @@ func _sprites() -> Array:
 
 func _place() -> void:
 	if _figure:
-		_figure.stand_at(feet, height, "sit_facing")
+		_figure.sit_at(feet, height * SIZE.get(who, 1.0), base)
 	elif _body:
 		_body.position = Vector2(-feet.x if flipped else feet.x, feet.y)
 
@@ -127,8 +132,8 @@ func _show() -> void:
 			var entry := d.pose_entry(p)
 			if entry.is_empty():
 				continue
-			# Every pose at sit_facing's scale (the poses' files differ in height).
-			var h := height * Cast.texture(who, p).get_height() / _ref_h
+			# Every pose at the base pose's scale (the poses' files differ in height).
+			var h := height * SIZE.get(who, 1.0) * Cast.texture(who, p).get_height() / _ref_h
 			Cast.dress(_body, who, p, h)
 			Outfit.wear(_body, d, entry[0], true, clothes_color, clothes_color)
 			_place_hat(d, entry[0])

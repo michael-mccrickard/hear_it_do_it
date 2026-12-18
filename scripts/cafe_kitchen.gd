@@ -48,7 +48,9 @@ const MAX_ITEMS := 4
 @export var slot_width := 128.0
 @export var item_height := 104.0
 @export var size_height := {"small": 0.8, "big": 1.12}
-## The bell (cafe_kitchen_bell.png): its box (top left, size).
+## The bell (cafe_kitchen_bell.png): its box (top left, size). It rings
+## (BELL_SOUND) as soon as it's clicked, even while Gabriel is talking.
+const BELL_SOUND := "res://audio/effects_common/bell.mp3"
 @export var bell_position := Vector2(1045, 455)
 @export var bell_size := Vector2(150, 140)
 ## A right order: the tray flies off to the right in this long (s).
@@ -209,10 +211,23 @@ func _line_wrong(s: _Spot, l: Dictionary) -> Array:
 	return []
 
 
+## The bell's sound, played and forgotten (it frees itself when done).
+func _ding() -> void:
+	if not ResourceLoader.exists(BELL_SOUND):
+		push_warning("Missing sound effect: " + BELL_SOUND)
+		return
+	var p := AudioStreamPlayer.new()
+	p.stream = load(BELL_SOUND)
+	add_child(p)
+	p.finished.connect(p.queue_free)
+	p.play()
+
+
 func _ring() -> void:
 	if not _awaiting or _ring_pending or _config:
 		return
 	Cafe6Art.pulse(_bell, 0.15)
+	_ding()
 	if _busy:
 		# Rung while Gabriel is talking: he answers when he's done.
 		_ring_pending = true

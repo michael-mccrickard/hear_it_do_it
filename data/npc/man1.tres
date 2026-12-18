@@ -313,15 +313,15 @@ prop_offsets = {
 }
 worn_fits = {
 "Bowler_hat_facing": {
-"Neutral": [Vector2(-3, -33), 0.4917, "front"]
+"Neutral": [Vector2(-3, -32), 0.511664991717, "front"]
 },
 "Bowler_hat_isometric": {
-"Neutral": [Vector2(-3, -32), 0.49169999999999997, "front"],
-"Worried": [Vector2(-2.5, -29), 0.49169999999999997, "front"]
+"Neutral": [Vector2(-3, -32), 0.4917, "front"],
+"Worried": [Vector2(-2.5, -29), 0.4917, "front"]
 }
 }
 worn_default = {
-"Neutral": [Vector2(-3, -32), 0.7620559685370502]
+"Neutral": [Vector2(-3, -32), 0.7584487762521295]
 }
 clothes = {
 "body/SitFacing": {

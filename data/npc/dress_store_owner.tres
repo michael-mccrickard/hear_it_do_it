@@ -727,7 +727,17 @@ prop_fits = {
 worn_fits = {
 "old_woman_hat_facing_top": {
 "Neutral": [Vector2(7, -286.4), 0.32728684737202807, "front"]
+},
+"young_woman_hat_facing": {
+"Mad": [Vector2(22.779583, -238.40028), 0.5189028288180428, "front"],
+"Mischief": [Vector2(22.008982, -248.48108), 0.4401239153823096, "front"]
+},
+"young_woman_hat_facing_away": {
+"Neutral": [Vector2(0, -277.40002), 0.48246090844815465, "front"]
 }
+}
+worn_default = {
+"Neutral": [Vector2(0, -267.40002), 0.6948650787016014]
 }
 clothes = {
 "body/SitFacing": {

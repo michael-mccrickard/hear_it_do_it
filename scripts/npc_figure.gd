@@ -183,6 +183,19 @@ func stand_at(feet: Vector2, height: float, sized_by := "waiting") -> void:
 	position = feet - Vector2(canvas.x / 2.0, foot) * scale
 
 
+## Like stand_at, but `height` is how tall the seated pose `pose` looks
+## (NPC_Data.visible_height), so diners of every kind come out the same size.
+## The feet stay where stand_at puts them.
+func sit_at(feet: Vector2, height: float, pose := "sit_facing") -> void:
+	var px := _data.visible_height(pose)
+	if px <= 0.0:
+		stand_at(feet, height, pose)
+		return
+	var foot := _data.feet_y() if _data.full_sprites.has("Neutral") else canvas.y
+	scale = Vector2.ONE * (height / px)
+	position = feet - Vector2(canvas.x / 2.0, foot) * scale
+
+
 ## True if a point (global coordinates) is on the figure's opaque pixels.
 func is_on(global: Vector2) -> bool:
 	for s: Sprite2D in [_body, _head, _hat_sprite]:
