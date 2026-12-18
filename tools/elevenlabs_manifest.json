@@ -8410,7 +8410,7 @@
   "voice_name": "grandma aurora"
  },
  "es/isabella/e6_hmm": {
-  "bytes": 30554,
+  "bytes": 28420,
   "created": "2026-12-12T17:55:12",
   "hash": "ae2dd3a52553",
   "model_id": "eleven_v3",
@@ -9590,12 +9590,12 @@
   "voice_name": "Brian"
  },
  "es/jorge/e6_bad_no": {
-  "bytes": 34315,
-  "created": "2026-12-17T13:28:17",
-  "hash": "b93bf7f23722",
+  "bytes": 39331,
+  "created": "2026-12-17T18:03:30",
+  "hash": "84cf31e7bdfe",
   "model_id": "eleven_v3",
-  "request_id": "Dk3uRSAdNJEW8ARoeMJd",
-  "text": "[clicks tongue, tsk tsk] [quietly disapproving] No, no.",
+  "request_id": "LTBChpcoaddwhr2u4HFS",
+  "text": "[slowly, resigned] No, no.",
   "voice_id": "PyiXdGfy8z7Qvqtx4ruL",
   "voice_name": "Brian"
  },
@@ -11330,12 +11330,12 @@
   "voice_name": "PyiXdGfy8z7Qvqtx4ruL"
  },
  "es/juan/e6_bad_no": {
-  "bytes": 30554,
-  "created": "2026-12-17T13:28:23",
-  "hash": "9fb3e6eac810",
+  "bytes": 28046,
+  "created": "2026-12-17T18:03:30",
+  "hash": "70de3b118161",
   "model_id": "eleven_v3",
-  "request_id": "L0jQaBVJyaH3EbdxBkHB",
-  "text": "[clicks tongue, tsk tsk] [quietly disapproving] No, no.",
+  "request_id": "fCaCa2IBgEGDelsbwICT",
+  "text": "[slowly, resigned] No, no.",
   "voice_id": "qISX2J5G5SLRVbFM18YS",
   "voice_name": "Ricardo Malaga"
  },
@@ -11770,12 +11770,12 @@
   "voice_name": "lizy"
  },
  "es/lucia/e6_bad_no": {
-  "bytes": 25538,
-  "created": "2026-12-17T13:28:29",
-  "hash": "cc88ab78476b",
+  "bytes": 29300,
+  "created": "2026-12-17T18:03:31",
+  "hash": "dfede6165da7",
   "model_id": "eleven_v3",
-  "request_id": "0sEQDyUGSzzzK9TknRjd",
-  "text": "[clicks tongue, tsk tsk] [quietly disapproving] No, no.",
+  "request_id": "NxgNlI9jAA7TGuXsvpVu",
+  "text": "[slowly, resigned] No, no.",
   "voice_id": "g10k86KeEUyBqW9lcKYg",
   "voice_name": "lizy"
  },
@@ -14590,12 +14590,12 @@
   "voice_name": "Jhenny"
  },
  "es/rosa/e6_bad_no": {
-  "bytes": 43510,
-  "created": "2026-12-17T13:28:26",
-  "hash": "c8690c44b720",
+  "bytes": 30554,
+  "created": "2026-12-17T18:03:31",
+  "hash": "d484b800fe46",
   "model_id": "eleven_v3",
-  "request_id": "NTNwSnbci3aNWIFMWBqt",
-  "text": "[clicks tongue, tsk tsk] [quietly disapproving] No, no.",
+  "request_id": "Igw3nTaEcXJjhs16frMm",
+  "text": "[slowly, resigned] No, no.",
   "voice_id": "FXGrCtY3PEyfqczBAlqm",
   "voice_name": "Jhenny"
  },
@@ -16850,12 +16850,12 @@
   "voice_name": "George"
  },
  "es/wine_seller/e6_bad_no": {
-  "bytes": 29300,
-  "created": "2026-12-17T13:28:20",
-  "hash": "cdb357d2ec5c",
+  "bytes": 65244,
+  "created": "2026-12-17T18:03:30",
+  "hash": "342e74895b35",
   "model_id": "eleven_v3",
-  "request_id": "Z7t12Vf5V0sZsBVrHBKM",
-  "text": "[clicks tongue, tsk tsk] [quietly disapproving] No, no.",
+  "request_id": "5I199b01Rn2pCarDYXR3",
+  "text": "[slowly, resigned] No, no.",
   "voice_id": "vFfadXv092ei40kxCwlq",
   "voice_name": "George"
  },

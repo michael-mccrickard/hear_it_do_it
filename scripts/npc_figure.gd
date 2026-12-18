@@ -24,7 +24,7 @@ extends Node2D
 ##                      the head; a full-sprite pose shows none.
 ##   set_talking(on)    the talking head while a line plays (callers wrap
 ##                      their lines in it)
-##   set_flipped(on)    faces away from its resting orientation (`mirrored`)
+##   set_flipped(on)    faces left (all NPC art faces right)
 ##   hand_position()    where handed things land (the Hand marker)
 ##   stand_at(feet, h)  sizes and places the figure by its feet and height
 ##   appear()           fades in
@@ -47,9 +47,6 @@ signal _talking_stopped
 
 ## The NPC's folder in art/npc/ (and its data file's name).
 @export var npc := "man1"
-## Flip the figure left-right (Wom1's reaching and pointing arms face screen
-## left). An authored Hand marker is placed to match; a built one follows.
-@export var mirrored := false
 ## Build a TapArea when the scene has none (off for figures whose clicks are
 ## handled by their owner, like Episode 6's customers).
 @export var tappable := true
@@ -61,7 +58,7 @@ signal _talking_stopped
 @export var fade_time := 0.4
 
 var pose := ""
-## True while turned away from the resting orientation (see set_flipped).
+## True while facing left, mirrored from the art (see set_flipped).
 var flipped := false
 ## The body canvas size, from the Neutral body.
 var canvas := Vector2(256, 256)
@@ -99,8 +96,6 @@ func _ready() -> void:
 	if base:
 		canvas = base.get_size()
 	_build_nodes()
-	_orient(_figure, mirrored)
-	_orient(_old, mirrored)
 	_old.modulate.a = 0.0
 	if has_pose("waiting"):
 		set_pose("waiting", true)
@@ -124,10 +119,7 @@ func _build_nodes() -> void:
 	if _hand == null:
 		_hand = Marker2D.new()
 		_hand.name = "Hand"
-		var at := canvas / 2.0 + _data.prop_offset("Accept")
-		if mirrored:
-			at.x = canvas.x - at.x
-		_hand.position = at
+		_hand.position = canvas / 2.0 + _data.prop_offset("Accept")
 		add_child(_hand)
 	var tap: Area2D = get_node_or_null("TapArea")
 	if tap == null and tappable:
@@ -328,7 +320,7 @@ func _snapshot() -> void:
 	_old_hat.flip_h = _hat_sprite.flip_h
 	_old_hat.visible = _hat_sprite.visible
 	_old_hat.modulate = _hat_sprite.modulate
-	_orient(_old, _facing_mirrored())
+	_orient(_old, flipped)
 	_old.modulate.a = 1.0
 
 
@@ -342,7 +334,7 @@ func _settle_after_joy(serial: int) -> void:
 		set_pose("waiting")
 
 
-## Turns the figure away from its resting orientation (true) or back (false).
+## Faces the figure left (true) or right, the way the art is drawn (false).
 func set_flipped(on: bool, instant := false) -> void:
 	if on == flipped:
 		return
@@ -350,16 +342,12 @@ func set_flipped(on: bool, instant := false) -> void:
 		_snapshot()
 		create_tween().tween_property(_old, "modulate:a", 0.0, dissolve_time)
 	flipped = on
-	_orient(_figure, _facing_mirrored())
+	_orient(_figure, flipped)
 	# The Hand marker (where handed fruit lands) mirrors with the figure.
 	_hand.position.x = canvas.x - _hand.position.x
 
 
-func _facing_mirrored() -> bool:
-	return mirrored != flipped
-
-
-## Draws a figure node facing its art's way (false) or left-right flipped (true).
+## Draws a figure node facing right, as drawn (false), or mirrored to face left (true).
 func _orient(f: Node2D, mirror: bool) -> void:
 	f.position.x = canvas.x if mirror else 0.0
 	f.scale.x = -1.0 if mirror else 1.0

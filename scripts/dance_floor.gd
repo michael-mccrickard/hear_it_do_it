@@ -51,11 +51,11 @@ const R := 1
 const L := 2
 const ALL := -1
 
-## The dancers: [npc, art_dir, spotlight color].
+## The dancers: [npc, spotlight color].
 const CAST := [
-	["man1", 1, Color(1.0, 0.72, 0.25)],    # Jorge, amber
-	["wom1", -1, Color(1.0, 0.35, 0.7)],    # Rosa, magenta
-	["wom2", -1, Color(0.3, 0.85, 1.0)],    # Lucía, cyan
+	["man1", Color(1.0, 0.72, 0.25)],    # Jorge, amber
+	["wom1", Color(1.0, 0.35, 0.7)],    # Rosa, magenta
+	["wom2", Color(0.3, 0.85, 1.0)],    # Lucía, cyan
 ]
 ## Backdrop color by section: [first beat, color].
 const SECTIONS := [
@@ -117,7 +117,6 @@ func _ready() -> void:
 	for i in CAST.size():
 		var f := DanceFigure.new()
 		f.npc = CAST[i][0]
-		f.art_dir = CAST[i][1]
 		f.home = Vector2(spots[i], floor_y)
 		f.phase = i * 0.7
 		f.pop = 0.0
@@ -679,7 +678,7 @@ func _draw() -> void:
 	for i in _dancers.size():
 		if _light[i] <= 0.0:
 			continue
-		var c: Color = CAST[i][2]
+		var c: Color = CAST[i][1]
 		var x := _dancers[i].home.x
 		var p := pulse * _groove[i]  # only the grooving dancers' lights pulse
 		var a := _light[i] * (0.12 + 0.14 * p)

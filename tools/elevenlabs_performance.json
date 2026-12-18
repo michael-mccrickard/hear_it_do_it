@@ -180,14 +180,14 @@
   }
  },
  "es/jorge/e6_bad_no": {
-  "text": "[clicks tongue, tsk tsk] [quietly disapproving] No, no.",
+  "text": "[slowly, resigned] No, no.",
   "model_id": "eleven_v3",
   "voice_settings": {
    "stability": 0.0
   }
  },
  "en/jorge/e6_bad_no": {
-  "text": "[clicks tongue, tsk tsk] [quietly disapproving] No, no.",
+  "text": "[slowly, resigned] No, no.",
   "model_id": "eleven_v3",
   "voice_settings": {
    "stability": 0.0
@@ -292,14 +292,14 @@
   }
  },
  "es/wine_seller/e6_bad_no": {
-  "text": "[clicks tongue, tsk tsk] [quietly disapproving] No, no.",
+  "text": "[slowly, resigned] No, no.",
   "model_id": "eleven_v3",
   "voice_settings": {
    "stability": 0.0
   }
  },
  "en/wine_seller/e6_bad_no": {
-  "text": "[clicks tongue, tsk tsk] [quietly disapproving] No, no.",
+  "text": "[slowly, resigned] No, no.",
   "model_id": "eleven_v3",
   "voice_settings": {
    "stability": 0.0
@@ -404,14 +404,14 @@
   }
  },
  "es/juan/e6_bad_no": {
-  "text": "[clicks tongue, tsk tsk] [quietly disapproving] No, no.",
+  "text": "[slowly, resigned] No, no.",
   "model_id": "eleven_v3",
   "voice_settings": {
    "stability": 0.0
   }
  },
  "en/juan/e6_bad_no": {
-  "text": "[clicks tongue, tsk tsk] [quietly disapproving] No, no.",
+  "text": "[slowly, resigned] No, no.",
   "model_id": "eleven_v3",
   "voice_settings": {
    "stability": 0.0
@@ -516,14 +516,14 @@
   }
  },
  "es/rosa/e6_bad_no": {
-  "text": "[clicks tongue, tsk tsk] [quietly disapproving] No, no.",
+  "text": "[slowly, resigned] No, no.",
   "model_id": "eleven_v3",
   "voice_settings": {
    "stability": 0.0
   }
  },
  "en/rosa/e6_bad_no": {
-  "text": "[clicks tongue, tsk tsk] [quietly disapproving] No, no.",
+  "text": "[slowly, resigned] No, no.",
   "model_id": "eleven_v3",
   "voice_settings": {
    "stability": 0.0
@@ -628,14 +628,14 @@
   }
  },
  "es/lucia/e6_bad_no": {
-  "text": "[clicks tongue, tsk tsk] [quietly disapproving] No, no.",
+  "text": "[slowly, resigned] No, no.",
   "model_id": "eleven_v3",
   "voice_settings": {
    "stability": 0.0
   }
  },
  "en/lucia/e6_bad_no": {
-  "text": "[clicks tongue, tsk tsk] [quietly disapproving] No, no.",
+  "text": "[slowly, resigned] No, no.",
   "model_id": "eleven_v3",
   "voice_settings": {
    "stability": 0.0

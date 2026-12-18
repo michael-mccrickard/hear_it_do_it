@@ -16,9 +16,6 @@ const HATS := {
 	"isabella": ["old_woman_hat_facing_top", "old_woman_hat_isometric_top"],
 }
 
-## Whose sit_isometric art faces right (the others' faces left).
-const FACES_RIGHT := ["wine_seller", "juan", "isabella"]
-
 var who := ""
 var height := 150.0
 var feet := Vector2.ZERO:
@@ -45,7 +42,7 @@ func _init(speaker: String, h: float, facing := "") -> void:
 	height = h
 	if facing != "":
 		base = "sit_isometric"
-		flipped = (facing == "right") != (who in FACES_RIGHT)
+		flipped = facing == "left"  # all NPC art faces right
 
 
 func _ready() -> void:

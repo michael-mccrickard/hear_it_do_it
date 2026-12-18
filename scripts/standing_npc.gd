@@ -11,7 +11,7 @@ extends Node2D
 ## Feet to the top of the head, standing.
 @export var height := 400.0
 
-## Turned the other way from the art (Sprite2D's name for it).
+## Facing left: mirrored, since all NPC art faces right (Sprite2D's name for it).
 var flip_h := false:
 	set(v):
 		flip_h = v

@@ -23,6 +23,9 @@ class_name NPC_Data
 ## A full sprite takes no head ("" ""). Callers only use these names, so an
 ## NPC drawn whole can move to head/body by changing its data file alone.
 ##
+## Every sprite faces the viewer's right (heads, pointing arms, seated and
+## profile poses; front-facing ones as they are), so a flipped NPC faces left.
+##
 ## All positions are from the center of the body (or full) sprite, in its own
 ## pixels.
 

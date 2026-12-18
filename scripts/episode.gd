@@ -521,12 +521,41 @@ func remaining_ms() -> int:
 
 func stop_voice() -> void:
 	_serial += 1
+	stop_asides()
 	_caption.visible = false
 	if captions:
 		captions.line_done()
 	if _player.playing:
 		_player.stop()
 	_line_done.emit()
+
+
+## Plays a line on its own player, beside whatever else is talking: for
+## background voices that overlap (the café diners' murmurs). No caption, and
+## it doesn't stop or wait for the main voice, or count as a line for
+## replay_last. `gain_db` is added to the speaker's level (-6: half volume).
+## Returns the clip's length in seconds (0 if there's no recording).
+func play_aside(clip_id: String, speaker: String, gain_db := 0.0) -> float:
+	var path := _clip_path(clip_id, speaker)
+	var stream: AudioStream = _load_clip(path) if path != "" else null
+	if stream == null:
+		Dashboard.note_clip("(missing) res://audio/%s/%s/%s.mp3" % [language, speaker, clip_id])
+		return 0.0
+	Dashboard.note_clip(path)
+	var p := AudioStreamPlayer.new()
+	p.bus = voice_bus_override if voice_bus_override != "" else VOICE_BUS
+	p.stream = stream
+	p.volume_db = voice_gain_db(speaker, clip_id) + gain_db
+	p.add_to_group("voice_aside")
+	add_child(p)
+	p.finished.connect(p.queue_free)
+	p.play()
+	return stream.get_length()
+
+
+func stop_asides() -> void:
+	for p in get_tree().get_nodes_in_group("voice_aside"):
+		p.queue_free()
 
 
 ## Loads a clip into the voice player at its speaker's compensation level.

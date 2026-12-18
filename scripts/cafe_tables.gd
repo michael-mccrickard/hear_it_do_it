@@ -21,8 +21,8 @@ extends CafeDining
 ## on the tables fade out, Gabriel comes in and new diners fade in, drawn by
 ## the same rules at the same tables. He gives the same three kinds of command,
 ## and half of the food orders have one mistake (a step's "mistake"): the diner
-## sighs and says what's wrong, the others at the table each say something
-## disapproving (C_BAD), the player says "Lo siento, ahora lo cambio." and
+## sighs, the others at the table murmur something disapproving (C_BAD, half
+## volume, overlapping a little), the diner says what's wrong, and the player
 ## fixes the tray in CafeRepair. Back on the table: "¡Ahora sí, gracias!", and
 ## the others approve (C_GOOD). Julia comes back for the end.
 ##
@@ -50,6 +50,10 @@ const CHAIRS := Episode6Story.SERVE_SEATS
 @export var gabe_pair_position := Vector2(155, 715)
 ## The pause before each companion's comment (they come in close succession).
 @export var chorus_gap_s := 0.12
+## The disapproving murmurs before a complaint: their level (dB, added to the
+## voice's; -6 is half volume) and how much each overlaps the one before (s).
+@export var murmur_db := -6.0
+@export var murmur_overlap_s := 0.3
 
 var _people: Array = []  # CafeDiner, as in e6.people
 var _trays := {}         # item -> _Tray
@@ -287,11 +291,11 @@ func _fix_step(person: int, color: String) -> bool:
 		return false
 	if not await _wait(sigh_after_s):
 		return false
+	if not await _murmur(others, Episode6Story.C_BAD, "sad"):
+		return false
 	if not await _person_says(person, [Episode6Story.dining_complaint(Episode6Story.mistake_wrong(_step))]):
 		return false
-	if not await _chorus(others, Episode6Story.C_BAD, "sad"):
-		return false
-	if not await _wait(0.3) or not await Episode.play_line(e6.R_SORRY, e6.YOU):
+	if not await _wait(0.3):
 		return false
 	# The tray goes back to be put right.
 	_take_back([_step["item"]], color, person)
@@ -327,6 +331,28 @@ func _chorus(who: Array, lines: Array, mood: String) -> bool:
 		if not await _person_says(i, [[said.pop_back()]]):
 			return false
 	return true
+
+
+## Each of `who` says a different one of `lines`, quietly (murmur_db), each
+## starting murmur_overlap_s before the last one ends. Returns once the last
+## has ended (false if the scene was left or reset meanwhile).
+func _murmur(who: Array, lines: Array, mood: String) -> bool:
+	var said: Array = e6.shuffled(lines)
+	var serial := Episode.reset_serial
+	var left := 0.0  # time still to run on the last murmur started
+	for i in e6.shuffled(who):
+		var d: CafeDiner = _people[i]
+		d.set_mood(mood)
+		d.set_talking(true)
+		var secs := Episode.play_aside(said.pop_back(), e6.people[i]["who"], murmur_db)
+		get_tree().create_timer(maxf(secs, 0.6)).timeout.connect(func():
+			if is_instance_valid(d):
+				d.set_talking(false))
+		left = maxf(secs, 0.6)
+		if not await _wait(maxf(left - murmur_overlap_s, 0.1)) or serial != Episode.reset_serial:
+			return false
+		left = murmur_overlap_s
+	return await _wait(left) and serial == Episode.reset_serial
 
 
 func _at_table(color: String) -> Array:

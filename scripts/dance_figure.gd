@@ -20,9 +20,6 @@ extends Node2D
 
 ## The NPC's folder in art/npc/ (and its data file).
 @export var npc := "man1"
-## Which way the art's pointing, giving and handshake arm goes: 1 right, -1 left.
-## Man1's goes right; Wom1's and Wom2's go left.
-@export var art_dir := 1
 ## On-screen height of the SideNeutral body (neck to feet). Sets the scale, so
 ## the three NPCs come out the same size whatever their art's resolution.
 @export var body_height := 255.0
@@ -143,7 +140,7 @@ func show_pose(new_body: String, new_head := "", new_facing := 0) -> void:
 	_body.texture = tex
 	var feet := _ref_feet if tex.get_size() == _ref_size else _feet(tex)
 	_body.position = tex.get_size() / 2.0 - feet
-	_flip.scale.x = 1.0 if facing == art_dir else -1.0
+	_flip.scale.x = 1.0 if facing == 1 else -1.0  # all NPC art faces right
 	_update_head()
 
 

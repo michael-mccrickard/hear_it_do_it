@@ -73,8 +73,8 @@ signal _picked(key: String)
 ## table (just after their chair: CafeArt.CHAIR_SORT_Y + 0.5).
 const SEAT_POSE := {
 	270.0: ["sit_facing", false],     # back: facing us
-	210.0: ["sit_isometric", true],   # back left: facing down-right
-	330.0: ["sit_isometric", false],  # back right: facing down-left
+	210.0: ["sit_isometric", false],  # back left: facing down-right
+	330.0: ["sit_isometric", true],   # back right: facing down-left
 }
 
 var place: Node2D
