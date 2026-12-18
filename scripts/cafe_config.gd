@@ -44,8 +44,10 @@ var item := ""
 var chosen_size := ""
 ## The options checked when it opens (null: the item's default).
 var preset = null
-## A trash can button between cancel and OK.
+## A trash can button between cancel and OK (TRASH_ART, a round button; drawn
+## in code if the file is missing).
 var show_trash := false
+const TRASH_ART := "res://art/ui/trash.png"
 
 ## Layout (screen px; the overlay covers the inventory bar too).
 @export var circle_center := Vector2(640, 320)
@@ -445,9 +447,14 @@ class _RoundButton extends Control:
 		var r := minf(size.x, size.y) / 2.0 - 2.0
 		var lw := r * 0.16
 		if kind == "trash":
-			draw_circle(c, r, Color(0.92, 0.92, 0.94) if _hover else Color.WHITE)
-			draw_arc(c, r, 0.0, TAU, 48, CafeConfig.INK, 3.0, true)
-			CafeConfig.draw_trash(self, c, r * 0.62)
+			var tex: Texture2D = load(CafeConfig.TRASH_ART) if ResourceLoader.exists(CafeConfig.TRASH_ART) else null
+			if tex:  # the round button art, filling the button
+				draw_texture_rect(tex, Rect2(c - Vector2(r, r), Vector2(r, r) * 2.0), false,
+					Color(1.12, 1.12, 1.12) if _hover else Color.WHITE)
+			else:
+				draw_circle(c, r, Color(0.92, 0.92, 0.94) if _hover else Color.WHITE)
+				draw_arc(c, r, 0.0, TAU, 48, CafeConfig.INK, 3.0, true)
+				CafeConfig.draw_trash(self, c, r * 0.62)
 		elif kind == "ok":
 			var fill := Color(0.22, 0.62, 0.28)
 			draw_circle(c, r, fill.lightened(0.15) if _hover else fill)

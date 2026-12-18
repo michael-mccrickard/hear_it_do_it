@@ -133,7 +133,7 @@ func _show() -> void:
 			if entry.is_empty():
 				continue
 			# Every pose at the base pose's scale (the poses' files differ in height).
-			var h := height * SIZE.get(who, 1.0) * Cast.texture(who, p).get_height() / _ref_h
+			var h = height * SIZE.get(who, 1.0) * Cast.texture(who, p).get_height() / _ref_h
 			Cast.dress(_body, who, p, h)
 			Outfit.wear(_body, d, entry[0], true, clothes_color, clothes_color)
 			_place_hat(d, entry[0])
