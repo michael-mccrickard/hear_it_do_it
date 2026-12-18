@@ -344,7 +344,7 @@ func _murmur(who: Array, lines: Array, mood: String) -> bool:
 		var d: CafeDiner = _people[i]
 		d.set_mood(mood)
 		d.set_talking(true)
-		var secs := Episode.play_aside(said.pop_back(), e6.people[i]["who"], murmur_db)
+		var secs = Episode.play_aside(said.pop_back(), e6.people[i]["who"], murmur_db)
 		get_tree().create_timer(maxf(secs, 0.6)).timeout.connect(func():
 			if is_instance_valid(d):
 				d.set_talking(false))

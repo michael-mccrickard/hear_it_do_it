@@ -13,8 +13,12 @@
 # Files queued for deletion
 _to_delete/
 
+# Python
+__pycache__/
+
 # OS / editor clutter
 .DS_Store
 Thumbs.db
 *.tmp
 *~
+tools/__pycache__/elevenlabs_tts.cpython-310.pyc
