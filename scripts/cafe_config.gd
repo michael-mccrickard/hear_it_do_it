@@ -44,10 +44,9 @@ var item := ""
 var chosen_size := ""
 ## The options checked when it opens (null: the item's default).
 var preset = null
-## A trash can button between cancel and OK (TRASH_ART, a round button; drawn
-## in code if the file is missing).
+## A trash can button between cancel and OK (TRASH_ART, a round button).
 var show_trash := false
-const TRASH_ART := "res://art/ui/trash.png"
+const TRASH_ART: Texture2D = preload("res://art/ui/trash.png")
 
 ## Layout (screen px; the overlay covers the inventory bar too).
 @export var circle_center := Vector2(640, 320)
@@ -295,8 +294,11 @@ func _update_summary() -> void:
 ## A part's tile: its add-on sprite (in a tile), its framed icon (no tile),
 ## or the microwave for "hot".
 func _option_icon(o: String, sz := -1.0) -> Cafe6Art.Icon:
-	if sz < 0.0:
-		sz = option_size
+	return CafeConfig.change_icon(o, option_size if sz < 0.0 else sz)
+
+
+## A part's tile at size `sz` (the overlay's, and the tray's change column).
+static func change_icon(o: String, sz: float) -> Cafe6Art.Icon:
 	var ic := Cafe6Art.Icon.new()
 	if o == "hot":
 		ic.group = "tool"
@@ -446,15 +448,9 @@ class _RoundButton extends Control:
 		var c := size / 2.0
 		var r := minf(size.x, size.y) / 2.0 - 2.0
 		var lw := r * 0.16
-		if kind == "trash":
-			var tex: Texture2D = load(CafeConfig.TRASH_ART) if ResourceLoader.exists(CafeConfig.TRASH_ART) else null
-			if tex:  # the round button art, filling the button
-				draw_texture_rect(tex, Rect2(c - Vector2(r, r), Vector2(r, r) * 2.0), false,
-					Color(1.12, 1.12, 1.12) if _hover else Color.WHITE)
-			else:
-				draw_circle(c, r, Color(0.92, 0.92, 0.94) if _hover else Color.WHITE)
-				draw_arc(c, r, 0.0, TAU, 48, CafeConfig.INK, 3.0, true)
-				CafeConfig.draw_trash(self, c, r * 0.62)
+		if kind == "trash":  # the round button art, filling the button
+			var tint := Color(1.12, 1.12, 1.12) if _hover else Color.WHITE
+			draw_texture_rect(CafeConfig.TRASH_ART, Rect2(c - Vector2(r, r), Vector2(r, r) * 2.0), false, tint)
 		elif kind == "ok":
 			var fill := Color(0.22, 0.62, 0.28)
 			draw_circle(c, r, fill.lightened(0.15) if _hover else fill)

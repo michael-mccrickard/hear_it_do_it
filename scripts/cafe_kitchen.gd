@@ -2,7 +2,7 @@ class_name CafeKitchen
 extends CanvasLayer
 ## Episode 6, phase 2: the kitchen shift (CafeShift adds it).
 ##
-## Gabriel calls six walk-in orders (Episode6Story.kitchen), each 2–4
+## Gabriel calls six walk-in orders (Episode6Story.kitchen), each 2–3
 ## different items, drinks first: "Un té grande con limón, una tostada y un
 ## sándwich sin tomate." The player builds it on the serving tray:
 ##   - click a fixed food on the shelf (medialuna, sopa, ensalada, pastel): it
@@ -72,6 +72,7 @@ var _ring_pending := false
 var _help := HelpLadder.new()
 var _pulsing: Array = []
 var _config: CafeConfig  # the configuration overlay, while it's open
+var _config_spot: _Spot = null  # the tray item it's changing (null: a new one)
 var _config_item := ""
 var _tray: TextureRect
 
@@ -213,12 +214,17 @@ func _line_wrong(s: _Spot, l: Dictionary) -> Array:
 
 ## The bell's sound, played and forgotten (it frees itself when done).
 func _ding() -> void:
+	ding(self)
+
+
+## The bell's sound from any node (the dining room rings it too).
+static func ding(parent: Node) -> void:
 	if not ResourceLoader.exists(BELL_SOUND):
 		push_warning("Missing sound effect: " + BELL_SOUND)
 		return
 	var p := AudioStreamPlayer.new()
 	p.stream = load(BELL_SOUND)
-	add_child(p)
+	parent.add_child(p)
 	p.finished.connect(p.queue_free)
 	p.play()
 
@@ -298,6 +304,7 @@ func _put(id: String, size: String, adds: Array, removed: Array, hot: bool) -> v
 	s.hot = hot
 	s.size = Vector2(slot_width, 180)
 	s.item_h = item_height * float(size_height.get(size, 1.0))
+	s.refresh()
 	# Mouseover: the item's full description, in this scene even with
 	# captions off (HoverNames.META_ALWAYS).
 	s.set_meta(HoverNames.META_TRANSLATE, func(): return _describe(s))
@@ -305,13 +312,13 @@ func _put(id: String, size: String, adds: Array, removed: Array, hot: bool) -> v
 	s.add_to_group(HoverNames.META_ALWAYS)
 	s.gui_input.connect(func(ev):
 		if ev is InputEventMouseButton and ev.pressed and ev.button_index == MOUSE_BUTTON_LEFT:
-			_take_off(s))
+			_open_config(s.item, s))
 	_root.add_child(s)
 	_items.append(s)
 	_layout()
 
 
-## A click on a tray item takes it off.
+## Takes a tray item off (the overlay's trash can).
 func _take_off(s: _Spot) -> void:
 	if not _awaiting or _config:
 		return
@@ -323,42 +330,80 @@ func _take_off(s: _Spot) -> void:
 	_rearm()
 
 
-## The tray's items side by side, centered on the tray, a slot each.
+## The tray's items side by side, centered on the tray, a slot each, plus
+## room for its change column if it has changes (see _Spot).
 func _layout() -> void:
-	var n := _items.size()
-	var x0 := tray_center.x - n * slot_width / 2.0
-	for i in n:
-		var s: _Spot = _items[i]
-		s.position = Vector2(x0 + i * slot_width, items_y - s.size.y / 2.0)
+	CafeKitchen.lay_out(_items, tray_center.x, items_y, slot_width)
+
+
+## Lays out tray items (_Spots) side by side, centered on `cx`.
+static func lay_out(items: Array, cx: float, y: float, slot: float) -> void:
+	var total := 0.0
+	for s in items:
+		s.size.x = slot + (_Spot.COLUMN_W if not s.changes().is_empty() else 0.0)
+		total += s.size.x
+	var x := cx - total / 2.0
+	for s in items:
+		s.position = Vector2(x, y - s.size.y / 2.0)
+		x += s.size.x
 
 
 # --- the configuration overlay ---------------------------------------------------------------
 
-func _open_config(id: String) -> void:
-	if _config:
+## The overlay: for a menu item (spot null), or on a tray item as built, with
+## the trash can (as in the dining room's CafeRepair), fixed items too.
+func _open_config(id: String, spot: _Spot = null) -> void:
+	if _config or not _awaiting:
 		return
 	_help.cancel()
 	_clear_hints()
 	_config_item = id
+	_config_spot = spot
 	_config = CafeConfig.new()
 	_config.item = id
+	if spot:
+		_config.preset = _selection_of(spot)
+		_config.chosen_size = spot.cup_size
+		_config.show_trash = true
 	_config.confirmed.connect(_on_config_ok)
 	_config.cancelled.connect(func():
 		_close_config()
 		_rearm())
+	_config.trashed.connect(func():
+		var gone: _Spot = _config_spot
+		_close_config()
+		if is_instance_valid(gone):
+			_take_off(gone)
+		else:
+			_rearm())
 	add_child(_config)
+
+
+## A tray item's checked options, as CafeConfig.selection() gives them.
+func _selection_of(s: _Spot) -> Array:
+	var c: Dictionary = Cafe6Phrases.COMPOSITE.get(s.item, {"base": [s.item], "options": []})
+	var out: Array = []
+	for o in c["options"]:
+		if o == "hot":
+			if s.hot:
+				out.append(o)
+		elif (o in c["base"] and not o in s.removed) or o in s.adds:
+			out.append(o)
+	return out
 
 
 func _close_config() -> void:
 	if _config:
 		_config.queue_free()
 		_config = null
+	_config_spot = null
 
 
 ## OK: the item goes on the tray as built: its size, additions (parts checked
 ## that aren't in the default), removals (default parts unchecked), heated.
 func _on_config_ok(selection: Array) -> void:
 	var size := _config.chosen_size
+	var spot: _Spot = _config_spot
 	_close_config()
 	if not _awaiting:
 		return
@@ -374,7 +419,16 @@ func _on_config_ok(selection: Array) -> void:
 			adds.append(o)
 		elif not on and o in c["base"]:
 			removed.append(o)
-	_put(_config_item, size, adds, removed, hot)
+	if is_instance_valid(spot):  # changed on the tray, in its place
+		spot.cup_size = size
+		spot.adds = adds
+		spot.removed = removed
+		spot.hot = hot
+		spot.item_h = item_height * float(size_height.get(size, 1.0))
+		spot.refresh()
+		_layout()
+	else:
+		_put(_config_item, size, adds, removed, hot)
 	_rearm()
 
 
@@ -551,6 +605,13 @@ func _wait(s: float) -> bool:
 ## slot's floor, a drink smaller or bigger by its size; on mouseover it gets
 ## an orange outline (a click takes it off).
 class _Spot extends Control:
+	## The change column (to the right of the item, when it has changes):
+	## each change's tile (CafeConfig.change_icon; a NO sign over a part taken
+	## off), the first centered on the item's middle, more stacked and the
+	## stack centered there.
+	const CHANGE_SIZE := 40.0
+	const CHANGE_GAP := 4.0
+	const COLUMN_W := CHANGE_SIZE + 12.0  # the room it adds to the item's slot
 	var item := ""
 	var cup_size := ""
 	var adds: Array = []
@@ -560,6 +621,8 @@ class _Spot extends Control:
 	var _pic: TextureRect
 	var _mat: ShaderMaterial
 	var _hover := false
+	var _icons: Array = []  # the change column's tiles (and NO signs)
+	var _icon_key := ""
 
 	func _init() -> void:
 		mouse_filter = Control.MOUSE_FILTER_STOP
@@ -579,8 +642,50 @@ class _Spot extends Control:
 			_hover = false
 			queue_redraw())
 
+	## The changes, as the overlay lists them: [part, taken off], in the
+	## item's options order ("hot": heated).
+	func changes() -> Array:
+		var out: Array = []
+		var c: Dictionary = Cafe6Phrases.COMPOSITE.get(item, {"options": []})
+		for o in c["options"]:
+			if o == "hot":
+				if hot:
+					out.append([o, false])
+			elif o in adds:
+				out.append([o, false])
+			elif o in removed:
+				out.append([o, true])
+		for o in adds:  # parts not in the options list (none for now)
+			if not c["options"].has(o):
+				out.append([o, false])
+		return out
+
+	## Rebuilds the change column after the item's changes are set.
+	func refresh() -> void:
+		var ch := changes()
+		var key := str(ch)
+		if key != _icon_key:
+			_icon_key = key
+			for n in _icons:
+				n.queue_free()
+			_icons.clear()
+			for c in ch:
+				var ic := CafeConfig.change_icon(c[0], CHANGE_SIZE)
+				ic.mouse_filter = Control.MOUSE_FILTER_IGNORE
+				ic.set_meta(HoverNames.META_ID, "")
+				add_child(ic)
+				_icons.append(ic)
+				if c[1]:
+					var no := CafeConfig._NoSign.new()
+					no.size = Vector2.ONE * CHANGE_SIZE
+					add_child(no)
+					_icons.append(no)
+		queue_redraw()
+
 	func _draw() -> void:
-		var r := Rect2(Vector2.ZERO, get_rect().size)
+		var ch := changes()
+		var col := COLUMN_W if not ch.is_empty() else 0.0
+		var r := Rect2(Vector2.ZERO, get_rect().size - Vector2(col, 0))  # the item's own slot
 		var c := r.get_center() + Vector2(0, 10)
 		var tex: Texture2D = Cafe6Art.item_texture(item, "kitchen")
 		_pic.visible = tex != null
@@ -596,5 +701,27 @@ class _Spot extends Control:
 		_pic.texture = Cafe6Art.padded(tex)
 		_pic.position = at_rect.position - Vector2.ONE * Cafe6Art.PAD * k
 		_pic.size = at_rect.size + Vector2.ONE * Cafe6Art.PAD * k * 2.0
+		_place_icons(at_rect)
 		_mat.set_shader_parameter("enabled", _hover)
 		_mat.set_shader_parameter("width", Cafe6Art.OUTLINE_PX / k)
+
+	## The change column right of the drawn item, centered on its middle
+	## (smaller if the stack would be much taller than the item).
+	func _place_icons(item_rect: Rect2) -> void:
+		var tiles: Array = _icons.filter(func(n): return n is Cafe6Art.Icon)
+		var n := tiles.size()
+		if n == 0:
+			return
+		var sz := minf(CHANGE_SIZE, (item_rect.size.y * 1.15 - (n - 1) * CHANGE_GAP) / n)
+		var stack := n * sz + (n - 1) * CHANGE_GAP
+		var x := minf(item_rect.end.x + 6.0, size.x - sz - 2.0)
+		var y := item_rect.get_center().y - stack / 2.0
+		var k := 0
+		for node in _icons:
+			if node is Cafe6Art.Icon:
+				if k > 0:
+					y += sz + CHANGE_GAP
+				k += 1
+			node.size = Vector2.ONE * sz
+			node.custom_minimum_size = Vector2.ONE * sz if node is Cafe6Art.Icon else node.custom_minimum_size
+			node.position = Vector2(x, y)

@@ -280,18 +280,23 @@ func _serve_step() -> bool:
 	return false
 
 
-## The right tray to the right person, but the kitchen got it wrong.
+## The right tray to the right person, but the kitchen got it wrong. The
+## whole table turns sad together as the murmurs start and stays sad (talking
+## with sad talk heads) until it's fixed; then the bell rings as the right
+## order lands, they all turn happy together and stay happy.
 func _fix_step(person: int, color: String) -> bool:
 	var d: CafeDiner = _people[person]
-	var others: Array = _at_table(color).filter(func(i): return i != person)
+	var table: Array = _at_table(color)
+	var others: Array = table.filter(func(i): return i != person)
 	if not await _wait(sigh_pause_s):
 		return false
-	d.set_mood("sad")
 	if not await _person_says(person, [[e6.pick(Episode6Story.C_SIGH)]]):
 		return false
 	if not await _wait(sigh_after_s):
 		return false
-	if not await _murmur(others, Episode6Story.C_BAD, "sad"):
+	for i in table:
+		_people[i].set_mood("sad")
+	if not await _murmur(others, Episode6Story.C_BAD):
 		return false
 	if not await _person_says(person, [Episode6Story.dining_complaint(Episode6Story.mistake_wrong(_step))]):
 		return false
@@ -312,22 +317,25 @@ func _fix_step(person: int, color: String) -> bool:
 	_bar.visible = true
 	_put_down(Episode6Story.step_items(_step), color, person)
 	Fx.pulse_once(_tables[color], 0.04)
+	CafeKitchen.ding(self)
+	for i in table:
+		_people[i].set_mood("happy")
+	d.hop(8.0)
 	if not await _wait(0.4):
 		return false
-	d.set_mood("happy")
-	d.hop(8.0)
 	if not await _person_says(person, [[e6.C_FIXED]]):
 		return false
-	return await _chorus(others, Episode6Story.C_GOOD, "happy")
+	return await _chorus(others, Episode6Story.C_GOOD)
 
 
 ## Each of `who` says a different one of `lines`, one right after another.
-func _chorus(who: Array, lines: Array, mood: String) -> bool:
+func _chorus(who: Array, lines: Array, mood := "") -> bool:
 	var said: Array = e6.shuffled(lines)
 	for i in e6.shuffled(who):
 		if not await _wait(chorus_gap_s):
 			return false
-		_people[i].set_mood(mood)
+		if mood != "":
+			_people[i].set_mood(mood)
 		if not await _person_says(i, [[said.pop_back()]]):
 			return false
 	return true
@@ -336,13 +344,14 @@ func _chorus(who: Array, lines: Array, mood: String) -> bool:
 ## Each of `who` says a different one of `lines`, quietly (murmur_db), each
 ## starting murmur_overlap_s before the last one ends. Returns once the last
 ## has ended (false if the scene was left or reset meanwhile).
-func _murmur(who: Array, lines: Array, mood: String) -> bool:
+func _murmur(who: Array, lines: Array, mood := "") -> bool:
 	var said: Array = e6.shuffled(lines)
 	var serial := Episode.reset_serial
 	var left := 0.0  # time still to run on the last murmur started
 	for i in e6.shuffled(who):
 		var d: CafeDiner = _people[i]
-		d.set_mood(mood)
+		if mood != "":
+			d.set_mood(mood)
 		d.set_talking(true)
 		var secs = Episode.play_aside(said.pop_back(), e6.people[i]["who"], murmur_db)
 		get_tree().create_timer(maxf(secs, 0.6)).timeout.connect(func():

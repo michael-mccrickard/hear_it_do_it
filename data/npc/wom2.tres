@@ -21,6 +21,7 @@ head_sprites = {
 "TalkHappy": "res://art/npc/wom2/head/wom2_TalkHappy.png",
 "TalkMad": "res://art/npc/wom2/head/wom2_TalkMad.png",
 "TalkNeutral": "res://art/npc/wom2/head/wom2_TalkNeutral.png",
+"TalkSad": "res://art/npc/wom2/head/wom2_TalkSad.png",
 "Tired": "res://art/npc/wom2/head/wom2_Tired.png",
 "Worried": "res://art/npc/wom2/head/wom2_Worried.png"
 }
@@ -257,6 +258,24 @@ head_offsets = {
 "SitProfile": Vector2(0, -560),
 "Wave": Vector2(-2, -680)
 },
+"TalkSad": {
+"Accept": Vector2(-2, -680),
+"ArmsCrossed": Vector2(0, -680),
+"Give": Vector2(-1, -680),
+"Handshake": Vector2(-1, -598),
+"Joy": Vector2(-1, -486),
+"Neutral": Vector2(-1, -680),
+"Point": Vector2(0, -680),
+"PointAtSelf": Vector2(-1, -680),
+"PointDown": Vector2(0, -680),
+"Shrug": Vector2(0, -680),
+"SideNeutral": Vector2(-1, -680),
+"SidePoint": Vector2(-1, -680),
+"SitFacing": Vector2(-1, -548),
+"SitIsometric": Vector2(-1, -569),
+"SitProfile": Vector2(0, -560),
+"Wave": Vector2(-2, -680)
+},
 "Sick": {
 "Accept": Vector2(-16, -680),
 "ArmsCrossed": Vector2(-16, -680),
@@ -440,6 +459,11 @@ head_scales = {
 "SitIsometric": 1.0,
 "SitProfile": 1.0
 },
+"TalkSad": {
+"SitFacing": 1.0,
+"SitIsometric": 1.0,
+"SitProfile": 1.0
+},
 "Sick": {
 "SitFacing": 1.0,
 "SitIsometric": 1.0,
@@ -515,7 +539,7 @@ poses = {
 "puzzled": ["Shrug", "Amused", "TalkNeutral"],
 "reading": ["SideNeutral", "ProfileSilent", "ProfileTalk"],
 "receiving": ["Accept", "Happy", "TalkHappy"],
-"sad": ["Neutral", "Sad", "TalkNeutral"],
+"sad": ["Neutral", "Sad", "TalkSad"],
 "sit_facing": ["SitFacing", "Neutral", "TalkNeutral"],
 "sit_facing_happy": ["SitFacingHappy", "", ""],
 "sit_facing_talk_neutral": ["SitFacingTalkNeutral", "", ""],

@@ -95,8 +95,9 @@ const ALIASES := {"neutral": "waiting"}
 const TALK_HEAD := {
 	"Neutral": "TalkNeutral", "Happy": "TalkHappy", "Amused": "TalkHappy",
 	"Mischief": "TalkHappy", "Laughing": "Laughing", "Mad": "TalkMad", "Angry": "TalkMad",
-	"Asleep": "Asleep", "ProfileSilent": "ProfileTalk",
-	"TalkNeutral": "TalkNeutral", "TalkHappy": "TalkHappy", "TalkMad": "TalkMad", "ProfileTalk": "ProfileTalk",
+	"Asleep": "Asleep", "ProfileSilent": "ProfileTalk", "Sad": "TalkSad",
+	"TalkNeutral": "TalkNeutral", "TalkHappy": "TalkHappy", "TalkMad": "TalkMad", "TalkSad": "TalkSad",
+	"ProfileTalk": "ProfileTalk",
 }
 
 const _SITS := ["SitFacing", "SitIsometric", "SitProfile"]
@@ -108,7 +109,7 @@ const STANDARD_ART := {
 	"main": {
 		"head": ["Neutral", "Happy", "Sad", "Mad", "Angry", "Amused", "Laughing", "Mischief",
 			"Sick", "Tired", "Worried", "Startled", "Asleep",
-			"TalkNeutral", "TalkHappy", "TalkMad", "ProfileSilent", "ProfileTalk"],
+			"TalkNeutral", "TalkHappy", "TalkMad", "TalkSad", "ProfileSilent", "ProfileTalk"],
 		"body": ["Neutral", "SideNeutral", "Point", "SidePoint", "PointDown", "PointAtSelf",
 			"Accept", "Give", "Joy", "Wave", "Shrug", "ArmsCrossed", "Handshake"] + _SITS,
 		"full": ["Distressed"],
@@ -141,7 +142,7 @@ const STANDARD_POSES := {
 	"main": {
 		"waiting": ["Neutral", "Neutral", "TalkNeutral"],
 		"happy": ["Neutral", "Happy", "TalkHappy"],
-		"sad": ["Neutral", "Sad", "TalkNeutral"],
+		"sad": ["Neutral", "Sad", "TalkSad"],
 		"distressed": ["Distressed", "", ""],
 		"worried": ["Neutral", "Worried", "TalkNeutral"],
 		"laughing": ["Neutral", "Laughing", "Laughing"],

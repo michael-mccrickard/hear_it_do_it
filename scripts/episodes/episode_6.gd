@@ -7,14 +7,14 @@ extends Story
 ## For now the episode is the kitchen only (PHONE_ORDERS is off): the phone
 ## orders and the pickups that follow them are parked, their code kept as is.
 ## When they come back (a later episode), the phone orders should use the
-## kitchen's ordering: sizes, configurable items, 2–4 items an order.
+## kitchen's ordering: sizes, configurable items, 2–3 items an order.
 ##
 ## 1. Phone orders. Five calls, one from each of the five callers (Rosa,
 ##    Jorge, Carlos, María, Lucía), in a random order. Each fills an order
 ##    slip: the items (tablet), the pickup time (digital clock, 10:30 to
 ##    4:30) and for here or to go. The player asks the caller questions
 ##    (dialog buttons); later callers volunteer less (CALL_RAMP).
-## 2. The kitchen. Gabriel calls six walk-in orders of 2–4 different items,
+## 2. The kitchen. Gabriel calls six walk-in orders of 2–3 different items,
 ##    drinks first (KITCHEN_RAMP). The player builds each on the tray,
 ##    picking every drink's size and configuring composite items
 ##    (Cafe6Phrases.COMPOSITE) in an overlay (CafeConfig), graded on the bell.
@@ -78,6 +78,8 @@ const SERVE_C := 3
 ##   "wrong"    another food   "Pedí una sopa, no un pastel."
 ##   "missing"  a food left off  "Me falta una sopa."
 const SERVE_MISTAKES := 3
+## TESTING (temporary): every food order in Gabriel's scene has a mistake. Set false to go back to SERVE_MISTAKES.
+const TEST_ALL_MISTAKES := true
 const NOT_MINE_LINE := "s1"        # C: No, no es para mí.
 
 const JULIA := "dress_owner"
@@ -179,7 +181,7 @@ const CALL_RAMP := [
 	{"lines": 3, "double": false, "volunteer": "partial"},
 	{"lines": [2, 3], "double": false, "volunteer": "none"},
 ]
-## The kitchen's orders, each 2–4 different items: its drinks, then its
+## The kitchen's orders, each 2–3 different items (4 was too much, Dec 2026): its drinks, then its
 ## foods (Gabriel says them in that order), each with how many "con" and "sin"
 ## changes it has and whether it's heated. No drink has a "sin" (their
 ## defaults are just the drink); only the sandwich has "sin" options and the
@@ -190,8 +192,8 @@ const KITCHEN_RAMP := [
 	{"drinks": [{"con": 1}], "foods": [{"con": 0}]},
 	{"drinks": [{"con": 0}], "foods": [{"con": 0, "hot": true}, {"con": 0}]},
 	{"drinks": [{"con": 1}, {"con": 0}], "foods": [{"con": 0, "sin": 1}]},
-	{"drinks": [{"con": 1}, {"con": 0}], "foods": [{"con": 1}, {"con": 0}]},
-	{"drinks": [{"con": 2}, {"con": 0}], "foods": [{"con": 1, "sin": 1}, {"con": 0}]},
+	{"drinks": [{"con": 1}, {"con": 0}], "foods": [{"con": 1}]},
+	{"drinks": [{"con": 2}, {"con": 0}], "foods": [{"con": 1, "sin": 1}]},
 ]
 
 ## Silences (s): between a joined line's pieces, and between the separate
@@ -458,7 +460,9 @@ func _draw_mistakes() -> void:
 	while kinds.size() < SERVE_MISTAKES:
 		kinds.append(pick(["wrong", "missing"]))
 	kinds = shuffled(kinds)
-	var bad: Array = shuffled(food).slice(0, SERVE_MISTAKES)
+	var bad: Array = shuffled(food) if TEST_ALL_MISTAKES else shuffled(food).slice(0, SERVE_MISTAKES)
+	while kinds.size() < bad.size():
+		kinds.append(pick(["wrong", "missing"]))
 	for i in bad.size():
 		var s: Dictionary = steps[bad[i]]
 		var item: String = s["item"]

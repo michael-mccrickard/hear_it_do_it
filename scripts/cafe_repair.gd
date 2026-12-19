@@ -179,15 +179,12 @@ func _set_spot(s, size: String, adds: Array, removed: Array, hot: bool) -> void:
 	s.removed = removed.duplicate()
 	s.hot = hot
 	s.item_h = item_height * float(size_height.get(size, 1.0))
-	s.queue_redraw()
+	s.refresh()
+	_layout()
 
 
 func _layout() -> void:
-	var n := _items.size()
-	var x0 := tray_center.x - n * slot_width / 2.0
-	for i in n:
-		var s = _items[i]
-		s.position = Vector2(x0 + i * slot_width, items_y - s.size.y / 2.0)
+	CafeKitchen.lay_out(_items, tray_center.x, items_y, slot_width)
 
 
 ## The overlay: for a menu item (spot null), or on a tray item as built,

@@ -688,51 +688,39 @@
 [es/baker/e6p_k_cafe_big_comma] Un café grande,
 [es/baker/e6p_k_cafe_small_mlead] un café pequeño
 [es/baker/e6p_k_cafe_big_mlead] un café grande
-[es/baker/e6p_k_cafe_small_mcomma] un café pequeño,
-[es/baker/e6p_k_cafe_big_mcomma] un café grande,
 [es/baker/e6p_k_cerveza_small_lead] Una cerveza pequeña
 [es/baker/e6p_k_cerveza_big_lead] Una cerveza grande
 [es/baker/e6p_k_cerveza_small_comma] Una cerveza pequeña,
 [es/baker/e6p_k_cerveza_big_comma] Una cerveza grande,
 [es/baker/e6p_k_cerveza_small_mlead] una cerveza pequeña
 [es/baker/e6p_k_cerveza_big_mlead] una cerveza grande
-[es/baker/e6p_k_cerveza_small_mcomma] una cerveza pequeña,
-[es/baker/e6p_k_cerveza_big_mcomma] una cerveza grande,
 [es/baker/e6p_k_te_small_lead] Un té pequeño
 [es/baker/e6p_k_te_big_lead] Un té grande
 [es/baker/e6p_k_te_small_comma] Un té pequeño,
 [es/baker/e6p_k_te_big_comma] Un té grande,
 [es/baker/e6p_k_te_small_mlead] un té pequeño
 [es/baker/e6p_k_te_big_mlead] un té grande
-[es/baker/e6p_k_te_small_mcomma] un té pequeño,
-[es/baker/e6p_k_te_big_mcomma] un té grande,
 [es/baker/e6p_k_chocolate_small_lead] Un chocolate caliente pequeño
 [es/baker/e6p_k_chocolate_big_lead] Un chocolate caliente grande
 [es/baker/e6p_k_chocolate_small_comma] Un chocolate caliente pequeño,
 [es/baker/e6p_k_chocolate_big_comma] Un chocolate caliente grande,
 [es/baker/e6p_k_chocolate_small_mlead] un chocolate caliente pequeño
 [es/baker/e6p_k_chocolate_big_mlead] un chocolate caliente grande
-[es/baker/e6p_k_chocolate_small_mcomma] un chocolate caliente pequeño,
-[es/baker/e6p_k_chocolate_big_mcomma] un chocolate caliente grande,
 [es/baker/e6p_k_jugo_small_lead] Un jugo de naranja pequeño
 [es/baker/e6p_k_jugo_big_lead] Un jugo de naranja grande
 [es/baker/e6p_k_jugo_small_comma] Un jugo de naranja pequeño,
 [es/baker/e6p_k_jugo_big_comma] Un jugo de naranja grande,
 [es/baker/e6p_k_jugo_small_mlead] un jugo de naranja pequeño
 [es/baker/e6p_k_jugo_big_mlead] un jugo de naranja grande
-[es/baker/e6p_k_jugo_small_mcomma] un jugo de naranja pequeño,
-[es/baker/e6p_k_jugo_big_mcomma] un jugo de naranja grande,
 [es/baker/e6p_k_agua_small_lead] Un agua pequeña
 [es/baker/e6p_k_agua_big_lead] Un agua grande
 [es/baker/e6p_k_agua_small_comma] Un agua pequeña,
 [es/baker/e6p_k_agua_big_comma] Un agua grande,
 [es/baker/e6p_k_agua_small_mlead] un agua pequeña
 [es/baker/e6p_k_agua_big_mlead] un agua grande
-[es/baker/e6p_k_agua_small_mcomma] un agua pequeña,
-[es/baker/e6p_k_agua_big_mcomma] un agua grande,
 [es/baker/e6p_k_medialuna_yplain] y una medialuna.
 [es/baker/e6p_k_tostada_yplain] y una tostada.
-[es/baker/e6p_k_tostada_mlead] una tostada
+[es/baker/e6p_k_tostada_ylead] y una tostada
 [es/baker/e6p_k_sandwich_yplain] y un sándwich.
 [es/baker/e6p_k_sandwich_mlead] un sándwich
 [es/baker/e6p_k_sandwich_ylead] y un sándwich
@@ -1865,51 +1853,39 @@
 [en/baker/e6p_k_cafe_big_comma] A big coffee,
 [en/baker/e6p_k_cafe_small_mlead] a small coffee
 [en/baker/e6p_k_cafe_big_mlead] a big coffee
-[en/baker/e6p_k_cafe_small_mcomma] a small coffee,
-[en/baker/e6p_k_cafe_big_mcomma] a big coffee,
 [en/baker/e6p_k_cerveza_small_lead] A small beer
 [en/baker/e6p_k_cerveza_big_lead] A big beer
 [en/baker/e6p_k_cerveza_small_comma] A small beer,
 [en/baker/e6p_k_cerveza_big_comma] A big beer,
 [en/baker/e6p_k_cerveza_small_mlead] a small beer
 [en/baker/e6p_k_cerveza_big_mlead] a big beer
-[en/baker/e6p_k_cerveza_small_mcomma] a small beer,
-[en/baker/e6p_k_cerveza_big_mcomma] a big beer,
 [en/baker/e6p_k_te_small_lead] A small tea
 [en/baker/e6p_k_te_big_lead] A big tea
 [en/baker/e6p_k_te_small_comma] A small tea,
 [en/baker/e6p_k_te_big_comma] A big tea,
 [en/baker/e6p_k_te_small_mlead] a small tea
 [en/baker/e6p_k_te_big_mlead] a big tea
-[en/baker/e6p_k_te_small_mcomma] a small tea,
-[en/baker/e6p_k_te_big_mcomma] a big tea,
 [en/baker/e6p_k_chocolate_small_lead] A small hot chocolate
 [en/baker/e6p_k_chocolate_big_lead] A big hot chocolate
 [en/baker/e6p_k_chocolate_small_comma] A small hot chocolate,
 [en/baker/e6p_k_chocolate_big_comma] A big hot chocolate,
 [en/baker/e6p_k_chocolate_small_mlead] a small hot chocolate
 [en/baker/e6p_k_chocolate_big_mlead] a big hot chocolate
-[en/baker/e6p_k_chocolate_small_mcomma] a small hot chocolate,
-[en/baker/e6p_k_chocolate_big_mcomma] a big hot chocolate,
 [en/baker/e6p_k_jugo_small_lead] A small orange juice
 [en/baker/e6p_k_jugo_big_lead] A big orange juice
 [en/baker/e6p_k_jugo_small_comma] A small orange juice,
 [en/baker/e6p_k_jugo_big_comma] A big orange juice,
 [en/baker/e6p_k_jugo_small_mlead] a small orange juice
 [en/baker/e6p_k_jugo_big_mlead] a big orange juice
-[en/baker/e6p_k_jugo_small_mcomma] a small orange juice,
-[en/baker/e6p_k_jugo_big_mcomma] a big orange juice,
 [en/baker/e6p_k_agua_small_lead] A small water
 [en/baker/e6p_k_agua_big_lead] A big water
 [en/baker/e6p_k_agua_small_comma] A small water,
 [en/baker/e6p_k_agua_big_comma] A big water,
 [en/baker/e6p_k_agua_small_mlead] a small water
 [en/baker/e6p_k_agua_big_mlead] a big water
-[en/baker/e6p_k_agua_small_mcomma] a small water,
-[en/baker/e6p_k_agua_big_mcomma] a big water,
 [en/baker/e6p_k_medialuna_yplain] and a croissant.
 [en/baker/e6p_k_tostada_yplain] and a piece of toast.
-[en/baker/e6p_k_tostada_mlead] a piece of toast
+[en/baker/e6p_k_tostada_ylead] and a piece of toast
 [en/baker/e6p_k_sandwich_yplain] and a sandwich.
 [en/baker/e6p_k_sandwich_mlead] a sandwich
 [en/baker/e6p_k_sandwich_ylead] and a sandwich

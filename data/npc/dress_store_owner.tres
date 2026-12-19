@@ -21,6 +21,7 @@ head_sprites = {
 "TalkHappy": "res://art/npc/dress_store_owner/head/dress_store_owner_TalkHappy.png",
 "TalkMad": "res://art/npc/dress_store_owner/head/dress_store_owner_TalkMad.png",
 "TalkNeutral": "res://art/npc/dress_store_owner/head/dress_store_owner_TalkNeutral.png",
+"TalkSad": "res://art/npc/dress_store_owner/head/dress_store_owner_TalkSad.png",
 "Tired": "res://art/npc/dress_store_owner/head/dress_store_owner_Tired.png",
 "Worried": "res://art/npc/dress_store_owner/head/dress_store_owner_Worried.png"
 }
@@ -233,6 +234,24 @@ head_offsets = {
 "Wave": Vector2(-16, -576)
 },
 "Sad": {
+"Accept": Vector2(-25, -551),
+"ArmsCrossed": Vector2(-25, -551),
+"Give": Vector2(-25, -551),
+"Handshake": Vector2(-25, -485),
+"Joy": Vector2(-25, -372),
+"Neutral": Vector2(-25, -551),
+"Point": Vector2(-24, -551),
+"PointAtSelf": Vector2(-25, -551),
+"PointDown": Vector2(-27, -551),
+"Shrug": Vector2(-25, -551),
+"SideNeutral": Vector2(-25, -551),
+"SidePoint": Vector2(-25, -551),
+"SitFacing": Vector2(-24, -455),
+"SitIsometric": Vector2(-24, -443),
+"SitProfile": Vector2(-11, -441),
+"Wave": Vector2(-25, -551)
+},
+"TalkSad": {
 "Accept": Vector2(-25, -551),
 "ArmsCrossed": Vector2(-25, -551),
 "Give": Vector2(-25, -551),
@@ -576,6 +595,24 @@ head_scales = {
 "SitProfile": 0.981,
 "Wave": 0.981
 },
+"TalkSad": {
+"Accept": 0.981,
+"ArmsCrossed": 0.981,
+"Give": 0.981,
+"Handshake": 0.981,
+"Joy": 0.981,
+"Neutral": 0.981,
+"Point": 0.981,
+"PointAtSelf": 0.981,
+"PointDown": 0.981,
+"Shrug": 0.981,
+"SideNeutral": 0.981,
+"SidePoint": 0.981,
+"SitFacing": 0.981,
+"SitIsometric": 0.981,
+"SitProfile": 0.981,
+"Wave": 0.981
+},
 "Sick": {
 "Accept": 0.744,
 "ArmsCrossed": 0.744,
@@ -771,7 +808,7 @@ poses = {
 "puzzled": ["Shrug", "Amused", "TalkNeutral"],
 "reading": ["SideNeutral", "ProfileSilent", "ProfileTalk"],
 "receiving": ["Accept", "Happy", "TalkHappy"],
-"sad": ["Neutral", "Sad", "TalkNeutral"],
+"sad": ["Neutral", "Sad", "TalkSad"],
 "sit_cross_leg": ["SitCrossLeg", "", ""],
 "sit_facing": ["SitFacing", "Neutral", "TalkNeutral"],
 "sit_isometric": ["SitIsometric", "Neutral", "TalkNeutral"],

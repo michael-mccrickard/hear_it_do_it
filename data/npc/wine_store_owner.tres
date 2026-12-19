@@ -21,6 +21,7 @@ head_sprites = {
 "TalkHappy": "res://art/npc/wine_store_owner/head/wine_store_owner_TalkHappy.png",
 "TalkMad": "res://art/npc/wine_store_owner/head/wine_store_owner_TalkMad.png",
 "TalkNeutral": "res://art/npc/wine_store_owner/head/wine_store_owner_TalkNeutral.png",
+"TalkSad": "res://art/npc/wine_store_owner/head/wine_store_owner_TalkSad.png",
 "Tired": "res://art/npc/wine_store_owner/head/wine_store_owner_Tired.png",
 "Worried": "res://art/npc/wine_store_owner/head/wine_store_owner_Worried.png"
 }
@@ -249,6 +250,24 @@ head_offsets = {
 "SitProfile": Vector2(7, -385),
 "Wave": Vector2(7, -572)
 },
+"TalkSad": {
+"Accept": Vector2(7, -572),
+"ArmsCrossed": Vector2(7, -572),
+"Give": Vector2(7, -572),
+"Handshake": Vector2(7, -572),
+"Joy": Vector2(8, -479),
+"Neutral": Vector2(8, -572),
+"Point": Vector2(6, -572),
+"PointAtSelf": Vector2(8, -572),
+"PointDown": Vector2(7, -572),
+"Shrug": Vector2(6, -572),
+"SideNeutral": Vector2(7, -572),
+"SidePoint": Vector2(7, -572),
+"SitFacing": Vector2(8, -400),
+"SitIsometric": Vector2(8, -471),
+"SitProfile": Vector2(7, -385),
+"Wave": Vector2(7, -572)
+},
 "Sick": {
 "Accept": Vector2(2, -562),
 "ArmsCrossed": Vector2(2, -562),
@@ -454,6 +473,13 @@ head_scales = {
 "SitIsometric": 1.0,
 "SitProfile": 1.0
 },
+"TalkSad": {
+"Accept": 1.0,
+"ArmsCrossed": 1.0,
+"SitFacing": 1.0,
+"SitIsometric": 1.0,
+"SitProfile": 1.0
+},
 "Sick": {
 "Accept": 1.0,
 "ArmsCrossed": 1.0,
@@ -550,7 +576,7 @@ poses = {
 "puzzled": ["Shrug", "Amused", "TalkNeutral"],
 "reading": ["SideNeutral", "ProfileSilent", "ProfileTalk"],
 "receiving": ["Accept", "Happy", "TalkHappy"],
-"sad": ["Neutral", "Sad", "TalkNeutral"],
+"sad": ["Neutral", "Sad", "TalkSad"],
 "sit_facing": ["SitFacing", "Neutral", "TalkNeutral"],
 "sit_isometric": ["SitIsometric", "Neutral", "TalkNeutral"],
 "sit_profile": ["SitProfile", "ProfileSilent", "ProfileTalk"],

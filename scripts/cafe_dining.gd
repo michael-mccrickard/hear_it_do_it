@@ -755,7 +755,7 @@ class _Diner extends Node2D:
 			if mood == "happy":
 				_figure.set_face("Happy")
 			elif mood == "sad":
-				_figure.set_face("Sad", "Sad")
+				_figure.set_face("Sad", "TalkSad")
 		elif _body:
 			var want: Array = [base]
 			if talking:

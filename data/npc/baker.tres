@@ -21,6 +21,7 @@ head_sprites = {
 "TalkHappy": "res://art/npc/baker/head/baker_TalkHappy.png",
 "TalkMad": "res://art/npc/baker/head/baker_TalkMad.png",
 "TalkNeutral": "res://art/npc/baker/head/baker_TalkNeutral.png",
+"TalkSad": "res://art/npc/baker/head/baker_TalkSad.png",
 "Tired": "res://art/npc/baker/head/baker_Tired.png",
 "Worried": "res://art/npc/baker/head/baker_Worried.png"
 }
@@ -232,6 +233,24 @@ head_offsets = {
 "Wave": Vector2(54, -477)
 },
 "Sad": {
+"Accept": Vector2(-5, -498),
+"ArmsCrossed": Vector2(-5, -535),
+"Give": Vector2(-5, -498),
+"Handshake": Vector2(-5, -486),
+"Joy": Vector2(-5, -413),
+"Neutral": Vector2(-5, -498),
+"Point": Vector2(-5, -498),
+"PointAtSelf": Vector2(-5, -535),
+"PointDown": Vector2(-5, -498),
+"Shrug": Vector2(-5, -498),
+"SideNeutral": Vector2(-5, -498),
+"SidePoint": Vector2(-5, -498),
+"SitFacing": Vector2(-5, -459),
+"SitIsometric": Vector2(-5, -465),
+"SitProfile": Vector2(-4, -421),
+"Wave": Vector2(-5, -498)
+},
+"TalkSad": {
 "Accept": Vector2(-5, -498),
 "ArmsCrossed": Vector2(-5, -535),
 "Give": Vector2(-5, -498),
@@ -575,6 +594,24 @@ head_scales = {
 "SitProfile": 0.893,
 "Wave": 0.893
 },
+"TalkSad": {
+"Accept": 0.893,
+"ArmsCrossed": 0.893,
+"Give": 0.893,
+"Handshake": 0.893,
+"Joy": 0.893,
+"Neutral": 0.893,
+"Point": 0.893,
+"PointAtSelf": 0.893,
+"PointDown": 0.893,
+"Shrug": 0.893,
+"SideNeutral": 0.893,
+"SidePoint": 0.893,
+"SitFacing": 0.893,
+"SitIsometric": 0.893,
+"SitProfile": 0.893,
+"Wave": 0.893
+},
 "Sick": {
 "Accept": 0.963,
 "ArmsCrossed": 0.963,
@@ -769,7 +806,7 @@ poses = {
 "puzzled": ["Shrug", "Amused", "TalkNeutral"],
 "reading": ["SideNeutral", "ProfileSilent", "ProfileTalk"],
 "receiving": ["Accept", "Happy", "TalkHappy"],
-"sad": ["Neutral", "Sad", "TalkNeutral"],
+"sad": ["Neutral", "Sad", "TalkSad"],
 "sit_facing": ["SitFacing", "Neutral", "TalkNeutral"],
 "sit_isometric": ["SitIsometric", "Neutral", "TalkNeutral"],
 "sit_profile": ["SitProfile", "ProfileSilent", "ProfileTalk"],

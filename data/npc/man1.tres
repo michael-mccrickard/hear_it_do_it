@@ -21,6 +21,7 @@ head_sprites = {
 "TalkHappy": "res://art/npc/man1/head/man1_TalkHappy.png",
 "TalkMad": "res://art/npc/man1/head/man1_TalkMad.png",
 "TalkNeutral": "res://art/npc/man1/head/man1_TalkNeutral.png",
+"TalkSad": "res://art/npc/man1/head/man1_TalkSad.png",
 "Tired": "res://art/npc/man1/head/man1_Tired.png",
 "Worried": "res://art/npc/man1/head/man1_Worried.png"
 }
@@ -153,7 +154,7 @@ head_offsets = {
 "SidePoint": Vector2(-2, -58),
 "Sit": Vector2(-31, -60),
 "SitFacing": Vector2(3, -63),
-"SitIsometric": Vector2(-29, -56),
+"SitIsometric": Vector2(-7, -56),
 "SitProfile": Vector2(-26, -59),
 "Wave": Vector2(1, -63)
 },
@@ -174,6 +175,21 @@ head_offsets = {
 "Sit": Vector2(-34, -60)
 },
 "Sad": {
+"Accept": Vector2(-2, -62),
+"ArmsCrossed": Vector2(9, -72),
+"Give": Vector2(2, -65),
+"Handshake": Vector2(36, -49),
+"Joy": Vector2(1, -60),
+"Neutral": Vector2(2, -56),
+"Point": Vector2(4, -62),
+"PointAtSelf": Vector2(3, -62),
+"Shrug": Vector2(9, -63),
+"SideNeutral": Vector2(-11, -67),
+"SidePoint": Vector2(-3, -66),
+"Sit": Vector2(-31, -60),
+"Wave": Vector2(1, -63)
+},
+"TalkSad": {
 "Accept": Vector2(-2, -62),
 "ArmsCrossed": Vector2(9, -72),
 "Give": Vector2(2, -65),
@@ -299,6 +315,9 @@ head_scales = {
 "Sad": {
 "Neutral": 0.9523809523809524
 },
+"TalkSad": {
+"Neutral": 0.9523809523809524
+},
 "Sick": {
 "Neutral": 0.9523809523809524
 },
@@ -329,8 +348,8 @@ clothes = {
 "top": [Vector2(-10.5, -38.5), Vector2(17.5, -39.5), Vector2(19.5, -16.5), Vector2(-8.5, 14.5), Vector2(-12.5, -10.5), Vector2(-28.5, 23.5), Vector2(34.5, 23.5)]
 },
 "body/SitIsometric": {
-"bottom": [Vector2(-20.5, 68.5)],
-"top": [Vector2(-34.5, -25.5), Vector2(-12.5, -27.5), Vector2(-33.5, 11.5), Vector2(-8.5, 20.5), Vector2(-6.5, -2.5), Vector2(8.5, 29.5), Vector2(-36.5, 36.5)]
+"bottom": [Vector2(1.5, 68.5)],
+"top": [Vector2(-12.5, -25.5), Vector2(9.5, -27.5), Vector2(-11.5, 11.5), Vector2(13.5, 20.5), Vector2(15.5, -2.5), Vector2(30.5, 29.5), Vector2(-14.5, 36.5)]
 },
 "body/SitProfile": {
 "bottom": [Vector2(-46.5, 50.5)],
@@ -356,7 +375,7 @@ poses = {
 "puzzled": ["Shrug", "Amused", "TalkNeutral"],
 "reading": ["SideNeutral", "ProfileSilent", "ProfileTalk"],
 "receiving": ["Accept", "Happy", "TalkHappy"],
-"sad": ["Neutral", "Sad", "TalkNeutral"],
+"sad": ["Neutral", "Sad", "TalkSad"],
 "sad_pointing": ["SidePoint", "Sad", "Sad"],
 "sit_facing": ["SitFacing", "Neutral", "TalkNeutral"],
 "sit_isometric": ["SitIsometric", "Neutral", "TalkNeutral"],
