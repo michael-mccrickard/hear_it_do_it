@@ -55,15 +55,18 @@ var places_alpha := 1.0:  # for fading what's on the table
 ## Each seat's [food spot, drink spot], from the middle of the top at s = 1
 ## (the top's ellipse is about 65 x 16 there). A seat not listed gets spots
 ## on the line from the middle toward its chair (place_spots).
+## Dec 2026: food pulled in toward the middle (so the wide medialuna and
+## tostada stay on the top), drinks down toward the front edge and spread
+## wide; the back diner's drink centered at the front edge (it may overlap their food).
 const PLACE_SPOTS := {
-	210.0: [Vector2(-42, -3), Vector2(-22, 6)],
-	270.0: [Vector2(0, -9), Vector2(0, 7)],
-	330.0: [Vector2(42, -3), Vector2(22, 6)],
+	210.0: [Vector2(-28, 1), Vector2(-44, 11)],
+	270.0: [Vector2(0, -3), Vector2(0, 16)],
+	330.0: [Vector2(28, 1), Vector2(44, 11)],
 }
-const PLACE_FOOD_GAP := 22.0  # between two foods at one seat
-const PLACE_WIDTH := 28.0  # each thing's box (it's fitted in, keeping its shape)
-const PLACE_FOOD_HEIGHT := 16.0
-const PLACE_DRINK_HEIGHT := 18.0
+const PLACE_FOOD_GAP := 30.0  # between two foods at one seat
+const PLACE_WIDTH := 42.0  # each thing's box (it's fitted in, keeping its shape)
+const PLACE_FOOD_HEIGHT := 24.0
+const PLACE_DRINK_HEIGHT := 27.0
 ## A dish's height on the table at s = 1 (design px; a drink's is scaled by
 ## its size, DISH_SIZE), and how much of the table's width they spread over.
 const DISH_HEIGHT := 26.0

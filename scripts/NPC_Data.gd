@@ -87,6 +87,11 @@ const ART_DIR := "res://art/npc/"
 ## data file as their art arrives (fill_standard_poses, on every save).
 @export_enum("extra", "speaking", "main") var tier: String = "extra"
 
+## How NpcFigure.stand_at / sit_at size the figure: false (default) by the
+## drawn figure (drawn_height, feet at feet_y), true by the body canvas, its
+## bottom edge at the feet (Man1 and Wom1, whose scenes were laid out that way).
+@export var size_by_canvas := false
+
 ## Names a caller may use for another pose: "neutral" is "waiting".
 const ALIASES := {"neutral": "waiting"}
 

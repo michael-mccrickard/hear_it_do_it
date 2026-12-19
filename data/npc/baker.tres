@@ -44,12 +44,7 @@ body_sprites = {
 "Wave": "res://art/npc/baker/body/baker_Wave.png"
 }
 full_sprites = {
-"Distressed": "res://art/npc/baker/full/baker_Distressed.png",
-"Happy": "res://art/npc/baker/full/baker_Happy.png",
-"Neutral": "res://art/npc/baker/full/baker_Neutral.png",
-"SitFacing": "res://art/npc/baker/full/baker_SitFacing.png",
-"SitIsometric": "res://art/npc/baker/full/baker_SitIsometric.png",
-"SitProfile": "res://art/npc/baker/full/baker_SitProfile.png"
+"Distressed": "res://art/npc/baker/full/baker_Distressed.png"
 }
 head_offsets = {
 "Amused": {

@@ -384,4 +384,5 @@ poses = {
 "waving": ["Wave", "Happy", "TalkHappy"],
 "worried": ["Neutral", "Worried", "TalkNeutral"]
 }
+size_by_canvas = true
 tier = "main"

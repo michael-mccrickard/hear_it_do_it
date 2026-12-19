@@ -62,7 +62,7 @@ RAW_DIR = HOME / "hear_it_bin" / "gemini_promote"
 STANDARD = {
 	"head": ["Neutral", "Happy", "Sad", "Mad", "Angry", "Amused", "Laughing", "Mischief",
 		"Sick", "Tired", "Worried", "Startled", "Asleep",
-		"TalkNeutral", "TalkHappy", "TalkMad", "ProfileSilent", "ProfileTalk"],
+		"TalkNeutral", "TalkHappy", "TalkMad", "TalkSad", "ProfileSilent", "ProfileTalk"],
 	"body": ["Neutral", "SideNeutral", "Point", "SidePoint", "PointDown", "PointAtSelf",
 		"Accept", "Give", "Joy", "Wave", "Shrug", "ArmsCrossed", "Handshake",
 		"SitFacing", "SitIsometric", "SitProfile"],
@@ -75,6 +75,11 @@ DESC = {
 		"head": "a young woman's head: a black chin-length wavy bob with bangs swept to one side, round face, small ears",
 		"body": "a young woman's body with no head: a black long-sleeved top, white trousers and black flat shoes",
 		"full": "a young woman with a black chin-length wavy bob, a black long-sleeved top, white trousers and black flat shoes",
+	},
+	"man2": {
+		"head": "a man's head: completely bald with no hair at all, a round face, small ears, no beard or mustache",
+		"body": "a man's body with no head: an open white long-sleeved button-up shirt with the sleeves rolled up to the elbows, over a white crew-neck T-shirt, black trousers and white sneakers with black outlines",
+		"full": "a bald man in an open white shirt with rolled-up sleeves over a white T-shirt, black trousers and white sneakers",
 	},
 	"baker": {
 		"body": "a man's body with no head: a black long-sleeved button-up shirt with small white buttons, worn untucked, white trousers and white sneakers with black outlines",
@@ -105,6 +110,7 @@ HEAD_WORDS = {
 	"TalkNeutral": "talking with a neutral expression: mouth slightly open mid-word",
 	"TalkHappy": "talking happily: a smile with the mouth open mid-word",
 	"TalkMad": "talking angrily: eyebrows lowered, mouth open mid-word",
+	"TalkSad": "talking sadly: eyebrows slanted up in the middle, mouth open mid-word and turned down at the corners",
 	"ProfileSilent": "in exact side profile, facing the same way as image 2, mouth closed, the hair seen from the side",
 	"ProfileTalk": "in exact side profile, facing the same way as image 2, mouth open talking, the hair seen from the side",
 }

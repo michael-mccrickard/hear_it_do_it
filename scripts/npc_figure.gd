@@ -169,12 +169,12 @@ func _default_poses() -> Dictionary:
 
 ## Sizes and places the figure: feet at `feet` (in the parent's coordinates),
 ## `height` px from there to the top of the head in the pose `sized_by`. The
-## other poses keep that scale. An NPC with no full Neutral sprite (Man1,
+## other poses keep that scale. An NPC whose data has size_by_canvas (Man1,
 ## Wom1) is sized by the body canvas, its bottom edge at the feet.
 func stand_at(feet: Vector2, height: float, sized_by := "waiting") -> void:
 	var px := canvas.y
 	var foot := canvas.y
-	if _data.full_sprites.has("Neutral"):
+	if not _data.size_by_canvas:
 		px = _data.drawn_height(sized_by)
 		foot = _data.feet_y()
 		if px <= 0.0:
@@ -191,7 +191,7 @@ func sit_at(feet: Vector2, height: float, pose := "sit_facing") -> void:
 	if px <= 0.0:
 		stand_at(feet, height, pose)
 		return
-	var foot := _data.feet_y() if _data.full_sprites.has("Neutral") else canvas.y
+	var foot := canvas.y if _data.size_by_canvas else _data.feet_y()
 	scale = Vector2.ONE * (height / px)
 	position = feet - Vector2(canvas.x / 2.0, foot) * scale
 

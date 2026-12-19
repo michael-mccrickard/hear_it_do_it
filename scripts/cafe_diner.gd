@@ -4,7 +4,7 @@ extends Node2D
 ## any color. The node sits at its sort spot in the furniture layer; the
 ## drawing's feet are at `feet` from it. Head/body NPCs change their face for
 ## a mood and talk with their talking head; whole-sprite ones (Isabella, Juan)
-## use their sit_facing_happy / _talk_happy / _talk_neutral / _talk_sad poses.
+## use their sit_facing_happy / _sad / _talk_happy / _talk_neutral / _talk_sad poses.
 
 ## The hat each one wears: [facing us, at an angle] (files in art/props/worn).
 const HATS := {
@@ -126,8 +126,8 @@ func _show() -> void:
 		if talking:
 			var talk: String = {"sad": "_talk_sad", "happy": "_talk_happy"}.get(mood, "_talk_neutral")
 			want = [base + talk, base]
-		elif mood == "happy":
-			want = [base + "_happy", base]
+		elif mood == "happy" or mood == "sad":
+			want = [base + "_" + mood, base]
 		var d := Cast.data(who)
 		for p in want:
 			var entry := d.pose_entry(p)

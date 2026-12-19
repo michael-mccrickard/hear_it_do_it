@@ -44,12 +44,7 @@ body_sprites = {
 "Wave": "res://art/npc/wine_store_owner/body/wine_store_owner_Wave.png"
 }
 full_sprites = {
-"Distressed": "res://art/npc/wine_store_owner/full/wine_store_owner_Distressed.png",
-"Happy": "res://art/npc/wine_store_owner/full/wine_store_owner_Happy.png",
-"Neutral": "res://art/npc/wine_store_owner/full/wine_store_owner_Neutral.png",
-"SitFacing": "res://art/npc/wine_store_owner/full/wine_store_owner_SitFacing.png",
-"SitIsometric": "res://art/npc/wine_store_owner/full/wine_store_owner_SitIsometric.png",
-"SitProfile": "res://art/npc/wine_store_owner/full/wine_store_owner_SitProfile.png"
+"Distressed": "res://art/npc/wine_store_owner/full/wine_store_owner_Distressed.png"
 }
 head_offsets = {
 "Amused": {

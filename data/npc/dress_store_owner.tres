@@ -44,13 +44,7 @@ body_sprites = {
 "Wave": "res://art/npc/dress_store_owner/body/dress_store_owner_Wave.png"
 }
 full_sprites = {
-"Distressed": "res://art/npc/dress_store_owner/full/dress_store_owner_Distressed.png",
-"Happy": "res://art/npc/dress_store_owner/full/dress_store_owner_Happy.png",
-"Neutral": "res://art/npc/dress_store_owner/full/dress_store_owner_Neutral.png",
-"SitCrossLeg": "res://art/npc/dress_store_owner/full/dress_store_owner_SitCrossLeg.png",
-"SitFacing": "res://art/npc/dress_store_owner/full/dress_store_owner_SitFacing.png",
-"SitIsometric": "res://art/npc/dress_store_owner/full/dress_store_owner_SitIsometric.png",
-"SitProfile": "res://art/npc/dress_store_owner/full/dress_store_owner_SitProfile.png"
+"Distressed": "res://art/npc/dress_store_owner/full/dress_store_owner_Distressed.png"
 }
 head_offsets = {
 "Amused": {
@@ -809,7 +803,6 @@ poses = {
 "reading": ["SideNeutral", "ProfileSilent", "ProfileTalk"],
 "receiving": ["Accept", "Happy", "TalkHappy"],
 "sad": ["Neutral", "Sad", "TalkSad"],
-"sit_cross_leg": ["SitCrossLeg", "", ""],
 "sit_facing": ["SitFacing", "Neutral", "TalkNeutral"],
 "sit_isometric": ["SitIsometric", "Neutral", "TalkNeutral"],
 "sit_profile": ["SitProfile", "ProfileSilent", "ProfileTalk"],

@@ -281,21 +281,21 @@ func _serve_step() -> bool:
 
 
 ## The right tray to the right person, but the kitchen got it wrong. The
-## whole table turns sad together as the murmurs start and stays sad (talking
-## with sad talk heads) until it's fixed; then the bell rings as the right
-## order lands, they all turn happy together and stay happy.
+## whole table turns sad together just before the diner's sigh and stays sad
+## (talking with sad talk heads) until it's fixed; then the bell rings as the
+## right order lands, they all turn happy together and stay happy.
 func _fix_step(person: int, color: String) -> bool:
 	var d: CafeDiner = _people[person]
 	var table: Array = _at_table(color)
 	var others: Array = table.filter(func(i): return i != person)
 	if not await _wait(sigh_pause_s):
 		return false
+	for i in table:
+		_people[i].set_mood("sad")
 	if not await _person_says(person, [[e6.pick(Episode6Story.C_SIGH)]]):
 		return false
 	if not await _wait(sigh_after_s):
 		return false
-	for i in table:
-		_people[i].set_mood("sad")
 	if not await _murmur(others, Episode6Story.C_BAD):
 		return false
 	if not await _person_says(person, [Episode6Story.dining_complaint(Episode6Story.mistake_wrong(_step))]):

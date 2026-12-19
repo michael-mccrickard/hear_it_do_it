@@ -453,4 +453,5 @@ poses = {
 "worried_pointing_down": ["PointDown", "Worried", "TalkNeutral"],
 "worried_puzzled": ["Shrug", "Worried", "TalkNeutral"]
 }
+size_by_canvas = true
 tier = "main"
