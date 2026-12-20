@@ -13,6 +13,7 @@ head_sprites = {
 "Mad": "res://art/npc/man1/head/man1_Mad.png",
 "Mischief": "res://art/npc/man1/head/man1_Mischief.png",
 "Neutral": "res://art/npc/man1/head/man1_Neutral.png",
+"NeutralFacing": "res://art/npc/man1/head/man1_NeutralFacing.png",
 "ProfileSilent": "res://art/npc/man1/head/man1_ProfileSilent.png",
 "ProfileTalk": "res://art/npc/man1/head/man1_ProfileTalk.png",
 "Sad": "res://art/npc/man1/head/man1_Sad.png",
@@ -308,6 +309,25 @@ head_offsets = {
 "SideNeutral": Vector2(-11, -67),
 "SidePoint": Vector2(-3, -66),
 "Sit": Vector2(-31, -60),
+"Wave": Vector2(1, -63)
+},
+"NeutralFacing": {
+"Accept": Vector2(-1, -61),
+"ArmsCrossed": Vector2(11, -68),
+"Give": Vector2(2, -65),
+"Handshake": Vector2(36, -49),
+"Joy": Vector2(-1, -54),
+"Neutral": Vector2(2, -56),
+"Point": Vector2(4, -62),
+"PointAtSelf": Vector2(3, -62),
+"PointDown": Vector2(26, -54),
+"Shrug": Vector2(11, -58),
+"SideNeutral": Vector2(-11, -67),
+"SidePoint": Vector2(-2, -58),
+"Sit": Vector2(-31, -60),
+"SitFacing": Vector2(3, -63),
+"SitIsometric": Vector2(-7, -56),
+"SitProfile": Vector2(-26, -59),
 "Wave": Vector2(1, -63)
 }
 }

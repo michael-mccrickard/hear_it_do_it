@@ -98,7 +98,7 @@ const ALIASES := {"neutral": "waiting"}
 ## The talking head that goes with each resting head, for NpcFigure.set_face
 ## (any head not listed talks with TalkNeutral).
 const TALK_HEAD := {
-	"Neutral": "TalkNeutral", "Happy": "TalkHappy", "Amused": "TalkHappy",
+	"Neutral": "TalkNeutral", "NeutralFacing": "TalkNeutral", "Happy": "TalkHappy", "Amused": "TalkHappy",
 	"Mischief": "TalkHappy", "Laughing": "Laughing", "Mad": "TalkMad", "Angry": "TalkMad",
 	"Asleep": "Asleep", "ProfileSilent": "ProfileTalk", "Sad": "TalkSad",
 	"TalkNeutral": "TalkNeutral", "TalkHappy": "TalkHappy", "TalkMad": "TalkMad", "TalkSad": "TalkSad",
@@ -114,7 +114,7 @@ const STANDARD_ART := {
 	"main": {
 		"head": ["Neutral", "Happy", "Sad", "Mad", "Angry", "Amused", "Laughing", "Mischief",
 			"Sick", "Tired", "Worried", "Startled", "Asleep",
-			"TalkNeutral", "TalkHappy", "TalkMad", "TalkSad", "ProfileSilent", "ProfileTalk"],
+			"TalkNeutral", "TalkHappy", "TalkMad", "TalkSad", "ProfileSilent", "ProfileTalk", "NeutralFacing"],
 		"body": ["Neutral", "SideNeutral", "Point", "SidePoint", "PointDown", "PointAtSelf",
 			"Accept", "Give", "Joy", "Wave", "Shrug", "ArmsCrossed", "Handshake"] + _SITS,
 		"full": ["Distressed"],

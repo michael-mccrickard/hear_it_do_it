@@ -13,6 +13,7 @@ head_sprites = {
 "Mad": "res://art/npc/wine_store_owner/head/wine_store_owner_Mad.png",
 "Mischief": "res://art/npc/wine_store_owner/head/wine_store_owner_Mischief.png",
 "Neutral": "res://art/npc/wine_store_owner/head/wine_store_owner_Neutral.png",
+"NeutralFacing": "res://art/npc/wine_store_owner/head/wine_store_owner_NeutralFacing.png",
 "ProfileSilent": "res://art/npc/wine_store_owner/head/wine_store_owner_ProfileSilent.png",
 "ProfileTalk": "res://art/npc/wine_store_owner/head/wine_store_owner_ProfileTalk.png",
 "Sad": "res://art/npc/wine_store_owner/head/wine_store_owner_Sad.png",
@@ -388,6 +389,24 @@ head_offsets = {
 "SitIsometric": Vector2(2, -461),
 "SitProfile": Vector2(2, -375),
 "Wave": Vector2(2, -562)
+},
+"NeutralFacing": {
+"Accept": Vector2(2, -562),
+"ArmsCrossed": Vector2(2, -562),
+"Give": Vector2(2, -562),
+"Handshake": Vector2(2, -562),
+"Joy": Vector2(2, -469),
+"Neutral": Vector2(2, -562),
+"Point": Vector2(2, -562),
+"PointAtSelf": Vector2(2, -562),
+"PointDown": Vector2(2, -562),
+"Shrug": Vector2(2, -562),
+"SideNeutral": Vector2(2, -562),
+"SidePoint": Vector2(2, -562),
+"SitFacing": Vector2(2, -390),
+"SitIsometric": Vector2(2, -461),
+"SitProfile": Vector2(2, -375),
+"Wave": Vector2(2, -562)
 }
 }
 head_scales = {
@@ -518,6 +537,13 @@ head_scales = {
 "SitProfile": 1.0
 },
 "Worried": {
+"Accept": 1.0,
+"ArmsCrossed": 1.0,
+"SitFacing": 1.0,
+"SitIsometric": 1.0,
+"SitProfile": 1.0
+},
+"NeutralFacing": {
 "Accept": 1.0,
 "ArmsCrossed": 1.0,
 "SitFacing": 1.0,

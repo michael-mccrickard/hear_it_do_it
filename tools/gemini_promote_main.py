@@ -11,6 +11,7 @@ Run from the Sprite Manager (RUN SCRIPT...) or Terminal, so ~/.zshrc's GEMINI_AP
 	~/hear_it_do_it/tools/gemini_promote_main.py wom2 --kind body Wave --force   # a reroll
 	~/hear_it_do_it/tools/gemini_promote_main.py wom2 --kind head Happy --from-raw wom2_head_Happy_02.png
 	~/hear_it_do_it/tools/gemini_promote_main.py wom2 --ref man1 --full-ref baker   # other pose sources
+	~/hear_it_do_it/tools/gemini_promote_main.py man2 NeutralFacing   # Neutral turned to face the viewer (angle from wom2)
 
 Per kind:
   head: image 1 = head/<npc>_Neutral.png, image 2 = the ref's head in that expression.
@@ -63,7 +64,7 @@ RAW_DIR = HOME / "hear_it_bin" / "gemini_promote"
 STANDARD = {
 	"head": ["Neutral", "Happy", "Sad", "Mad", "Angry", "Amused", "Laughing", "Mischief",
 		"Sick", "Tired", "Worried", "Startled", "Asleep",
-		"TalkNeutral", "TalkHappy", "TalkMad", "TalkSad", "ProfileSilent", "ProfileTalk"],
+		"TalkNeutral", "TalkHappy", "TalkMad", "TalkSad", "ProfileSilent", "ProfileTalk", "NeutralFacing"],
 	"body": ["Neutral", "SideNeutral", "Point", "SidePoint", "PointDown", "PointAtSelf",
 		"Accept", "Give", "Joy", "Wave", "Shrug", "ArmsCrossed", "Handshake",
 		"SitFacing", "SitIsometric", "SitProfile"],
@@ -176,6 +177,19 @@ STYLE = (
 	"filling the whole image, nothing else."
 )
 
+# NeutralFacing: the NPC's own Neutral turned to look straight at the viewer. The angle always comes
+# from wom2's Neutral (the one main head drawn straight on), whatever --ref is.
+FACING_REF = ("wom2", "Neutral")
+FACING_PROMPT = (
+	"Image 1 is a game character's head{desc}. Image 2 is a different character's head, ONLY to show the head angle: "
+	"facing the viewer exactly straight on. Draw the head from image 1 turned to face the viewer straight on like image 2: "
+	"the face centered and symmetric, the nose in the middle of the face, both eyes the same size and looking straight "
+	"out at the viewer, both ears showing equally on the left and the right (where image 1's hair covers the ears, "
+	"cover both). Keep image 1's character completely: same face shape, same hair, same ears, same eyes and nose "
+	"style, same facial hair, same size, and EXACTLY image 1's expression (eyebrows and mouth as in image 1). Ignore "
+	"image 2's hair, face shape and expression: never copy them, never add a hat. Only a head: no neck below the jaw, "
+	"no shoulders, no body. "
+)
 HEAD_PROMPT = (
 	"Image 1 is a game character's head{desc}. Image 2 is a different character's head, only to show an expression "
 	"and head angle: {words}. Draw the head from image 1 with image 2's expression and head angle. Keep image 1's "
@@ -293,6 +307,8 @@ def ref_poses(ref, kind):
 	if kind == "full":
 		return STANDARD["full"]
 	have = sorted(p.stem[len(ref) + 1:] for p in (NPC_DIR / ref / kind).glob(f"{ref}_*.png"))
+	if kind == "head" and "NeutralFacing" not in have:
+		have.append("NeutralFacing")  # its angle comes from FACING_REF, not the ref
 	return [p for p in STANDARD[kind] if p in have] + [p for p in have if p not in STANDARD[kind]]
 
 
@@ -301,16 +317,16 @@ def plan_jobs(args):
 	npc, ref, fref = args.npc, args.ref, args.full_ref
 	nd = NPC_DIR / npc
 	starters = {k: nd / k / f"{npc}_Neutral.png" for k in ("head", "body", "full")}
-	for k, p in starters.items():
-		if not p.exists() and (k == "body" or not args.keep_build):
-			sys.exit(f"Missing starter {p}")
+	kinds = [args.kind] if args.kind else ["body"] if args.keep_build else ["head", "body", "full"]
+	for k in kinds:  # only the kinds being made need their starter
+		if not starters[k].exists():
+			sys.exit(f"Missing starter {starters[k]}")
 	if args.starter:
 		starters["body"] = Path(args.starter).expanduser()
 		if not starters["body"].exists():
 			sys.exit(f"Missing starter {starters['body']}")
 	out_dir = RAW_DIR / "trial" / npc if args.trial else nd
 	desc = DESC.get(npc, {})
-	kinds = [args.kind] if args.kind else ["body"] if args.keep_build else ["head", "body", "full"]
 	jobs, skipped = [], []
 	for kind in kinds:
 		for pose in ref_poses(ref, kind):
@@ -326,7 +342,12 @@ def plan_jobs(args):
 			d = f" ({desc[kind]})" if kind in desc else ""
 			starter = starters[kind]
 			size, factor = "", 1.0
-			if kind == "head":
+			if kind == "head" and pose == "NeutralFacing":
+				fr, fp = FACING_REF
+				src = src_n = NPC_DIR / fr / "head" / f"{fr}_{fp}.png"  # sized as tall as the NPC's Neutral
+				prompt = FACING_PROMPT.format(desc=d)
+				images, what, aspect = [starter, src], "head", "1:1"
+			elif kind == "head":
 				src, src_n = NPC_DIR / ref / "head" / f"{ref}_{pose}.png", NPC_DIR / ref / "head" / f"{ref}_Neutral.png"
 				prompt = HEAD_PROMPT.format(desc=d, words=HEAD_WORDS.get(pose, pose))
 				images, what, aspect = [starter, src], "head", "1:1"
@@ -435,7 +456,7 @@ def main():
 		print("Nothing to make.", flush=True)
 		return
 	line = {}
-	for k in ("body",) if args.keep_build else ("head", "body", "full"):
+	for k in sorted({j["kind"] for j in jobs}):
 		st = Image.open(args.starter and k == "body" and Path(args.starter).expanduser() or NPC_DIR / args.npc / k / f"{args.npc}_Neutral.png")
 		px = args.line_px or g.line_width(st)
 		line[k] = (px, px / bbox_h(st))

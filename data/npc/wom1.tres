@@ -13,6 +13,7 @@ head_sprites = {
 "Mad": "res://art/npc/wom1/head/wom1_Mad.png",
 "Mischief": "res://art/npc/wom1/head/wom1_Mischief.png",
 "Neutral": "res://art/npc/wom1/head/wom1_Neutral.png",
+"NeutralFacing": "res://art/npc/wom1/head/wom1_NeutralFacing.png",
 "ProfileSilent": "res://art/npc/wom1/head/wom1_ProfileSilent.png",
 "ProfileTalk": "res://art/npc/wom1/head/wom1_ProfileTalk.png",
 "Sad": "res://art/npc/wom1/head/wom1_Sad.png",
@@ -325,6 +326,25 @@ head_offsets = {
 "Sit": Vector2(-51, -68),
 "SitIsometric": Vector2(-12, -69),
 "Wave": Vector2(-9, -76)
+},
+"NeutralFacing": {
+"Accept": Vector2(-12, -87),
+"ArmsCrossed": Vector2(-12, -93),
+"Give": Vector2(-10, -88),
+"Handshake": Vector2(33, -62),
+"Joy": Vector2(-4, -74),
+"Neutral": Vector2(-8, -81),
+"Point": Vector2(-10, -84),
+"PointAtSelf": Vector2(-14, -77),
+"PointDown": Vector2(10, -63),
+"Shrug": Vector2(0, -67),
+"SideNeutral": Vector2(0, -84),
+"SidePoint": Vector2(0, -83),
+"Sit": Vector2(-51, -68),
+"SitFacing": Vector2(-7, -66),
+"SitIsometric": Vector2(-12, -69),
+"SitProfile": Vector2(-36, -70),
+"Wave": Vector2(-9, -76)
 }
 }
 head_scales = {
@@ -385,6 +405,9 @@ head_scales = {
 "SitIsometric": 1.0
 },
 "Worried": {
+"SitIsometric": 1.0
+},
+"NeutralFacing": {
 "SitIsometric": 1.0
 }
 }

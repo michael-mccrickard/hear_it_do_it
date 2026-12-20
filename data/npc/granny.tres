@@ -13,6 +13,7 @@ head_sprites = {
 "Mad": "res://art/npc/granny/head/granny_Mad.png",
 "Mischief": "res://art/npc/granny/head/granny_Mischief.png",
 "Neutral": "res://art/npc/granny/head/granny_Neutral.png",
+"NeutralFacing": "res://art/npc/granny/head/granny_NeutralFacing.png",
 "ProfileSilent": "res://art/npc/granny/head/granny_ProfileSilent.png",
 "ProfileTalk": "res://art/npc/granny/head/granny_ProfileTalk.png",
 "Sad": "res://art/npc/granny/head/granny_Sad.png",
@@ -351,6 +352,24 @@ head_offsets = {
 "SideNeutral": Vector2(-2, -688),
 "SidePoint": Vector2(-2, -688),
 "Wave": Vector2(-2, -688)
+},
+"NeutralFacing": {
+"Accept": Vector2(-2, -688),
+"ArmsCrossed": Vector2(-2, -688),
+"Give": Vector2(-2, -688),
+"Handshake": Vector2(-2, -612),
+"Joy": Vector2(-2, -500),
+"Neutral": Vector2(-2, -688),
+"Point": Vector2(-2, -688),
+"PointAtSelf": Vector2(-2, -688),
+"PointDown": Vector2(-2, -688),
+"Shrug": Vector2(-2, -688),
+"SideNeutral": Vector2(-2, -688),
+"SidePoint": Vector2(-2, -688),
+"SitFacing": Vector2(-2, -479),
+"SitIsometric": Vector2(15, -463),
+"SitProfile": Vector2(32, -343),
+"Wave": Vector2(-2, -688)
 }
 }
 head_scales = {
@@ -642,6 +661,24 @@ head_scales = {
 "Shrug": 1.0,
 "SideNeutral": 1.0,
 "SidePoint": 1.0,
+"Wave": 1.0
+},
+"NeutralFacing": {
+"Accept": 1.0,
+"ArmsCrossed": 1.0,
+"Give": 1.0,
+"Handshake": 1.0,
+"Joy": 1.0,
+"Neutral": 1.0,
+"Point": 1.0,
+"PointAtSelf": 1.0,
+"PointDown": 1.0,
+"Shrug": 1.0,
+"SideNeutral": 1.0,
+"SidePoint": 1.0,
+"SitFacing": 0.884,
+"SitIsometric": 0.9568,
+"SitProfile": 1.0,
 "Wave": 1.0
 }
 }

@@ -120,7 +120,11 @@ func _show() -> void:
 			"sad":
 				_figure.set_face("Sad", "TalkSad")
 			_:
-				_figure.clear_face()
+				# Facing us (sit_facing), a quiet neutral face looks straight out.
+				if base == "sit_facing" and Cast.data(who).head_sprites.has("NeutralFacing"):
+					_figure.set_face("NeutralFacing", "TalkNeutral")
+				else:
+					_figure.clear_face()
 	elif _body:
 		var want: Array = [base]
 		if talking:
