@@ -23,7 +23,8 @@ Per kind:
         --skip-full-names skips those (a pose name should end up a body or a full sprite, not both).
   head and body poses: every pose in the ref's head/ and body/ folders (standard order first).
   full: Distressed, image 1 = full/<npc>_Neutral.png, image 2 = --full-ref's (default
-        dress_store_owner) full sprite. -> full/<npc>_<Pose>.png
+        dress_store_owner) full sprite. Sized so the feet are as wide as the full Neutral's.
+        -> full/<npc>_<Pose>.png (make it before deleting the NPC's full Neutral)
 
 --keep-build (bodies only): keeps the NPC's own build instead of picking up the ref's.
 	~/hear_it_do_it/tools/gemini_promote_main.py wine_store_owner Shrug --keep-build --trial
@@ -75,6 +76,11 @@ DESC = {
 		"head": "a young woman's head: a black chin-length wavy bob with bangs swept to one side, round face, small ears",
 		"body": "a young woman's body with no head: a black long-sleeved top, white trousers and black flat shoes",
 		"full": "a young woman with a black chin-length wavy bob, a black long-sleeved top, white trousers and black flat shoes",
+	},
+	"granny": {
+		"head": "an old woman's head: short curly white hair, a round face with wrinkles at the eyes, cheeks and mouth, small ears",
+		"body": "an old woman's body with no head: a black long-sleeved cardigan buttoned down the front with a white rounded collar, white trousers and black flat shoes",
+		"full": "an old woman with short curly white hair, a black cardigan with a white rounded collar, white trousers and black flat shoes",
 	},
 	"man2": {
 		"head": "a man's head: completely bald with no hair at all, a round face, small ears, no beard or mustache",
@@ -345,9 +351,11 @@ def plan_jobs(args):
 					prompt = BUILD_PROMPT.format(desc=d, words=BODY_WORDS.get(pose, pose), person=person, trace=trace)
 					size = "standing" if pose in STANDING else "ratio"
 			else:
-				src, src_n = NPC_DIR / fref / "full" / f"{fref}_{pose}.png", NPC_DIR / fref / "full" / f"{fref}_Neutral.png"
+				# Sized by the feet, as wide as the NPC's full Neutral's (Distressed only moves the arms and head),
+				# so the ref needs no full Neutral (main NPCs keep only Distressed).
+				src, src_n = NPC_DIR / fref / "full" / f"{fref}_{pose}.png", None
 				prompt = FULL_PROMPT.format(desc=d, words=FULL_WORDS.get(pose, pose))
-				images, what, aspect = [starter, src], "figure", "9:16"
+				images, what, aspect, size = [starter, src], "figure", "9:16", "feet"
 			for p in [src] + ([src_n] if src_n else []):
 				if not p.exists():
 					sys.exit(f"Missing pose reference {p}")

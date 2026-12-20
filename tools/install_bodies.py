@@ -6,6 +6,7 @@ size with the neck centered left to right and the feet on one line, and place th
 	install_bodies.py baker --apply    # back up, then install
 	install_bodies.py baker --apply --no-heads   # leave data/npc/<npc>.tres alone
 
+Seated trial bodies (Sit*) are left for install_seated.py.
 The Neutral body is gemini_promote/starters/<npc>_Neutral_neck.png if there is one, else the project's.
 Heads: the Neutral head is found in full/<npc>_Neutral.png (it was cut from it), which gives its spot over
 the neck; every standing body gets that spot, lowered where the neck is lower (Joy). A head's usual shift
@@ -138,8 +139,15 @@ def main():
 
 	neutral = BIN / "gemini_promote" / "starters" / f"{npc}_Neutral_neck.png"
 	items = {"Neutral": neutral if neutral.exists() else body_dir / f"{npc}_Neutral.png"}
+	seated = []
 	for p in sorted((trial / "body").glob(f"{npc}_*.png")):
-		items[p.stem[len(npc) + 1:]] = p
+		pose = p.stem[len(npc) + 1:]
+		if pose.startswith("Sit"):  # seated bodies are install_seated.py's
+			seated.append(pose)
+			continue
+		items[pose] = p
+	if seated:
+		print(f"skipping {', '.join(seated)}: install them with install_seated.py after this")
 	if len(items) == 1:
 		sys.exit(f"No trial bodies in {trial / 'body'}")
 	figs, half, h = {}, 0, 0

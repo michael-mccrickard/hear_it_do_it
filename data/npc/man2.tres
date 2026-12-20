@@ -38,54 +38,27 @@ body_sprites = {
 "Shrug": "res://art/npc/man2/body/man2_Shrug.png",
 "SideNeutral": "res://art/npc/man2/body/man2_SideNeutral.png",
 "SidePoint": "res://art/npc/man2/body/man2_SidePoint.png",
+"SitFacing": "res://art/npc/man2/body/man2_SitFacing.png",
+"SitIsometric": "res://art/npc/man2/body/man2_SitIsometric.png",
+"SitProfile": "res://art/npc/man2/body/man2_SitProfile.png",
 "Wave": "res://art/npc/man2/body/man2_Wave.png"
 }
 full_sprites = {
-"Distressed": "res://art/npc/man2/full/man2_Distressed.png",
-"Happy": "res://art/npc/man2/full/man2_Happy.png",
-"Neutral": "res://art/npc/man2/full/man2_Neutral.png",
-"SitFacing": "res://art/npc/man2/full/man2_SitFacing.png",
-"SitFacingHappy": "res://art/npc/man2/full/man2_SitFacingHappy.png",
-"SitFacingSad": "res://art/npc/man2/full/man2_SitFacingSad.png",
-"SitFacingTalkHappy": "res://art/npc/man2/full/man2_SitFacingTalkHappy.png",
-"SitFacingTalkNeutral": "res://art/npc/man2/full/man2_SitFacingTalkNeutral.png",
-"SitFacingTalkSad": "res://art/npc/man2/full/man2_SitFacingTalkSad.png",
-"SitIsometric": "res://art/npc/man2/full/man2_SitIsometric.png",
-"SitIsometricHappy": "res://art/npc/man2/full/man2_SitIsometricHappy.png",
-"SitIsometricSad": "res://art/npc/man2/full/man2_SitIsometricSad.png",
-"SitIsometricTalkHappy": "res://art/npc/man2/full/man2_SitIsometricTalkHappy.png",
-"SitIsometricTalkNeutral": "res://art/npc/man2/full/man2_SitIsometricTalkNeutral.png",
-"SitIsometricTalkSad": "res://art/npc/man2/full/man2_SitIsometricTalkSad.png",
-"SitProfile": "res://art/npc/man2/full/man2_SitProfile.png",
-"SitProfileHappy": "res://art/npc/man2/full/man2_SitProfileHappy.png",
-"SitProfileSad": "res://art/npc/man2/full/man2_SitProfileSad.png",
-"SitProfileTalkHappy": "res://art/npc/man2/full/man2_SitProfileTalkHappy.png",
-"SitProfileTalkNeutral": "res://art/npc/man2/full/man2_SitProfileTalkNeutral.png",
-"SitProfileTalkSad": "res://art/npc/man2/full/man2_SitProfileTalkSad.png"
-}
-prop_fits = {
-"Bowler_hat_facing": {
-"Happy": [Vector2(0, -790), 0.18, "front"],
-"SitFacing": [Vector2(-0.5, -691.5), 0.1679, "front"]
-},
-"Bowler_hat_isometric": {
-"Happy": [Vector2(0, -774), 0.18, "front"],
-"SitIsometric": [Vector2(-49, -608), 0.1894, "front"]
-}
+"Distressed": "res://art/npc/man2/full/man2_Distressed.png"
 }
 clothes = {
-"full/SitFacing": {
-"bottom": [Vector2(-105.4, 325.1)],
-"top": [Vector2(-90.4, -295), Vector2(90.4, -295), Vector2(-113, -201), Vector2(113, -201), Vector2(-241, -39.5), Vector2(214.6, -39.5)]
+"body/SitFacing": {
+"bottom": [Vector2(-114.9, 359.6)],
+"top": [Vector2(-98.4, -320.1), Vector2(99.8, -320.1), Vector2(-123.2, -217.1), Vector2(124.5, -217.1), Vector2(-263.5, -40.1), Vector2(235.9, -40.1)]
 },
-"full/SitIsometric": {
-"bottom": [Vector2(-26.2, 290.4)],
-"top": [Vector2(-127.7, -254.3), Vector2(29.5, -257.6), Vector2(-196.4, -195.2), Vector2(58.9, -192), Vector2(121.1, -21.3), Vector2(-245.5, 21.3), Vector2(-239, 136.2)]
+"body/SitIsometric": {
+"bottom": [Vector2(41, 402.3)],
+"top": [Vector2(-82.8, -262), Vector2(109, -266), Vector2(-166.5, -189.9), Vector2(144.8, -186), Vector2(220.7, 22.1), Vector2(-226.4, 74.1), Vector2(-218.5, 214.2)]
 },
-"full/SitProfile": {
-"bottom": [Vector2(139.2, 241)],
-"keep": [Vector2(219, 523)],
-"top": [Vector2(-145.7, -276.5), Vector2(-220.2, 124.5), Vector2(-45.3, -260.4), Vector2(-22.7, -186), Vector2(-3.2, -53.4), Vector2(-119.8, 30.7)]
+"body/SitProfile": {
+"bottom": [Vector2(305.9, 321.7)],
+"keep": [Vector2(403, 672)],
+"top": [Vector2(-49.2, -323.2), Vector2(-142.1, 176.5), Vector2(75.9, -303.2), Vector2(82, -205), Vector2(128.4, -45.2), Vector2(-16.9, 59.6)]
 }
 }
 head_offsets = {
@@ -207,6 +180,9 @@ head_offsets = {
 "Shrug": Vector2(0, -600),
 "SideNeutral": Vector2(0, -600),
 "SidePoint": Vector2(0, -600),
+"SitFacing": Vector2(-10, -604),
+"SitIsometric": Vector2(3, -517),
+"SitProfile": Vector2(43, -548),
 "Wave": Vector2(0, -600)
 },
 "ProfileSilent": {
@@ -222,6 +198,7 @@ head_offsets = {
 "Shrug": Vector2(0, -600),
 "SideNeutral": Vector2(0, -600),
 "SidePoint": Vector2(0, -600),
+"SitProfile": Vector2(43, -548),
 "Wave": Vector2(0, -600)
 },
 "ProfileTalk": {
@@ -237,6 +214,7 @@ head_offsets = {
 "Shrug": Vector2(0, -600),
 "SideNeutral": Vector2(0, -600),
 "SidePoint": Vector2(0, -600),
+"SitProfile": Vector2(43, -548),
 "Wave": Vector2(0, -600)
 },
 "Sad": {
@@ -494,6 +472,9 @@ head_scales = {
 "Shrug": 1.0,
 "SideNeutral": 1.0,
 "SidePoint": 1.0,
+"SitFacing": 0.8989,
+"SitIsometric": 1.0,
+"SitProfile": 0.9566,
 "Wave": 1.0
 },
 "ProfileSilent": {
@@ -509,6 +490,7 @@ head_scales = {
 "Shrug": 1.0,
 "SideNeutral": 1.0,
 "SidePoint": 1.0,
+"SitProfile": 0.9566,
 "Wave": 1.0
 },
 "ProfileTalk": {
@@ -524,6 +506,7 @@ head_scales = {
 "Shrug": 1.0,
 "SideNeutral": 1.0,
 "SidePoint": 1.0,
+"SitProfile": 0.9566,
 "Wave": 1.0
 },
 "Sad": {
@@ -662,6 +645,14 @@ head_scales = {
 "Wave": 1.0
 }
 }
+worn_fits = {
+"Bowler_hat_facing": {
+"Neutral": [Vector2(10.7, -168.1), 0.735, "front"]
+},
+"Bowler_hat_isometric": {
+"Neutral": [Vector2(9.5, -176.6), 0.724, "front"]
+}
+}
 poses = {
 "arms_crossed": ["ArmsCrossed", "Neutral", "TalkNeutral"],
 "asking": ["Accept", "Neutral", "TalkNeutral"],
@@ -679,24 +670,9 @@ poses = {
 "reading": ["SideNeutral", "ProfileSilent", "ProfileTalk"],
 "receiving": ["Accept", "Happy", "TalkHappy"],
 "sad": ["Neutral", "Sad", "TalkSad"],
-"sit_facing": ["SitFacing", "", ""],
-"sit_facing_happy": ["SitFacingHappy", "", ""],
-"sit_facing_sad": ["SitFacingSad", "", ""],
-"sit_facing_talk_happy": ["SitFacingTalkHappy", "", ""],
-"sit_facing_talk_neutral": ["SitFacingTalkNeutral", "", ""],
-"sit_facing_talk_sad": ["SitFacingTalkSad", "", ""],
-"sit_isometric": ["SitIsometric", "", ""],
-"sit_isometric_happy": ["SitIsometricHappy", "", ""],
-"sit_isometric_sad": ["SitIsometricSad", "", ""],
-"sit_isometric_talk_happy": ["SitIsometricTalkHappy", "", ""],
-"sit_isometric_talk_neutral": ["SitIsometricTalkNeutral", "", ""],
-"sit_isometric_talk_sad": ["SitIsometricTalkSad", "", ""],
-"sit_profile": ["SitProfile", "", ""],
-"sit_profile_happy": ["SitProfileHappy", "", ""],
-"sit_profile_sad": ["SitProfileSad", "", ""],
-"sit_profile_talk_happy": ["SitProfileTalkHappy", "", ""],
-"sit_profile_talk_neutral": ["SitProfileTalkNeutral", "", ""],
-"sit_profile_talk_sad": ["SitProfileTalkSad", "", ""],
+"sit_facing": ["SitFacing", "Neutral", "TalkNeutral"],
+"sit_isometric": ["SitIsometric", "Neutral", "TalkNeutral"],
+"sit_profile": ["SitProfile", "ProfileSilent", "ProfileTalk"],
 "waiting": ["Neutral", "Neutral", "TalkNeutral"],
 "waving": ["Wave", "Happy", "TalkHappy"],
 "worried": ["Neutral", "Worried", "TalkNeutral"]
