@@ -78,6 +78,11 @@ DESC = {
 		"body": "a young woman's body with no head: a black long-sleeved top, white trousers and black flat shoes",
 		"full": "a young woman with a black chin-length wavy bob, a black long-sleeved top, white trousers and black flat shoes",
 	},
+	"man3": {
+		"head": "a man's head: short curly black hair, black rectangular glasses, a round face, small ears, clean-shaven",
+		"body": "a man's body with no head: a black V-neck sweater vest over a white long-sleeved collared shirt with a black tie, white trousers and black shoes",
+		"full": "a man with short curly black hair and black rectangular glasses, a black V-neck sweater vest over a white shirt and black tie, white trousers and black shoes",
+	},
 	"granny": {
 		"head": "an old woman's head: short curly white hair, a round face with wrinkles at the eyes, cheeks and mouth, small ears",
 		"body": "an old woman's body with no head: a black long-sleeved cardigan buttoned down the front with a white rounded collar, white trousers and black flat shoes",

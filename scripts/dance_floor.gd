@@ -1,5 +1,5 @@
 extends Node2D
-## Episode 7's dance test (scenes/dance_floor.tscn): Jorge (man1), Rosa (wom1)
+## Episode 8's dance test (scenes/dance_floor.tscn): Jorge (man1), Rosa (wom1)
 ## and Lucía (wom2) dance a two-minute routine at 120 BPM, trying out the head
 ## and body poses on several NPCs at once. Music and dancing start as soon as
 ## the scene loads and loop (the music from its start each time) until Esc,
@@ -111,7 +111,7 @@ var _dialog: Dialog
 
 
 func _ready() -> void:
-	var story := Episode.story() as Episode7Story
+	var story := Episode.story() as Episode8Story
 	if story:
 		story.entered = true
 	for i in CAST.size():

@@ -94,12 +94,12 @@ func pick(a: Array):
 	return a[rng.randi_range(0, a.size() - 1)]
 
 ## A scene to open instead of the map and its opening card when the episode
-## is at its start ("" = the map, with the card). Episode 7's dance test.
+## is at its start ("" = the map, with the card). Episode 8's dance test.
 func opening_scene() -> String:
 	return ""
 
 
-## False for a test scene that isn't part of the story (Episode 7): the
+## False for a test scene that isn't part of the story (Episode 8): the
 ## previous episode's CONTINUE skips it.
 func in_sequence() -> bool:
 	return true

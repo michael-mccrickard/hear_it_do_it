@@ -24,6 +24,7 @@ Ep4="*res://scenes/episodes/episode_4.tscn"
 Ep5="*res://scenes/episodes/episode_5.tscn"
 Ep6="*res://scenes/episodes/episode_6.tscn"
 Ep7="*res://scenes/episodes/episode_7.tscn"
+Ep8="*res://scenes/episodes/episode_8.tscn"
 Dashboard="*res://scenes/dashboard.tscn"
 
 [display]

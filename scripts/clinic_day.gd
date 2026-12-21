@@ -1,0 +1,999 @@
+class_name ClinicDay
+extends Node2D
+## Episode 7's act in the clinic (Episode7Story.place_component): the whole
+## day at the front desk, phase by phase (Episode7Story.phase). Leaving the
+## clinic partway starts the current phase over when the player comes back.
+##
+## At the desk (_intake): a patient comes in and stands behind the desk,
+## showing their mood. "Buenos días." / "Buenas tardes." (a returning patient:
+## "¡Hola otra vez!"), then the player's reply button "¿Qué le pasa?" in the
+## bar (clicking the patient does the same). They say what hurts; the player
+## clicks that part on the chart (ClinicChart). Right: it fills red, "Sí,
+## ahí.", and they go and sit in the waiting room. Wrong: "No, no." and the
+## complaint again. The first patient of the day is Juan's demonstration: he
+## asks the question himself and points at the chart ("Mira.").
+##
+## Calling them in (_call): Juan, at the exam-room door, calls by gender and
+## mood or complaint; the player clicks that patient (anyone else: "¿Yo? No,
+## no."). They come over, Juan checks ("¿Le duele la rodilla?" / "Sí,
+## doctor.") and asks for a supply ("Dale el hielo."): the supply cabinet
+## opens in the bar; click the item, then the patient (the wrong item: "No,
+## eso no."). "Pase, por favor."; they go in, Juan is heard through the door,
+## and they come back out: "Me siento mejor. ¡Gracias, doctor!"
+##
+## Help ladder (Episode7Story.response_window_s): level 1 the last line again,
+## level 2 the thing to click pulses once (on the chart, the patient also
+## points at themselves), level 3 it keeps pulsing.
+## Clicks are taken while someone is talking, without cutting them off: the
+## click waits for the line to end.
+
+signal _picked(key: String)
+
+## Heights (feet to the top of the head): standing at the desk, standing at
+## the back of the room (in between, by how far back they are), seated.
+@export var front_height := 400.0
+@export var back_height := 262.0
+@export var seated_height := 196.0
+@export var juan_height := 272.0
+@export var walk_speed := 520.0
+## The chart on the desk: its top left.
+@export var chart_position := Vector2(928, 112)
+## Canela beside the desk, and her height.
+@export var canela_position := Vector2(706, 712)
+@export var canela_height := 108.0
+## The broken heart over Carlos at the end.
+@export var heart_color := Color(0.9, 0.15, 0.25)
+@export var heart_size := 70.0
+
+const CANELA_ART := "res://art/props/dog_brown_collar_red_sit.png"
+## Supply tiles in the bar.
+const TILE := Vector2(104, 84)
+
+var place: ClinicPlace
+var e7: Episode7Story
+var room: ClinicRoom
+
+var _people: Node2D        # y-sorted: Juan and the patients
+var _juan: StandingNpc
+var _chart: ClinicChart
+var _patients := {}        # who -> _Patient
+var _seats: Array = []     # seat index -> who ("" = free)
+var _canela: Sprite2D
+
+var _bar: CanvasLayer
+var _bar_row: HBoxContainer
+var _tiles := {}           # item -> _Tile
+var _held := ""            # the supply picked up
+var _reply: Button
+
+var _busy := true
+var _accepting := false
+var _open := false
+var _early: Array = []
+var _cue := Callable()
+var _hint := Callable()    # (level) -> shows the level 2 / 3 cue
+var _help := HelpLadder.new()
+var _pulsing: Array = []
+var _complained := false   # the angry patient has said they've been waiting
+var _dialog: Dialog
+## The right click(s) for the step waiting now (for tests and debugging):
+## keys as _pick takes them, in order.
+var debug_answer: Array = []
+
+
+func _ready() -> void:
+	e7 = Episode.story() as Episode7Story
+	room = place.room
+	_help.window_s = e7.response_window_s
+	_people = Node2D.new()
+	_people.y_sort_enabled = true
+	_people.z_index = Layers.VENDOR
+	add_child(_people)
+	var desk := ClinicRoom.Desk.new()
+	desk.z_index = Layers.COUNTER
+	add_child(desk)
+	_chart = ClinicChart.new()
+	_chart.position = chart_position
+	_chart.z_index = Layers.ITEMS
+	add_child(_chart)
+	_juan = StandingNpc.new()
+	_juan.speaker = e7.JUAN
+	_juan.height = juan_height
+	_juan.position = ClinicRoom.JUAN_SPOT
+	_juan.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
+	_people.add_child(_juan)
+	_seats.resize(ClinicRoom.SEAT_XS.size())
+	_seats.fill("")
+	_build_bar()
+	_dialog = Dialog.new()
+	add_child(_dialog)
+	_run.call_deferred()
+
+
+func _run() -> void:
+	if e7.phase == "arrive":
+		e7.phase = "morning"
+		e7.changed.emit()
+	while is_inside_tree() and e7.phase != "done":
+		var ok := false
+		match e7.phase:
+			"morning", "afternoon":
+				ok = await _wave()
+			"lunch":
+				ok = await _lunch()
+			"canela":
+				ok = await _rosa_and_canela()
+			"carlos":
+				ok = await _carlos()
+			_:
+				return
+		if not ok or not is_inside_tree():
+			return
+	if is_inside_tree() and e7.phase == "done":
+		await Episode.end_episode(_dialog)
+
+
+# --- a wave of patients --------------------------------------------------------------------
+
+func _wave() -> bool:
+	var afternoon := e7.phase == "afternoon"
+	var wave := e7.wave()
+	room.clock_minutes = Episode7Story.clock_at(e7.phase, 0)
+	_complained = false
+	await _wait(0.5)
+	if not afternoon and not e7.shown:
+		_juan.set_pose("waving")
+		if not await _say(e7.JUAN, [[e7.J_HELLO]], "introducing"):
+			return false
+		if not await _say(e7.JUAN, [[e7.J_CLINIC], [e7.J_HELP]]):
+			return false
+		_juan.set_pose("waiting")
+		await _wait(0.4)
+	for i in wave.size():
+		room.clock_minutes = Episode7Story.clock_at(e7.phase, i)
+		if not await _intake(wave[i], i):
+			return false
+	await _wait(0.6)
+	var calls := e7.wave_calls()
+	for n in calls.size():
+		room.clock_minutes = Episode7Story.clock_at(e7.phase, wave.size() + n)
+		if not await _call(wave[calls[n]]):
+			return false
+	e7.phase = "canela" if afternoon else "lunch"
+	e7.changed.emit()
+	return true
+
+
+## One patient at the desk, then to a seat.
+func _intake(p: Dictionary, seat: int) -> bool:
+	var who: String = p["who"]
+	var pt := _add_patient(who)
+	pt.set_mood(p["mood"])
+	pt.place_at(ClinicRoom.ENTRANCE)
+	if not await _walk(pt, ClinicRoom.DESK_SPOT):
+		return false
+	pt.flip(false)
+	var hello: String = e7.AGAIN if p["returning"] else (e7.AFTERNOON_HI if e7.phase == "afternoon" else e7.MORNING_HI)
+	if not await _say(who, [[hello]]):
+		return false
+	var demo := not e7.shown
+	if demo:
+		if not await _say(e7.JUAN, [[e7.WHATS_WRONG]]):
+			return false
+	elif not await _ask_whats_wrong(who, hello):
+		return false
+	var turns := Episode7Story.complaint_turns(p)
+	if not await _say(who, turns):
+		return false
+	var right := Episode7Story.regions_for(p["c"])
+	var complaint: Array = turns[-1]  # its pieces
+	if demo:
+		_juan.set_pose("pointing")
+		if not await _say(e7.JUAN, [[e7.J_LOOK]], "pointing"):
+			return false
+		_chart.pulse(right, true)
+	# The click on the chart.
+	_chart.active = true
+	_help.reset()
+	_open_step()
+	var got := ""
+	while is_inside_tree():
+		_hint = func(level: int):
+			if level >= 3:
+				_chart.pulse(right, true)
+			elif level >= 2:
+				pt.set_pose("introducing")
+				_chart.pulse(right)
+		debug_answer = ["chart:" + right[0]]
+		var key := await _expect(func(_l): await _say(who, [complaint]))
+		if not key.begins_with("chart:"):
+			continue
+		var region := key.trim_prefix("chart:")
+		if region in right:
+			got = region
+			break
+		_busy = true
+		_help.raise()
+		Fx.shake(_chart, 0.03, 2)
+		pt.set_pose("waiting")
+		pt.set_mood(p["mood"])
+		if not await _say(who, [[e7.NO_NO], complaint]):
+			return false
+	_close_step()
+	_chart.active = false
+	_chart.stop_pulse()
+	_chart.mark(right if p["c"].get("plural", false) else [got])
+	pt.set_pose("waiting")
+	pt.set_mood(p["mood"])
+	if not await _say(who, [[e7.THERE]]):
+		return false
+	if demo:
+		_juan.set_pose("happy")
+		if not await _say(e7.JUAN, [[e7.J_GOOD], [e7.J_YOU]]):
+			return false
+		_juan.set_pose("waiting")
+		e7.shown = true
+	await _wait(0.3)
+	# To the waiting room.
+	_seats[seat] = who
+	if not await _walk(pt, ClinicRoom.seat(seat)):
+		return false
+	pt.sit()
+	pt.set_mood(p["mood"])
+	_chart.clear()
+	if not who in ["baker", "dress_owner"]:  # their lines already say how they feel
+		if not await _say(who, [[Episode7Story.mood_line(p)]]):
+			return false
+	await _wait(0.3)
+	return true
+
+
+## The reply button "¿Qué le pasa?" in the bar (or a click on the patient).
+func _ask_whats_wrong(who: String, hello: String) -> bool:
+	_show_reply()
+	_help.reset()
+	_open_step()
+	var pt: _Patient = _patients[who]
+	while is_inside_tree():
+		_hint = func(level: int):
+			if level >= 3:
+				_pulse_loop(_reply)
+			elif level >= 2:
+				Cafe6Art.pulse(_reply, 0.12)
+		debug_answer = ["reply"]
+		var key := await _expect(func(_l): await _say(who, [[hello]]))
+		if key == "reply" or key == "patient:" + who:
+			break
+	_close_step()
+	_clear_bar()
+	pt.set_mood(pt.mood)
+	return await Episode.play_line(e7.WHATS_WRONG, e7.YOU)
+
+
+## Juan calls a patient in, checks, gets a supply, and in they go.
+func _call(p: Dictionary) -> bool:
+	var who: String = p["who"]
+	var pt: _Patient = _patients.get(who)
+	if pt == null:
+		return true
+	var call := Episode7Story.call_line(p)
+	_juan.flip_h = true  # toward the waiting room
+	_juan.set_pose("pointing")
+	if not await _say(e7.JUAN, [[call]], "pointing"):
+		return false
+	_juan.set_pose("waiting")
+	# Whoever is angry has had enough of waiting.
+	if not _complained and p["mood"] != "mad":
+		var mad := _seated_with_mood("mad")
+		if mad != "":
+			_complained = true
+			if not await _say(mad, [[e7.WAITING]]):
+				return false
+	_help.reset()
+	_open_step()
+	while is_inside_tree():
+		_hint = func(level: int):
+			if level >= 3:
+				_pulse_loop(pt)
+			elif level >= 2:
+				pt.hop(14.0)
+		debug_answer = ["patient:" + who]
+		var key := await _expect(func(_l): await _say(e7.JUAN, [[call]], "pointing"))
+		if not key.begins_with("patient:"):
+			continue
+		var clicked := key.trim_prefix("patient:")
+		if clicked == who:
+			break
+		if not _seats.has(clicked):
+			continue
+		_busy = true
+		_help.raise()
+		var other: _Patient = _patients[clicked]
+		other.hop(8.0)
+		if not await _say(clicked, [[e7.NOT_ME]]):
+			return false
+	_close_step()
+	_clear_hints()
+	pt.hop(10.0)
+	await _wait(0.3)
+	# Over to Juan.
+	_seats[_seats.find(who)] = ""
+	pt.stand()
+	pt.set_mood(p["mood"])
+	_juan.flip_h = false
+	if not await _walk(pt, ClinicRoom.JUAN_SPOT + Vector2(110, 40)):
+		return false
+	pt.flip(true)  # facing Juan
+	if not await _say(e7.JUAN, [[ClinicPhrases.question_id(p["c"])]]):
+		return false
+	if not await _say(who, [[e7.YES_DOC]]):
+		return false
+	if not await _give(p["item"], [Episode7Story.give_line(p)], [who]):
+		return false
+	# In they go; Juan is heard through the door.
+	if not await _say(e7.JUAN, [[e7.J_COME_IN]]):
+		return false
+	_walk(pt, ClinicRoom.DOOR_SPOT)
+	await _wait(0.5)
+	_juan.fade_out(0.5)
+	await pt.fade(0.0, 0.6)
+	if not await _wait(0.1):
+		return false
+	var inside: Array = e7.shuffled(e7.J_INSIDE).slice(0, 2)
+	for line in inside:
+		if not await _wait(0.5):
+			return false
+		if not await e7.play_turns([[line]], e7.JUAN):
+			return false
+	await _wait(0.8)
+	# Out again, feeling better.
+	pt.set_mood("happy")
+	pt.place_at(ClinicRoom.DOOR_SPOT)
+	pt.fade(1.0, 0.4)
+	_juan.visible = true
+	_juan_appear()
+	await _wait(0.5)
+	if not await _walk(pt, Vector2(330, 700)):
+		return false
+	pt.flip(false)
+	if not await _say(who, [[e7.BETTER]]):
+		return false
+	await _walk(pt, ClinicRoom.ENTRANCE)
+	_remove_patient(who)
+	return true
+
+
+## Juan asks for a supply: the cabinet opens in the bar; the right item on
+## one of `to` (patients, or Rosa and Canela).
+func _give(item: String, give_turns: Array, to: Array) -> bool:
+	if not await _say(e7.JUAN, [give_turns]):
+		return false
+	_show_supplies()
+	_help.reset()
+	_open_step()
+	while is_inside_tree():
+		_hint = func(level: int):
+			var t: Control = _tiles.get(item)
+			if level >= 3:
+				_pulse_loop(t)
+			elif level >= 2:
+				Cafe6Art.pulse(t, 0.12)
+		debug_answer = ["tile:" + item, "patient:" + to[0]]
+		var key := await _expect(func(_l): await _say(e7.JUAN, [give_turns]))
+		if not key.begins_with("patient:") or not key.trim_prefix("patient:") in to:
+			continue
+		if _held == "":
+			continue
+		if _held == item:
+			break
+		_busy = true
+		_help.raise()
+		_set_held("")
+		if not await _say(e7.JUAN, [[e7.J_NOT_THAT], give_turns]):
+			return false
+	_close_step()
+	_set_held("")
+	_clear_bar()
+	await _wait(0.3)
+	return true
+
+
+func _seated_with_mood(m: String) -> String:
+	var wave := e7.wave()
+	for p in wave:
+		if p["mood"] == m and _seats.has(p["who"]):
+			return p["who"]
+	return ""
+
+
+# --- between the waves -------------------------------------------------------------------------
+
+func _lunch() -> bool:
+	await _wait(0.4)
+	_juan.set_pose("happy")
+	if not await _say(e7.JUAN, [[e7.J_LUNCH]]):
+		return false
+	_juan.set_pose("waiting")
+	var cover := CanvasLayer.new()
+	cover.layer = 7
+	var r := ColorRect.new()
+	r.color = Color(0, 0, 0, 0)
+	r.size = Vector2(1280, 720)
+	r.mouse_filter = Control.MOUSE_FILTER_STOP
+	cover.add_child(r)
+	add_child(cover)
+	var t := create_tween()
+	t.tween_property(r, "color:a", 0.75, 0.8)
+	await t.finished
+	room.clock_minutes = Episode7Story.clock_at("lunch")
+	await _wait(1.0)
+	room.clock_minutes = Episode7Story.clock_at("afternoon")
+	t = create_tween()
+	t.tween_property(r, "color:a", 0.0, 0.8)
+	await t.finished
+	cover.queue_free()
+	if not is_inside_tree():
+		return false
+	e7.phase = "afternoon"
+	e7.changed.emit()
+	return true
+
+
+func _rosa_and_canela() -> bool:
+	room.clock_minutes = Episode7Story.clock_at("canela")
+	await _wait(0.5)
+	var rosa := _add_patient("rosa")
+	rosa.place_at(ClinicRoom.ENTRANCE)
+	_canela = Sprite2D.new()
+	_canela.texture = load(CANELA_ART)
+	_canela.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
+	_canela.centered = false
+	var k := canela_height / _canela.texture.get_height()
+	_canela.scale = Vector2.ONE * k
+	_canela.offset = Vector2(-_canela.texture.get_width() / 2.0, -_canela.texture.get_height())
+	_canela.position = ClinicRoom.ENTRANCE + Vector2(-60, 0)
+	_people.add_child(_canela)
+	var ct := create_tween()
+	ct.tween_property(_canela, "position", canela_position, ClinicRoom.ENTRANCE.distance_to(canela_position) / walk_speed)
+	if not await _walk(rosa, ClinicRoom.DESK_SPOT):
+		return false
+	rosa.flip(false)
+	if not await _say("rosa", [[e7.AFTERNOON_HI]]):
+		return false
+	if not await _ask_whats_wrong("rosa", e7.AFTERNOON_HI):
+		return false
+	rosa.set_pose("pointing_down")
+	if not await _say("rosa", [[e7.ROSA_PAW]]):
+		return false
+	rosa.set_pose("waiting")
+	Fx.hop(_canela, 10.0)
+	await _wait(0.4)
+	_juan.set_pose("oops")
+	if not await _say(e7.JUAN, [[e7.J_VET]]):
+		return false
+	rosa.set_mood("laughing")
+	_juan.set_pose("laughing")
+	if not await _say("rosa", [[e7.LAUGH]]):
+		return false
+	if not await _say(e7.JUAN, [[e7.LAUGH]]):
+		return false
+	_juan.set_pose("waiting")
+	rosa.set_mood("happy")
+	if not await _give("venda", [e7.J_ROSA], ["rosa", "canela"]):
+		return false
+	if not await _say("rosa", [[e7.THANKS_DOC]]):
+		return false
+	var ct2 := create_tween()
+	ct2.tween_property(_canela, "position", ClinicRoom.ENTRANCE + Vector2(-60, 0), canela_position.distance_to(ClinicRoom.ENTRANCE) / walk_speed)
+	await _walk(rosa, ClinicRoom.ENTRANCE)
+	_remove_patient("rosa")
+	_canela.queue_free()
+	_canela = null
+	e7.phase = "carlos"
+	e7.changed.emit()
+	return true
+
+
+func _carlos() -> bool:
+	room.clock_minutes = Episode7Story.clock_at("close")
+	await _wait(0.5)
+	_juan.set_pose("waving")
+	if not await _say(e7.JUAN, [[e7.J_CLOSE]]):
+		return false
+	_juan.set_pose("waiting")
+	await _wait(1.2)
+	var carlos := _add_patient("wine_seller")
+	carlos.set_mood("sad")
+	carlos.place_at(ClinicRoom.ENTRANCE)
+	if not await _walk(carlos, ClinicRoom.DESK_SPOT):
+		return false
+	carlos.flip(false)
+	if not await _say("wine_seller", [[e7.AFTERNOON_HI]]):
+		return false
+	if not await _ask_whats_wrong("wine_seller", e7.AFTERNOON_HI):
+		return false
+	if not await _say("wine_seller", [[e7.CARLOS_HEART]]):
+		return false
+	var right := ["pecho"]
+	_chart.active = true
+	_help.reset()
+	_open_step()
+	while is_inside_tree():
+		_hint = func(level: int):
+			if level >= 3:
+				_chart.pulse(right, true)
+			elif level >= 2:
+				carlos.set_pose("introducing")
+				_chart.pulse(right)
+		debug_answer = ["chart:pecho"]
+		var key := await _expect(func(_l): await _say("wine_seller", [[e7.CARLOS_HEART]]))
+		if key == "chart:pecho":
+			break
+		if key.begins_with("chart:"):
+			_busy = true
+			_help.raise()
+			Fx.shake(_chart, 0.03, 2)
+			if not await _say("wine_seller", [[e7.NO_NO], [e7.CARLOS_HEART]]):
+				return false
+	_close_step()
+	_chart.active = false
+	_chart.stop_pulse()
+	_chart.mark(right)
+	carlos.set_pose("waiting")
+	carlos.set_mood("sad")
+	await _wait(0.4)
+	# Juan comes over and listens.
+	var near := Vector2(676, 704)
+	var jt := create_tween()
+	jt.tween_method(func(v: Vector2): _place_juan(v), _juan.position, near, _juan.position.distance_to(near) / walk_speed)
+	await jt.finished
+	_juan.set_pose("asking")
+	await _wait(0.8)
+	_juan.set_pose("waiting")
+	if not await _say(e7.JUAN, [[e7.J_HEART_OK]]):
+		return false
+	if not await _say("wine_seller", [[e7.CARLOS_LOVE]]):
+		return false
+	_juan.set_pose("puzzled")
+	if not await _say(e7.JUAN, [[e7.J_LOVE]]):
+		return false
+	# Toward the window, and the café across the street.
+	carlos.flip(true)
+	await _wait(0.6)
+	if not await _say("wine_seller", [[e7.CARLOS_JULIA]]):
+		return false
+	_juan.set_pose("oops")
+	if not await _say(e7.JUAN, [[e7.J_AYAY]]):
+		return false
+	_broken_heart(carlos)
+	await _wait(2.4)
+	if not is_inside_tree():
+		return false
+	e7.phase = "done"
+	e7.changed.emit()
+	return true
+
+
+## A heart over `who` that cracks in two and falls apart.
+func _broken_heart(who: _Patient) -> void:
+	var heart := WineErrand._heart_points()
+	var s := heart_size / 32.0
+	var top := who.position + Vector2(0, -front_height - 95)
+	# The crack: a zigzag down the middle.
+	var zig := PackedVector2Array([Vector2(0, -40), Vector2(-3, -6), Vector2(3, 0), Vector2(-3, 6), Vector2(0, 40)])
+	var left_cut := PackedVector2Array([Vector2(-60, -40)])
+	left_cut.append_array(zig)
+	left_cut.append(Vector2(-60, 40))
+	var right_cut := PackedVector2Array([Vector2(60, -40)])
+	var rz := zig.duplicate()
+	right_cut.append_array(rz)
+	right_cut.append(Vector2(60, 40))
+	var halves := [Geometry2D.intersect_polygons(heart, left_cut), Geometry2D.intersect_polygons(heart, right_cut)]
+	for i in 2:
+		if halves[i].is_empty():
+			continue
+		var poly := Polygon2D.new()
+		poly.polygon = halves[i][0]
+		poly.color = heart_color
+		poly.position = top
+		poly.scale = Vector2.ZERO
+		poly.z_index = Layers.ITEMS + 1
+		add_child(poly)
+		var t := poly.create_tween()
+		t.tween_property(poly, "scale", Vector2.ONE * s, 0.3).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+		t.tween_interval(0.6)
+		var dir := -1.0 if i == 0 else 1.0
+		t.set_parallel()
+		t.tween_property(poly, "position", top + Vector2(dir * 12, 10), 1.0).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+		t.tween_property(poly, "rotation", dir * 0.3, 1.0)
+
+
+# --- people ---------------------------------------------------------------------------------
+
+func _add_patient(who: String) -> _Patient:
+	_remove_patient(who)
+	var pt := _Patient.new(who, self)
+	_people.add_child(pt)
+	_patients[who] = pt
+	return pt
+
+
+func _remove_patient(who: String) -> void:
+	var pt: _Patient = _patients.get(who)
+	if pt and is_instance_valid(pt):
+		pt.queue_free()
+	_patients.erase(who)
+	var i := _seats.find(who)
+	if i >= 0:
+		_seats[i] = ""
+
+
+## How tall someone standing at floor height y is drawn.
+func height_at(y: float) -> float:
+	var t := clampf((y - ClinicRoom.WALL_BOTTOM) / (ClinicRoom.DESK_SPOT.y - ClinicRoom.WALL_BOTTOM), 0.0, 1.0)
+	return lerpf(back_height, front_height, t)
+
+
+func _walk(pt: _Patient, to: Vector2) -> bool:
+	if not is_instance_valid(pt):
+		return false
+	var from := pt.position
+	if to.x < from.x - 4:
+		pt.flip(true)
+	elif to.x > from.x + 4:
+		pt.flip(false)
+	var t := create_tween()
+	t.tween_method(func(v: Vector2): if is_instance_valid(pt): pt.place_at(v), from, to, maxf(0.2, from.distance_to(to) / walk_speed))
+	await t.finished
+	return is_inside_tree()
+
+
+func _place_juan(v: Vector2) -> void:
+	_juan.position = v
+	_juan.scale = Vector2.ONE * (height_at(v.y) / height_at(ClinicRoom.JUAN_SPOT.y))
+
+
+func _juan_appear() -> void:
+	_juan.modulate.a = 0.0
+	var t := create_tween()
+	t.tween_property(_juan, "modulate:a", 1.0, 0.4)
+
+
+## Says `turns` in `sp`'s voice, with their talking face (Juan holds `pose`
+## while he talks, if given).
+func _say(sp: String, turns: Array, pose := "") -> bool:
+	if _open and not _early.is_empty():
+		return true  # the player already clicked: on to the step
+	var talk := 0
+	if sp == e7.JUAN:
+		if pose != "":
+			_juan.set_pose(pose)
+		talk = _juan.start_talking()
+	elif _patients.has(sp):
+		_patients[sp].set_talking(true)
+	var ok: bool = await e7.play_turns(turns, sp)
+	if sp == e7.JUAN and is_instance_valid(_juan):
+		_juan.stop_talking(talk)
+	elif _patients.has(sp) and is_instance_valid(_patients[sp]):
+		_patients[sp].set_talking(false)
+	return ok and is_inside_tree()
+
+
+func _wait(s: float) -> bool:
+	if not is_inside_tree():
+		return false
+	await get_tree().create_timer(s).timeout
+	return is_inside_tree()
+
+
+# --- waiting for a click -------------------------------------------------------------------
+
+func _expect(cue: Callable) -> String:
+	_cue = cue
+	if not _early.is_empty():
+		_busy = false
+		return _early.pop_front()
+	_busy = false
+	_accepting = true
+	_arm_help()
+	var key: String = await _picked
+	_help.cancel()
+	_accepting = false
+	debug_answer = []
+	_clear_hints()
+	return key
+
+
+func _pick(key: String) -> void:
+	if key.begins_with("tile:"):
+		var item := key.trim_prefix("tile:")
+		_set_held("" if _held == item else item)
+		return
+	if _accepting and not _busy:
+		_picked.emit(key)
+		return
+	if _open and _busy and _early.is_empty():
+		_early.append(key)
+
+
+func _after_line() -> void:
+	_busy = false
+	if not _accepting:
+		return
+	if not _early.is_empty():
+		_picked.emit(_early.pop_front())
+	else:
+		_arm_help()
+
+
+func _open_step() -> void:
+	_open = true
+	_early.clear()
+
+
+func _close_step() -> void:
+	_open = false
+	_early.clear()
+	_clear_hints()
+
+
+func _arm_help() -> void:
+	_help.arm(self, func(): return _accepting and not _busy, func(level: int):
+		_busy = true
+		if _hint.is_valid():
+			_hint.call(level)
+		if _cue.is_valid():
+			await _cue.call(level)
+		_after_line())
+
+
+func _pulse_loop(n: CanvasItem) -> void:
+	if n == null or not is_instance_valid(n):
+		return
+	Cafe6Art.pulse(n, 0.08, true)
+	_pulsing.append(n)
+
+
+func _clear_hints() -> void:
+	for n in _pulsing:
+		if is_instance_valid(n):
+			Fx.pulse_stop(n)
+	_pulsing.clear()
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	if not (event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT):
+		return
+	if not _accepting and not _open:
+		return
+	var pos: Vector2 = event.position
+	if _chart.active:
+		var region := _chart.region_at(_chart.get_local_mouse_position())
+		if region != "":
+			get_viewport().set_input_as_handled()
+			_pick("chart:" + region)
+			return
+	if _canela and is_instance_valid(_canela):
+		var local := _canela.to_local(_canela.get_canvas_transform().affine_inverse() * pos)
+		if _canela.get_rect().has_point(local):
+			get_viewport().set_input_as_handled()
+			_pick("patient:canela")
+			return
+	for who in _patients:
+		var pt: _Patient = _patients[who]
+		if is_instance_valid(pt) and pt.visible and pt.hit_screen(pos):
+			get_viewport().set_input_as_handled()
+			_pick("patient:" + who)
+			return
+	# Juan: his last line again (no help step).
+	if _accepting and not _busy and _juan.hit_screen(pos) and _cue.is_valid():
+		get_viewport().set_input_as_handled()
+		_help.cancel()
+		_busy = true
+		await _cue.call(1)
+		_after_line()
+
+
+# --- the bar ---------------------------------------------------------------------------------
+
+func _build_bar() -> void:
+	_bar = CanvasLayer.new()
+	_bar.layer = 8
+	_bar.visible = false
+	add_child(_bar)
+	_bar.add_child(Episode.make_bar_panel())
+	_bar_row = HBoxContainer.new()
+	_bar_row.position = Vector2(0, Episode.BAR_TOP + 8)
+	_bar_row.size = Vector2(1280, Episode.BAR_HEIGHT - 16)
+	_bar_row.alignment = BoxContainer.ALIGNMENT_CENTER
+	_bar_row.add_theme_constant_override("separation", 8)
+	_bar.add_child(_bar_row)
+
+
+func _clear_bar() -> void:
+	for c in _bar_row.get_children():
+		_bar_row.remove_child(c)
+		c.queue_free()
+	_tiles.clear()
+	_reply = null
+	_bar.visible = false
+
+
+func _show_reply() -> void:
+	_clear_bar()
+	var b := Button.new()
+	b.text = Phrases.text(Episode.language, e7.WHATS_WRONG)
+	b.set_meta(HoverNames.META_TRANSLATE, func(): return Phrases.translation(Episode.l1(), e7.WHATS_WRONG))
+	b.custom_minimum_size = Vector2(340, 72)
+	_style_button(b, Color(0.32, 0.55, 0.36))
+	b.pressed.connect(func(): _pick("reply"))
+	_bar_row.add_child(b)
+	_reply = b
+	_bar.visible = true
+
+
+func _show_supplies() -> void:
+	_clear_bar()
+	for item in ClinicPhrases.ITEMS:
+		var t := _Tile.new()
+		t.item = item
+		t.custom_minimum_size = TILE
+		t.set_meta(HoverNames.META_ID, "name_e7_" + item)
+		t.clicked.connect(func(): _pick("tile:" + item))
+		_bar_row.add_child(t)
+		_tiles[item] = t
+	_bar.visible = true
+
+
+func _set_held(item: String) -> void:
+	_held = item
+	for it in _tiles:
+		_tiles[it].selected = it == item
+
+
+func _style_button(b: Button, color: Color) -> void:
+	b.focus_mode = Control.FOCUS_NONE
+	b.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	b.add_theme_font_size_override("font_size", 28)
+	for state in ["normal", "hover", "pressed", "disabled"]:
+		var sb := StyleBoxFlat.new()
+		sb.bg_color = color.lightened(0.15) if state == "hover" else (color.darkened(0.15) if state == "pressed" else color)
+		sb.set_corner_radius_all(16)
+		sb.border_color = Color(0.1, 0.1, 0.1)
+		sb.set_border_width_all(3)
+		b.add_theme_stylebox_override(state, sb)
+	for k in ["font_color", "font_hover_color", "font_pressed_color"]:
+		b.add_theme_color_override(k, Color.WHITE)
+
+
+## A patient (any head/body NPC): standing (feet at the node), walking,
+## seated in the waiting room, with a mood face.
+class _Patient:
+	extends Node2D
+	var who := ""
+	var mood := ""
+	var seated := false
+	var _day: ClinicDay
+	var _figure: NpcFigure
+
+	func _init(speaker: String, day: ClinicDay) -> void:
+		who = speaker
+		_day = day
+
+	func _ready() -> void:
+		texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
+		_figure = NpcFigure.new()
+		_figure.npc = Cast.npc_for(who)
+		_figure.tappable = false
+		add_child(_figure)
+		_figure.set_pose("waiting", true)
+		_size()
+
+	func place_at(v: Vector2) -> void:
+		position = v
+		_size()
+
+	func _size() -> void:
+		if _figure == null:
+			return
+		if seated:
+			_figure.sit_at(Vector2.ZERO, _day.seated_height, "sit_facing")
+		else:
+			_figure.stand_at(Vector2.ZERO, _day.height_at(position.y))
+
+	func sit() -> void:
+		seated = true
+		_figure.set_flipped(false, true)
+		_figure.set_pose("sit_facing", true)
+		_size()
+
+	func stand() -> void:
+		seated = false
+		_figure.set_pose("waiting", true)
+		_size()
+
+	func set_pose(p: String) -> void:
+		if seated:
+			return
+		_figure.set_pose(p)
+
+	## A mood (Episode7Story's: tired, sick, worried, sad, mad) or "happy",
+	## "laughing": the face, on whatever pose they're in.
+	func set_mood(m: String) -> void:
+		mood = m
+		match m:
+			"":
+				_figure.clear_face()
+			"happy":
+				_figure.set_face("Happy", "TalkHappy")
+			"laughing":
+				_figure.set_face("Laughing", "Laughing")
+			"sad":
+				_figure.set_face("Sad", "TalkSad")
+			"mad":
+				_figure.set_face("Mad", "TalkMad")
+			_:
+				var m_: Array = ClinicPhrases.MOODS.get(m, [])
+				if not m_.is_empty():
+					_figure.set_face(m_[0])
+
+	func set_talking(on: bool) -> void:
+		_figure.set_talking(on)
+
+	## Faces left (true) or right.
+	func flip(on: bool) -> void:
+		_figure.set_flipped(on)
+
+	func hop(h: float) -> void:
+		Fx.hop(_figure, h)
+
+	func hit_screen(pos: Vector2) -> bool:
+		return is_visible_in_tree() and _figure.is_on(get_canvas_transform().affine_inverse() * pos)
+
+	## Fades in or out (awaitable), as one picture.
+	func fade(to: float, secs: float) -> void:
+		if to > 0.0:
+			visible = true
+		var group := CanvasGroup.new()
+		group.self_modulate.a = 1.0 - to
+		add_child(group)
+		_figure.reparent(group, false)
+		var t := create_tween()
+		t.tween_property(group, "self_modulate:a", to, secs)
+		await t.finished
+		if not is_instance_valid(_figure):
+			return
+		_figure.reparent(self, false)
+		group.queue_free()
+		visible = to > 0.0
+
+
+## A supply tile in the bar: the item drawn in code. Click it to pick it up
+## (it lights up), then click the patient.
+class _Tile:
+	extends Control
+	signal clicked
+	var item := ""
+	var selected := false:
+		set(v):
+			selected = v
+			queue_redraw()
+
+	func _init() -> void:
+		mouse_filter = Control.MOUSE_FILTER_STOP
+		mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+
+	func _gui_input(event: InputEvent) -> void:
+		if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
+			accept_event()
+			clicked.emit()
+
+	func _draw() -> void:
+		var sz := size
+		var sb := StyleBoxFlat.new()
+		sb.bg_color = Color(1.0, 0.88, 0.45) if selected else Color(0.93, 0.89, 0.8)
+		sb.set_corner_radius_all(12)
+		sb.border_color = Color(0.25, 0.2, 0.15)
+		sb.set_border_width_all(3 if selected else 2)
+		draw_style_box(sb, Rect2(Vector2.ZERO, sz))
+		ClinicSupplies.draw_item(self, item, sz / 2.0, minf(sz.x, sz.y) * 0.7)

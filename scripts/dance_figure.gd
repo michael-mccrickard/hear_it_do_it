@@ -1,6 +1,6 @@
 class_name DanceFigure
 extends Node2D
-## One dancer in Episode 7's dance test (dance_floor.gd): a head/body NPC drawn
+## One dancer in Episode 8's dance test (dance_floor.gd): a head/body NPC drawn
 ## from its data file (data/npc/<npc>.tres) like NpcFigure, but made for cuts
 ## on the beat: no dissolves, any head on any body, the origin at the feet,
 ## and a flip so it can face either way.

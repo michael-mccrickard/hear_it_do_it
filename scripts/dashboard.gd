@@ -40,12 +40,13 @@ const VOICES := {
 	"lucia": {"es": ["es-MX", "Mia"], "en": ["en-US", "Salli"]},
 	"isabella": {"es": ["es-US", "Lupe"], "en": ["en-US", "Kimberly"]},
 	"juan": {"es": ["es-MX", "Andres"], "en": ["en-US", "Stephen"]},
+	"manuel": {"es": ["es-MX", "Andres"], "en": ["en-US", "Stephen"]},
 	"you": {"es": ["es-ES", "Lucia"], "en": ["en-US", "Danielle"]},
 }
 ## Speaker folders in panel order, with the names the panel shows.
 const NPCS := [["jorge", "Jorge"], ["rosa", "Rosa"], ["baker", "Gabriel"],
 	["dress_owner", "Julia"], ["wine_seller", "Carlos"], ["maria", "María"], ["lucia", "Lucía"], ["isabella", "Isabella"],
-	["juan", "Juan"],
+	["juan", "Juan"], ["manuel", "Manuel"],
 	["you", "You (player)"]]
 const LANGS := ["es", "en"]
 const EL_VOICES := "res://tools/elevenlabs_voices.json"

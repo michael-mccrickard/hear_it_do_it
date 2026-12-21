@@ -1160,6 +1160,348 @@
 [es/dress_owner/e6p_hat_purple] con el sombrero morado.
 [es/dress_owner/e6p_hat_orange] con el sombrero anaranjado.
 [es/you/e6_y_sorry] Lo siento, ahora lo cambio.
+[es/juan/e7_note] Hoy abro la clínica nueva. Necesito ayuda en la recepción.
+[es/juan/e7_j1] ¡Buenos días! Soy Juan. Soy el doctor.
+[es/juan/e7_j2] Esta es la clínica nueva.
+[es/juan/e7_j3] Necesito tu ayuda aquí.
+[es/juan/e7_que] ¿Qué le pasa?
+[es/juan/e7_j_look] Mira.
+[es/juan/e5_r1] Muy bien.
+[es/juan/e7_j_you] Ahora tú.
+[es/juan/e7_j_pase] Pase, por favor.
+[es/juan/e7_j_no] No, eso no.
+[es/juan/e7_j_lunch] ¡Qué día! Vamos a comer.
+[es/juan/e7_j_vet] ¡Pero soy doctor, no veterinario!
+[es/juan/e7_j_rosa] Dale la venda a Rosa.
+[es/juan/e7_j_close] Ya está. ¡Hasta mañana!
+[es/juan/e7_j_heart_ok] Su corazón está bien.
+[es/juan/e7_j_love] ¿Enamorado? ¿De quién?
+[es/juan/e7_j_ayay] ¡Ay, ay, ay!
+[es/juan/e7_bd] Buenos días.
+[es/juan/e7_bt] Buenas tardes.
+[es/juan/e7_laugh] ¡Ja, ja, ja!
+[es/juan/e7_j_sit] Siéntese, por favor.
+[es/juan/e7_j_mouth] Abra la boca.
+[es/juan/e7_j_breathe] Respire hondo.
+[es/juan/e7p_call_m_tired] Llama al hombre que está cansado.
+[es/juan/e7p_call_m_sick] Llama al hombre que está enfermo.
+[es/juan/e7p_call_m_worried] Llama al hombre que está preocupado.
+[es/juan/e7p_call_m_sad] Llama al hombre que está triste.
+[es/juan/e7p_call_m_mad] Llama al hombre que está enojado.
+[es/juan/e7p_callp_m_cabeza] Llama al hombre que tiene dolor de cabeza.
+[es/juan/e7p_callp_m_estomago] Llama al hombre que tiene dolor de estómago.
+[es/juan/e7p_callp_m_espalda] Llama al hombre que tiene dolor de espalda.
+[es/juan/e7p_callp_m_cuello] Llama al hombre que tiene dolor de cuello.
+[es/juan/e7p_callp_m_diente] Llama al hombre que tiene dolor de muelas.
+[es/juan/e7p_callp_m_rodilla] Llama al hombre que tiene dolor de rodilla.
+[es/juan/e7p_callp_m_pies] Llama al hombre que tiene dolor de pies.
+[es/juan/e7p_give_m_hielo] Dale el hielo.
+[es/juan/e7p_give_m_venda] Dale la venda.
+[es/juan/e7p_give_m_curita] Dale la curita.
+[es/juan/e7p_give_m_muleta] Dale la muleta.
+[es/juan/e7p_give_m_agua] Dale el agua.
+[es/juan/e7p_give_m_te] Dale el té.
+[es/juan/e7p_give_m_bolsa] Dale la bolsa de agua caliente.
+[es/juan/e7p_give_m_termometro] Dale el termómetro.
+[es/juan/e7p_call_f_tired] Llama a la mujer que está cansada.
+[es/juan/e7p_call_f_sick] Llama a la mujer que está enferma.
+[es/juan/e7p_call_f_worried] Llama a la mujer que está preocupada.
+[es/juan/e7p_call_f_sad] Llama a la mujer que está triste.
+[es/juan/e7p_call_f_mad] Llama a la mujer que está enojada.
+[es/juan/e7p_callp_f_cabeza] Llama a la mujer que tiene dolor de cabeza.
+[es/juan/e7p_callp_f_estomago] Llama a la mujer que tiene dolor de estómago.
+[es/juan/e7p_callp_f_espalda] Llama a la mujer que tiene dolor de espalda.
+[es/juan/e7p_callp_f_cuello] Llama a la mujer que tiene dolor de cuello.
+[es/juan/e7p_callp_f_diente] Llama a la mujer que tiene dolor de muelas.
+[es/juan/e7p_callp_f_rodilla] Llama a la mujer que tiene dolor de rodilla.
+[es/juan/e7p_callp_f_pies] Llama a la mujer que tiene dolor de pies.
+[es/juan/e7p_give_f_hielo] Dale el hielo.
+[es/juan/e7p_give_f_venda] Dale la venda.
+[es/juan/e7p_give_f_curita] Dale la curita.
+[es/juan/e7p_give_f_muleta] Dale la muleta.
+[es/juan/e7p_give_f_agua] Dale el agua.
+[es/juan/e7p_give_f_te] Dale el té.
+[es/juan/e7p_give_f_bolsa] Dale la bolsa de agua caliente.
+[es/juan/e7p_give_f_termometro] Dale el termómetro.
+[es/juan/e7p_q_cabeza] ¿Le duele la cabeza?
+[es/juan/e7p_q_estomago] ¿Le duele el estómago?
+[es/juan/e7p_q_espalda] ¿Le duele la espalda?
+[es/juan/e7p_q_cuello] ¿Le duele el cuello?
+[es/juan/e7p_q_hombro] ¿Le duele el hombro?
+[es/juan/e7p_q_brazo] ¿Le duele el brazo?
+[es/juan/e7p_q_pierna] ¿Le duele la pierna?
+[es/juan/e7p_q_rodilla] ¿Le duele la rodilla?
+[es/juan/e7p_q_pie] ¿Le duele el pie?
+[es/juan/e7p_q_mano_r] ¿Le duele la mano derecha?
+[es/juan/e7p_q_mano_l] ¿Le duele la mano izquierda?
+[es/juan/e7p_q_brazo_r] ¿Le duele el brazo derecho?
+[es/juan/e7p_q_brazo_l] ¿Le duele el brazo izquierdo?
+[es/juan/e7p_q_pierna_r] ¿Le duele la pierna derecha?
+[es/juan/e7p_q_pierna_l] ¿Le duele la pierna izquierda?
+[es/juan/e7p_q_rodilla_r] ¿Le duele la rodilla derecha?
+[es/juan/e7p_q_rodilla_l] ¿Le duele la rodilla izquierda?
+[es/juan/e7p_q_pie_r] ¿Le duele el pie derecho?
+[es/juan/e7p_q_pie_l] ¿Le duele el pie izquierdo?
+[es/juan/e7p_q_hombro_r] ¿Le duele el hombro derecho?
+[es/juan/e7p_q_hombro_l] ¿Le duele el hombro izquierdo?
+[es/juan/e7p_q_ojo_r] ¿Le duele el ojo derecho?
+[es/juan/e7p_q_oreja_l] ¿Le duele la oreja izquierda?
+[es/juan/e7p_qs_pie] ¿Le duelen los pies?
+[es/juan/e7p_qs_ojo] ¿Le duelen los ojos?
+[es/juan/e7p_qs_rodilla] ¿Le duelen las rodillas?
+[es/juan/e7p_qs_oreja] ¿Le duelen las orejas?
+[es/juan/e7p_q_nariz] ¿Le duele la nariz?
+[es/juan/e7p_q_boca] ¿Le duele la boca?
+[es/juan/e7p_q_diente] ¿Le duele un diente?
+[es/you/e7_que] ¿Qué le pasa?
+[es/jorge/e7_bd] Buenos días.
+[es/jorge/e7_bt] Buenas tardes.
+[es/jorge/e7_there] Sí, ahí.
+[es/jorge/e7_me] ¿Yo? No, no.
+[es/jorge/e7_yes_doc] Sí, doctor.
+[es/jorge/e7_better] Me siento mejor. ¡Gracias, doctor!
+[es/jorge/e7_again] ¡Hola otra vez!
+[es/jorge/e7_other] Ahora me duele otra cosa.
+[es/jorge/e7_wait] ¡Estoy esperando mucho!
+[es/jorge/e7_c_fell] Me caí.
+[es/jorge/e7_c_cake] Comí mucho pastel.
+[es/jorge/e7_c_work] Trabajé mucho.
+[es/jorge/e7_c_ran] Corrí mucho.
+[es/jorge/e7_c_read] Leí mucho.
+[es/jorge/e7p_hurt_cabeza] Me duele la cabeza.
+[es/jorge/e7p_hurt_estomago] Me duele el estómago.
+[es/jorge/e7p_hurt_espalda] Me duele la espalda.
+[es/jorge/e7p_hurt_cuello] Me duele el cuello.
+[es/jorge/e7p_hurt_hombro] Me duele el hombro.
+[es/jorge/e7p_hurt_brazo] Me duele el brazo.
+[es/jorge/e7p_hurt_pierna] Me duele la pierna.
+[es/jorge/e7p_hurt_rodilla] Me duele la rodilla.
+[es/jorge/e7p_hurt_pie] Me duele el pie.
+[es/jorge/e7p_hurt_mano_r] Me duele la mano derecha.
+[es/jorge/e7p_hurt_mano_l] Me duele la mano izquierda.
+[es/jorge/e7p_hurt_brazo_r] Me duele el brazo derecho.
+[es/jorge/e7p_hurt_brazo_l] Me duele el brazo izquierdo.
+[es/jorge/e7p_hurt_pierna_r] Me duele la pierna derecha.
+[es/jorge/e7p_hurt_pierna_l] Me duele la pierna izquierda.
+[es/jorge/e7p_hurt_rodilla_r] Me duele la rodilla derecha.
+[es/jorge/e7p_hurt_rodilla_l] Me duele la rodilla izquierda.
+[es/jorge/e7p_hurt_pie_r] Me duele el pie derecho.
+[es/jorge/e7p_hurt_pie_l] Me duele el pie izquierdo.
+[es/jorge/e7p_hurt_hombro_r] Me duele el hombro derecho.
+[es/jorge/e7p_hurt_hombro_l] Me duele el hombro izquierdo.
+[es/jorge/e7p_hurt_ojo_r] Me duele el ojo derecho.
+[es/jorge/e7p_hurt_oreja_l] Me duele la oreja izquierda.
+[es/jorge/e7p_hurts_pie] Me duelen los pies.
+[es/jorge/e7p_hurts_ojo] Me duelen los ojos.
+[es/jorge/e7p_hurts_rodilla] Me duelen las rodillas.
+[es/jorge/e7p_hurts_oreja] Me duelen las orejas.
+[es/jorge/e7p_hurt_nariz] Me duele la nariz.
+[es/jorge/e7p_hurt_boca] Me duele la boca.
+[es/jorge/e7p_hurt_diente] Me duele un diente.
+[es/jorge/e7p_mood_tired_m] Estoy cansado.
+[es/jorge/e7p_mood_sick_m] Estoy enfermo.
+[es/jorge/e7p_mood_worried_m] Estoy preocupado.
+[es/jorge/e7p_mood_sad_m] Estoy triste.
+[es/jorge/e7p_mood_mad_m] Estoy enojado.
+[es/isabella/e7_bd] Buenos días.
+[es/isabella/e7_bt] Buenas tardes.
+[es/isabella/e7_there] Sí, ahí.
+[es/isabella/e7_me] ¿Yo? No, no.
+[es/isabella/e7_yes_doc] Sí, doctor.
+[es/isabella/e7_better] Me siento mejor. ¡Gracias, doctor!
+[es/isabella/e7_again] ¡Hola otra vez!
+[es/isabella/e7_other] Ahora me duele otra cosa.
+[es/isabella/e7_wait] ¡Estoy esperando mucho!
+[es/isabella/e7_c_fell] Me caí.
+[es/isabella/e7_c_cake] Comí mucho pastel.
+[es/isabella/e7_c_work] Trabajé mucho.
+[es/isabella/e7_c_ran] Corrí mucho.
+[es/isabella/e7_c_read] Leí mucho.
+[es/isabella/e7p_hurt_cabeza] Me duele la cabeza.
+[es/isabella/e7p_hurt_estomago] Me duele el estómago.
+[es/isabella/e7p_hurt_espalda] Me duele la espalda.
+[es/isabella/e7p_hurt_cuello] Me duele el cuello.
+[es/isabella/e7p_hurt_hombro] Me duele el hombro.
+[es/isabella/e7p_hurt_brazo] Me duele el brazo.
+[es/isabella/e7p_hurt_pierna] Me duele la pierna.
+[es/isabella/e7p_hurt_rodilla] Me duele la rodilla.
+[es/isabella/e7p_hurt_pie] Me duele el pie.
+[es/isabella/e7p_hurt_mano_r] Me duele la mano derecha.
+[es/isabella/e7p_hurt_mano_l] Me duele la mano izquierda.
+[es/isabella/e7p_hurt_brazo_r] Me duele el brazo derecho.
+[es/isabella/e7p_hurt_brazo_l] Me duele el brazo izquierdo.
+[es/isabella/e7p_hurt_pierna_r] Me duele la pierna derecha.
+[es/isabella/e7p_hurt_pierna_l] Me duele la pierna izquierda.
+[es/isabella/e7p_hurt_rodilla_r] Me duele la rodilla derecha.
+[es/isabella/e7p_hurt_rodilla_l] Me duele la rodilla izquierda.
+[es/isabella/e7p_hurt_pie_r] Me duele el pie derecho.
+[es/isabella/e7p_hurt_pie_l] Me duele el pie izquierdo.
+[es/isabella/e7p_hurt_hombro_r] Me duele el hombro derecho.
+[es/isabella/e7p_hurt_hombro_l] Me duele el hombro izquierdo.
+[es/isabella/e7p_hurt_ojo_r] Me duele el ojo derecho.
+[es/isabella/e7p_hurt_oreja_l] Me duele la oreja izquierda.
+[es/isabella/e7p_hurts_pie] Me duelen los pies.
+[es/isabella/e7p_hurts_ojo] Me duelen los ojos.
+[es/isabella/e7p_hurts_rodilla] Me duelen las rodillas.
+[es/isabella/e7p_hurts_oreja] Me duelen las orejas.
+[es/isabella/e7p_hurt_nariz] Me duele la nariz.
+[es/isabella/e7p_hurt_boca] Me duele la boca.
+[es/isabella/e7p_hurt_diente] Me duele un diente.
+[es/isabella/e7p_mood_tired_f] Estoy cansada.
+[es/isabella/e7p_mood_sick_f] Estoy enferma.
+[es/isabella/e7p_mood_worried_f] Estoy preocupada.
+[es/isabella/e7p_mood_sad_f] Estoy triste.
+[es/isabella/e7p_mood_mad_f] Estoy enojada.
+[es/lucia/e7_bd] Buenos días.
+[es/lucia/e7_bt] Buenas tardes.
+[es/lucia/e7_there] Sí, ahí.
+[es/lucia/e7_me] ¿Yo? No, no.
+[es/lucia/e7_yes_doc] Sí, doctor.
+[es/lucia/e7_better] Me siento mejor. ¡Gracias, doctor!
+[es/lucia/e7_again] ¡Hola otra vez!
+[es/lucia/e7_other] Ahora me duele otra cosa.
+[es/lucia/e7_wait] ¡Estoy esperando mucho!
+[es/lucia/e7_c_fell] Me caí.
+[es/lucia/e7_c_cake] Comí mucho pastel.
+[es/lucia/e7_c_work] Trabajé mucho.
+[es/lucia/e7_c_ran] Corrí mucho.
+[es/lucia/e7_c_read] Leí mucho.
+[es/lucia/e7p_hurt_cabeza] Me duele la cabeza.
+[es/lucia/e7p_hurt_estomago] Me duele el estómago.
+[es/lucia/e7p_hurt_espalda] Me duele la espalda.
+[es/lucia/e7p_hurt_cuello] Me duele el cuello.
+[es/lucia/e7p_hurt_hombro] Me duele el hombro.
+[es/lucia/e7p_hurt_brazo] Me duele el brazo.
+[es/lucia/e7p_hurt_pierna] Me duele la pierna.
+[es/lucia/e7p_hurt_rodilla] Me duele la rodilla.
+[es/lucia/e7p_hurt_pie] Me duele el pie.
+[es/lucia/e7p_hurt_mano_r] Me duele la mano derecha.
+[es/lucia/e7p_hurt_mano_l] Me duele la mano izquierda.
+[es/lucia/e7p_hurt_brazo_r] Me duele el brazo derecho.
+[es/lucia/e7p_hurt_brazo_l] Me duele el brazo izquierdo.
+[es/lucia/e7p_hurt_pierna_r] Me duele la pierna derecha.
+[es/lucia/e7p_hurt_pierna_l] Me duele la pierna izquierda.
+[es/lucia/e7p_hurt_rodilla_r] Me duele la rodilla derecha.
+[es/lucia/e7p_hurt_rodilla_l] Me duele la rodilla izquierda.
+[es/lucia/e7p_hurt_pie_r] Me duele el pie derecho.
+[es/lucia/e7p_hurt_pie_l] Me duele el pie izquierdo.
+[es/lucia/e7p_hurt_hombro_r] Me duele el hombro derecho.
+[es/lucia/e7p_hurt_hombro_l] Me duele el hombro izquierdo.
+[es/lucia/e7p_hurt_ojo_r] Me duele el ojo derecho.
+[es/lucia/e7p_hurt_oreja_l] Me duele la oreja izquierda.
+[es/lucia/e7p_hurts_pie] Me duelen los pies.
+[es/lucia/e7p_hurts_ojo] Me duelen los ojos.
+[es/lucia/e7p_hurts_rodilla] Me duelen las rodillas.
+[es/lucia/e7p_hurts_oreja] Me duelen las orejas.
+[es/lucia/e7p_hurt_nariz] Me duele la nariz.
+[es/lucia/e7p_hurt_boca] Me duele la boca.
+[es/lucia/e7p_hurt_diente] Me duele un diente.
+[es/lucia/e7p_mood_tired_f] Estoy cansada.
+[es/lucia/e7p_mood_sick_f] Estoy enferma.
+[es/lucia/e7p_mood_worried_f] Estoy preocupada.
+[es/lucia/e7p_mood_sad_f] Estoy triste.
+[es/lucia/e7p_mood_mad_f] Estoy enojada.
+[es/baker/e7_bd] Buenos días.
+[es/baker/e7_bt] Buenas tardes.
+[es/baker/e7_there] Sí, ahí.
+[es/baker/e6_nono] No, no.
+[es/baker/e7_me] ¿Yo? No, no.
+[es/baker/e7_yes_doc] Sí, doctor.
+[es/baker/e7_better] Me siento mejor. ¡Gracias, doctor!
+[es/baker/e7_again] ¡Hola otra vez!
+[es/baker/e7_other] Ahora me duele otra cosa.
+[es/baker/e7_wait] ¡Estoy esperando mucho!
+[es/baker/e7_c_fell] Me caí.
+[es/baker/e7_c_cake] Comí mucho pastel.
+[es/baker/e7_c_work] Trabajé mucho.
+[es/baker/e7_c_ran] Corrí mucho.
+[es/baker/e7_c_read] Leí mucho.
+[es/baker/e7p_hurt_cabeza] Me duele la cabeza.
+[es/baker/e7p_hurt_estomago] Me duele el estómago.
+[es/baker/e7p_hurt_espalda] Me duele la espalda.
+[es/baker/e7p_hurt_cuello] Me duele el cuello.
+[es/baker/e7p_hurt_hombro] Me duele el hombro.
+[es/baker/e7p_hurt_brazo] Me duele el brazo.
+[es/baker/e7p_hurt_pierna] Me duele la pierna.
+[es/baker/e7p_hurt_rodilla] Me duele la rodilla.
+[es/baker/e7p_hurt_pie] Me duele el pie.
+[es/baker/e7p_hurt_mano_r] Me duele la mano derecha.
+[es/baker/e7p_hurt_mano_l] Me duele la mano izquierda.
+[es/baker/e7p_hurt_brazo_r] Me duele el brazo derecho.
+[es/baker/e7p_hurt_brazo_l] Me duele el brazo izquierdo.
+[es/baker/e7p_hurt_pierna_r] Me duele la pierna derecha.
+[es/baker/e7p_hurt_pierna_l] Me duele la pierna izquierda.
+[es/baker/e7p_hurt_rodilla_r] Me duele la rodilla derecha.
+[es/baker/e7p_hurt_rodilla_l] Me duele la rodilla izquierda.
+[es/baker/e7p_hurt_pie_r] Me duele el pie derecho.
+[es/baker/e7p_hurt_pie_l] Me duele el pie izquierdo.
+[es/baker/e7p_hurt_hombro_r] Me duele el hombro derecho.
+[es/baker/e7p_hurt_hombro_l] Me duele el hombro izquierdo.
+[es/baker/e7p_hurt_ojo_r] Me duele el ojo derecho.
+[es/baker/e7p_hurt_oreja_l] Me duele la oreja izquierda.
+[es/baker/e7p_hurts_pie] Me duelen los pies.
+[es/baker/e7p_hurts_ojo] Me duelen los ojos.
+[es/baker/e7p_hurts_rodilla] Me duelen las rodillas.
+[es/baker/e7p_hurts_oreja] Me duelen las orejas.
+[es/baker/e7p_hurt_nariz] Me duele la nariz.
+[es/baker/e7p_hurt_boca] Me duele la boca.
+[es/baker/e7p_hurt_diente] Me duele un diente.
+[es/baker/e7_g_tired] Estoy muy cansado. Trabajo mucho en el café.
+[es/dress_owner/e7_bt] Buenas tardes.
+[es/dress_owner/e7_there] Sí, ahí.
+[es/dress_owner/e6_nono] No, no.
+[es/dress_owner/e7_me] ¿Yo? No, no.
+[es/dress_owner/e7_yes_doc] Sí, doctor.
+[es/dress_owner/e7_better] Me siento mejor. ¡Gracias, doctor!
+[es/dress_owner/e7_ju_worried] Estoy muy preocupada por el café.
+[es/dress_owner/e7p_hurt_espalda] Me duele la espalda.
+[es/manuel/e7_bd] Buenos días.
+[es/manuel/e7_bt] Buenas tardes.
+[es/manuel/e7_there] Sí, ahí.
+[es/manuel/e6_nono] No, no.
+[es/manuel/e7_me] ¿Yo? No, no.
+[es/manuel/e7_yes_doc] Sí, doctor.
+[es/manuel/e7_better] Me siento mejor. ¡Gracias, doctor!
+[es/manuel/e7_again] ¡Hola otra vez!
+[es/manuel/e7_other] Ahora me duele otra cosa.
+[es/manuel/e7_wait] ¡Estoy esperando mucho!
+[es/manuel/e7p_hurt_mano_r] Me duele la mano derecha.
+[es/manuel/e7p_hurt_mano_l] Me duele la mano izquierda.
+[es/manuel/e7p_hurt_brazo_r] Me duele el brazo derecho.
+[es/manuel/e7p_hurt_brazo_l] Me duele el brazo izquierdo.
+[es/manuel/e7p_hurt_pierna_r] Me duele la pierna derecha.
+[es/manuel/e7p_hurt_pierna_l] Me duele la pierna izquierda.
+[es/manuel/e7p_hurt_rodilla_r] Me duele la rodilla derecha.
+[es/manuel/e7p_hurt_rodilla_l] Me duele la rodilla izquierda.
+[es/manuel/e7p_hurt_pie_r] Me duele el pie derecho.
+[es/manuel/e7p_hurt_pie_l] Me duele el pie izquierdo.
+[es/manuel/e7p_hurt_hombro_r] Me duele el hombro derecho.
+[es/manuel/e7p_hurt_hombro_l] Me duele el hombro izquierdo.
+[es/manuel/e7p_hurt_ojo_r] Me duele el ojo derecho.
+[es/manuel/e7p_hurt_oreja_l] Me duele la oreja izquierda.
+[es/manuel/e7p_hurts_pie] Me duelen los pies.
+[es/manuel/e7p_hurts_ojo] Me duelen los ojos.
+[es/manuel/e7p_hurts_rodilla] Me duelen las rodillas.
+[es/manuel/e7p_hurts_oreja] Me duelen las orejas.
+[es/manuel/e7p_hurt_nariz] Me duele la nariz.
+[es/manuel/e7p_hurt_boca] Me duele la boca.
+[es/manuel/e7p_hurt_diente] Me duele un diente.
+[es/manuel/e7p_hurt_cabeza] Me duele la cabeza.
+[es/manuel/e7p_hurt_estomago] Me duele el estómago.
+[es/manuel/e7p_mood_tired_m] Estoy cansado.
+[es/manuel/e7p_mood_sick_m] Estoy enfermo.
+[es/manuel/e7p_mood_worried_m] Estoy preocupado.
+[es/manuel/e7p_mood_sad_m] Estoy triste.
+[es/manuel/e7p_mood_mad_m] Estoy enojado.
+[es/manuel/e7_m_new] Me llamo Manuel. Soy nuevo aquí.
+[es/rosa/e7_bt] Buenas tardes.
+[es/rosa/e7_r_paw] A Canela le duele la pata.
+[es/rosa/e7_thanks_doc] ¡Gracias, doctor!
+[es/rosa/e7_laugh] ¡Ja, ja, ja!
+[es/wine_seller/e7_bt] Buenas tardes.
+[es/wine_seller/e7_ca_heart] Me duele... el corazón.
+[es/wine_seller/e7_ca_love] No, doctor. Estoy enamorado.
+[es/wine_seller/e7_ca_julia] De Julia.
 [es/baker/e2_x1] ¡Dios mío! ¡Alto!
 [es/dress_owner/e2_x2] ¡No, no! ¡Perro malo!
 [es/wine_seller/e2_x3] ¡Fuera de aquí! ¡Ya!
@@ -2325,6 +2667,348 @@
 [en/dress_owner/e6p_hat_purple] with the purple hat.
 [en/dress_owner/e6p_hat_orange] with the orange hat.
 [en/you/e6_y_sorry] I'm sorry, I'll change it right away.
+[en/juan/e7_note] I'm opening the new clinic today. I need help at the front desk.
+[en/juan/e7_j1] Good morning! I'm John. I'm the doctor.
+[en/juan/e7_j2] This is the new clinic.
+[en/juan/e7_j3] I need your help here.
+[en/juan/e7_que] What's the matter?
+[en/juan/e7_j_look] Look.
+[en/juan/e5_r1] Very good.
+[en/juan/e7_j_you] Now you.
+[en/juan/e7_j_pase] Come in, please.
+[en/juan/e7_j_no] No, not that.
+[en/juan/e7_j_lunch] What a day! Let's go eat.
+[en/juan/e7_j_vet] But I'm a doctor, not a vet!
+[en/juan/e7_j_rosa] Give Rosa the bandage.
+[en/juan/e7_j_close] That's it. See you tomorrow!
+[en/juan/e7_j_heart_ok] Your heart is fine.
+[en/juan/e7_j_love] In love? With whom?
+[en/juan/e7_j_ayay] Oh, dear, oh, dear!
+[en/juan/e7_bd] Good morning.
+[en/juan/e7_bt] Good afternoon.
+[en/juan/e7_laugh] Ha, ha, ha!
+[en/juan/e7_j_sit] Have a seat, please.
+[en/juan/e7_j_mouth] Open your mouth.
+[en/juan/e7_j_breathe] Take a deep breath.
+[en/juan/e7p_call_m_tired] Call the man who's tired.
+[en/juan/e7p_call_m_sick] Call the man who's sick.
+[en/juan/e7p_call_m_worried] Call the man who's worried.
+[en/juan/e7p_call_m_sad] Call the man who's sad.
+[en/juan/e7p_call_m_mad] Call the man who's angry.
+[en/juan/e7p_callp_m_cabeza] Call the man who has a headache.
+[en/juan/e7p_callp_m_estomago] Call the man who has a stomachache.
+[en/juan/e7p_callp_m_espalda] Call the man who has a backache.
+[en/juan/e7p_callp_m_cuello] Call the man who has a sore neck.
+[en/juan/e7p_callp_m_diente] Call the man who has a toothache.
+[en/juan/e7p_callp_m_rodilla] Call the man who has a sore knee.
+[en/juan/e7p_callp_m_pies] Call the man who has sore feet.
+[en/juan/e7p_give_m_hielo] Give him the ice pack.
+[en/juan/e7p_give_m_venda] Give him the bandage.
+[en/juan/e7p_give_m_curita] Give him the small bandage.
+[en/juan/e7p_give_m_muleta] Give him the crutch.
+[en/juan/e7p_give_m_agua] Give him the water.
+[en/juan/e7p_give_m_te] Give him the tea.
+[en/juan/e7p_give_m_bolsa] Give him the hot water bottle.
+[en/juan/e7p_give_m_termometro] Give him the thermometer.
+[en/juan/e7p_call_f_tired] Call the woman who's tired.
+[en/juan/e7p_call_f_sick] Call the woman who's sick.
+[en/juan/e7p_call_f_worried] Call the woman who's worried.
+[en/juan/e7p_call_f_sad] Call the woman who's sad.
+[en/juan/e7p_call_f_mad] Call the woman who's angry.
+[en/juan/e7p_callp_f_cabeza] Call the woman who has a headache.
+[en/juan/e7p_callp_f_estomago] Call the woman who has a stomachache.
+[en/juan/e7p_callp_f_espalda] Call the woman who has a backache.
+[en/juan/e7p_callp_f_cuello] Call the woman who has a sore neck.
+[en/juan/e7p_callp_f_diente] Call the woman who has a toothache.
+[en/juan/e7p_callp_f_rodilla] Call the woman who has a sore knee.
+[en/juan/e7p_callp_f_pies] Call the woman who has sore feet.
+[en/juan/e7p_give_f_hielo] Give her the ice pack.
+[en/juan/e7p_give_f_venda] Give her the bandage.
+[en/juan/e7p_give_f_curita] Give her the small bandage.
+[en/juan/e7p_give_f_muleta] Give her the crutch.
+[en/juan/e7p_give_f_agua] Give her the water.
+[en/juan/e7p_give_f_te] Give her the tea.
+[en/juan/e7p_give_f_bolsa] Give her the hot water bottle.
+[en/juan/e7p_give_f_termometro] Give her the thermometer.
+[en/juan/e7p_q_cabeza] Does your head hurt?
+[en/juan/e7p_q_estomago] Does your stomach hurt?
+[en/juan/e7p_q_espalda] Does your back hurt?
+[en/juan/e7p_q_cuello] Does your neck hurt?
+[en/juan/e7p_q_hombro] Does your shoulder hurt?
+[en/juan/e7p_q_brazo] Does your arm hurt?
+[en/juan/e7p_q_pierna] Does your leg hurt?
+[en/juan/e7p_q_rodilla] Does your knee hurt?
+[en/juan/e7p_q_pie] Does your foot hurt?
+[en/juan/e7p_q_mano_r] Does your right hand hurt?
+[en/juan/e7p_q_mano_l] Does your left hand hurt?
+[en/juan/e7p_q_brazo_r] Does your right arm hurt?
+[en/juan/e7p_q_brazo_l] Does your left arm hurt?
+[en/juan/e7p_q_pierna_r] Does your right leg hurt?
+[en/juan/e7p_q_pierna_l] Does your left leg hurt?
+[en/juan/e7p_q_rodilla_r] Does your right knee hurt?
+[en/juan/e7p_q_rodilla_l] Does your left knee hurt?
+[en/juan/e7p_q_pie_r] Does your right foot hurt?
+[en/juan/e7p_q_pie_l] Does your left foot hurt?
+[en/juan/e7p_q_hombro_r] Does your right shoulder hurt?
+[en/juan/e7p_q_hombro_l] Does your left shoulder hurt?
+[en/juan/e7p_q_ojo_r] Does your right eye hurt?
+[en/juan/e7p_q_oreja_l] Does your left ear hurt?
+[en/juan/e7p_qs_pie] Do your feet hurt?
+[en/juan/e7p_qs_ojo] Do your eyes hurt?
+[en/juan/e7p_qs_rodilla] Do your knees hurt?
+[en/juan/e7p_qs_oreja] Do your ears hurt?
+[en/juan/e7p_q_nariz] Does your nose hurt?
+[en/juan/e7p_q_boca] Does your mouth hurt?
+[en/juan/e7p_q_diente] Does your tooth hurt?
+[en/you/e7_que] What's the matter?
+[en/jorge/e7_bd] Good morning.
+[en/jorge/e7_bt] Good afternoon.
+[en/jorge/e7_there] Yes, there.
+[en/jorge/e7_me] Me? No, no.
+[en/jorge/e7_yes_doc] Yes, doctor.
+[en/jorge/e7_better] I feel better. Thank you, doctor!
+[en/jorge/e7_again] Hello again!
+[en/jorge/e7_other] Now something else hurts.
+[en/jorge/e7_wait] I've been waiting so long!
+[en/jorge/e7_c_fell] I fell.
+[en/jorge/e7_c_cake] I ate a lot of cake.
+[en/jorge/e7_c_work] I worked a lot.
+[en/jorge/e7_c_ran] I ran a lot.
+[en/jorge/e7_c_read] I read a lot.
+[en/jorge/e7p_hurt_cabeza] My head hurts.
+[en/jorge/e7p_hurt_estomago] My stomach hurts.
+[en/jorge/e7p_hurt_espalda] My back hurts.
+[en/jorge/e7p_hurt_cuello] My neck hurts.
+[en/jorge/e7p_hurt_hombro] My shoulder hurts.
+[en/jorge/e7p_hurt_brazo] My arm hurts.
+[en/jorge/e7p_hurt_pierna] My leg hurts.
+[en/jorge/e7p_hurt_rodilla] My knee hurts.
+[en/jorge/e7p_hurt_pie] My foot hurts.
+[en/jorge/e7p_hurt_mano_r] My right hand hurts.
+[en/jorge/e7p_hurt_mano_l] My left hand hurts.
+[en/jorge/e7p_hurt_brazo_r] My right arm hurts.
+[en/jorge/e7p_hurt_brazo_l] My left arm hurts.
+[en/jorge/e7p_hurt_pierna_r] My right leg hurts.
+[en/jorge/e7p_hurt_pierna_l] My left leg hurts.
+[en/jorge/e7p_hurt_rodilla_r] My right knee hurts.
+[en/jorge/e7p_hurt_rodilla_l] My left knee hurts.
+[en/jorge/e7p_hurt_pie_r] My right foot hurts.
+[en/jorge/e7p_hurt_pie_l] My left foot hurts.
+[en/jorge/e7p_hurt_hombro_r] My right shoulder hurts.
+[en/jorge/e7p_hurt_hombro_l] My left shoulder hurts.
+[en/jorge/e7p_hurt_ojo_r] My right eye hurts.
+[en/jorge/e7p_hurt_oreja_l] My left ear hurts.
+[en/jorge/e7p_hurts_pie] My feet hurt.
+[en/jorge/e7p_hurts_ojo] My eyes hurt.
+[en/jorge/e7p_hurts_rodilla] My knees hurt.
+[en/jorge/e7p_hurts_oreja] My ears hurt.
+[en/jorge/e7p_hurt_nariz] My nose hurts.
+[en/jorge/e7p_hurt_boca] My mouth hurts.
+[en/jorge/e7p_hurt_diente] My tooth hurts.
+[en/jorge/e7p_mood_tired_m] I'm tired.
+[en/jorge/e7p_mood_sick_m] I'm sick.
+[en/jorge/e7p_mood_worried_m] I'm worried.
+[en/jorge/e7p_mood_sad_m] I'm sad.
+[en/jorge/e7p_mood_mad_m] I'm angry.
+[en/isabella/e7_bd] Good morning.
+[en/isabella/e7_bt] Good afternoon.
+[en/isabella/e7_there] Yes, there.
+[en/isabella/e7_me] Me? No, no.
+[en/isabella/e7_yes_doc] Yes, doctor.
+[en/isabella/e7_better] I feel better. Thank you, doctor!
+[en/isabella/e7_again] Hello again!
+[en/isabella/e7_other] Now something else hurts.
+[en/isabella/e7_wait] I've been waiting so long!
+[en/isabella/e7_c_fell] I fell.
+[en/isabella/e7_c_cake] I ate a lot of cake.
+[en/isabella/e7_c_work] I worked a lot.
+[en/isabella/e7_c_ran] I ran a lot.
+[en/isabella/e7_c_read] I read a lot.
+[en/isabella/e7p_hurt_cabeza] My head hurts.
+[en/isabella/e7p_hurt_estomago] My stomach hurts.
+[en/isabella/e7p_hurt_espalda] My back hurts.
+[en/isabella/e7p_hurt_cuello] My neck hurts.
+[en/isabella/e7p_hurt_hombro] My shoulder hurts.
+[en/isabella/e7p_hurt_brazo] My arm hurts.
+[en/isabella/e7p_hurt_pierna] My leg hurts.
+[en/isabella/e7p_hurt_rodilla] My knee hurts.
+[en/isabella/e7p_hurt_pie] My foot hurts.
+[en/isabella/e7p_hurt_mano_r] My right hand hurts.
+[en/isabella/e7p_hurt_mano_l] My left hand hurts.
+[en/isabella/e7p_hurt_brazo_r] My right arm hurts.
+[en/isabella/e7p_hurt_brazo_l] My left arm hurts.
+[en/isabella/e7p_hurt_pierna_r] My right leg hurts.
+[en/isabella/e7p_hurt_pierna_l] My left leg hurts.
+[en/isabella/e7p_hurt_rodilla_r] My right knee hurts.
+[en/isabella/e7p_hurt_rodilla_l] My left knee hurts.
+[en/isabella/e7p_hurt_pie_r] My right foot hurts.
+[en/isabella/e7p_hurt_pie_l] My left foot hurts.
+[en/isabella/e7p_hurt_hombro_r] My right shoulder hurts.
+[en/isabella/e7p_hurt_hombro_l] My left shoulder hurts.
+[en/isabella/e7p_hurt_ojo_r] My right eye hurts.
+[en/isabella/e7p_hurt_oreja_l] My left ear hurts.
+[en/isabella/e7p_hurts_pie] My feet hurt.
+[en/isabella/e7p_hurts_ojo] My eyes hurt.
+[en/isabella/e7p_hurts_rodilla] My knees hurt.
+[en/isabella/e7p_hurts_oreja] My ears hurt.
+[en/isabella/e7p_hurt_nariz] My nose hurts.
+[en/isabella/e7p_hurt_boca] My mouth hurts.
+[en/isabella/e7p_hurt_diente] My tooth hurts.
+[en/isabella/e7p_mood_tired_f] I'm tired.
+[en/isabella/e7p_mood_sick_f] I'm sick.
+[en/isabella/e7p_mood_worried_f] I'm worried.
+[en/isabella/e7p_mood_sad_f] I'm sad.
+[en/isabella/e7p_mood_mad_f] I'm angry.
+[en/lucia/e7_bd] Good morning.
+[en/lucia/e7_bt] Good afternoon.
+[en/lucia/e7_there] Yes, there.
+[en/lucia/e7_me] Me? No, no.
+[en/lucia/e7_yes_doc] Yes, doctor.
+[en/lucia/e7_better] I feel better. Thank you, doctor!
+[en/lucia/e7_again] Hello again!
+[en/lucia/e7_other] Now something else hurts.
+[en/lucia/e7_wait] I've been waiting so long!
+[en/lucia/e7_c_fell] I fell.
+[en/lucia/e7_c_cake] I ate a lot of cake.
+[en/lucia/e7_c_work] I worked a lot.
+[en/lucia/e7_c_ran] I ran a lot.
+[en/lucia/e7_c_read] I read a lot.
+[en/lucia/e7p_hurt_cabeza] My head hurts.
+[en/lucia/e7p_hurt_estomago] My stomach hurts.
+[en/lucia/e7p_hurt_espalda] My back hurts.
+[en/lucia/e7p_hurt_cuello] My neck hurts.
+[en/lucia/e7p_hurt_hombro] My shoulder hurts.
+[en/lucia/e7p_hurt_brazo] My arm hurts.
+[en/lucia/e7p_hurt_pierna] My leg hurts.
+[en/lucia/e7p_hurt_rodilla] My knee hurts.
+[en/lucia/e7p_hurt_pie] My foot hurts.
+[en/lucia/e7p_hurt_mano_r] My right hand hurts.
+[en/lucia/e7p_hurt_mano_l] My left hand hurts.
+[en/lucia/e7p_hurt_brazo_r] My right arm hurts.
+[en/lucia/e7p_hurt_brazo_l] My left arm hurts.
+[en/lucia/e7p_hurt_pierna_r] My right leg hurts.
+[en/lucia/e7p_hurt_pierna_l] My left leg hurts.
+[en/lucia/e7p_hurt_rodilla_r] My right knee hurts.
+[en/lucia/e7p_hurt_rodilla_l] My left knee hurts.
+[en/lucia/e7p_hurt_pie_r] My right foot hurts.
+[en/lucia/e7p_hurt_pie_l] My left foot hurts.
+[en/lucia/e7p_hurt_hombro_r] My right shoulder hurts.
+[en/lucia/e7p_hurt_hombro_l] My left shoulder hurts.
+[en/lucia/e7p_hurt_ojo_r] My right eye hurts.
+[en/lucia/e7p_hurt_oreja_l] My left ear hurts.
+[en/lucia/e7p_hurts_pie] My feet hurt.
+[en/lucia/e7p_hurts_ojo] My eyes hurt.
+[en/lucia/e7p_hurts_rodilla] My knees hurt.
+[en/lucia/e7p_hurts_oreja] My ears hurt.
+[en/lucia/e7p_hurt_nariz] My nose hurts.
+[en/lucia/e7p_hurt_boca] My mouth hurts.
+[en/lucia/e7p_hurt_diente] My tooth hurts.
+[en/lucia/e7p_mood_tired_f] I'm tired.
+[en/lucia/e7p_mood_sick_f] I'm sick.
+[en/lucia/e7p_mood_worried_f] I'm worried.
+[en/lucia/e7p_mood_sad_f] I'm sad.
+[en/lucia/e7p_mood_mad_f] I'm angry.
+[en/baker/e7_bd] Good morning.
+[en/baker/e7_bt] Good afternoon.
+[en/baker/e7_there] Yes, there.
+[en/baker/e6_nono] No, no.
+[en/baker/e7_me] Me? No, no.
+[en/baker/e7_yes_doc] Yes, doctor.
+[en/baker/e7_better] I feel better. Thank you, doctor!
+[en/baker/e7_again] Hello again!
+[en/baker/e7_other] Now something else hurts.
+[en/baker/e7_wait] I've been waiting so long!
+[en/baker/e7_c_fell] I fell.
+[en/baker/e7_c_cake] I ate a lot of cake.
+[en/baker/e7_c_work] I worked a lot.
+[en/baker/e7_c_ran] I ran a lot.
+[en/baker/e7_c_read] I read a lot.
+[en/baker/e7p_hurt_cabeza] My head hurts.
+[en/baker/e7p_hurt_estomago] My stomach hurts.
+[en/baker/e7p_hurt_espalda] My back hurts.
+[en/baker/e7p_hurt_cuello] My neck hurts.
+[en/baker/e7p_hurt_hombro] My shoulder hurts.
+[en/baker/e7p_hurt_brazo] My arm hurts.
+[en/baker/e7p_hurt_pierna] My leg hurts.
+[en/baker/e7p_hurt_rodilla] My knee hurts.
+[en/baker/e7p_hurt_pie] My foot hurts.
+[en/baker/e7p_hurt_mano_r] My right hand hurts.
+[en/baker/e7p_hurt_mano_l] My left hand hurts.
+[en/baker/e7p_hurt_brazo_r] My right arm hurts.
+[en/baker/e7p_hurt_brazo_l] My left arm hurts.
+[en/baker/e7p_hurt_pierna_r] My right leg hurts.
+[en/baker/e7p_hurt_pierna_l] My left leg hurts.
+[en/baker/e7p_hurt_rodilla_r] My right knee hurts.
+[en/baker/e7p_hurt_rodilla_l] My left knee hurts.
+[en/baker/e7p_hurt_pie_r] My right foot hurts.
+[en/baker/e7p_hurt_pie_l] My left foot hurts.
+[en/baker/e7p_hurt_hombro_r] My right shoulder hurts.
+[en/baker/e7p_hurt_hombro_l] My left shoulder hurts.
+[en/baker/e7p_hurt_ojo_r] My right eye hurts.
+[en/baker/e7p_hurt_oreja_l] My left ear hurts.
+[en/baker/e7p_hurts_pie] My feet hurt.
+[en/baker/e7p_hurts_ojo] My eyes hurt.
+[en/baker/e7p_hurts_rodilla] My knees hurt.
+[en/baker/e7p_hurts_oreja] My ears hurt.
+[en/baker/e7p_hurt_nariz] My nose hurts.
+[en/baker/e7p_hurt_boca] My mouth hurts.
+[en/baker/e7p_hurt_diente] My tooth hurts.
+[en/baker/e7_g_tired] I'm very tired. I work a lot at the café.
+[en/dress_owner/e7_bt] Good afternoon.
+[en/dress_owner/e7_there] Yes, there.
+[en/dress_owner/e6_nono] No, no.
+[en/dress_owner/e7_me] Me? No, no.
+[en/dress_owner/e7_yes_doc] Yes, doctor.
+[en/dress_owner/e7_better] I feel better. Thank you, doctor!
+[en/dress_owner/e7_ju_worried] I'm very worried about the café.
+[en/dress_owner/e7p_hurt_espalda] My back hurts.
+[en/manuel/e7_bd] Good morning.
+[en/manuel/e7_bt] Good afternoon.
+[en/manuel/e7_there] Yes, there.
+[en/manuel/e6_nono] No, no.
+[en/manuel/e7_me] Me? No, no.
+[en/manuel/e7_yes_doc] Yes, doctor.
+[en/manuel/e7_better] I feel better. Thank you, doctor!
+[en/manuel/e7_again] Hello again!
+[en/manuel/e7_other] Now something else hurts.
+[en/manuel/e7_wait] I've been waiting so long!
+[en/manuel/e7p_hurt_mano_r] My right hand hurts.
+[en/manuel/e7p_hurt_mano_l] My left hand hurts.
+[en/manuel/e7p_hurt_brazo_r] My right arm hurts.
+[en/manuel/e7p_hurt_brazo_l] My left arm hurts.
+[en/manuel/e7p_hurt_pierna_r] My right leg hurts.
+[en/manuel/e7p_hurt_pierna_l] My left leg hurts.
+[en/manuel/e7p_hurt_rodilla_r] My right knee hurts.
+[en/manuel/e7p_hurt_rodilla_l] My left knee hurts.
+[en/manuel/e7p_hurt_pie_r] My right foot hurts.
+[en/manuel/e7p_hurt_pie_l] My left foot hurts.
+[en/manuel/e7p_hurt_hombro_r] My right shoulder hurts.
+[en/manuel/e7p_hurt_hombro_l] My left shoulder hurts.
+[en/manuel/e7p_hurt_ojo_r] My right eye hurts.
+[en/manuel/e7p_hurt_oreja_l] My left ear hurts.
+[en/manuel/e7p_hurts_pie] My feet hurt.
+[en/manuel/e7p_hurts_ojo] My eyes hurt.
+[en/manuel/e7p_hurts_rodilla] My knees hurt.
+[en/manuel/e7p_hurts_oreja] My ears hurt.
+[en/manuel/e7p_hurt_nariz] My nose hurts.
+[en/manuel/e7p_hurt_boca] My mouth hurts.
+[en/manuel/e7p_hurt_diente] My tooth hurts.
+[en/manuel/e7p_hurt_cabeza] My head hurts.
+[en/manuel/e7p_hurt_estomago] My stomach hurts.
+[en/manuel/e7p_mood_tired_m] I'm tired.
+[en/manuel/e7p_mood_sick_m] I'm sick.
+[en/manuel/e7p_mood_worried_m] I'm worried.
+[en/manuel/e7p_mood_sad_m] I'm sad.
+[en/manuel/e7p_mood_mad_m] I'm angry.
+[en/manuel/e7_m_new] My name is Manny. I'm new here.
+[en/rosa/e7_bt] Good afternoon.
+[en/rosa/e7_r_paw] Canela's paw hurts.
+[en/rosa/e7_thanks_doc] Thank you, doctor!
+[en/rosa/e7_laugh] Ha, ha, ha!
+[en/wine_seller/e7_bt] Good afternoon.
+[en/wine_seller/e7_ca_heart] My... heart hurts.
+[en/wine_seller/e7_ca_love] No, doctor. I'm in love.
+[en/wine_seller/e7_ca_julia] With Julia.
 [en/baker/e2_x1] Oh my god! Stop!
 [en/dress_owner/e2_x2] No, no! Bad dog!
 [en/wine_seller/e2_x3] Get out of here! Now!

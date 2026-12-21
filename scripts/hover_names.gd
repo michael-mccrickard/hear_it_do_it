@@ -43,7 +43,7 @@ const META_ALWAYS := "popup_always"
 ## Names shown with their L1 translation too.
 const WITH_L1 := [
 	"name_produce_stand", "name_bakery", "name_beverage_store", "name_clothing_store",
-	"name_park", "name_post_office", "name_cafe", "name_cherry_bag",
+	"name_park", "name_post_office", "name_cafe", "name_clinic", "name_cherry_bag",
 ]
 
 ## Texture file stems (lower case), exact.
@@ -55,6 +55,7 @@ const BY_STEM := {
 	"park_es": "name_park", "park_en": "name_park",
 	"post_office_es": "name_post_office", "post_office_en": "name_post_office",
 	"cafe_es": "name_cafe", "cafe_en": "name_cafe",
+	"clinic_es": "name_clinic", "clinic_en": "name_clinic",
 	"bananaaccept_prop": "name_banana", "bananagive_prop": "name_banana",
 	"redapple_prop": "name_apple", "greenapple_prop": "name_apple",
 	"orange_prop": "name_orange",

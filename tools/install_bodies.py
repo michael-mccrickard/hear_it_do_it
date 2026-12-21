@@ -6,7 +6,8 @@ size with the neck centered left to right and the feet on one line, and place th
 	install_bodies.py baker --apply    # back up, then install
 	install_bodies.py baker --apply --no-heads   # leave data/npc/<npc>.tres alone
 
-Seated trial bodies (Sit*) are left for install_seated.py.
+Seated trial bodies (Sit*) are left for install_seated.py, unless --with-seated: for an NPC with no full seated
+sprites (drawn new from a ref's seated bodies at the standing scale), they go on the same canvas, heads on their necks.
 The Neutral body is gemini_promote/starters/<npc>_Neutral_neck.png if there is one, else the project's.
 Heads: the Neutral head is found in full/<npc>_Neutral.png (it was cut from it), which gives its spot over
 the neck; every standing body gets that spot, lowered where the neck is lower (Joy). A head's usual shift
@@ -132,6 +133,8 @@ def main():
 	ap.add_argument("npc")
 	ap.add_argument("--apply", action="store_true", help="write to the project (backs up first)")
 	ap.add_argument("--no-heads", action="store_true", help="don't place the heads")
+	ap.add_argument("--with-seated", action="store_true", help="install the Sit* trial bodies too, heads placed on their necks "
+		"(for an NPC with no full seated sprites; otherwise use install_seated.py)")
 	args = ap.parse_args()
 	npc, npc_dir = args.npc, PROJECT / "art" / "npc" / args.npc
 	body_dir, data = npc_dir / "body", PROJECT / "data" / "npc" / f"{args.npc}.tres"
@@ -142,7 +145,7 @@ def main():
 	seated = []
 	for p in sorted((trial / "body").glob(f"{npc}_*.png")):
 		pose = p.stem[len(npc) + 1:]
-		if pose.startswith("Sit"):  # seated bodies are install_seated.py's
+		if pose.startswith("Sit") and not args.with_seated:  # seated bodies are install_seated.py's
 			seated.append(pose)
 			continue
 		items[pose] = p

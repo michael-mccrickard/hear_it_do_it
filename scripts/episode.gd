@@ -34,6 +34,7 @@ const EPISODES := {
 	5: {"story": "Ep5"},
 	6: {"story": "Ep6"},
 	7: {"story": "Ep7"},
+	8: {"story": "Ep8"},
 }
 
 signal language_changed
@@ -437,7 +438,7 @@ const PERSON_SPEAKER := {
 	"person_jorge": "jorge", "person_rosa": "rosa", "person_gabriel": "baker",
 	"person_julia": "dress_owner", "person_carlos": "wine_seller",
 	"person_maria": "maria", "person_lucia": "lucia", "person_isabella": "isabella",
-	"person_juan": "juan",
+	"person_juan": "juan", "person_manuel": "manuel",
 }
 
 

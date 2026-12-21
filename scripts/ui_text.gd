@@ -25,7 +25,8 @@ const TEXT := {
 	"ep4_title": {"en": "The Post Office", "es": "Correos"},
 	"ep5_title": {"en": "The New Café", "es": "El café nuevo"},
 	"ep6_title": {"en": "Orders", "es": "Pedidos"},
-	"ep7_title": {"en": "Dance Test", "es": "Prueba de baile"},
+	"ep7_title": {"en": "The Clinic", "es": "La clínica"},
+	"ep8_title": {"en": "Dance Test", "es": "Prueba de baile"},
 
 	# --- opening cards (L1) ------------------------------------------------------------
 	"intro_start": {"en": "START", "es": "EMPEZAR"},
@@ -70,10 +71,20 @@ const TEXT := {
 		"en": "Julia and Gabriel's café is very busy today. Go and help them!",
 		"es": "El café de Julia y Gabriel tiene mucho trabajo hoy. ¡Ve a ayudarlos!",
 	},
-	# Episode 7 is a test scene with no card (Story.opening_scene); these are
-	# here so nothing is missing.
-	"ep7_intro_title": {"en": "Dance Test", "es": "Prueba de baile"},
+	"ep7_intro_title": {"en": "The Clinic", "es": "La clínica"},
 	"ep7_intro_body": {
+		"en": "There's a new clinic in town. You find this note:",
+		"es": "Hay una clínica nueva en el pueblo. Encuentras esta nota:",
+	},
+	# Juan's note on Episode 7's card, in L2.
+	"ep7_intro_note": {
+		"es": "Hoy abro la clínica nueva.\nNecesito ayuda en la recepción.\n\n—Juan",
+		"en": "I'm opening the new clinic today.\nI need help at the front desk.\n\n—John",
+	},
+	# Episode 8 is a test scene with no card (Story.opening_scene); these are
+	# here so nothing is missing.
+	"ep8_intro_title": {"en": "Dance Test", "es": "Prueba de baile"},
+	"ep8_intro_body": {
 		"en": "Jorge, Rosa and Lucy dance.",
 		"es": "Jorge, Rosa y Lucía bailan.",
 	},
@@ -136,6 +147,7 @@ const TEXT := {
 	"person_lucia": {"es": "Lucía", "en": "Lucy"},
 	"person_isabella": {"es": "Isabella", "en": "Elizabeth"},
 	"person_juan": {"es": "Juan", "en": "John"},
+	"person_manuel": {"es": "Manuel", "en": "Manny"},
 	"name_e6_cafe": {"es": "el café", "en": "coffee"},
 	"name_e6_cerveza": {"es": "la cerveza", "en": "beer"},
 	"name_e6_te": {"es": "el té", "en": "tea"},
@@ -170,6 +182,17 @@ const TEXT := {
 	"name_e6_spoon": {"es": "la cuchara", "en": "spoon"},
 	"name_e6_microwave": {"es": "el microondas", "en": "microwave"},
 	"name_e6_tray": {"es": "la bandeja", "en": "tray"},
+	"name_clinic": {"es": "la clínica", "en": "clinic"},
+	"name_e7_chart": {"es": "el cuerpo", "en": "body"},
+	"name_e7_hielo": {"es": "el hielo", "en": "ice pack"},
+	"name_e7_venda": {"es": "la venda", "en": "bandage"},
+	"name_e7_curita": {"es": "la curita", "en": "small bandage"},
+	"name_e7_muleta": {"es": "la muleta", "en": "crutch"},
+	"name_e7_agua": {"es": "el agua", "en": "water"},
+	"name_e7_te": {"es": "el té", "en": "tea"},
+	"name_e7_bolsa": {"es": "la bolsa de agua caliente", "en": "hot water bottle"},
+	"name_e7_termometro": {"es": "el termómetro", "en": "thermometer"},
+	"name_e7_cabinet": {"es": "el botiquín", "en": "supply cabinet"},
 	"name_e6_bell": {"es": "la campana", "en": "bell"},
 	"name_e6_small": {"es": "la taza", "en": "cup"},
 	"name_e6_big": {"es": "la taza", "en": "cup"},
@@ -229,6 +252,7 @@ const TEXT := {
 	"speaker_lucia": {"en": "Lucy", "es": "Lucía"},
 	"speaker_isabella": {"en": "Elizabeth", "es": "Isabella"},
 	"speaker_juan": {"en": "John", "es": "Juan"},
+	"speaker_manuel": {"en": "Manny", "es": "Manuel"},
 	"speaker_you": {"en": "You", "es": "Tú"},
 }
 

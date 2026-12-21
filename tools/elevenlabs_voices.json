@@ -41,6 +41,10 @@
 		"es": {"voice_id": "qISX2J5G5SLRVbFM18YS", "voice_name": "Ricardo Malaga"},
 		"en": {"voice_id": "FILL_juan_en", "voice_name": ""}
 	},
+	"manuel": {
+		"es": {"voice_id": "WMpAKHr8NOKA29XOHZkk", "voice_name": "Mateo"},
+		"en": {"voice_id": "FILL_juan_en", "voice_name": ""}
+	},
 	"you": {
 		"es": {"voice_id": "ByzPpv6d6pT90CCpgb7k", "voice_name": "luisa"},
 		"en": {"voice_id": "FILL_you_en", "voice_name": ""}

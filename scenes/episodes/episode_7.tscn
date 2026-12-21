@@ -4,9 +4,11 @@
 
 [node name="Ep7" type="Node"]
 script = ExtResource("1_story")
-debug_commands = "EPISODE 7 debug keys (dance test)
-1  the dance from the top
-`  (or F1) the beat counter
+debug_commands = "EPISODE 7 debug keys (the clinic)
+1  the morning, from Juan's hello
+2  the afternoon wave
+3  Rosa and Canela
+4  Carlos, after hours
 
 All episodes
-0  restart the current episode (here: the dance again)"
+0  restart the current episode (opening card on the map)"

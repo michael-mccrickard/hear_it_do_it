@@ -24,6 +24,7 @@ const CAST := {
 	"lucia": {"npc": "wom2", "name": "person_lucia"},
 	"isabella": {"npc": "granny", "name": "person_isabella"},
 	"juan": {"npc": "man2", "name": "person_juan"},
+	"manuel": {"npc": "man3", "name": "person_manuel"},
 }
 
 
