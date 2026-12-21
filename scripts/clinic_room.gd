@@ -2,9 +2,10 @@ class_name ClinicRoom
 extends Node2D
 ## The clinic's room, drawn in code until there's art (1280 x 720 design
 ## pixels, like every place): the back wall with the window (the café across
-## the street), the wall clock and the exam-room door, the floor, and the
-## waiting room's row of chairs on the left. The reception desk is a node of
-## its own (Desk), drawn over whoever stands behind it.
+## the street), the wall clock and the exam-room door, and the floor. The
+## waiting room's row of chairs, across the space left of the desk, are nodes
+## of their own (add_chairs), so people can walk behind them; so is the
+## reception desk (Desk), drawn over whoever stands behind it.
 ##
 ## Where things go (ClinicDay reads these):
 ##   SEATS        each chair's spot: the seated patient's feet
@@ -14,11 +15,12 @@ extends Node2D
 ##   ENTRANCE     off the left edge, where patients come in and leave
 
 const WALL_BOTTOM := 452.0
-const SEAT_XS := [70.0, 160.0, 250.0, 340.0, 430.0]
-const SEAT_FEET_Y := 604.0
+const SEAT_XS := [20.0, 220.0, 420.0, 620.0]
+const SEAT_FEET_Y := 690.0
+const CHAIR_SCALE := 1.5
 const DESK_SPOT := Vector2(830, 712)
 const DOOR_SPOT := Vector2(655, 452)
-const JUAN_SPOT := Vector2(548, 470)
+const JUAN_SPOT := Vector2(520, 470)
 const ENTRANCE := Vector2(-140, 700)
 ## The desk's front panel (Desk draws it).
 const DESK_RECT := Rect2(752, 575, 540, 160)
@@ -27,8 +29,6 @@ var wall_color := Color(0.84, 0.92, 0.89)
 var trim_color := Color(0.62, 0.74, 0.72)
 var floor_color := Color(0.92, 0.91, 0.86)
 var tile_line := Color(0.82, 0.81, 0.76)
-var chair_color := Color(0.27, 0.48, 0.72)
-var chair_dark := Color(0.18, 0.33, 0.52)
 var door_color := Color(0.66, 0.5, 0.34)
 var ink := Color(0.2, 0.18, 0.16)
 
@@ -41,6 +41,16 @@ var clock_minutes := 9 * 60:
 
 static func seat(i: int) -> Vector2:
 	return Vector2(SEAT_XS[i], SEAT_FEET_Y)
+
+
+## The waiting room's chairs, as children of `parent` (y-sorted there with
+## the people: each chair is just behind whoever sits in it).
+static func add_chairs(parent: Node2D) -> void:
+	for i in SEAT_XS.size():
+		var c := Chair.new()
+		c.position = seat(i) - Vector2(0, 1)
+		c.scale = Vector2.ONE * CHAIR_SCALE
+		parent.add_child(c)
 
 
 func _draw() -> void:
@@ -57,8 +67,6 @@ func _draw() -> void:
 	_draw_window(Rect2(110, 128, 300, 200))
 	_draw_door(Rect2(592, 150, 126, WALL_BOTTOM - 150))
 	_draw_clock(Rect2(452, 136, 108, 52))
-	for i in SEAT_XS.size():
-		_draw_chair(SEAT_XS[i])
 
 
 func _draw_window(r: Rect2) -> void:
@@ -110,15 +118,20 @@ func _draw_clock(r: Rect2) -> void:
 		HORIZONTAL_ALIGNMENT_LEFT, -1, size, Color(0.4, 1.0, 0.5))
 
 
-func _draw_chair(x: float) -> void:
-	var y := SEAT_FEET_Y
-	# Legs, seat and back: the patient sits in front of the back.
-	draw_rect(Rect2(x - 36, y - 60, 8, 60), chair_dark)
-	draw_rect(Rect2(x + 28, y - 60, 8, 60), chair_dark)
-	draw_rect(Rect2(x - 42, y - 150, 84, 76), chair_color)
-	draw_rect(Rect2(x - 42, y - 150, 84, 76), chair_dark, false, 3.0)
-	draw_rect(Rect2(x - 46, y - 76, 92, 18), chair_color)
-	draw_rect(Rect2(x - 46, y - 76, 92, 18), chair_dark, false, 3.0)
+## One waiting-room chair; the node is at its feet.
+class Chair:
+	extends Node2D
+	var color := Color(0.27, 0.48, 0.72)
+	var dark := Color(0.18, 0.33, 0.52)
+
+	func _draw() -> void:
+		# Legs, back and seat: the patient sits in front of the back.
+		draw_rect(Rect2(-36, -60, 8, 60), dark)
+		draw_rect(Rect2(28, -60, 8, 60), dark)
+		draw_rect(Rect2(-42, -150, 84, 76), color)
+		draw_rect(Rect2(-42, -150, 84, 76), dark, false, 3.0)
+		draw_rect(Rect2(-46, -76, 92, 18), color)
+		draw_rect(Rect2(-46, -76, 92, 18), dark, false, 3.0)
 
 
 ## The reception desk, drawn over whoever stands behind it.

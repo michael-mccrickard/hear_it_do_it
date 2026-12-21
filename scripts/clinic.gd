@@ -22,4 +22,5 @@ func _ready() -> void:
 	if act:
 		add_child(act)
 		return
+	ClinicRoom.add_chairs(room)
 	Episode.unused_place()

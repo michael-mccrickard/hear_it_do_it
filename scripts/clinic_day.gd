@@ -9,7 +9,8 @@ extends Node2D
 ## "¡Hola otra vez!"), then the player's reply button "¿Qué le pasa?" in the
 ## bar (clicking the patient does the same). They say what hurts; the player
 ## clicks that part on the chart (ClinicChart). Right: it fills red, "Sí,
-## ahí.", and they go and sit in the waiting room. Wrong: "No, no." and the
+## ahí.", and they go and sit in the waiting room, red lines pulsing now and
+## then from whatever hurts (ClinicPain). Wrong: "No, no." and the
 ## complaint again. The first patient of the day is Juan's demonstration: he
 ## asks the question himself and points at the chart ("Mira.").
 ##
@@ -33,7 +34,7 @@ signal _picked(key: String)
 ## the back of the room (in between, by how far back they are), seated.
 @export var front_height := 400.0
 @export var back_height := 262.0
-@export var seated_height := 196.0
+@export var seated_height := 294.0
 @export var juan_height := 272.0
 @export var walk_speed := 520.0
 ## The chart on the desk: its top left.
@@ -46,6 +47,8 @@ signal _picked(key: String)
 @export var heart_size := 70.0
 
 const CANELA_ART := "res://art/props/dog_brown_collar_red_sit.png"
+## Where a patient stands with Juan, before going in and after coming out.
+const BESIDE_JUAN := ClinicRoom.JUAN_SPOT + Vector2(110, 40)
 ## Supply tiles in the bar.
 const TILE := Vector2(104, 84)
 
@@ -89,6 +92,7 @@ func _ready() -> void:
 	_people.y_sort_enabled = true
 	_people.z_index = Layers.VENDOR
 	add_child(_people)
+	ClinicRoom.add_chairs(_people)
 	var desk := ClinicRoom.Desk.new()
 	desk.z_index = Layers.COUNTER
 	add_child(desk)
@@ -222,7 +226,9 @@ func _intake(p: Dictionary, seat: int) -> bool:
 	_close_step()
 	_chart.active = false
 	_chart.stop_pulse()
-	_chart.mark(right if p["c"].get("plural", false) else [got])
+	# What hurts: both of a pair, else the side the player clicked.
+	var hurts: Array = right if p["c"].get("plural", false) else [got]
+	_chart.mark(hurts)
 	pt.set_pose("waiting")
 	pt.set_mood(p["mood"])
 	if not await _say(who, [[e7.THERE]]):
@@ -240,6 +246,7 @@ func _intake(p: Dictionary, seat: int) -> bool:
 		return false
 	pt.sit()
 	pt.set_mood(p["mood"])
+	pt.show_pain(hurts)
 	_chart.clear()
 	if not who in ["baker", "dress_owner"]:  # their lines already say how they feel
 		if not await _say(who, [[Episode7Story.mood_line(p)]]):
@@ -321,7 +328,7 @@ func _call(p: Dictionary) -> bool:
 	pt.stand()
 	pt.set_mood(p["mood"])
 	_juan.flip_h = false
-	if not await _walk(pt, ClinicRoom.JUAN_SPOT + Vector2(110, 40)):
+	if not await _walk(pt, BESIDE_JUAN):
 		return false
 	pt.flip(true)  # facing Juan
 	if not await _say(e7.JUAN, [[ClinicPhrases.question_id(p["c"])]]):
@@ -353,9 +360,9 @@ func _call(p: Dictionary) -> bool:
 	_juan.visible = true
 	_juan_appear()
 	await _wait(0.5)
-	if not await _walk(pt, Vector2(330, 700)):
+	if not await _walk(pt, BESIDE_JUAN):
 		return false
-	pt.flip(false)
+	pt.flip(true)  # to Juan
 	if not await _say(who, [[e7.BETTER]]):
 		return false
 	await _walk(pt, ClinicRoom.ENTRANCE)
@@ -779,12 +786,17 @@ func _unhandled_input(event: InputEvent) -> void:
 			get_viewport().set_input_as_handled()
 			_pick("patient:canela")
 			return
+	# The patient under the click; where two overlap, the one in front.
+	var front: _Patient = null
 	for who in _patients:
 		var pt: _Patient = _patients[who]
-		if is_instance_valid(pt) and pt.visible and pt.hit_screen(pos):
-			get_viewport().set_input_as_handled()
-			_pick("patient:" + who)
-			return
+		if is_instance_valid(pt) and pt.visible and pt.hit_screen(pos) \
+				and (front == null or pt.position.y > front.position.y):
+			front = pt
+	if front:
+		get_viewport().set_input_as_handled()
+		_pick("patient:" + front.who)
+		return
 	# Juan: his last line again (no help step).
 	if _accepting and not _busy and _juan.hit_screen(pos) and _cue.is_valid():
 		get_viewport().set_input_as_handled()
@@ -875,6 +887,7 @@ class _Patient:
 	var seated := false
 	var _day: ClinicDay
 	var _figure: NpcFigure
+	var _pain: ClinicPain
 
 	func _init(speaker: String, day: ClinicDay) -> void:
 		who = speaker
@@ -886,6 +899,8 @@ class _Patient:
 		_figure.npc = Cast.npc_for(who)
 		_figure.tappable = false
 		add_child(_figure)
+		_pain = ClinicPain.new()
+		add_child(_pain)
 		_figure.set_pose("waiting", true)
 		_size()
 
@@ -907,8 +922,13 @@ class _Patient:
 		_figure.set_pose("sit_facing", true)
 		_size()
 
+	## Red lines from what hurts (chart regions), while they're seated.
+	func show_pain(regions: Array) -> void:
+		_pain.start(_figure, regions)
+
 	func stand() -> void:
 		seated = false
+		_pain.stop()
 		_figure.set_pose("waiting", true)
 		_size()
 
