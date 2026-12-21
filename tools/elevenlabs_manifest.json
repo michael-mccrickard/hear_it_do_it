@@ -21670,11 +21670,11 @@
   "voice_name": "George"
  },
  "es/wine_seller/e7_ca_julia": {
-  "bytes": 15925,
-  "created": "2026-12-20T21:01:00",
-  "hash": "91d897f7b326",
+  "bytes": 19687,
+  "created": "2026-12-21T10:05:46",
+  "hash": "c2bb426722ef",
   "model_id": "eleven_multilingual_v2",
-  "request_id": "LPHaerFGdZzYDXYW40Ay",
+  "request_id": "GwfOyVcg7BMTh5VTyABS",
   "text": "De Julia.",
   "voice_id": "vFfadXv092ei40kxCwlq",
   "voice_name": "George"

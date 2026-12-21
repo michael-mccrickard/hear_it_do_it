@@ -170,6 +170,7 @@ var _caption: Label  # the "[no audio]" fallback and show_note(), above the bar
 var captions: Captions
 ## The mouseover popups (hover_names.gd).
 var hover: HoverNames
+var _cursor: CursorReset
 var _serial := 0
 
 
@@ -199,6 +200,8 @@ func _ready() -> void:
 	language_changed.connect(captions.refresh)
 	hover = HoverNames.new()  # popups on mouseover (with captions on)
 	add_child(hover)
+	_cursor = CursorReset.new()
+	add_child(_cursor)
 	_build_bar()
 	_build_flight()
 	_update_title()
@@ -362,6 +365,7 @@ func debug_enter(n: int) -> void:
 func go_to(scene_path: String) -> void:
 	stop_voice()
 	clear_last_lines()
+	_cursor.refresh()
 	get_tree().change_scene_to_file(scene_path)
 
 

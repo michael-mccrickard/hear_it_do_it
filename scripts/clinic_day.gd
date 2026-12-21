@@ -207,6 +207,7 @@ func _intake(p: Dictionary, seat: int) -> bool:
 				_chart.pulse(right, true)
 			elif level >= 2:
 				pt.set_pose("introducing")
+				pt.set_mood(p["mood"])  # that pose's own face is a happy one
 				_chart.pulse(right)
 		debug_answer = ["chart:" + right[0]]
 		var key := await _expect(func(_l): await _say(who, [complaint]))
@@ -469,6 +470,7 @@ func _rosa_and_canela() -> bool:
 		return false
 	if not await _ask_whats_wrong("rosa", e7.AFTERNOON_HI):
 		return false
+	rosa.flip(true)  # to Canela (and Juan)
 	rosa.set_pose("pointing_down")
 	if not await _say("rosa", [[e7.ROSA_PAW]]):
 		return false
@@ -490,6 +492,7 @@ func _rosa_and_canela() -> bool:
 		return false
 	if not await _say("rosa", [[e7.THANKS_DOC]]):
 		return false
+	_canela.flip_h = true  # the way they're going
 	var ct2 := create_tween()
 	ct2.tween_property(_canela, "position", ClinicRoom.ENTRANCE + Vector2(-60, 0), canela_position.distance_to(ClinicRoom.ENTRANCE) / walk_speed)
 	await _walk(rosa, ClinicRoom.ENTRANCE)
@@ -531,6 +534,7 @@ func _carlos() -> bool:
 				_chart.pulse(right, true)
 			elif level >= 2:
 				carlos.set_pose("introducing")
+				carlos.set_mood("sad")
 				_chart.pulse(right)
 		debug_answer = ["chart:pecho"]
 		var key := await _expect(func(_l): await _say("wine_seller", [[e7.CARLOS_HEART]]))
@@ -955,7 +959,7 @@ class _Patient:
 			_:
 				var m_: Array = ClinicPhrases.MOODS.get(m, [])
 				if not m_.is_empty():
-					_figure.set_face(m_[0])
+					_figure.set_face(m_[0], "TalkSad")  # TalkNeutral looks too cheerful
 
 	func set_talking(on: bool) -> void:
 		_figure.set_talking(on)

@@ -1,5 +1,5 @@
 class_name ClinicPain
-extends Node2D
+extends CanvasGroup
 ## Red "pain lines" on a patient sitting in Episode 7's waiting room: short
 ## strokes radiating from whatever hurts. They fade in, pulse, fade out, rest
 ## for a couple of seconds, and start again, until stop().
@@ -12,7 +12,8 @@ extends Node2D
 ## Where each part is comes from SPOTS, measured on each NPC's SitFacing body.
 ## Units: hundredths of the body canvas's height; x from the canvas's middle,
 ## y from its top. For pain in the back the lines come out from behind the
-## body, on both sides.
+## body, on both sides. A CanvasGroup, so each line fades as one picture
+## (its edge and round ends don't show through each other).
 
 ## The cycle, in seconds.
 @export var fade_in_s := 0.35
@@ -22,6 +23,8 @@ extends Node2D
 @export var rest_s := 2.0
 ## How far the lines move outward on each pulse (a fraction of their length).
 @export var pulse_reach := 0.45
+## How solid the lines are at their strongest (1 = not see-through).
+@export_range(0.0, 1.0, 0.05) var opacity := 0.5
 ## Line thickness, in the units above.
 @export var thickness := 1.3
 @export var line_color := Color(0.92, 0.1, 0.1)
@@ -110,6 +113,7 @@ const SHAPES := {
 }
 
 var _figure: NpcFigure
+var _strokes: Node2D
 var _lines: Array = []  # [start, end] in canvas units (hundredths of its height)
 var _t := 0.0
 var _reach := 0.0
@@ -117,6 +121,9 @@ var _reach := 0.0
 
 func _ready() -> void:
 	visible = false
+	_strokes = Node2D.new()
+	_strokes.draw.connect(_draw_strokes)
+	add_child(_strokes)
 
 
 func start(figure: NpcFigure, regions: Array) -> void:
@@ -172,18 +179,18 @@ func _process(delta: float) -> void:
 	_t = fmod(_t + delta, fade_in_s + beat + fade_out_s + rest_s)
 	var t := _t
 	if t < fade_in_s:
-		modulate.a = t / fade_in_s
+		self_modulate.a = opacity * t / fade_in_s
 		_reach = 0.0
 	elif t < fade_in_s + beat:
-		modulate.a = 1.0
+		self_modulate.a = opacity
 		_reach = 0.5 - 0.5 * cos(TAU * (t - fade_in_s) / pulse_s)
 	else:
-		modulate.a = maxf(0.0, 1.0 - (t - fade_in_s - beat) / fade_out_s)
+		self_modulate.a = opacity * maxf(0.0, 1.0 - (t - fade_in_s - beat) / fade_out_s)
 		_reach = 0.0
-	queue_redraw()
+	_strokes.queue_redraw()
 
 
-func _draw() -> void:
+func _draw_strokes() -> void:
 	var w := thickness * (1.0 + 0.25 * _reach)
 	for edge: bool in [true, false]:
 		var color := edge_color if edge else line_color
@@ -191,6 +198,6 @@ func _draw() -> void:
 		for l in _lines:
 			var from: Vector2 = l[0] + l[1] * pulse_reach * _reach * 0.5
 			var to: Vector2 = from + l[1] * (1.0 + pulse_reach * _reach * 0.5)
-			draw_line(from, to, color, r * 2.0)
-			draw_circle(from, r, color)
-			draw_circle(to, r, color)
+			_strokes.draw_line(from, to, color, r * 2.0)
+			_strokes.draw_circle(from, r, color)
+			_strokes.draw_circle(to, r, color)

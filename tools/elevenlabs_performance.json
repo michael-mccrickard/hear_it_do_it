@@ -1658,5 +1658,10 @@
   "voice_settings": {
    "stability": 0.0
   }
+ },
+ "es/wine_seller/e7_ca_julia": {
+  "text": "De Julia.",
+  "previous_text": "Estoy enamorado de una mujer muy linda del café, doctor. ¿De quién? ¿Cómo se llama? Se llama Julia.",
+  "next_text": "Sí, doctor. Julia es la mujer más linda del pueblo."
  }
 }
