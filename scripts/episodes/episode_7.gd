@@ -11,19 +11,21 @@ extends Story
 ## The day (`phase`):
 ##   "morning"    Juan introduces himself and shows the first patient (Jorge)
 ##                how the chart works; three more come in. Each: a greeting,
-##                the player's "¿Qué le pasa?", what hurts (sometimes what
-##                happened first), a click on the body chart, and a seat in
-##                the waiting room with a mood. Then Juan calls them in one at
-##                a time by complaint ("Llama a la persona que tiene dolor de
-##                cabeza."). In the exam room he checks it with them ("¿Le
-##                duele la cabeza?" / "Sí, doctor.") and asks for a supply
-##                ("Dale el agua."); they come back out and say goodbye.
+##                the player's "¿Qué le pasa?", what hurts, a click on the
+##                body chart, the player's question about it ("Cuénteme más
+##                sobre su rodilla.") and where it came from, and a seat in
+##                the waiting room. Then Juan calls them in one at a time by
+##                complaint ("Llama a la persona que tiene dolor de cabeza.").
+##                In the exam room he checks it with them ("¿Le duele la
+##                cabeza?" / "Sí, doctor."), asks for two or three remedies
+##                ("Dale el agua.") and whether there's anything else: three
+##                of the four have a second complaint, handled the same way
+##                there. They come back out and say goodbye.
 ##   "lunch"      "¡Qué día! Vamos a comer." The clock jumps to 1:00.
-##   "afternoon"  Four more: Julia (worried about the café), Manuel (new in
-##                town) and two of the morning's patients back again (one man,
-##                one woman: "¡Hola otra vez! Ahora me duele otra cosa."). Harder complaints (left
-##                and right, pairs, the face). Whoever is angry waits for
-##                last and complains when someone else goes first.
+##   "afternoon"  Four more: Julia, Manuel (new in town) and two of the
+##                morning's patients back again (one man, one woman: "¡Hola
+##                otra vez! Ahora me duele otra cosa."). Harder complaints:
+##                left and right, and pairs.
 ##   "canela"     Rosa brings Canela: "A Canela le duele la pata."
 ##   "carlos"     After hours, Carlos: "Me duele... el corazón." Juan finds
 ##                nothing wrong; Carlos is in love with Julia.
@@ -49,31 +51,86 @@ const RETURNING_F := ["isabella", "lucia"]
 ## Everyone who sits in the waiting room (records the complaints).
 const PATIENTS := ["jorge", "isabella", "lucia", "baker", "dress_owner", "manuel"]
 
-## Morning complaints: the big parts, no sides ("Me duele la rodilla.": either
-## knee on the chart).
-const MORNING_PARTS := ["cabeza", "estomago", "espalda", "cuello", "hombro", "brazo", "pierna", "rodilla", "pie"]
-## Afternoon complaints, as {part, side, plural} (drawn without repeating a part).
-const AFTERNOON_POOL := [
-	{"part": "mano", "side": "r"}, {"part": "mano", "side": "l"},
-	{"part": "brazo", "side": "r"}, {"part": "brazo", "side": "l"},
-	{"part": "pierna", "side": "r"}, {"part": "pierna", "side": "l"},
-	{"part": "rodilla", "side": "r"}, {"part": "rodilla", "side": "l"},
-	{"part": "pie", "side": "r"}, {"part": "pie", "side": "l"},
-	{"part": "hombro", "side": "r"}, {"part": "hombro", "side": "l"},
-	{"part": "ojo", "side": "r"}, {"part": "oreja", "side": "l"},
-	{"part": "pie", "plural": true}, {"part": "ojo", "plural": true},
-	{"part": "rodilla", "plural": true}, {"part": "oreja", "plural": true},
-	{"part": "nariz"}, {"part": "boca"}, {"part": "diente"}, {"part": "cabeza"}, {"part": "estomago"},
-]
-## What happened, said before the complaint: line -> the parts it fits.
-const CAUSES := {
-	"e7_c_fell": ["rodilla", "pierna", "brazo", "mano", "pie", "hombro"],
-	"e7_c_cake": ["estomago"],
-	"e7_c_work": ["espalda", "cuello", "cabeza", "hombro"],
-	"e7_c_ran": ["pie", "pierna", "rodilla"],
-	"e7_c_read": ["ojo", "cabeza"],
+## What can hurt. Each wave draws two major bones, a major organ and a head
+## part, for its four patients in any order (CATEGORIES), and no part twice.
+const LIMBS := ["rodilla", "hombro", "codo", "mano", "brazo", "pie", "pierna"]
+const BONES := LIMBS + ["espalda", "cuello"]
+const ORGANS := ["cabeza", "estomago", "pulmones"]
+const HEAD_PARTS := ["ojo", "oido", "nariz"]
+const CATEGORIES := [BONES, BONES, ORGANS, HEAD_PARTS]
+## Always said in the plural ("Me pican los ojos.").
+const ALWAYS_PLURAL := ["ojo", "pulmones"]
+## Said with a side in the afternoon ("la rodilla derecha"), and the ones that
+## can also be both ("las rodillas").
+const WITH_SIDE := LIMBS + ["oido"]
+const PAIRS := ["rodilla", "pie"]
+
+## Where it came from (_draw_answer): kind -> how likely, against the others in
+## its list. "idk": they don't know (DONT_KNOW).
+const CAUSES_BONE_M := {"sport": 2, "fall": 1, "work": 1}
+const CAUSES_BONE_F := {"fall": 1, "work": 1, "idk": 1}
+## The head and the stomach. A woman always has a reason: FIGHTS, or stress.
+const CAUSES_HEAD_M := {"stress": 1, "idk": 1}
+const CAUSES_HEAD_F := {"fight": 1, "stress": 1}
+const CAUSES_LUNGS_M := {"cold": 1, "idk": 1}
+const CAUSES_LUNGS_F := {"cold": 1}
+const CAUSES_OF := {
+	"ojo": {"cold": 1, "allergy": 1},
+	"oido": {"cold": 1, "idk": 1},
+	"nariz": {"fall": 1, "cold": 1, "idk": 1},
 }
-@export_range(0.0, 1.0, 0.05) var cause_chance := 0.5
+## The men's sport with the wave's other man: soccer for the legs, baseball
+## for the arms, the back and the neck.
+const SOCCER_PARTS := ["rodilla", "pierna", "pie"]
+## Where each works (ClinicPhrases.PLACES), for overwork and falls. A fall is
+## as likely there as in the park or in one of the town's other places.
+## (Manuel is taking over the post office from Jorge; Episode 4 still has Jorge.)
+const WORKPLACES := {
+	"jorge": ["stand"], "baker": ["bakery", "cafe"], "dress_owner": ["clothing", "cafe"],
+	"isabella": ["garden"], "lucia": ["office"], "manuel": ["post"],
+}
+const TOWN := ["stand", "post", "bakery", "cafe", "clothing", "drinks"]
+const STRESS := {
+	"jorge": "e7_stress_jorge", "baker": "e7_stress_cafe", "dress_owner": "e7_stress_cafe",
+	"isabella": "e7_stress_isabella", "lucia": "e7_stress_lucia", "manuel": "e7_stress_manuel",
+}
+const FIGHTS := {
+	"lucia": ["e7_fight_rosa"],
+	"isabella": ["e7_fight_cat", "e7_fight_monkey", "e7_fight_squirrel"],
+}
+## Isabella's pets: the player checks they heard right ("¿Discutió con su
+## gata?"), and she calls the animal one of PET_NAMES, _m or _f.
+const PETS := {
+	"e7_fight_cat": ["e7_you_cat", "f"],
+	"e7_fight_monkey": ["e7_you_monkey", "m"],
+	"e7_fight_squirrel": ["e7_you_squirrel", "f"],
+}
+const PET_NAMES := ["e7_pet_devil", "e7_pet_rascal", "e7_pet_beast"]  # Sí, es una diablita. / pequeña pícara. / pequeña bestia.
+## The remedies for a complaint: [always, then these, and only if those have
+## all been given to this patient already, these]. Two or three are drawn
+## (_draw_items), the least used in the wave first.
+const REMEDIES_COLD := [["termometro", "agua"], ["medicina"], ["aspirina", "bolsa"]]  # a cold, allergies, the lungs
+const REMEDIES_COLD_DROPS := [["termometro", "agua"], ["gotas"], ["medicina", "aspirina"]]  # the same in the eyes or ears
+const REMEDIES := {
+	"rodilla": [["aspirina"], ["hielo", "venda", "muleta"], ["medicina"]],
+	"pierna": [["aspirina"], ["hielo", "venda", "muleta"], ["medicina"]],
+	"pie": [["aspirina"], ["hielo", "venda", "muleta"], ["medicina"]],
+	"codo": [["aspirina"], ["hielo", "venda"], ["medicina"]],
+	"brazo": [["aspirina"], ["hielo", "venda"], ["medicina"]],
+	"mano": [["aspirina"], ["hielo", "venda"], ["medicina"]],
+	"hombro": [["aspirina"], ["hielo", "bolsa"], ["medicina"]],
+	"espalda": [["aspirina"], ["hielo", "bolsa"], ["medicina"]],
+	"cuello": [["aspirina"], ["hielo", "bolsa"], ["medicina"]],
+	"cabeza": [[], ["aspirina", "agua", "hielo"], ["medicina"]],
+	"estomago": [[], ["medicina", "agua", "bolsa"], ["aspirina"]],
+	"oido": [[], ["gotas", "medicina", "bolsa"], ["aspirina"]],
+	"nariz": [[], ["hielo", "medicina", "aspirina"], ["agua"]],
+}
+## How many of a wave's four have a second complaint in the exam room.
+const SECONDS := 3
+const COLD := "e7_cold"                # Tengo un resfriado.
+const ALLERGY := "e7_allergy"          # Tengo alergias.
+const DONT_KNOW := ["e7_idk1", "e7_idk2", "e7_idk3"]  # No sé. / No sé cómo pasó. / No me preguntes por qué.
 
 # The story lines (Phrases).
 const NOTE_LINE := "e7_note"           # Juan (the card): Hoy abro la clínica nueva...
@@ -81,12 +138,14 @@ const J_HELLO := "e7_j1"               # ¡Buenos días! Soy Juan. Soy el doctor
 const J_CLINIC := "e7_j2"              # Esta es la clínica nueva.
 const J_HELP := "e7_j3"                # Necesito tu ayuda aquí.
 const WHATS_WRONG := "e7_que"          # Juan, and the player's button: ¿Qué le pasa?
+const WHAT_HAPPENED := "e7_que_paso"   # the player: ¿Qué pasó?
 const J_LOOK := "e7_j_look"            # Mira.
 const J_GOOD := "e5_r1"                # Muy bien.
 const J_YOU := "e7_j_you"              # Ahora tú.
 const J_COME_IN := "e7_j_pase"         # Pase, por favor.
 const J_SIT := "e7_j_sit"              # Siéntese, por favor. (heard through the door)
-const J_EXAM := ["e7_j_mouth", "e7_j_breathe"]  # Abra la boca. / Respire hondo. (one per patient)
+const J_BREATHE := "e7_j_breathe"      # Respire hondo. (for the lungs)
+const J_MORE := ["e7_j_more1", "e7_j_more2", "e7_j_more3"]  # ¿Alguna otra molestia? / ¿Algún otro problema? / ¿Algún otro síntoma?
 const J_NOT_THAT := "e7_j_no"          # No, eso no.
 const J_LUNCH := "e7_j_lunch"          # ¡Qué día! Vamos a comer.
 const J_VET := "e7_j_vet"              # ¡Pero soy doctor, no veterinario!
@@ -100,15 +159,13 @@ const AFTERNOON_HI := "e7_bt"          # Buenas tardes.
 const THERE := "e7_there"              # Sí, ahí.
 const NO_NO := "e6_nono"               # No, no.
 const NOT_ME := "e7_me"                # ¿Yo? No, no.
+const NO_MORE := "e7_no_more"          # No, doctor. Eso es todo.
 const YES_DOC := "e7_yes_doc"          # Sí, doctor.
 const BYE := "e7_bye"                  # Gracias, doctor. Adiós.
 const THANKS_DOC := "e7_thanks_doc"    # ¡Gracias, doctor!
 const AGAIN := "e7_again"              # ¡Hola otra vez! (a returning patient's greeting)
 const SOMETHING_ELSE := "e7_other"     # Ahora me duele otra cosa.
-const WAITING := "e7_wait"             # ¡Estoy esperando mucho!
 const LAUGH := "e7_laugh"              # ¡Ja, ja, ja!
-const GABE_TIRED := "e7_g_tired"       # Estoy muy cansado. Trabajo mucho en el café.
-const JULIA_WORRIED := "e7_ju_worried" # Estoy muy preocupada por el café.
 const MANUEL_NEW := "e7_m_new"         # Me llamo Manuel. Soy nuevo aquí.
 const ROSA_PAW := "e7_r_paw"           # A Canela le duele la pata.
 const CARLOS_HEART := "e7_ca_heart"    # Me duele... el corazón.
@@ -122,9 +179,13 @@ const CARLOS_JULIA := "e7_ca_julia"    # De Julia.
 
 ## "arrive", "morning", "lunch", "afternoon", "canela", "carlos", "done".
 var phase := "arrive"
-## Each wave's patients, in the order they come in: {who, gender, c (the
-## complaint: {part, side, plural}), cause (a line or ""), mood, item, lead (a line said before the complaint, or ""),
-## returning (bool)}.
+## Each wave's patients, in the order they come in: {who, gender, lead (a line
+## said before the complaint, or ""), returning (bool), first (a complaint),
+## second (another one, in the exam room, or {}), more (Juan's line asking if
+## there's another)}. A complaint: {c ({part, side, plural}), question (the
+## player's, about it), answer (where it came from), ask and reply (the player
+## and the patient once more: PETS; or ""), items (the remedies, in order),
+## hurts (the chart regions, once the player has clicked)}.
 var morning: Array = []
 var afternoon: Array = []
 ## The order Juan calls each wave's patients in (indexes into the wave).
@@ -180,156 +241,232 @@ func place_component(place_id: String, place: Node) -> Node:
 func speaker_lines() -> Dictionary:
 	var juan: Array = [NOTE_LINE, J_HELLO, J_CLINIC, J_HELP, WHATS_WRONG, J_LOOK, J_GOOD, J_YOU,
 		J_COME_IN, J_NOT_THAT, J_LUNCH, J_VET, J_ROSA, J_CLOSE, J_HEART_OK, J_LOVE, J_AYAY,
-		MORNING_HI, AFTERNOON_HI, LAUGH, J_SIT] + J_EXAM
-	juan.append_array(ClinicPhrases.juan_ids().filter(func(id): return id.begins_with("e7p_give")))
-	var out := {JUAN: juan, YOU: [WHATS_WRONG]}
-	var common: Array = [MORNING_HI, AFTERNOON_HI, THERE, NO_NO, NOT_ME, YES_DOC, BYE, AGAIN,
-		SOMETHING_ELSE, WAITING]
+		MORNING_HI, AFTERNOON_HI, LAUGH, J_SIT, J_BREATHE] + J_MORE
+	juan.append_array(ClinicPhrases.give_ids())
+	var out := {JUAN: juan, YOU: [WHATS_WRONG, WHAT_HAPPENED] + PETS.values().map(func(x): return x[0])}
 	for p in PATIENTS:
-		var g: String = GENDER[p]
-		var moods: Array = ClinicPhrases.MOODS.keys().map(func(m): return "e7p_mood_%s_%s" % [m, g])
-		var hurts: Array = complaints_for(p).map(func(c): return ClinicPhrases.hurt_id(c))
-		match p:
-			"baker":
-				out[p] = common + CAUSES.keys() + hurts + [GABE_TIRED]  # his line says how he feels
-			"dress_owner":
-				out[p] = [AFTERNOON_HI, THERE, NO_NO, NOT_ME, YES_DOC, BYE, JULIA_WORRIED] + hurts
-			"manuel":
-				out[p] = common + hurts + moods + [MANUEL_NEW]
-			_:
-				out[p] = common + CAUSES.keys() + hurts + moods
+		var lines: Array = [THERE, NO_NO, NOT_ME, YES_DOC, NO_MORE, BYE, AFTERNOON_HI]
+		if p in MORNING:
+			lines.append_array([MORNING_HI, AGAIN, SOMETHING_ELSE])
+		if p == "manuel":
+			lines.append(MANUEL_NEW)
+		lines.append_array(complaints_for(p).map(func(c): return ClinicPhrases.hurt_id(c)))
+		lines.append_array(cause_lines_for(p))
+		out[p] = lines
 	# Juan calls and checks only the complaints someone can have.
 	var asked := {}
+	var questions := {}  # the player's
 	for p in PATIENTS:
 		for c in complaints_for(p):
 			asked[ClinicPhrases.question_id(c)] = true
 			asked[ClinicPhrases.call_id(c)] = true
+			questions[ClinicPhrases.more_id("more", c)] = true
+			questions[ClinicPhrases.more_id("why", c)] = true
 	juan.append_array(asked.keys())
+	out[YOU] = out[YOU] + questions.keys()
 	out["rosa"] = [AFTERNOON_HI, ROSA_PAW, THANKS_DOC, LAUGH]
 	out["wine_seller"] = [AFTERNOON_HI, CARLOS_HEART, CARLOS_LOVE, CARLOS_JULIA]
 	return out
 
 
-## Every complaint a patient can draw (their recordings): Julia's is always
-## her back; Manuel only comes in the afternoon; the morning's four can come
-## back in the afternoon.
+## Every complaint a patient can draw (their recordings): the morning's four
+## can come back in the afternoon; Julia and Manuel only come then.
 static func complaints_for(who: String) -> Array:
-	if who == "dress_owner":
-		return [{"part": "espalda", "side": "", "plural": false}]
 	var out: Array = []
-	if who != "manuel":
-		for part in MORNING_PARTS:
-			out.append({"part": part, "side": "", "plural": false})
-	for c in AFTERNOON_POOL:
-		var x := {"part": c["part"], "side": c.get("side", ""), "plural": c.get("plural", false)}
-		if not out.has(x):
-			out.append(x)
+	for part in BONES + ORGANS + HEAD_PARTS:
+		if who in MORNING:
+			out.append_array(_complaints(part, false))
+		for c in _complaints(part, true):
+			if not out.has(c):
+				out.append(c)
+	return out
+
+
+## The ways a part can be complained about, in the morning or the afternoon.
+static func _complaints(part: String, afternoon_: bool) -> Array:
+	if part in ALWAYS_PLURAL:
+		return [{"part": part, "side": "", "plural": true}]
+	if not afternoon_ or not part in WITH_SIDE:
+		return [{"part": part, "side": "", "plural": false}]
+	var out: Array = [{"part": part, "side": "r", "plural": false}, {"part": part, "side": "l", "plural": false}]
+	if part in PAIRS:
+		out.append({"part": part, "side": "", "plural": true})
+	return out
+
+
+## Every line a patient can say about where it came from.
+static func cause_lines_for(who: String) -> Array:
+	var out: Array = []
+	for at in ["park"] + WORKPLACES[who] + TOWN:
+		if not out.has("e7p_fall_" + at):
+			out.append("e7p_fall_" + at)
+	for at in WORKPLACES[who]:
+		out.append("e7p_work_" + at)
+	if GENDER[who] == "m":
+		for pal in ClinicPhrases.PLAYERS:
+			if pal != who:
+				out.append_array(["e7p_soccer_" + pal, "e7p_baseball_" + pal])
+	out.append_array([STRESS[who], COLD, ALLERGY])
+	for line in FIGHTS.get(who, []):
+		out.append(line)
+		if PETS.has(line):
+			for n in PET_NAMES:
+				if not out.has("%s_%s" % [n, PETS[line][1]]):
+					out.append("%s_%s" % [n, PETS[line][1]])
+	out.append_array(DONT_KNOW)
 	return out
 
 
 # --- the day's draws ---------------------------------------------------------------------
 
 func _draw_day() -> void:
-	morning = []
-	var order: Array = ["jorge"] + shuffled(MORNING.slice(1))
-	var parts: Array = shuffled(MORNING_PARTS)
-	var moods: Array = shuffled(["sick", "worried", "sad", "mad"])
+	morning = _draw_wave(["jorge"] + shuffled(MORNING.slice(1)), false)
+	morning_calls = shuffled(range(morning.size()))
+	var back: Array = [pick(RETURNING_M), pick(RETURNING_F)]
+	afternoon = _draw_wave(shuffled(AFTERNOON_NEW + back), true)
+	afternoon_calls = shuffled(range(afternoon.size()))
+
+
+func _draw_wave(order: Array, afternoon_: bool) -> Array:
+	var out: Array = []
+	var seen := {"parts": [], "lines": [], "items": {}, "questions": []}
+	var pal_of := {}  # each one's fellow man in the wave
 	for who in order:
-		var p := _patient(who)
-		p["c"] = {"part": parts.pop_back(), "side": "", "plural": false}
-		if who == "baker":
-			p["mood"] = "tired"
-			p["lead"] = GABE_TIRED
-			var his: Array = ["espalda", "cuello", "cabeza"].filter(func(x): return _unused(x, morning))
-			p["c"]["part"] = pick(his) if not his.is_empty() else "espalda"
-		else:
-			p["mood"] = moods.pop_back()
-			p["cause"] = _cause(p["c"])
-		morning.append(p)
-	# Gabriel's part may have been drawn for someone after him: draw again then.
-	_fix_repeats(morning)
-	for p in morning:
-		p["item"] = pick(ClinicPhrases.ITEM_FOR[p["c"]["part"]])
-	morning_calls = _call_order(morning)
-
-	afternoon = []
-	var back_m: String = pick(RETURNING_M)
-	var back_f: String = pick(RETURNING_F)
-	var who_list: Array = shuffled(AFTERNOON_NEW + [back_m, back_f])
-	var pm_moods: Array = shuffled(["tired", "sick", "sad", "mad"])
-	# No two with the same place on the chart (a tooth and the mouth are one):
-	# Juan calls them by it.
-	var used: Array = ["espalda"]  # Julia's
-	for who in who_list:
-		var p := _patient(who)
-		p["returning"] = who == back_m or who == back_f
-		if who == "dress_owner":
-			p["c"] = {"part": "espalda", "side": "", "plural": false}
-			p["mood"] = "worried"
-			p["lead"] = JULIA_WORRIED
-		else:
-			var c: Dictionary = pick(AFTERNOON_POOL.filter(func(x): return not _place_of(x) in used))
-			used.append(_place_of(c))
-			p["c"] = {"part": c["part"], "side": c.get("side", ""), "plural": c.get("plural", false)}
-			p["mood"] = pm_moods.pop_back()
-			if who == "manuel":
-				p["lead"] = MANUEL_NEW
-			elif p["returning"]:
-				p["lead"] = SOMETHING_ELSE
-			if who != "manuel":
-				p["cause"] = _cause(p["c"]) if not p["returning"] else ""
-		p["item"] = pick(ClinicPhrases.ITEM_FOR[p["c"]["part"]])
-		afternoon.append(p)
-	afternoon_calls = _call_order(afternoon)
+		for other in order:
+			if other != who and GENDER[other] == "m":
+				pal_of[who] = other
+	var deck: Array = shuffled(CATEGORIES)
+	var firsts: Array = []  # each one's category
+	for who in order:
+		var p := {"who": who, "gender": GENDER[who], "lead": "", "returning": afternoon_ and who in MORNING,
+			"first": {}, "second": {}, "more": ""}
+		firsts.append(deck.pop_back())
+		p["first"] = _draw_complaint(who, firsts[-1], afternoon_, pal_of.get(who, ""), seen, [])
+		if who == "manuel":
+			p["lead"] = MANUEL_NEW
+		elif p["returning"] and not ClinicPhrases.ITCHY.has(p["first"]["c"]["part"]):
+			p["lead"] = SOMETHING_ELSE
+		out.append(p)
+	# The second complaints: one of each category, each a different one from
+	# that patient's first.
+	var who_else: Array = shuffled(range(out.size())).slice(0, SECONDS)
+	var cats: Array = shuffled([BONES, ORGANS, HEAD_PARTS])
+	while range(SECONDS).any(func(i): return cats[i] == firsts[who_else[i]]):
+		cats = shuffled(cats)
+	for i in SECONDS:
+		var p: Dictionary = out[who_else[i]]
+		p["second"] = _draw_complaint(p["who"], cats[i], afternoon_, pal_of.get(p["who"], ""), seen, p["first"]["items"])
+	var more: Array = shuffled(J_MORE)
+	for i in out.size():
+		out[i]["more"] = more[i % more.size()]
+	return out
 
 
-func _patient(who: String) -> Dictionary:
-	return {"who": who, "gender": GENDER[who], "c": {}, "cause": "", "mood": "", "item": "",
-		"lead": "", "returning": false}
+## One complaint. `seen` is what the wave has had so far (nothing comes up
+## twice while there's something new left), `given` the remedies this patient
+## has had already.
+func _draw_complaint(who: String, parts: Array, afternoon_: bool, pal: String, seen: Dictionary, given: Array) -> Dictionary:
+	var part: String = pick(parts.filter(func(x): return not x in seen["parts"]))
+	seen["parts"].append(part)
+	var c: Dictionary = pick(_complaints(part, afternoon_))
+	if seen["questions"].is_empty():
+		seen["questions"] = shuffled(["more", "why", "what"])
+	var q: String = seen["questions"].pop_back()
+	var out := {"c": c, "question": WHAT_HAPPENED if q == "what" else ClinicPhrases.more_id(q, c),
+		"answer": _draw_answer(who, part, pal, seen["lines"]), "ask": "", "reply": "", "items": [], "hurts": []}
+	seen["lines"].append(out["answer"])
+	if PETS.has(out["answer"]):
+		out["ask"] = PETS[out["answer"]][0]
+		out["reply"] = "%s_%s" % [pick(PET_NAMES), PETS[out["answer"]][1]]
+	out["items"] = _draw_items(part, out["answer"], given, seen["items"])
+	return out
 
 
-static func _place_of(c: Dictionary) -> String:
-	return ClinicPhrases.REGION_OF.get(c["part"], c["part"])
+## Where it came from: a kind of cause by its chances, then one of its lines.
+func _draw_answer(who: String, part: String, pal: String, used: Array) -> String:
+	var chances := causes_for(who, part)
+	for fresh in [true, false]:
+		var bag: Array = []
+		for kind in chances:
+			# The kind's lines, in groups that are as likely as each other.
+			var groups: Array = _answer_groups(kind, who, part, pal)
+			if fresh:
+				groups = groups.map(func(g): return g.filter(func(x): return not x in used))
+			groups = groups.filter(func(g): return not g.is_empty())
+			if not groups.is_empty():
+				for n in chances[kind]:
+					bag.append(groups)
+		if not bag.is_empty():
+			return pick(pick(pick(bag)))
+	return DONT_KNOW[0]
 
 
-func _unused(part: String, wave: Array) -> bool:
-	for p in wave:
-		if p["c"].get("part", "") == part:
-			return false
-	return true
+func _answer_groups(kind: String, who: String, part: String, pal: String) -> Array:
+	match kind:
+		"sport":
+			return [[("e7p_soccer_" if part in SOCCER_PARTS else "e7p_baseball_") + pal]]
+		"fall":
+			var work: Array = WORKPLACES[who]
+			var others: Array = TOWN.filter(func(x): return not x in work)
+			return [work, others, ["park"]].map(func(g): return g.map(func(at): return "e7p_fall_" + at))
+		"work":
+			return [WORKPLACES[who].map(func(at): return "e7p_work_" + at)]
+		"stress":
+			return [[STRESS[who]]]
+		"fight":
+			return [FIGHTS[who]]
+		"cold":
+			return [[COLD]]
+		"allergy":
+			return [[ALLERGY]]
+	return [DONT_KNOW]
 
 
-## No two patients in a wave with the same part: re-draws the later one.
-func _fix_repeats(wave: Array) -> void:
-	var seen := {}
-	for p in wave:
-		var part: String = p["c"]["part"]
-		if seen.has(part):
-			var free: Array = MORNING_PARTS.filter(func(x): return _unused(x, wave))
-			p["c"]["part"] = pick(free)
-			p["cause"] = _cause(p["c"])
-		seen[p["c"]["part"]] = true
+## Two or three remedies, the thermometer first. `count`: how often the wave
+## has had each.
+func _draw_items(part: String, answer: String, given: Array, count: Dictionary) -> Array:
+	var lists: Array
+	if answer in [COLD, ALLERGY] or part == "pulmones":
+		lists = REMEDIES_COLD_DROPS if part in ["ojo", "oido"] else REMEDIES_COLD
+	else:
+		lists = REMEDIES[part]
+		if part in ORGANS and answer in DONT_KNOW:
+			lists = [["termometro"], lists[1], lists[2]]
+	var out: Array = lists[0].filter(func(x): return not x in given)
+	var n: int = pick([2, 3])
+	for list in [lists[1], lists[2]]:
+		if list == lists[2] and out.size() >= 2:
+			break
+		var rest: Array = shuffled(list.filter(func(x): return not x in given))
+		while out.size() < n and not rest.is_empty():
+			var least: String = rest[0]
+			for x in rest:
+				if count.get(x, 0) < count.get(least, 0):
+					least = x
+			rest.erase(least)
+			out.append(least)
+	out = shuffled(out)
+	if "termometro" in out:
+		out.erase("termometro")
+		out.push_front("termometro")
+	for x in out:
+		count[x] = count.get(x, 0) + 1
+	return out
 
 
-## Sometimes what happened, for a part it fits.
-func _cause(c: Dictionary) -> String:
-	if rng.randf() >= cause_chance:
-		return ""
-	var fits: Array = CAUSES.keys().filter(func(k): return c["part"] in CAUSES[k])
-	return pick(fits) if not fits.is_empty() else ""
-
-
-## The order Juan calls them in: shuffled, with the angry one last.
-func _call_order(wave: Array) -> Array:
-	var idx: Array = shuffled(range(wave.size()))
-	var mad := -1
-	for i in idx:
-		if wave[i]["mood"] == "mad":
-			mad = i
-	if mad >= 0:
-		idx.erase(mad)
-		idx.append(mad)
-	return idx
+## The kinds of cause for this patient and part, and how likely each is.
+static func causes_for(who: String, part: String) -> Dictionary:
+	var man: bool = GENDER[who] == "m"
+	if part in BONES:
+		return (CAUSES_BONE_M if man else CAUSES_BONE_F).duplicate()
+	if part == "pulmones":
+		return (CAUSES_LUNGS_M if man else CAUSES_LUNGS_F).duplicate()
+	if part in ORGANS:
+		var out: Dictionary = (CAUSES_HEAD_M if man else CAUSES_HEAD_F).duplicate()
+		if not FIGHTS.has(who):
+			out.erase("fight")
+		return out
+	return CAUSES_OF[part].duplicate()
 
 
 func wave() -> Array:
@@ -344,26 +481,20 @@ func wave_calls() -> Array:
 
 ## The call for patient p: "Llama a la persona que tiene dolor de cabeza."
 static func call_line(p: Dictionary) -> String:
-	return ClinicPhrases.call_id(p["c"])
+	return ClinicPhrases.call_id(p["first"]["c"])
 
 
-static func give_line(p: Dictionary) -> String:
-	return "e7p_give_%s_%s" % [p["gender"], p["item"]]
-
-
-static func mood_line(p: Dictionary) -> String:
-	return "e7p_mood_%s_%s" % [p["mood"], p["gender"]]
+static func give_line(p: Dictionary, item: String) -> String:
+	return "e7p_give_%s_%s" % [p["gender"], item]
 
 
 ## What the patient says at the desk, after their greeting and the player's
-## question: [lead line?, cause?, complaint], each its own turn.
+## question: [lead line?, complaint], each its own turn.
 static func complaint_turns(p: Dictionary) -> Array:
 	var out: Array = []
 	if p["lead"] != "":
 		out.append([p["lead"]])
-	if p["cause"] != "":
-		out.append([p["cause"]])
-	out.append([ClinicPhrases.hurt_id(p["c"])])
+	out.append([ClinicPhrases.hurt_id(p["first"]["c"])])
 	return out
 
 

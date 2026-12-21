@@ -3969,6 +3969,16 @@
   "voice_id": "ALPVsXNxWz0MEE7UXVTx",
   "voice_name": "Alex"
  },
+ "es/baker/e7_allergy": {
+  "bytes": 18851,
+  "created": "2026-12-21T12:16:01",
+  "hash": "64bf9e384cc2",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "ftge94bscJJmt1pC3pah",
+  "text": "Tengo alergias.",
+  "voice_id": "ALPVsXNxWz0MEE7UXVTx",
+  "voice_name": "Alex"
+ },
  "es/baker/e7_bd": {
   "bytes": 17597,
   "created": "2026-12-20T21:00:40",
@@ -4059,6 +4069,16 @@
   "voice_id": "ALPVsXNxWz0MEE7UXVTx",
   "voice_name": "Alex"
  },
+ "es/baker/e7_cold": {
+  "bytes": 20941,
+  "created": "2026-12-21T12:16:01",
+  "hash": "44d375abcf05",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "f62kAq8Ld9Zb63c0ez9o",
+  "text": "Tengo un resfriado.",
+  "voice_id": "ALPVsXNxWz0MEE7UXVTx",
+  "voice_name": "Alex"
+ },
  "es/baker/e7_g_tired": {
   "bytes": 47272,
   "created": "2026-12-20T21:00:47",
@@ -4066,6 +4086,36 @@
   "model_id": "eleven_multilingual_v2",
   "request_id": "rs1ufK5w89dRPHuHBmVt",
   "text": "Estoy muy cansado. Trabajo mucho en el café.",
+  "voice_id": "ALPVsXNxWz0MEE7UXVTx",
+  "voice_name": "Alex"
+ },
+ "es/baker/e7_idk1": {
+  "bytes": 12999,
+  "created": "2026-12-21T12:16:01",
+  "hash": "26efeaec3d15",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "ptgW66YmigUBZOIrEn03",
+  "text": "No sé.",
+  "voice_id": "ALPVsXNxWz0MEE7UXVTx",
+  "voice_name": "Alex"
+ },
+ "es/baker/e7_idk2": {
+  "bytes": 20941,
+  "created": "2026-12-21T12:16:01",
+  "hash": "7727286c7873",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "LMCXrDjYDon1un2CvBiK",
+  "text": "No sé cómo pasó.",
+  "voice_id": "ALPVsXNxWz0MEE7UXVTx",
+  "voice_name": "Alex"
+ },
+ "es/baker/e7_idk3": {
+  "bytes": 22612,
+  "created": "2026-12-21T12:16:01",
+  "hash": "8ea581096f19",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "pM5erHa4LWJMz8rCTPB6",
+  "text": "No me preguntes por qué.",
   "voice_id": "ALPVsXNxWz0MEE7UXVTx",
   "voice_name": "Alex"
  },
@@ -4086,6 +4136,16 @@
   "model_id": "eleven_multilingual_v2",
   "request_id": "bjeRzHIMCAko1HekAOEN",
   "text": "Ahora me duele otra cosa.",
+  "voice_id": "ALPVsXNxWz0MEE7UXVTx",
+  "voice_name": "Alex"
+ },
+ "es/baker/e7_stress_cafe": {
+  "bytes": 29300,
+  "created": "2026-12-21T12:16:00",
+  "hash": "c7fed961840c",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "pS3NM5XlIeEhSL79mv4U",
+  "text": "Tengo mucho estrés en el café.",
   "voice_id": "ALPVsXNxWz0MEE7UXVTx",
   "voice_name": "Alex"
  },
@@ -4116,6 +4176,96 @@
   "model_id": "eleven_multilingual_v2",
   "request_id": "JXhKR2bDzzWZUSBAx3qD",
   "text": "Sí, doctor.",
+  "voice_id": "ALPVsXNxWz0MEE7UXVTx",
+  "voice_name": "Alex"
+ },
+ "es/baker/e7p_baseball_jorge": {
+  "bytes": 25538,
+  "created": "2026-12-21T12:16:00",
+  "hash": "d3b85d2e48ee",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "4LNtNgqW8NvXry3v7jIX",
+  "text": "Jugué al béisbol con Jorge.",
+  "voice_id": "ALPVsXNxWz0MEE7UXVTx",
+  "voice_name": "Alex"
+ },
+ "es/baker/e7p_baseball_manuel": {
+  "bytes": 28464,
+  "created": "2026-12-21T12:16:00",
+  "hash": "f7339b138a3a",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "srJBq1qA5P8QwKxrUkeP",
+  "text": "Jugué al béisbol con Manuel.",
+  "voice_id": "ALPVsXNxWz0MEE7UXVTx",
+  "voice_name": "Alex"
+ },
+ "es/baker/e7p_fall_bakery": {
+  "bytes": 24702,
+  "created": "2026-12-21T12:15:58",
+  "hash": "f6115411f29f",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "etAXX5EOOxvyskrE772f",
+  "text": "Me caí en la panadería.",
+  "voice_id": "ALPVsXNxWz0MEE7UXVTx",
+  "voice_name": "Alex"
+ },
+ "es/baker/e7p_fall_cafe": {
+  "bytes": 21776,
+  "created": "2026-12-21T12:15:59",
+  "hash": "80cd48ec269d",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "TQLXDmeZ6A88QpXLlps0",
+  "text": "Me caí en el café.",
+  "voice_id": "ALPVsXNxWz0MEE7UXVTx",
+  "voice_name": "Alex"
+ },
+ "es/baker/e7p_fall_clothing": {
+  "bytes": 27210,
+  "created": "2026-12-21T12:15:59",
+  "hash": "e5846bd725f4",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "Gks0iQO7eUYjCVukcCDj",
+  "text": "Me caí en la tienda de ropa.",
+  "voice_id": "ALPVsXNxWz0MEE7UXVTx",
+  "voice_name": "Alex"
+ },
+ "es/baker/e7p_fall_drinks": {
+  "bytes": 31390,
+  "created": "2026-12-21T12:15:59",
+  "hash": "d8409654408d",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "STdCDGF9GgBOQSGTp7k1",
+  "text": "Me caí en la tienda de bebidas.",
+  "voice_id": "ALPVsXNxWz0MEE7UXVTx",
+  "voice_name": "Alex"
+ },
+ "es/baker/e7p_fall_park": {
+  "bytes": 22612,
+  "created": "2026-12-21T12:15:58",
+  "hash": "e9547e6c4865",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "IZRMBJCFPzNOKBPKz6wV",
+  "text": "Me caí en el parque.",
+  "voice_id": "ALPVsXNxWz0MEE7UXVTx",
+  "voice_name": "Alex"
+ },
+ "es/baker/e7p_fall_post": {
+  "bytes": 32225,
+  "created": "2026-12-21T12:15:59",
+  "hash": "21583b76b45e",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "JQ68Msdj7zB8lUMlHi0j",
+  "text": "Me caí en la oficina de correos.",
+  "voice_id": "ALPVsXNxWz0MEE7UXVTx",
+  "voice_name": "Alex"
+ },
+ "es/baker/e7p_fall_stand": {
+  "bytes": 27628,
+  "created": "2026-12-21T12:15:59",
+  "hash": "fe826156d606",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "61UQrroQRCa8tusDUzox",
+  "text": "Me caí en el puesto de frutas.",
   "voice_id": "ALPVsXNxWz0MEE7UXVTx",
   "voice_name": "Alex"
  },
@@ -4166,6 +4316,36 @@
   "model_id": "eleven_multilingual_v2",
   "request_id": "yPf72P1LQ8UCaBC1yr6d",
   "text": "Me duele la cabeza.",
+  "voice_id": "ALPVsXNxWz0MEE7UXVTx",
+  "voice_name": "Alex"
+ },
+ "es/baker/e7p_hurt_codo": {
+  "bytes": 19687,
+  "created": "2026-12-21T12:15:57",
+  "hash": "cd7e284ed701",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "BsHwxH9cIS9XPdFobpW6",
+  "text": "Me duele el codo.",
+  "voice_id": "ALPVsXNxWz0MEE7UXVTx",
+  "voice_name": "Alex"
+ },
+ "es/baker/e7p_hurt_codo_l": {
+  "bytes": 24702,
+  "created": "2026-12-21T12:15:57",
+  "hash": "7b6d4d263f4c",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "nMrA9q4OV7JjzrlUSAky",
+  "text": "Me duele el codo izquierdo.",
+  "voice_id": "ALPVsXNxWz0MEE7UXVTx",
+  "voice_name": "Alex"
+ },
+ "es/baker/e7p_hurt_codo_r": {
+  "bytes": 24284,
+  "created": "2026-12-21T12:15:57",
+  "hash": "4fa327ba3a36",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "5YPa5aSh77qSLECFOQRQ",
+  "text": "Me duele el codo derecho.",
   "voice_id": "ALPVsXNxWz0MEE7UXVTx",
   "voice_name": "Alex"
  },
@@ -4239,6 +4419,16 @@
   "voice_id": "ALPVsXNxWz0MEE7UXVTx",
   "voice_name": "Alex"
  },
+ "es/baker/e7p_hurt_mano": {
+  "bytes": 20523,
+  "created": "2026-12-21T12:15:57",
+  "hash": "fc9481dd5cab",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "NveUz0rDQtvhPVlIx8Bd",
+  "text": "Me duele la mano.",
+  "voice_id": "ALPVsXNxWz0MEE7UXVTx",
+  "voice_name": "Alex"
+ },
  "es/baker/e7p_hurt_mano_l": {
   "bytes": 24702,
   "created": "2026-12-20T21:00:44",
@@ -4266,6 +4456,36 @@
   "model_id": "eleven_multilingual_v2",
   "request_id": "Oq4AOAG08WyxxxgZsCEN",
   "text": "Me duele la nariz.",
+  "voice_id": "ALPVsXNxWz0MEE7UXVTx",
+  "voice_name": "Alex"
+ },
+ "es/baker/e7p_hurt_oido": {
+  "bytes": 20523,
+  "created": "2026-12-21T12:15:58",
+  "hash": "77c64ea46123",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "LPnHlvyafl45cT9yLduB",
+  "text": "Me duele el oído.",
+  "voice_id": "ALPVsXNxWz0MEE7UXVTx",
+  "voice_name": "Alex"
+ },
+ "es/baker/e7p_hurt_oido_l": {
+  "bytes": 24702,
+  "created": "2026-12-21T12:15:58",
+  "hash": "5a4cb58c7cbd",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "zxwkiSN9deMxwvdjY4LF",
+  "text": "Me duele el oído izquierdo.",
+  "voice_id": "ALPVsXNxWz0MEE7UXVTx",
+  "voice_name": "Alex"
+ },
+ "es/baker/e7p_hurt_oido_r": {
+  "bytes": 24702,
+  "created": "2026-12-21T12:15:58",
+  "hash": "7e2b5580aa13",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "CMPnUOsjPfSJiKdAUzw3",
+  "text": "Me duele el oído derecho.",
   "voice_id": "ALPVsXNxWz0MEE7UXVTx",
   "voice_name": "Alex"
  },
@@ -4409,6 +4629,16 @@
   "voice_id": "ALPVsXNxWz0MEE7UXVTx",
   "voice_name": "Alex"
  },
+ "es/baker/e7p_hurts_pulmones": {
+  "bytes": 20941,
+  "created": "2026-12-21T12:15:58",
+  "hash": "6352e46b0e18",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "694xzWRFnRWkjtInlMCt",
+  "text": "Me duelen los pulmones.",
+  "voice_id": "ALPVsXNxWz0MEE7UXVTx",
+  "voice_name": "Alex"
+ },
  "es/baker/e7p_hurts_rodilla": {
   "bytes": 22612,
   "created": "2026-12-20T21:00:46",
@@ -4416,6 +4646,56 @@
   "model_id": "eleven_multilingual_v2",
   "request_id": "jSY8AzrBw8RXEAC5qpNz",
   "text": "Me duelen las rodillas.",
+  "voice_id": "ALPVsXNxWz0MEE7UXVTx",
+  "voice_name": "Alex"
+ },
+ "es/baker/e7p_itch_ojo": {
+  "bytes": 22612,
+  "created": "2026-12-21T12:15:58",
+  "hash": "dae340058fe5",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "6cRMYaHPv5PohAki5fBd",
+  "text": "Me pican los ojos.",
+  "voice_id": "ALPVsXNxWz0MEE7UXVTx",
+  "voice_name": "Alex"
+ },
+ "es/baker/e7p_soccer_jorge": {
+  "bytes": 25538,
+  "created": "2026-12-21T12:16:00",
+  "hash": "333127a4c76d",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "ix9mUOfe379BuJwn57yp",
+  "text": "Jugué al fútbol con Jorge.",
+  "voice_id": "ALPVsXNxWz0MEE7UXVTx",
+  "voice_name": "Alex"
+ },
+ "es/baker/e7p_soccer_manuel": {
+  "bytes": 24284,
+  "created": "2026-12-21T12:16:00",
+  "hash": "461871afc827",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "LDnG3WoIC2kbMreAUJxk",
+  "text": "Jugué al fútbol con Manuel.",
+  "voice_id": "ALPVsXNxWz0MEE7UXVTx",
+  "voice_name": "Alex"
+ },
+ "es/baker/e7p_work_bakery": {
+  "bytes": 33061,
+  "created": "2026-12-21T12:15:59",
+  "hash": "4fc0c29f7268",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "67m0vYs9GlkD5ctQ2Dm1",
+  "text": "Trabajé demasiado en la panadería.",
+  "voice_id": "ALPVsXNxWz0MEE7UXVTx",
+  "voice_name": "Alex"
+ },
+ "es/baker/e7p_work_cafe": {
+  "bytes": 30136,
+  "created": "2026-12-21T12:16:00",
+  "hash": "29f9c35da241",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "vooDIIAYqp88FD4XgJcL",
+  "text": "Trabajé demasiado en el café.",
   "voice_id": "ALPVsXNxWz0MEE7UXVTx",
   "voice_name": "Alex"
  },
@@ -8619,6 +8899,16 @@
   "voice_id": "bhgqRDLyu59DnGyrLFoz",
   "voice_name": "Patricia"
  },
+ "es/dress_owner/e7_allergy": {
+  "bytes": 20941,
+  "created": "2026-12-21T12:16:08",
+  "hash": "dc940653ba3f",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "kFLNv10yp76vXRUUysEJ",
+  "text": "Tengo alergias.",
+  "voice_id": "bhgqRDLyu59DnGyrLFoz",
+  "voice_name": "Patricia"
+ },
  "es/dress_owner/e7_better": {
   "bytes": 40585,
   "created": "2026-12-20T21:00:48",
@@ -8649,6 +8939,46 @@
   "voice_id": "bhgqRDLyu59DnGyrLFoz",
   "voice_name": "Patricia"
  },
+ "es/dress_owner/e7_cold": {
+  "bytes": 24702,
+  "created": "2026-12-21T12:16:08",
+  "hash": "ae16a73bd1a8",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "HNcvfKrCw5wHj8vAJ9Hg",
+  "text": "Tengo un resfriado.",
+  "voice_id": "bhgqRDLyu59DnGyrLFoz",
+  "voice_name": "Patricia"
+ },
+ "es/dress_owner/e7_idk1": {
+  "bytes": 15925,
+  "created": "2026-12-21T12:16:08",
+  "hash": "6386c95be186",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "R5NW31yOeMIso1g9e3IT",
+  "text": "No sé.",
+  "voice_id": "bhgqRDLyu59DnGyrLFoz",
+  "voice_name": "Patricia"
+ },
+ "es/dress_owner/e7_idk2": {
+  "bytes": 22612,
+  "created": "2026-12-21T12:16:08",
+  "hash": "57f02ff3c0df",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "kJRjPgA84RFipFio5Yh5",
+  "text": "No sé cómo pasó.",
+  "voice_id": "bhgqRDLyu59DnGyrLFoz",
+  "voice_name": "Patricia"
+ },
+ "es/dress_owner/e7_idk3": {
+  "bytes": 24702,
+  "created": "2026-12-21T12:16:08",
+  "hash": "5ef388edaa3d",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "MXTEz7zPdjV5GeZPyMru",
+  "text": "No me preguntes por qué.",
+  "voice_id": "bhgqRDLyu59DnGyrLFoz",
+  "voice_name": "Patricia"
+ },
  "es/dress_owner/e7_ju_worried": {
   "bytes": 35151,
   "created": "2026-12-20T21:00:48",
@@ -8666,6 +8996,16 @@
   "model_id": "eleven_multilingual_v2",
   "request_id": "zFjAb708SmOBAdh5Fx9G",
   "text": "¿Yo? No, no.",
+  "voice_id": "bhgqRDLyu59DnGyrLFoz",
+  "voice_name": "Patricia"
+ },
+ "es/dress_owner/e7_stress_cafe": {
+  "bytes": 31390,
+  "created": "2026-12-21T12:16:07",
+  "hash": "5edeaaa6013f",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "4owOeG9jocxRE8bmfldG",
+  "text": "Tengo mucho estrés en el café.",
   "voice_id": "bhgqRDLyu59DnGyrLFoz",
   "voice_name": "Patricia"
  },
@@ -8689,6 +9029,136 @@
   "voice_id": "bhgqRDLyu59DnGyrLFoz",
   "voice_name": "Patricia"
  },
+ "es/dress_owner/e7p_fall_bakery": {
+  "bytes": 26374,
+  "created": "2026-12-21T12:16:07",
+  "hash": "07a331361d0b",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "EV8DxDeLb2QlGTebUPwO",
+  "text": "Me caí en la panadería.",
+  "voice_id": "bhgqRDLyu59DnGyrLFoz",
+  "voice_name": "Patricia"
+ },
+ "es/dress_owner/e7p_fall_cafe": {
+  "bytes": 24702,
+  "created": "2026-12-21T12:16:06",
+  "hash": "5c92a1a418ca",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "9MzxVY4qO1M7Io6smwGo",
+  "text": "Me caí en el café.",
+  "voice_id": "bhgqRDLyu59DnGyrLFoz",
+  "voice_name": "Patricia"
+ },
+ "es/dress_owner/e7p_fall_clothing": {
+  "bytes": 29300,
+  "created": "2026-12-21T12:16:06",
+  "hash": "2beb0ef24855",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "oa1apgMiR95D6nijBOGX",
+  "text": "Me caí en la tienda de ropa.",
+  "voice_id": "bhgqRDLyu59DnGyrLFoz",
+  "voice_name": "Patricia"
+ },
+ "es/dress_owner/e7p_fall_drinks": {
+  "bytes": 33061,
+  "created": "2026-12-21T12:16:07",
+  "hash": "cf6a9ac6a202",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "yL3hjgLNGsofYiBbGvb7",
+  "text": "Me caí en la tienda de bebidas.",
+  "voice_id": "bhgqRDLyu59DnGyrLFoz",
+  "voice_name": "Patricia"
+ },
+ "es/dress_owner/e7p_fall_park": {
+  "bytes": 25538,
+  "created": "2026-12-21T12:16:06",
+  "hash": "5524055bcf11",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "CDF531zipsN8quQEgmU7",
+  "text": "Me caí en el parque.",
+  "voice_id": "bhgqRDLyu59DnGyrLFoz",
+  "voice_name": "Patricia"
+ },
+ "es/dress_owner/e7p_fall_post": {
+  "bytes": 33897,
+  "created": "2026-12-21T12:16:07",
+  "hash": "4e62195f8c13",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "QmGHqoZVVcgU2oYNAL8r",
+  "text": "Me caí en la oficina de correos.",
+  "voice_id": "bhgqRDLyu59DnGyrLFoz",
+  "voice_name": "Patricia"
+ },
+ "es/dress_owner/e7p_fall_stand": {
+  "bytes": 35987,
+  "created": "2026-12-21T12:16:06",
+  "hash": "fe565ec894f8",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "fFQb2WcHB5IXSRgCPVjE",
+  "text": "Me caí en el puesto de frutas.",
+  "voice_id": "bhgqRDLyu59DnGyrLFoz",
+  "voice_name": "Patricia"
+ },
+ "es/dress_owner/e7p_hurt_brazo_l": {
+  "bytes": 28464,
+  "created": "2026-12-21T12:16:03",
+  "hash": "d7b15b9816a3",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "VpwkgquBxow1QOO8xVOV",
+  "text": "Me duele el brazo izquierdo.",
+  "voice_id": "bhgqRDLyu59DnGyrLFoz",
+  "voice_name": "Patricia"
+ },
+ "es/dress_owner/e7p_hurt_brazo_r": {
+  "bytes": 25538,
+  "created": "2026-12-21T12:16:03",
+  "hash": "76108a7de4b0",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "VLmwMuUqOr87tjzAYujs",
+  "text": "Me duele el brazo derecho.",
+  "voice_id": "bhgqRDLyu59DnGyrLFoz",
+  "voice_name": "Patricia"
+ },
+ "es/dress_owner/e7p_hurt_cabeza": {
+  "bytes": 24284,
+  "created": "2026-12-21T12:16:04",
+  "hash": "3454b5f93b60",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "GkQnFMsFFyShfD6UX544",
+  "text": "Me duele la cabeza.",
+  "voice_id": "bhgqRDLyu59DnGyrLFoz",
+  "voice_name": "Patricia"
+ },
+ "es/dress_owner/e7p_hurt_codo_l": {
+  "bytes": 27628,
+  "created": "2026-12-21T12:16:03",
+  "hash": "80188acb0d5b",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "Nmfpwz4ugCnBYdp73GfX",
+  "text": "Me duele el codo izquierdo.",
+  "voice_id": "bhgqRDLyu59DnGyrLFoz",
+  "voice_name": "Patricia"
+ },
+ "es/dress_owner/e7p_hurt_codo_r": {
+  "bytes": 27210,
+  "created": "2026-12-21T12:16:02",
+  "hash": "dc4a26eff851",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "ZzF2KJylRDqcmjvdx7Ny",
+  "text": "Me duele el codo derecho.",
+  "voice_id": "bhgqRDLyu59DnGyrLFoz",
+  "voice_name": "Patricia"
+ },
+ "es/dress_owner/e7p_hurt_cuello": {
+  "bytes": 21776,
+  "created": "2026-12-21T12:16:04",
+  "hash": "48554588297f",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "gROXjomwML16KANGlSVa",
+  "text": "Me duele el cuello.",
+  "voice_id": "bhgqRDLyu59DnGyrLFoz",
+  "voice_name": "Patricia"
+ },
  "es/dress_owner/e7p_hurt_espalda": {
   "bytes": 24284,
   "created": "2026-12-20T21:00:48",
@@ -8696,6 +9166,206 @@
   "model_id": "eleven_multilingual_v2",
   "request_id": "j2qz3Fs0tvZDYd2HxX8k",
   "text": "Me duele la espalda.",
+  "voice_id": "bhgqRDLyu59DnGyrLFoz",
+  "voice_name": "Patricia"
+ },
+ "es/dress_owner/e7p_hurt_estomago": {
+  "bytes": 24284,
+  "created": "2026-12-21T12:16:05",
+  "hash": "7e53b7f75f7d",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "bI2rr6aq25dxxQhWJ4gu",
+  "text": "Me duele el estómago.",
+  "voice_id": "bhgqRDLyu59DnGyrLFoz",
+  "voice_name": "Patricia"
+ },
+ "es/dress_owner/e7p_hurt_hombro_l": {
+  "bytes": 28464,
+  "created": "2026-12-21T12:16:02",
+  "hash": "2c3d4feabbd5",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "23p3xA1MB4dGE2jHDiG4",
+  "text": "Me duele el hombro izquierdo.",
+  "voice_id": "bhgqRDLyu59DnGyrLFoz",
+  "voice_name": "Patricia"
+ },
+ "es/dress_owner/e7p_hurt_hombro_r": {
+  "bytes": 25538,
+  "created": "2026-12-21T12:16:02",
+  "hash": "66b80e78688b",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "dh37FbXZ6FahlzNztBv9",
+  "text": "Me duele el hombro derecho.",
+  "voice_id": "bhgqRDLyu59DnGyrLFoz",
+  "voice_name": "Patricia"
+ },
+ "es/dress_owner/e7p_hurt_mano_l": {
+  "bytes": 27210,
+  "created": "2026-12-21T12:16:03",
+  "hash": "133fb6fa0627",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "kRtQOemnurkCcuaokQI4",
+  "text": "Me duele la mano izquierda.",
+  "voice_id": "bhgqRDLyu59DnGyrLFoz",
+  "voice_name": "Patricia"
+ },
+ "es/dress_owner/e7p_hurt_mano_r": {
+  "bytes": 25538,
+  "created": "2026-12-21T12:16:03",
+  "hash": "735dfe90017b",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "tLtjla5WzWhzJw1TQpmx",
+  "text": "Me duele la mano derecha.",
+  "voice_id": "bhgqRDLyu59DnGyrLFoz",
+  "voice_name": "Patricia"
+ },
+ "es/dress_owner/e7p_hurt_nariz": {
+  "bytes": 24284,
+  "created": "2026-12-21T12:16:06",
+  "hash": "d3a931737500",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "Cz1bmvODRt0pk9wwRXut",
+  "text": "Me duele la nariz.",
+  "voice_id": "bhgqRDLyu59DnGyrLFoz",
+  "voice_name": "Patricia"
+ },
+ "es/dress_owner/e7p_hurt_oido_l": {
+  "bytes": 27628,
+  "created": "2026-12-21T12:16:05",
+  "hash": "5fdb2223a503",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "QgKCy0SFyFBKXLC0lwNH",
+  "text": "Me duele el oído izquierdo.",
+  "voice_id": "bhgqRDLyu59DnGyrLFoz",
+  "voice_name": "Patricia"
+ },
+ "es/dress_owner/e7p_hurt_oido_r": {
+  "bytes": 25538,
+  "created": "2026-12-21T12:16:05",
+  "hash": "67343d069378",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "rmP0KgFp7T2fOqsCogP7",
+  "text": "Me duele el oído derecho.",
+  "voice_id": "bhgqRDLyu59DnGyrLFoz",
+  "voice_name": "Patricia"
+ },
+ "es/dress_owner/e7p_hurt_pie_l": {
+  "bytes": 27210,
+  "created": "2026-12-21T12:16:04",
+  "hash": "67d52548961d",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "QJFQp1ONA4CChoTMnv0L",
+  "text": "Me duele el pie izquierdo.",
+  "voice_id": "bhgqRDLyu59DnGyrLFoz",
+  "voice_name": "Patricia"
+ },
+ "es/dress_owner/e7p_hurt_pie_r": {
+  "bytes": 25538,
+  "created": "2026-12-21T12:16:03",
+  "hash": "4d9a7a7166bd",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "L2V4uqLTQvWmUsXi9xJU",
+  "text": "Me duele el pie derecho.",
+  "voice_id": "bhgqRDLyu59DnGyrLFoz",
+  "voice_name": "Patricia"
+ },
+ "es/dress_owner/e7p_hurt_pierna_l": {
+  "bytes": 30136,
+  "created": "2026-12-21T12:16:04",
+  "hash": "58edfe02591d",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "5inyCwXY9r3KXK1DF9OD",
+  "text": "Me duele la pierna izquierda.",
+  "voice_id": "bhgqRDLyu59DnGyrLFoz",
+  "voice_name": "Patricia"
+ },
+ "es/dress_owner/e7p_hurt_pierna_r": {
+  "bytes": 29300,
+  "created": "2026-12-21T12:16:04",
+  "hash": "ddeb93bbd04b",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "F7sYPDu7zGGvdimtUvMM",
+  "text": "Me duele la pierna derecha.",
+  "voice_id": "bhgqRDLyu59DnGyrLFoz",
+  "voice_name": "Patricia"
+ },
+ "es/dress_owner/e7p_hurt_rodilla_l": {
+  "bytes": 31390,
+  "created": "2026-12-21T12:16:02",
+  "hash": "76ece38c2172",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "rg5rdIONuaoDGkx5VcZC",
+  "text": "Me duele la rodilla izquierda.",
+  "voice_id": "bhgqRDLyu59DnGyrLFoz",
+  "voice_name": "Patricia"
+ },
+ "es/dress_owner/e7p_hurt_rodilla_r": {
+  "bytes": 29300,
+  "created": "2026-12-21T12:16:01",
+  "hash": "6b63c6e9e14b",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "Dq9BNOyqH6WB64OujXnm",
+  "text": "Me duele la rodilla derecha.",
+  "voice_id": "bhgqRDLyu59DnGyrLFoz",
+  "voice_name": "Patricia"
+ },
+ "es/dress_owner/e7p_hurts_pie": {
+  "bytes": 24284,
+  "created": "2026-12-21T12:16:04",
+  "hash": "f96ae2cf457a",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "AxXRqWKrlgKA25ym6UuE",
+  "text": "Me duelen los pies.",
+  "voice_id": "bhgqRDLyu59DnGyrLFoz",
+  "voice_name": "Patricia"
+ },
+ "es/dress_owner/e7p_hurts_pulmones": {
+  "bytes": 25538,
+  "created": "2026-12-21T12:16:06",
+  "hash": "dcadc5104d41",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "38BjtoIyTQrsxKDEQ5Ik",
+  "text": "Me duelen los pulmones.",
+  "voice_id": "bhgqRDLyu59DnGyrLFoz",
+  "voice_name": "Patricia"
+ },
+ "es/dress_owner/e7p_hurts_rodilla": {
+  "bytes": 24702,
+  "created": "2026-12-21T12:16:02",
+  "hash": "11039302849a",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "ZLRsOQQDSntHFj5Laf5o",
+  "text": "Me duelen las rodillas.",
+  "voice_id": "bhgqRDLyu59DnGyrLFoz",
+  "voice_name": "Patricia"
+ },
+ "es/dress_owner/e7p_itch_ojo": {
+  "bytes": 22612,
+  "created": "2026-12-21T12:16:05",
+  "hash": "bfb2e5eeabdf",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "nZSY4Yk3uGFoxWxI7gi9",
+  "text": "Me pican los ojos.",
+  "voice_id": "bhgqRDLyu59DnGyrLFoz",
+  "voice_name": "Patricia"
+ },
+ "es/dress_owner/e7p_work_cafe": {
+  "bytes": 30136,
+  "created": "2026-12-21T12:16:07",
+  "hash": "07242af48a58",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "SXjA4hBAj7axLLS18Scg",
+  "text": "Trabajé demasiado en el café.",
+  "voice_id": "bhgqRDLyu59DnGyrLFoz",
+  "voice_name": "Patricia"
+ },
+ "es/dress_owner/e7p_work_clothing": {
+  "bytes": 40585,
+  "created": "2026-12-21T12:16:07",
+  "hash": "5d57daa035d2",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "ZByxgjH4ih6hbEjtKTVt",
+  "text": "Trabajé demasiado en la tienda de ropa.",
   "voice_id": "bhgqRDLyu59DnGyrLFoz",
   "voice_name": "Patricia"
  },
@@ -9579,6 +10249,16 @@
   "voice_id": "aYQAm4rWuigkeuRA5i92",
   "voice_name": "grandma aurora"
  },
+ "es/isabella/e7_allergy": {
+  "bytes": 27628,
+  "created": "2026-12-21T12:15:50",
+  "hash": "db80879307b1",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "Cx7GFewmv3DDaMqW84nj",
+  "text": "Tengo alergias.",
+  "voice_id": "aYQAm4rWuigkeuRA5i92",
+  "voice_name": "grandma aurora"
+ },
  "es/isabella/e7_bd": {
   "bytes": 22612,
   "created": "2026-12-20T21:00:23",
@@ -9669,6 +10349,76 @@
   "voice_id": "aYQAm4rWuigkeuRA5i92",
   "voice_name": "grandma aurora"
  },
+ "es/isabella/e7_cold": {
+  "bytes": 29300,
+  "created": "2026-12-21T12:15:50",
+  "hash": "ae5993f87eba",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "lvZDtTDC8JeA0pCk8ZzJ",
+  "text": "Tengo un resfriado.",
+  "voice_id": "aYQAm4rWuigkeuRA5i92",
+  "voice_name": "grandma aurora"
+ },
+ "es/isabella/e7_fight_cat": {
+  "bytes": 36823,
+  "created": "2026-12-21T12:15:51",
+  "hash": "7e8391053bef",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "am9m0ZgKoZRQIOjndxhj",
+  "text": "Discutí con mi gata.",
+  "voice_id": "aYQAm4rWuigkeuRA5i92",
+  "voice_name": "grandma aurora"
+ },
+ "es/isabella/e7_fight_monkey": {
+  "bytes": 34315,
+  "created": "2026-12-21T12:15:51",
+  "hash": "e334f7cea54d",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "BxEBmb1gNgjZkqdv6TTe",
+  "text": "Discutí con mi mono.",
+  "voice_id": "aYQAm4rWuigkeuRA5i92",
+  "voice_name": "grandma aurora"
+ },
+ "es/isabella/e7_fight_squirrel": {
+  "bytes": 37659,
+  "created": "2026-12-21T12:15:52",
+  "hash": "67093fbbf6aa",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "670PgVPU9ply4QqpS34B",
+  "text": "Discutí con mi ardilla.",
+  "voice_id": "aYQAm4rWuigkeuRA5i92",
+  "voice_name": "grandma aurora"
+ },
+ "es/isabella/e7_idk1": {
+  "bytes": 15925,
+  "created": "2026-12-21T12:15:52",
+  "hash": "956a99808119",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "7QlLvH11RdRfOoqTRGca",
+  "text": "No sé.",
+  "voice_id": "aYQAm4rWuigkeuRA5i92",
+  "voice_name": "grandma aurora"
+ },
+ "es/isabella/e7_idk2": {
+  "bytes": 32225,
+  "created": "2026-12-21T12:15:52",
+  "hash": "d8511d14bc30",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "os3NNjlJ4XHbdAn8LWGJ",
+  "text": "No sé cómo pasó.",
+  "voice_id": "aYQAm4rWuigkeuRA5i92",
+  "voice_name": "grandma aurora"
+ },
+ "es/isabella/e7_idk3": {
+  "bytes": 33061,
+  "created": "2026-12-21T12:15:52",
+  "hash": "614da1519274",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "H1H3S56qDvxkFzUUCMGh",
+  "text": "No me preguntes por qué.",
+  "voice_id": "aYQAm4rWuigkeuRA5i92",
+  "voice_name": "grandma aurora"
+ },
  "es/isabella/e7_me": {
   "bytes": 30136,
   "created": "2026-12-20T21:00:24",
@@ -9686,6 +10436,76 @@
   "model_id": "eleven_multilingual_v2",
   "request_id": "tiCRJiLOx8Jzw3mxE0tK",
   "text": "Ahora me duele otra cosa.",
+  "voice_id": "aYQAm4rWuigkeuRA5i92",
+  "voice_name": "grandma aurora"
+ },
+ "es/isabella/e7_pet_beast_f": {
+  "bytes": 42674,
+  "created": "2026-12-21T12:15:51",
+  "hash": "42714f9bb9df",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "cqIdrhGAGYtFlfLIR3BT",
+  "text": "Sí, es una pequeña bestia.",
+  "voice_id": "aYQAm4rWuigkeuRA5i92",
+  "voice_name": "grandma aurora"
+ },
+ "es/isabella/e7_pet_beast_m": {
+  "bytes": 42674,
+  "created": "2026-12-21T12:15:52",
+  "hash": "42714f9bb9df",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "HBZINSCej1Qzen9xKh5u",
+  "text": "Sí, es una pequeña bestia.",
+  "voice_id": "aYQAm4rWuigkeuRA5i92",
+  "voice_name": "grandma aurora"
+ },
+ "es/isabella/e7_pet_devil_f": {
+  "bytes": 39749,
+  "created": "2026-12-21T12:15:51",
+  "hash": "2618b39face2",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "6w4yFVhCEPvxwHrmBABD",
+  "text": "Sí, es una diablita.",
+  "voice_id": "aYQAm4rWuigkeuRA5i92",
+  "voice_name": "grandma aurora"
+ },
+ "es/isabella/e7_pet_devil_m": {
+  "bytes": 33897,
+  "created": "2026-12-21T12:15:51",
+  "hash": "8d821bb61b9e",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "1zeswBDgPlmNdKzrLR4A",
+  "text": "Sí, es un diablito.",
+  "voice_id": "aYQAm4rWuigkeuRA5i92",
+  "voice_name": "grandma aurora"
+ },
+ "es/isabella/e7_pet_rascal_f": {
+  "bytes": 36823,
+  "created": "2026-12-21T12:15:51",
+  "hash": "da91b97c6973",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "xh4ddOjYpuyVHHHr4f1h",
+  "text": "Sí, es una pequeña pícara.",
+  "voice_id": "aYQAm4rWuigkeuRA5i92",
+  "voice_name": "grandma aurora"
+ },
+ "es/isabella/e7_pet_rascal_m": {
+  "bytes": 42674,
+  "created": "2026-12-21T12:15:52",
+  "hash": "ee27abab52de",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "jTDBbBy8WI9qd7e0w9th",
+  "text": "Sí, es un pequeño pícaro.",
+  "voice_id": "aYQAm4rWuigkeuRA5i92",
+  "voice_name": "grandma aurora"
+ },
+ "es/isabella/e7_stress_isabella": {
+  "bytes": 87814,
+  "created": "2026-12-21T12:15:50",
+  "hash": "d701a9bd779e",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "KrfWgwwlXR0luEolnG0V",
+  "text": "Tengo mucho estrés. ¡Mis animales son un desastre!",
   "voice_id": "aYQAm4rWuigkeuRA5i92",
   "voice_name": "grandma aurora"
  },
@@ -9716,6 +10536,86 @@
   "model_id": "eleven_multilingual_v2",
   "request_id": "d7QtNMtV30Iz2eQun25h",
   "text": "Sí, doctor.",
+  "voice_id": "aYQAm4rWuigkeuRA5i92",
+  "voice_name": "grandma aurora"
+ },
+ "es/isabella/e7p_fall_bakery": {
+  "bytes": 38077,
+  "created": "2026-12-21T12:15:49",
+  "hash": "369cd71bc76d",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "exYvfnme0UULsvFDayMF",
+  "text": "Me caí en la panadería.",
+  "voice_id": "aYQAm4rWuigkeuRA5i92",
+  "voice_name": "grandma aurora"
+ },
+ "es/isabella/e7p_fall_cafe": {
+  "bytes": 35987,
+  "created": "2026-12-21T12:15:49",
+  "hash": "0f19cc5b04fd",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "BwOBUbQ0mhZsHjUD6wiV",
+  "text": "Me caí en el café.",
+  "voice_id": "aYQAm4rWuigkeuRA5i92",
+  "voice_name": "grandma aurora"
+ },
+ "es/isabella/e7p_fall_clothing": {
+  "bytes": 41838,
+  "created": "2026-12-21T12:15:49",
+  "hash": "18b1169afa28",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "LEKA8XftxKYSmlZ7v6RE",
+  "text": "Me caí en la tienda de ropa.",
+  "voice_id": "aYQAm4rWuigkeuRA5i92",
+  "voice_name": "grandma aurora"
+ },
+ "es/isabella/e7p_fall_drinks": {
+  "bytes": 51452,
+  "created": "2026-12-21T12:15:50",
+  "hash": "977a723dde26",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "SJrXYZ9ivoV0o4Lfjs50",
+  "text": "Me caí en la tienda de bebidas.",
+  "voice_id": "aYQAm4rWuigkeuRA5i92",
+  "voice_name": "grandma aurora"
+ },
+ "es/isabella/e7p_fall_garden": {
+  "bytes": 36823,
+  "created": "2026-12-21T12:15:49",
+  "hash": "99fd5d7df46f",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "tlqvuVqsxKulEIB0HaQS",
+  "text": "Me caí en mi jardín.",
+  "voice_id": "aYQAm4rWuigkeuRA5i92",
+  "voice_name": "grandma aurora"
+ },
+ "es/isabella/e7p_fall_park": {
+  "bytes": 33897,
+  "created": "2026-12-21T12:15:48",
+  "hash": "45a5bce96cf6",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "5PZBzvNExS21tI38vZWZ",
+  "text": "Me caí en el parque.",
+  "voice_id": "aYQAm4rWuigkeuRA5i92",
+  "voice_name": "grandma aurora"
+ },
+ "es/isabella/e7p_fall_post": {
+  "bytes": 47690,
+  "created": "2026-12-21T12:15:49",
+  "hash": "89719493a999",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "IreC25mXW5QaW40iRJB5",
+  "text": "Me caí en la oficina de correos.",
+  "voice_id": "aYQAm4rWuigkeuRA5i92",
+  "voice_name": "grandma aurora"
+ },
+ "es/isabella/e7p_fall_stand": {
+  "bytes": 56049,
+  "created": "2026-12-21T12:15:49",
+  "hash": "4526dc3616d7",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "T5gC1akMZ4BhE41HJhKA",
+  "text": "Me caí en el puesto de frutas.",
   "voice_id": "aYQAm4rWuigkeuRA5i92",
   "voice_name": "grandma aurora"
  },
@@ -9766,6 +10666,36 @@
   "model_id": "eleven_multilingual_v2",
   "request_id": "M18LWSI1DHa5F3zPAHkH",
   "text": "Me duele la cabeza.",
+  "voice_id": "aYQAm4rWuigkeuRA5i92",
+  "voice_name": "grandma aurora"
+ },
+ "es/isabella/e7p_hurt_codo": {
+  "bytes": 30136,
+  "created": "2026-12-21T12:15:47",
+  "hash": "c7938eb97732",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "D7OTo7A91rBAGkT2wzHB",
+  "text": "Me duele el codo.",
+  "voice_id": "aYQAm4rWuigkeuRA5i92",
+  "voice_name": "grandma aurora"
+ },
+ "es/isabella/e7p_hurt_codo_l": {
+  "bytes": 41838,
+  "created": "2026-12-21T12:15:47",
+  "hash": "dc4b621a56aa",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "FO7TkVcs1vwqkm8dCRHN",
+  "text": "Me duele el codo izquierdo.",
+  "voice_id": "aYQAm4rWuigkeuRA5i92",
+  "voice_name": "grandma aurora"
+ },
+ "es/isabella/e7p_hurt_codo_r": {
+  "bytes": 37659,
+  "created": "2026-12-21T12:15:47",
+  "hash": "ffb04498e0a6",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "BGF1DvwggaJfTP3v5Z2D",
+  "text": "Me duele el codo derecho.",
   "voice_id": "aYQAm4rWuigkeuRA5i92",
   "voice_name": "grandma aurora"
  },
@@ -9839,6 +10769,16 @@
   "voice_id": "aYQAm4rWuigkeuRA5i92",
   "voice_name": "grandma aurora"
  },
+ "es/isabella/e7p_hurt_mano": {
+  "bytes": 33061,
+  "created": "2026-12-21T12:15:47",
+  "hash": "7b36b7045bdd",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "VJYtp3hCdvNV4qdzTfI3",
+  "text": "Me duele la mano.",
+  "voice_id": "aYQAm4rWuigkeuRA5i92",
+  "voice_name": "grandma aurora"
+ },
  "es/isabella/e7p_hurt_mano_l": {
   "bytes": 41003,
   "created": "2026-12-20T21:00:27",
@@ -9866,6 +10806,36 @@
   "model_id": "eleven_multilingual_v2",
   "request_id": "3Q1GdxyblDouDSDTlByd",
   "text": "Me duele la nariz.",
+  "voice_id": "aYQAm4rWuigkeuRA5i92",
+  "voice_name": "grandma aurora"
+ },
+ "es/isabella/e7p_hurt_oido": {
+  "bytes": 30972,
+  "created": "2026-12-21T12:15:48",
+  "hash": "8d315ff9e382",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "d9hAXg5utv7IQscT0kd6",
+  "text": "Me duele el oído.",
+  "voice_id": "aYQAm4rWuigkeuRA5i92",
+  "voice_name": "grandma aurora"
+ },
+ "es/isabella/e7p_hurt_oido_l": {
+  "bytes": 42674,
+  "created": "2026-12-21T12:15:48",
+  "hash": "e0bf98fe25ed",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "OINAMeb4Jp74DyJ8SAeR",
+  "text": "Me duele el oído izquierdo.",
+  "voice_id": "aYQAm4rWuigkeuRA5i92",
+  "voice_name": "grandma aurora"
+ },
+ "es/isabella/e7p_hurt_oido_r": {
+  "bytes": 41003,
+  "created": "2026-12-21T12:15:48",
+  "hash": "e2fc414f64c5",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "GJTGDv4OymwQtuesCg4Y",
+  "text": "Me duele el oído derecho.",
   "voice_id": "aYQAm4rWuigkeuRA5i92",
   "voice_name": "grandma aurora"
  },
@@ -10009,6 +10979,16 @@
   "voice_id": "aYQAm4rWuigkeuRA5i92",
   "voice_name": "grandma aurora"
  },
+ "es/isabella/e7p_hurts_pulmones": {
+  "bytes": 31390,
+  "created": "2026-12-21T12:15:48",
+  "hash": "eb4d77c28b7e",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "6QzEmKMHJ5pfjFCQK9TE",
+  "text": "Me duelen los pulmones.",
+  "voice_id": "aYQAm4rWuigkeuRA5i92",
+  "voice_name": "grandma aurora"
+ },
  "es/isabella/e7p_hurts_rodilla": {
   "bytes": 35151,
   "created": "2026-12-20T21:00:29",
@@ -10016,6 +10996,16 @@
   "model_id": "eleven_multilingual_v2",
   "request_id": "BKNLOGbJKVfhl8TbsddY",
   "text": "Me duelen las rodillas.",
+  "voice_id": "aYQAm4rWuigkeuRA5i92",
+  "voice_name": "grandma aurora"
+ },
+ "es/isabella/e7p_itch_ojo": {
+  "bytes": 32225,
+  "created": "2026-12-21T12:15:48",
+  "hash": "9a2115990b9c",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "Ku3ctScIhOJgNublGKK1",
+  "text": "Me pican los ojos.",
   "voice_id": "aYQAm4rWuigkeuRA5i92",
   "voice_name": "grandma aurora"
  },
@@ -10066,6 +11056,16 @@
   "model_id": "eleven_multilingual_v2",
   "request_id": "QYsXFtJPgV4NrrvtY50T",
   "text": "Estoy preocupada.",
+  "voice_id": "aYQAm4rWuigkeuRA5i92",
+  "voice_name": "grandma aurora"
+ },
+ "es/isabella/e7p_work_garden": {
+  "bytes": 50198,
+  "created": "2026-12-21T12:15:50",
+  "hash": "85ab06a11045",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "qJACGoL22k2zvlH5u8jZ",
+  "text": "Trabajé demasiado en mi jardín.",
   "voice_id": "aYQAm4rWuigkeuRA5i92",
   "voice_name": "grandma aurora"
  },
@@ -12089,6 +13089,16 @@
   "voice_id": "PyiXdGfy8z7Qvqtx4ruL",
   "voice_name": "Brian"
  },
+ "es/jorge/e7_allergy": {
+  "bytes": 18851,
+  "created": "2026-12-21T12:15:46",
+  "hash": "5ea5b1597dcd",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "z99KcVS10oJE0BIav9kT",
+  "text": "Tengo alergias.",
+  "voice_id": "PyiXdGfy8z7Qvqtx4ruL",
+  "voice_name": "Brian"
+ },
  "es/jorge/e7_bd": {
   "bytes": 17597,
   "created": "2026-12-20T21:00:15",
@@ -12179,6 +13189,46 @@
   "voice_id": "PyiXdGfy8z7Qvqtx4ruL",
   "voice_name": "Brian"
  },
+ "es/jorge/e7_cold": {
+  "bytes": 22612,
+  "created": "2026-12-21T12:15:46",
+  "hash": "3be0ccfadf74",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "OHlnb5krNZhlBD25YAwL",
+  "text": "Tengo un resfriado.",
+  "voice_id": "PyiXdGfy8z7Qvqtx4ruL",
+  "voice_name": "Brian"
+ },
+ "es/jorge/e7_idk1": {
+  "bytes": 13835,
+  "created": "2026-12-21T12:15:46",
+  "hash": "f8c9c01151a3",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "ODCun6a2SxNtvBcqCutp",
+  "text": "No sé.",
+  "voice_id": "PyiXdGfy8z7Qvqtx4ruL",
+  "voice_name": "Brian"
+ },
+ "es/jorge/e7_idk2": {
+  "bytes": 21776,
+  "created": "2026-12-21T12:15:47",
+  "hash": "5958d1471056",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "t3P4wkHvICaogF5ESLv0",
+  "text": "No sé cómo pasó.",
+  "voice_id": "PyiXdGfy8z7Qvqtx4ruL",
+  "voice_name": "Brian"
+ },
+ "es/jorge/e7_idk3": {
+  "bytes": 25538,
+  "created": "2026-12-21T12:15:47",
+  "hash": "ed65685fdaf9",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "rCs65U1h2XOcOFQeZgj6",
+  "text": "No me preguntes por qué.",
+  "voice_id": "PyiXdGfy8z7Qvqtx4ruL",
+  "voice_name": "Brian"
+ },
  "es/jorge/e7_me": {
   "bytes": 20523,
   "created": "2026-12-20T21:00:15",
@@ -12196,6 +13246,16 @@
   "model_id": "eleven_multilingual_v2",
   "request_id": "LBNCgh9u9PJKZKm4gMNo",
   "text": "Ahora me duele otra cosa.",
+  "voice_id": "PyiXdGfy8z7Qvqtx4ruL",
+  "voice_name": "Brian"
+ },
+ "es/jorge/e7_stress_jorge": {
+  "bytes": 32225,
+  "created": "2026-12-21T12:15:45",
+  "hash": "60448b9c6200",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "jBuQcMSJ7N2QuXUlbcPA",
+  "text": "Tengo mucho estrés en el trabajo.",
   "voice_id": "PyiXdGfy8z7Qvqtx4ruL",
   "voice_name": "Brian"
  },
@@ -12226,6 +13286,96 @@
   "model_id": "eleven_multilingual_v2",
   "request_id": "Ssd79GIwh2kRpQM1BI0O",
   "text": "Sí, doctor.",
+  "voice_id": "PyiXdGfy8z7Qvqtx4ruL",
+  "voice_name": "Brian"
+ },
+ "es/jorge/e7p_baseball_baker": {
+  "bytes": 30136,
+  "created": "2026-12-21T12:15:45",
+  "hash": "5a01bb8f66db",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "NAef7SgvU4vPjqGUzGaJ",
+  "text": "Jugué al béisbol con Gabriel.",
+  "voice_id": "PyiXdGfy8z7Qvqtx4ruL",
+  "voice_name": "Brian"
+ },
+ "es/jorge/e7p_baseball_manuel": {
+  "bytes": 29300,
+  "created": "2026-12-21T12:15:45",
+  "hash": "0032384502fb",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "WLhQMwiyzVpwTYmTQyDf",
+  "text": "Jugué al béisbol con Manuel.",
+  "voice_id": "PyiXdGfy8z7Qvqtx4ruL",
+  "voice_name": "Brian"
+ },
+ "es/jorge/e7p_fall_bakery": {
+  "bytes": 24702,
+  "created": "2026-12-21T12:15:44",
+  "hash": "209d661e7d95",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "g4ZZegh9J9uQvZ7XitX1",
+  "text": "Me caí en la panadería.",
+  "voice_id": "PyiXdGfy8z7Qvqtx4ruL",
+  "voice_name": "Brian"
+ },
+ "es/jorge/e7p_fall_cafe": {
+  "bytes": 22612,
+  "created": "2026-12-21T12:15:44",
+  "hash": "69fdc2f1641f",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "0J00q60Tp06NUIUoSOR7",
+  "text": "Me caí en el café.",
+  "voice_id": "PyiXdGfy8z7Qvqtx4ruL",
+  "voice_name": "Brian"
+ },
+ "es/jorge/e7p_fall_clothing": {
+  "bytes": 26374,
+  "created": "2026-12-21T12:15:44",
+  "hash": "8af5ba5ace1a",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "fHy0TVL0Dugbrph2KQBn",
+  "text": "Me caí en la tienda de ropa.",
+  "voice_id": "PyiXdGfy8z7Qvqtx4ruL",
+  "voice_name": "Brian"
+ },
+ "es/jorge/e7p_fall_drinks": {
+  "bytes": 33061,
+  "created": "2026-12-21T12:15:44",
+  "hash": "eee5b334c296",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "VLnCwrhTHVHEXID4aGvI",
+  "text": "Me caí en la tienda de bebidas.",
+  "voice_id": "PyiXdGfy8z7Qvqtx4ruL",
+  "voice_name": "Brian"
+ },
+ "es/jorge/e7p_fall_park": {
+  "bytes": 24284,
+  "created": "2026-12-21T12:15:43",
+  "hash": "835cc8a3edf3",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "e36LrKRqEkVV8HOyA9L9",
+  "text": "Me caí en el parque.",
+  "voice_id": "PyiXdGfy8z7Qvqtx4ruL",
+  "voice_name": "Brian"
+ },
+ "es/jorge/e7p_fall_post": {
+  "bytes": 33061,
+  "created": "2026-12-21T12:15:44",
+  "hash": "ea8e1d45cbd7",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "8MAO3Q2s8TYg7hkmYNib",
+  "text": "Me caí en la oficina de correos.",
+  "voice_id": "PyiXdGfy8z7Qvqtx4ruL",
+  "voice_name": "Brian"
+ },
+ "es/jorge/e7p_fall_stand": {
+  "bytes": 32225,
+  "created": "2026-12-21T12:15:44",
+  "hash": "b1182adf10aa",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "HksZNNV4aidfyKPX0VYH",
+  "text": "Me caí en el puesto de frutas.",
   "voice_id": "PyiXdGfy8z7Qvqtx4ruL",
   "voice_name": "Brian"
  },
@@ -12276,6 +13426,36 @@
   "model_id": "eleven_multilingual_v2",
   "request_id": "kg7pYAlpvxGrbaCAD4qy",
   "text": "Me duele la cabeza.",
+  "voice_id": "PyiXdGfy8z7Qvqtx4ruL",
+  "voice_name": "Brian"
+ },
+ "es/jorge/e7p_hurt_codo": {
+  "bytes": 20523,
+  "created": "2026-12-21T12:15:42",
+  "hash": "0e1d08f27107",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "dKrhV7m4k1FIaEDVqdc7",
+  "text": "Me duele el codo.",
+  "voice_id": "PyiXdGfy8z7Qvqtx4ruL",
+  "voice_name": "Brian"
+ },
+ "es/jorge/e7p_hurt_codo_l": {
+  "bytes": 26374,
+  "created": "2026-12-21T12:15:42",
+  "hash": "0baf68e0c2d3",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "9P4JtWihkHlBIGa5AgOi",
+  "text": "Me duele el codo izquierdo.",
+  "voice_id": "PyiXdGfy8z7Qvqtx4ruL",
+  "voice_name": "Brian"
+ },
+ "es/jorge/e7p_hurt_codo_r": {
+  "bytes": 25538,
+  "created": "2026-12-21T12:15:42",
+  "hash": "4eca9fe85bbd",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "rZ2N8P6m3eOxClYRLKPe",
+  "text": "Me duele el codo derecho.",
   "voice_id": "PyiXdGfy8z7Qvqtx4ruL",
   "voice_name": "Brian"
  },
@@ -12349,6 +13529,16 @@
   "voice_id": "PyiXdGfy8z7Qvqtx4ruL",
   "voice_name": "Brian"
  },
+ "es/jorge/e7p_hurt_mano": {
+  "bytes": 19687,
+  "created": "2026-12-21T12:15:42",
+  "hash": "3adb7573731c",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "O3yF4Pcg0xOqiesjFEpa",
+  "text": "Me duele la mano.",
+  "voice_id": "PyiXdGfy8z7Qvqtx4ruL",
+  "voice_name": "Brian"
+ },
  "es/jorge/e7p_hurt_mano_l": {
   "bytes": 25538,
   "created": "2026-12-20T21:00:19",
@@ -12376,6 +13566,36 @@
   "model_id": "eleven_multilingual_v2",
   "request_id": "1QZOFvPefdhDgMREfHWN",
   "text": "Me duele la nariz.",
+  "voice_id": "PyiXdGfy8z7Qvqtx4ruL",
+  "voice_name": "Brian"
+ },
+ "es/jorge/e7p_hurt_oido": {
+  "bytes": 19687,
+  "created": "2026-12-21T12:15:43",
+  "hash": "415432f60f3f",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "qT5pQPcVpnfeBPoTQVfA",
+  "text": "Me duele el oído.",
+  "voice_id": "PyiXdGfy8z7Qvqtx4ruL",
+  "voice_name": "Brian"
+ },
+ "es/jorge/e7p_hurt_oido_l": {
+  "bytes": 25538,
+  "created": "2026-12-21T12:15:43",
+  "hash": "d73c72292069",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "scRiugf9qHuYdKXhbOPU",
+  "text": "Me duele el oído izquierdo.",
+  "voice_id": "PyiXdGfy8z7Qvqtx4ruL",
+  "voice_name": "Brian"
+ },
+ "es/jorge/e7p_hurt_oido_r": {
+  "bytes": 25538,
+  "created": "2026-12-21T12:15:43",
+  "hash": "a960dc6e3a0e",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "bDUgQ8KnjFzF7IjgZDeB",
+  "text": "Me duele el oído derecho.",
   "voice_id": "PyiXdGfy8z7Qvqtx4ruL",
   "voice_name": "Brian"
  },
@@ -12519,6 +13739,16 @@
   "voice_id": "PyiXdGfy8z7Qvqtx4ruL",
   "voice_name": "Brian"
  },
+ "es/jorge/e7p_hurts_pulmones": {
+  "bytes": 25538,
+  "created": "2026-12-21T12:15:42",
+  "hash": "6c09c1e8db88",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "HEDuVpNCaLB2nf2g0rHs",
+  "text": "Me duelen los pulmones.",
+  "voice_id": "PyiXdGfy8z7Qvqtx4ruL",
+  "voice_name": "Brian"
+ },
  "es/jorge/e7p_hurts_rodilla": {
   "bytes": 24284,
   "created": "2026-12-20T21:00:21",
@@ -12526,6 +13756,16 @@
   "model_id": "eleven_multilingual_v2",
   "request_id": "SlX0GCDlWaHxpRi1zl9U",
   "text": "Me duelen las rodillas.",
+  "voice_id": "PyiXdGfy8z7Qvqtx4ruL",
+  "voice_name": "Brian"
+ },
+ "es/jorge/e7p_itch_ojo": {
+  "bytes": 22612,
+  "created": "2026-12-21T12:15:42",
+  "hash": "db79ac174c0b",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "wabXN9YCPlezklY52dzj",
+  "text": "Me pican los ojos.",
   "voice_id": "PyiXdGfy8z7Qvqtx4ruL",
   "voice_name": "Brian"
  },
@@ -12576,6 +13816,36 @@
   "model_id": "eleven_multilingual_v2",
   "request_id": "haVKVAHU1NzXO8gKqP4E",
   "text": "Estoy preocupado.",
+  "voice_id": "PyiXdGfy8z7Qvqtx4ruL",
+  "voice_name": "Brian"
+ },
+ "es/jorge/e7p_soccer_baker": {
+  "bytes": 28464,
+  "created": "2026-12-21T12:15:45",
+  "hash": "c8d4771c8550",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "P0Dd3JwCTWJgzjaks3ov",
+  "text": "Jugué al fútbol con Gabriel.",
+  "voice_id": "PyiXdGfy8z7Qvqtx4ruL",
+  "voice_name": "Brian"
+ },
+ "es/jorge/e7p_soccer_manuel": {
+  "bytes": 27628,
+  "created": "2026-12-21T12:15:45",
+  "hash": "b06313b724ed",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "PS8GXxC2rYdNlVsATHNr",
+  "text": "Jugué al fútbol con Manuel.",
+  "voice_id": "PyiXdGfy8z7Qvqtx4ruL",
+  "voice_name": "Brian"
+ },
+ "es/jorge/e7p_work_stand": {
+  "bytes": 40585,
+  "created": "2026-12-21T12:15:45",
+  "hash": "0021ae77999e",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "CaybGtZoduA2rUvxCaL2",
+  "text": "Trabajé demasiado en el puesto de frutas.",
   "voice_id": "PyiXdGfy8z7Qvqtx4ruL",
   "voice_name": "Brian"
  },
@@ -13969,6 +15239,36 @@
   "voice_id": "qISX2J5G5SLRVbFM18YS",
   "voice_name": "Ricardo Malaga"
  },
+ "es/juan/e7p_q_codo": {
+  "bytes": 23448,
+  "created": "2026-12-21T12:15:37",
+  "hash": "58b6febdd103",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "Jw2zdAL7Nm2ylTSr7QS3",
+  "text": "¿Le duele el codo?",
+  "voice_id": "qISX2J5G5SLRVbFM18YS",
+  "voice_name": "Ricardo Malaga"
+ },
+ "es/juan/e7p_q_codo_l": {
+  "bytes": 28464,
+  "created": "2026-12-21T12:15:38",
+  "hash": "e7193adb0568",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "k65n3nLlel0oFt0JMeRr",
+  "text": "¿Le duele el codo izquierdo?",
+  "voice_id": "qISX2J5G5SLRVbFM18YS",
+  "voice_name": "Ricardo Malaga"
+ },
+ "es/juan/e7p_q_codo_r": {
+  "bytes": 27628,
+  "created": "2026-12-21T12:15:37",
+  "hash": "5f23f5c4d5f0",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "rfhvZF84gW7ivEGLJWxL",
+  "text": "¿Le duele el codo derecho?",
+  "voice_id": "qISX2J5G5SLRVbFM18YS",
+  "voice_name": "Ricardo Malaga"
+ },
  "es/juan/e7p_q_cuello": {
   "bytes": 22612,
   "created": "2026-12-20T21:00:10",
@@ -14039,6 +15339,16 @@
   "voice_id": "qISX2J5G5SLRVbFM18YS",
   "voice_name": "Ricardo Malaga"
  },
+ "es/juan/e7p_q_mano": {
+  "bytes": 22612,
+  "created": "2026-12-21T12:15:39",
+  "hash": "c838d4f326bb",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "Y2zWpDWUk8h3PH6N8Haz",
+  "text": "¿Le duele la mano?",
+  "voice_id": "qISX2J5G5SLRVbFM18YS",
+  "voice_name": "Ricardo Malaga"
+ },
  "es/juan/e7p_q_mano_l": {
   "bytes": 29300,
   "created": "2026-12-20T21:00:11",
@@ -14066,6 +15376,36 @@
   "model_id": "eleven_multilingual_v2",
   "request_id": "oZzITOzcQaeHJ6OcYjcR",
   "text": "¿Le duele la nariz?",
+  "voice_id": "qISX2J5G5SLRVbFM18YS",
+  "voice_name": "Ricardo Malaga"
+ },
+ "es/juan/e7p_q_oido": {
+  "bytes": 23448,
+  "created": "2026-12-21T12:15:40",
+  "hash": "dcccf6da9de7",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "wA7ZLmqiyZBejQQqAL5j",
+  "text": "¿Le duele el oído?",
+  "voice_id": "qISX2J5G5SLRVbFM18YS",
+  "voice_name": "Ricardo Malaga"
+ },
+ "es/juan/e7p_q_oido_l": {
+  "bytes": 27628,
+  "created": "2026-12-21T12:15:40",
+  "hash": "e21246dd0f3b",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "H9DaTOuVRsn4SJA712DP",
+  "text": "¿Le duele el oído izquierdo?",
+  "voice_id": "qISX2J5G5SLRVbFM18YS",
+  "voice_name": "Ricardo Malaga"
+ },
+ "es/juan/e7p_q_oido_r": {
+  "bytes": 29300,
+  "created": "2026-12-21T12:15:40",
+  "hash": "af7fc26d135c",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "vbIC6UBMzahcAYwlrH0o",
+  "text": "¿Le duele el oído derecho?",
   "voice_id": "qISX2J5G5SLRVbFM18YS",
   "voice_name": "Ricardo Malaga"
  },
@@ -14179,6 +15519,16 @@
   "voice_id": "qISX2J5G5SLRVbFM18YS",
   "voice_name": "Ricardo Malaga"
  },
+ "es/juan/e7p_qitch_ojo": {
+  "bytes": 24702,
+  "created": "2026-12-21T12:15:39",
+  "hash": "a048424430fa",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "f6yqi6pZz0cC3iifUmLh",
+  "text": "¿Le pican los ojos?",
+  "voice_id": "qISX2J5G5SLRVbFM18YS",
+  "voice_name": "Ricardo Malaga"
+ },
  "es/juan/e7p_qs_ojo": {
   "bytes": 24702,
   "created": "2026-12-20T21:00:14",
@@ -14206,6 +15556,16 @@
   "model_id": "eleven_multilingual_v2",
   "request_id": "jBqqhlnsbmUNMrcJtT3u",
   "text": "¿Le duelen los pies?",
+  "voice_id": "qISX2J5G5SLRVbFM18YS",
+  "voice_name": "Ricardo Malaga"
+ },
+ "es/juan/e7p_qs_pulmones": {
+  "bytes": 26374,
+  "created": "2026-12-21T12:15:39",
+  "hash": "7d02125e7aa6",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "IZCxmNI9FvR2masuiyDA",
+  "text": "¿Le duelen los pulmones?",
   "voice_id": "qISX2J5G5SLRVbFM18YS",
   "voice_name": "Ricardo Malaga"
  },
@@ -14266,6 +15626,36 @@
   "model_id": "eleven_multilingual_v2",
   "request_id": "tLPTfKUQFUGLLGYdwa2e",
   "text": "Llama a la persona que tiene dolor de cabeza.",
+  "voice_id": "qISX2J5G5SLRVbFM18YS",
+  "voice_name": "Ricardo Malaga"
+ },
+ "es/juan/e7p_who_codo": {
+  "bytes": 44764,
+  "created": "2026-12-21T12:15:38",
+  "hash": "6942717b734b",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "s2vOKpOForc7JbI6KND2",
+  "text": "Llama a la persona que tiene dolor en el codo.",
+  "voice_id": "qISX2J5G5SLRVbFM18YS",
+  "voice_name": "Ricardo Malaga"
+ },
+ "es/juan/e7p_who_codo_l": {
+  "bytes": 54377,
+  "created": "2026-12-21T12:15:38",
+  "hash": "9563788d5728",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "18GpZGJ4E1tB20TJx9JF",
+  "text": "Llama a la persona que tiene dolor en el codo izquierdo.",
+  "voice_id": "qISX2J5G5SLRVbFM18YS",
+  "voice_name": "Ricardo Malaga"
+ },
+ "es/juan/e7p_who_codo_r": {
+  "bytes": 50198,
+  "created": "2026-12-21T12:15:38",
+  "hash": "ad5383a7a4f1",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "CKxUMoN5qHZJs191Dfa0",
+  "text": "Llama a la persona que tiene dolor en el codo derecho.",
   "voice_id": "qISX2J5G5SLRVbFM18YS",
   "voice_name": "Ricardo Malaga"
  },
@@ -14339,6 +15729,16 @@
   "voice_id": "qISX2J5G5SLRVbFM18YS",
   "voice_name": "Ricardo Malaga"
  },
+ "es/juan/e7p_who_mano": {
+  "bytes": 41003,
+  "created": "2026-12-21T12:15:39",
+  "hash": "b0ebba2e0e18",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "T9fGXqgRJhaVoi6CsBq8",
+  "text": "Llama a la persona que tiene dolor en la mano.",
+  "voice_id": "qISX2J5G5SLRVbFM18YS",
+  "voice_name": "Ricardo Malaga"
+ },
  "es/juan/e7p_who_mano_l": {
   "bytes": 50198,
   "created": "2026-12-21T10:58:30",
@@ -14366,6 +15766,36 @@
   "model_id": "eleven_multilingual_v2",
   "request_id": "vGwtmexGjGRpniv5xAwW",
   "text": "Llama a la persona que tiene dolor en la nariz.",
+  "voice_id": "qISX2J5G5SLRVbFM18YS",
+  "voice_name": "Ricardo Malaga"
+ },
+ "es/juan/e7p_who_oido": {
+  "bytes": 40585,
+  "created": "2026-12-21T12:15:40",
+  "hash": "e41a9a5bb654",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "svfPhFmK4W7rxUTiBlpT",
+  "text": "Llama a la persona que tiene dolor de oído.",
+  "voice_id": "qISX2J5G5SLRVbFM18YS",
+  "voice_name": "Ricardo Malaga"
+ },
+ "es/juan/e7p_who_oido_l": {
+  "bytes": 53959,
+  "created": "2026-12-21T12:15:40",
+  "hash": "81cd055f46d7",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "It6fnpbLEnJVnyycdHim",
+  "text": "Llama a la persona que tiene dolor en el oído izquierdo.",
+  "voice_id": "qISX2J5G5SLRVbFM18YS",
+  "voice_name": "Ricardo Malaga"
+ },
+ "es/juan/e7p_who_oido_r": {
+  "bytes": 54377,
+  "created": "2026-12-21T12:15:40",
+  "hash": "a19de134d64f",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "E26xXVCB2vuIshpbhknc",
+  "text": "Llama a la persona que tiene dolor en el oído derecho.",
   "voice_id": "qISX2J5G5SLRVbFM18YS",
   "voice_name": "Ricardo Malaga"
  },
@@ -14479,6 +15909,16 @@
   "voice_id": "qISX2J5G5SLRVbFM18YS",
   "voice_name": "Ricardo Malaga"
  },
+ "es/juan/e7p_whoitch_ojo": {
+  "bytes": 46436,
+  "created": "2026-12-21T12:15:39",
+  "hash": "dc104bcd3ae4",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "GZN2R1JkEnlA6Ak72QKx",
+  "text": "Llama a la persona que tiene picazón en los ojos.",
+  "voice_id": "qISX2J5G5SLRVbFM18YS",
+  "voice_name": "Ricardo Malaga"
+ },
  "es/juan/e7p_whos_ojo": {
   "bytes": 46436,
   "created": "2026-12-21T10:58:33",
@@ -14506,6 +15946,16 @@
   "model_id": "eleven_multilingual_v2",
   "request_id": "0SlaJb6MgJsBnaui0avN",
   "text": "Llama a la persona que tiene dolor en los pies.",
+  "voice_id": "qISX2J5G5SLRVbFM18YS",
+  "voice_name": "Ricardo Malaga"
+ },
+ "es/juan/e7p_whos_pulmones": {
+  "bytes": 51034,
+  "created": "2026-12-21T12:15:39",
+  "hash": "0918e2202dfa",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "3QaVirSNDfehDcQvgYtt",
+  "text": "Llama a la persona que tiene dolor en los pulmones.",
   "voice_id": "qISX2J5G5SLRVbFM18YS",
   "voice_name": "Ricardo Malaga"
  },
@@ -15999,6 +17449,16 @@
   "voice_id": "g10k86KeEUyBqW9lcKYg",
   "voice_name": "lizy"
  },
+ "es/lucia/e7_allergy": {
+  "bytes": 21776,
+  "created": "2026-12-21T12:15:56",
+  "hash": "3cb7f3fce1c9",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "aS9Xj6VJXUzePyH3LvL7",
+  "text": "Tengo alergias.",
+  "voice_id": "g10k86KeEUyBqW9lcKYg",
+  "voice_name": "lizy"
+ },
  "es/lucia/e7_bd": {
   "bytes": 18851,
   "created": "2026-12-20T21:00:31",
@@ -16089,6 +17549,56 @@
   "voice_id": "g10k86KeEUyBqW9lcKYg",
   "voice_name": "lizy"
  },
+ "es/lucia/e7_cold": {
+  "bytes": 24702,
+  "created": "2026-12-21T12:15:56",
+  "hash": "18588c4e9289",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "bXo50fgprwtwIgyv0vfT",
+  "text": "Tengo un resfriado.",
+  "voice_id": "g10k86KeEUyBqW9lcKYg",
+  "voice_name": "lizy"
+ },
+ "es/lucia/e7_fight_rosa": {
+  "bytes": 24702,
+  "created": "2026-12-21T12:15:56",
+  "hash": "07188f062c2c",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "X9KilRApIBXLkC461OOe",
+  "text": "Discutí con Rosa.",
+  "voice_id": "g10k86KeEUyBqW9lcKYg",
+  "voice_name": "lizy"
+ },
+ "es/lucia/e7_idk1": {
+  "bytes": 14253,
+  "created": "2026-12-21T12:15:56",
+  "hash": "4de7f0c8d66e",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "VV63qXDYotx7WDjFAu9s",
+  "text": "No sé.",
+  "voice_id": "g10k86KeEUyBqW9lcKYg",
+  "voice_name": "lizy"
+ },
+ "es/lucia/e7_idk2": {
+  "bytes": 20523,
+  "created": "2026-12-21T12:15:57",
+  "hash": "f5d13a0c2547",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "nUKbG0oUmfrP61KKNyCb",
+  "text": "No sé cómo pasó.",
+  "voice_id": "g10k86KeEUyBqW9lcKYg",
+  "voice_name": "lizy"
+ },
+ "es/lucia/e7_idk3": {
+  "bytes": 22612,
+  "created": "2026-12-21T12:15:57",
+  "hash": "9592ae81af17",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "LYQOErSaGxIHQ0q8r7sC",
+  "text": "No me preguntes por qué.",
+  "voice_id": "g10k86KeEUyBqW9lcKYg",
+  "voice_name": "lizy"
+ },
  "es/lucia/e7_me": {
   "bytes": 21776,
   "created": "2026-12-20T21:00:32",
@@ -16106,6 +17616,16 @@
   "model_id": "eleven_multilingual_v2",
   "request_id": "gifiyOMe2ItyAbgB5sHs",
   "text": "Ahora me duele otra cosa.",
+  "voice_id": "g10k86KeEUyBqW9lcKYg",
+  "voice_name": "lizy"
+ },
+ "es/lucia/e7_stress_lucia": {
+  "bytes": 36823,
+  "created": "2026-12-21T12:15:56",
+  "hash": "b9650452fd28",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "VxJcHhY7QMCZSvIEECby",
+  "text": "Tengo mucho estrés en la oficina.",
   "voice_id": "g10k86KeEUyBqW9lcKYg",
   "voice_name": "lizy"
  },
@@ -16136,6 +17656,86 @@
   "model_id": "eleven_multilingual_v2",
   "request_id": "P3TqpbrnAWhQuhP4Su6j",
   "text": "Sí, doctor.",
+  "voice_id": "g10k86KeEUyBqW9lcKYg",
+  "voice_name": "lizy"
+ },
+ "es/lucia/e7p_fall_bakery": {
+  "bytes": 22612,
+  "created": "2026-12-21T12:15:55",
+  "hash": "ae1d669f04e0",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "c8lpZqRKeogs2lDehI73",
+  "text": "Me caí en la panadería.",
+  "voice_id": "g10k86KeEUyBqW9lcKYg",
+  "voice_name": "lizy"
+ },
+ "es/lucia/e7p_fall_cafe": {
+  "bytes": 24284,
+  "created": "2026-12-21T12:15:55",
+  "hash": "7736b5e5ec57",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "ur9pEo8sgNUc2bnuJsLW",
+  "text": "Me caí en el café.",
+  "voice_id": "g10k86KeEUyBqW9lcKYg",
+  "voice_name": "lizy"
+ },
+ "es/lucia/e7p_fall_clothing": {
+  "bytes": 27628,
+  "created": "2026-12-21T12:15:55",
+  "hash": "30f91e6780db",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "y3Hj5NzucvyFmqy2Sxpa",
+  "text": "Me caí en la tienda de ropa.",
+  "voice_id": "g10k86KeEUyBqW9lcKYg",
+  "voice_name": "lizy"
+ },
+ "es/lucia/e7p_fall_drinks": {
+  "bytes": 35151,
+  "created": "2026-12-21T12:15:56",
+  "hash": "924c87c6d02b",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "M484QC0ks4yirnYluJb0",
+  "text": "Me caí en la tienda de bebidas.",
+  "voice_id": "g10k86KeEUyBqW9lcKYg",
+  "voice_name": "lizy"
+ },
+ "es/lucia/e7p_fall_office": {
+  "bytes": 23448,
+  "created": "2026-12-21T12:15:54",
+  "hash": "bcd25061a5b3",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "pIFggae8fxZkPt0Mptha",
+  "text": "Me caí en la oficina.",
+  "voice_id": "g10k86KeEUyBqW9lcKYg",
+  "voice_name": "lizy"
+ },
+ "es/lucia/e7p_fall_park": {
+  "bytes": 22612,
+  "created": "2026-12-21T12:15:54",
+  "hash": "99103fbd8cbb",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "TpVCgfhbzXsZCQ62uqi6",
+  "text": "Me caí en el parque.",
+  "voice_id": "g10k86KeEUyBqW9lcKYg",
+  "voice_name": "lizy"
+ },
+ "es/lucia/e7p_fall_post": {
+  "bytes": 37659,
+  "created": "2026-12-21T12:15:55",
+  "hash": "cf609511d47d",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "uPbO0Lti1TvZ01EwhD2b",
+  "text": "Me caí en la oficina de correos.",
+  "voice_id": "g10k86KeEUyBqW9lcKYg",
+  "voice_name": "lizy"
+ },
+ "es/lucia/e7p_fall_stand": {
+  "bytes": 35151,
+  "created": "2026-12-21T12:15:54",
+  "hash": "4cfd5d7c4df5",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "48CspZzg1MGbqduhRRSq",
+  "text": "Me caí en el puesto de frutas.",
   "voice_id": "g10k86KeEUyBqW9lcKYg",
   "voice_name": "lizy"
  },
@@ -16186,6 +17786,36 @@
   "model_id": "eleven_multilingual_v2",
   "request_id": "ROwBpNB72CAGAllRwA5v",
   "text": "Me duele la cabeza.",
+  "voice_id": "g10k86KeEUyBqW9lcKYg",
+  "voice_name": "lizy"
+ },
+ "es/lucia/e7p_hurt_codo": {
+  "bytes": 22612,
+  "created": "2026-12-21T12:15:53",
+  "hash": "08c515452892",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "s8kqiKLWKoK7bmXzVk2U",
+  "text": "Me duele el codo.",
+  "voice_id": "g10k86KeEUyBqW9lcKYg",
+  "voice_name": "lizy"
+ },
+ "es/lucia/e7p_hurt_codo_l": {
+  "bytes": 27628,
+  "created": "2026-12-21T12:15:53",
+  "hash": "231b7e9d5625",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "7f4Fhe9jfw4BYvPWpter",
+  "text": "Me duele el codo izquierdo.",
+  "voice_id": "g10k86KeEUyBqW9lcKYg",
+  "voice_name": "lizy"
+ },
+ "es/lucia/e7p_hurt_codo_r": {
+  "bytes": 26374,
+  "created": "2026-12-21T12:15:53",
+  "hash": "607a32ba9383",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "DWCaPc3Ccf7ceU8GL7j0",
+  "text": "Me duele el codo derecho.",
   "voice_id": "g10k86KeEUyBqW9lcKYg",
   "voice_name": "lizy"
  },
@@ -16259,6 +17889,16 @@
   "voice_id": "g10k86KeEUyBqW9lcKYg",
   "voice_name": "lizy"
  },
+ "es/lucia/e7p_hurt_mano": {
+  "bytes": 21776,
+  "created": "2026-12-21T12:15:53",
+  "hash": "309e387fd992",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "PXYUvrdeF2FbMAwC7ykR",
+  "text": "Me duele la mano.",
+  "voice_id": "g10k86KeEUyBqW9lcKYg",
+  "voice_name": "lizy"
+ },
  "es/lucia/e7p_hurt_mano_l": {
   "bytes": 26374,
   "created": "2026-12-20T21:00:35",
@@ -16286,6 +17926,36 @@
   "model_id": "eleven_multilingual_v2",
   "request_id": "n0Qx5feqz9qZbKUYZ280",
   "text": "Me duele la nariz.",
+  "voice_id": "g10k86KeEUyBqW9lcKYg",
+  "voice_name": "lizy"
+ },
+ "es/lucia/e7p_hurt_oido": {
+  "bytes": 21776,
+  "created": "2026-12-21T12:15:54",
+  "hash": "83608fda627b",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "rXZqK1T9nrdmPD6VNztG",
+  "text": "Me duele el oído.",
+  "voice_id": "g10k86KeEUyBqW9lcKYg",
+  "voice_name": "lizy"
+ },
+ "es/lucia/e7p_hurt_oido_l": {
+  "bytes": 28464,
+  "created": "2026-12-21T12:15:54",
+  "hash": "11533e8051ca",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "WeEHWclSOparFNj8qQmh",
+  "text": "Me duele el oído izquierdo.",
+  "voice_id": "g10k86KeEUyBqW9lcKYg",
+  "voice_name": "lizy"
+ },
+ "es/lucia/e7p_hurt_oido_r": {
+  "bytes": 27628,
+  "created": "2026-12-21T12:15:54",
+  "hash": "4ed12dd1c793",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "AOZdQ5PoRBbvGyUFAe9H",
+  "text": "Me duele el oído derecho.",
   "voice_id": "g10k86KeEUyBqW9lcKYg",
   "voice_name": "lizy"
  },
@@ -16429,6 +18099,16 @@
   "voice_id": "g10k86KeEUyBqW9lcKYg",
   "voice_name": "lizy"
  },
+ "es/lucia/e7p_hurts_pulmones": {
+  "bytes": 24284,
+  "created": "2026-12-21T12:15:53",
+  "hash": "3fea7f7fdf03",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "0UddTZrnJuvmaJElkm8v",
+  "text": "Me duelen los pulmones.",
+  "voice_id": "g10k86KeEUyBqW9lcKYg",
+  "voice_name": "lizy"
+ },
  "es/lucia/e7p_hurts_rodilla": {
   "bytes": 25538,
   "created": "2026-12-20T21:00:38",
@@ -16436,6 +18116,16 @@
   "model_id": "eleven_multilingual_v2",
   "request_id": "i0RRYWFFS0NQl4ljrSMh",
   "text": "Me duelen las rodillas.",
+  "voice_id": "g10k86KeEUyBqW9lcKYg",
+  "voice_name": "lizy"
+ },
+ "es/lucia/e7p_itch_ojo": {
+  "bytes": 24702,
+  "created": "2026-12-21T12:15:53",
+  "hash": "98b3b5ade12d",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "fPB3j687wEveW9yh0bUo",
+  "text": "Me pican los ojos.",
   "voice_id": "g10k86KeEUyBqW9lcKYg",
   "voice_name": "lizy"
  },
@@ -16489,6 +18179,16 @@
   "voice_id": "g10k86KeEUyBqW9lcKYg",
   "voice_name": "lizy"
  },
+ "es/lucia/e7p_work_office": {
+  "bytes": 37659,
+  "created": "2026-12-21T12:15:56",
+  "hash": "443a78e05c98",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "zMFneTfovkpDeXeBOL9t",
+  "text": "Trabajé demasiado en la oficina.",
+  "voice_id": "g10k86KeEUyBqW9lcKYg",
+  "voice_name": "lizy"
+ },
  "es/lucia/r1": {
   "bytes": 17597,
   "created": "2026-12-08T13:29:07",
@@ -16526,6 +18226,16 @@
   "model_id": "eleven_multilingual_v2",
   "request_id": "gEPQPDxq3vWZ4nIx4EfB",
   "text": "¡Hola otra vez!",
+  "voice_id": "WMpAKHr8NOKA29XOHZkk",
+  "voice_name": "Mateo"
+ },
+ "es/manuel/e7_allergy": {
+  "bytes": 19687,
+  "created": "2026-12-21T12:16:12",
+  "hash": "633d1bd80374",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "bJ9oFk0GVMKPNbfJePlt",
+  "text": "Tengo alergias.",
   "voice_id": "WMpAKHr8NOKA29XOHZkk",
   "voice_name": "Mateo"
  },
@@ -16569,6 +18279,46 @@
   "voice_id": "WMpAKHr8NOKA29XOHZkk",
   "voice_name": "Mateo"
  },
+ "es/manuel/e7_cold": {
+  "bytes": 22612,
+  "created": "2026-12-21T12:16:12",
+  "hash": "b287ebbbb6d6",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "U2MAhZqRTwhdie0DQaMq",
+  "text": "Tengo un resfriado.",
+  "voice_id": "WMpAKHr8NOKA29XOHZkk",
+  "voice_name": "Mateo"
+ },
+ "es/manuel/e7_idk1": {
+  "bytes": 15925,
+  "created": "2026-12-21T12:16:12",
+  "hash": "5ab76c7b49c0",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "pTWGoeIWomK0lgwVGEXr",
+  "text": "No sé.",
+  "voice_id": "WMpAKHr8NOKA29XOHZkk",
+  "voice_name": "Mateo"
+ },
+ "es/manuel/e7_idk2": {
+  "bytes": 19687,
+  "created": "2026-12-21T12:16:13",
+  "hash": "06b2394ee254",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "ihC5CQ3hEdltsQDYvpjJ",
+  "text": "No sé cómo pasó.",
+  "voice_id": "WMpAKHr8NOKA29XOHZkk",
+  "voice_name": "Mateo"
+ },
+ "es/manuel/e7_idk3": {
+  "bytes": 22612,
+  "created": "2026-12-21T12:16:12",
+  "hash": "242e7c417d93",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "JdtpVvbcvdN4pXjsV0vT",
+  "text": "No me preguntes por qué.",
+  "voice_id": "WMpAKHr8NOKA29XOHZkk",
+  "voice_name": "Mateo"
+ },
  "es/manuel/e7_m_new": {
   "bytes": 35151,
   "created": "2026-12-20T21:00:59",
@@ -16599,6 +18349,16 @@
   "voice_id": "WMpAKHr8NOKA29XOHZkk",
   "voice_name": "Mateo"
  },
+ "es/manuel/e7_stress_manuel": {
+  "bytes": 42674,
+  "created": "2026-12-21T12:16:12",
+  "hash": "eab2aadbc537",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "pDHVPTo6lUvM5PqWZV6f",
+  "text": "Tengo mucho estrés. Todo es nuevo para mí.",
+  "voice_id": "WMpAKHr8NOKA29XOHZkk",
+  "voice_name": "Mateo"
+ },
  "es/manuel/e7_there": {
   "bytes": 15925,
   "created": "2026-12-20T21:01:30",
@@ -16626,6 +18386,96 @@
   "model_id": "eleven_multilingual_v2",
   "request_id": "FHEMVvRJX5FrA72kmgRZ",
   "text": "Sí, doctor.",
+  "voice_id": "WMpAKHr8NOKA29XOHZkk",
+  "voice_name": "Mateo"
+ },
+ "es/manuel/e7p_baseball_baker": {
+  "bytes": 27210,
+  "created": "2026-12-21T12:16:12",
+  "hash": "02fc7aefa1b3",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "ZvDzsnMyTY2XFPvjBhr0",
+  "text": "Jugué al béisbol con Gabriel.",
+  "voice_id": "WMpAKHr8NOKA29XOHZkk",
+  "voice_name": "Mateo"
+ },
+ "es/manuel/e7p_baseball_jorge": {
+  "bytes": 27210,
+  "created": "2026-12-21T12:16:11",
+  "hash": "a6a97abb9e17",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "sJKO22YalywTuicfF0rk",
+  "text": "Jugué al béisbol con Jorge.",
+  "voice_id": "WMpAKHr8NOKA29XOHZkk",
+  "voice_name": "Mateo"
+ },
+ "es/manuel/e7p_fall_bakery": {
+  "bytes": 25538,
+  "created": "2026-12-21T12:16:10",
+  "hash": "c142f0c166a3",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "NMwmNyGbSPwWkuPPt619",
+  "text": "Me caí en la panadería.",
+  "voice_id": "WMpAKHr8NOKA29XOHZkk",
+  "voice_name": "Mateo"
+ },
+ "es/manuel/e7p_fall_cafe": {
+  "bytes": 20523,
+  "created": "2026-12-21T12:16:10",
+  "hash": "baa2e73c52aa",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "Qh5BBu8jLDHiuj7T275B",
+  "text": "Me caí en el café.",
+  "voice_id": "WMpAKHr8NOKA29XOHZkk",
+  "voice_name": "Mateo"
+ },
+ "es/manuel/e7p_fall_clothing": {
+  "bytes": 27628,
+  "created": "2026-12-21T12:16:11",
+  "hash": "cb99a4a20bdc",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "vV9BDIGtpn5f6zESOK9A",
+  "text": "Me caí en la tienda de ropa.",
+  "voice_id": "WMpAKHr8NOKA29XOHZkk",
+  "voice_name": "Mateo"
+ },
+ "es/manuel/e7p_fall_drinks": {
+  "bytes": 27628,
+  "created": "2026-12-21T12:16:11",
+  "hash": "60a93226e918",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "kSgC1pVvhUO0YJpjK8zW",
+  "text": "Me caí en la tienda de bebidas.",
+  "voice_id": "WMpAKHr8NOKA29XOHZkk",
+  "voice_name": "Mateo"
+ },
+ "es/manuel/e7p_fall_park": {
+  "bytes": 20941,
+  "created": "2026-12-21T12:16:10",
+  "hash": "cddbfafaa379",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "iWKmvpnoB5vyOpkakRZV",
+  "text": "Me caí en el parque.",
+  "voice_id": "WMpAKHr8NOKA29XOHZkk",
+  "voice_name": "Mateo"
+ },
+ "es/manuel/e7p_fall_post": {
+  "bytes": 30972,
+  "created": "2026-12-21T12:16:10",
+  "hash": "9fac19cec290",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "fOXnXAkyrvTmyKpdwtEA",
+  "text": "Me caí en la oficina de correos.",
+  "voice_id": "WMpAKHr8NOKA29XOHZkk",
+  "voice_name": "Mateo"
+ },
+ "es/manuel/e7p_fall_stand": {
+  "bytes": 32225,
+  "created": "2026-12-21T12:16:10",
+  "hash": "78cb988cf18b",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "DKYml7m9mrUl60KO2vYo",
+  "text": "Me caí en el puesto de frutas.",
   "voice_id": "WMpAKHr8NOKA29XOHZkk",
   "voice_name": "Mateo"
  },
@@ -16669,6 +18519,36 @@
   "voice_id": "WMpAKHr8NOKA29XOHZkk",
   "voice_name": "Mateo"
  },
+ "es/manuel/e7p_hurt_codo_l": {
+  "bytes": 24702,
+  "created": "2026-12-21T12:16:09",
+  "hash": "9278bbcf0a80",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "dCKlLmQkzQxqUe6kOQgM",
+  "text": "Me duele el codo izquierdo.",
+  "voice_id": "WMpAKHr8NOKA29XOHZkk",
+  "voice_name": "Mateo"
+ },
+ "es/manuel/e7p_hurt_codo_r": {
+  "bytes": 25538,
+  "created": "2026-12-21T12:16:08",
+  "hash": "f166dad081b8",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "t7EckEqV4wkUXir0Vt8z",
+  "text": "Me duele el codo derecho.",
+  "voice_id": "WMpAKHr8NOKA29XOHZkk",
+  "voice_name": "Mateo"
+ },
+ "es/manuel/e7p_hurt_cuello": {
+  "bytes": 19687,
+  "created": "2026-12-21T12:16:09",
+  "hash": "d1627dd58aa7",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "tYLLCAZdQ4fL461tApL5",
+  "text": "Me duele el cuello.",
+  "voice_id": "WMpAKHr8NOKA29XOHZkk",
+  "voice_name": "Mateo"
+ },
  "es/manuel/e7p_hurt_diente": {
   "bytes": 20941,
   "created": "2026-12-20T21:00:58",
@@ -16676,6 +18556,16 @@
   "model_id": "eleven_multilingual_v2",
   "request_id": "c6CCp7TyaNSTK4dXnAu8",
   "text": "Me duele un diente.",
+  "voice_id": "WMpAKHr8NOKA29XOHZkk",
+  "voice_name": "Mateo"
+ },
+ "es/manuel/e7p_hurt_espalda": {
+  "bytes": 21776,
+  "created": "2026-12-21T12:16:09",
+  "hash": "11936a306f59",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "jbprAjh2hv5DmhhZ6NWu",
+  "text": "Me duele la espalda.",
   "voice_id": "WMpAKHr8NOKA29XOHZkk",
   "voice_name": "Mateo"
  },
@@ -16736,6 +18626,26 @@
   "model_id": "eleven_multilingual_v2",
   "request_id": "q0KygCM1EV3UecVZ0mea",
   "text": "Me duele la nariz.",
+  "voice_id": "WMpAKHr8NOKA29XOHZkk",
+  "voice_name": "Mateo"
+ },
+ "es/manuel/e7p_hurt_oido_l": {
+  "bytes": 24702,
+  "created": "2026-12-21T12:16:09",
+  "hash": "3f5ee24f2bae",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "EgUr4NKzZpL8aD7j4cNJ",
+  "text": "Me duele el oído izquierdo.",
+  "voice_id": "WMpAKHr8NOKA29XOHZkk",
+  "voice_name": "Mateo"
+ },
+ "es/manuel/e7p_hurt_oido_r": {
+  "bytes": 24702,
+  "created": "2026-12-21T12:16:09",
+  "hash": "22ee5a914c74",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "nWlfpytWzsyt2nxd49lW",
+  "text": "Me duele el oído derecho.",
   "voice_id": "WMpAKHr8NOKA29XOHZkk",
   "voice_name": "Mateo"
  },
@@ -16849,6 +18759,16 @@
   "voice_id": "WMpAKHr8NOKA29XOHZkk",
   "voice_name": "Mateo"
  },
+ "es/manuel/e7p_hurts_pulmones": {
+  "bytes": 24702,
+  "created": "2026-12-21T12:16:09",
+  "hash": "2d63b365f800",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "B2qRUCrfCwQh6UnbG0dp",
+  "text": "Me duelen los pulmones.",
+  "voice_id": "WMpAKHr8NOKA29XOHZkk",
+  "voice_name": "Mateo"
+ },
  "es/manuel/e7p_hurts_rodilla": {
   "bytes": 26374,
   "created": "2026-12-20T21:00:57",
@@ -16856,6 +18776,16 @@
   "model_id": "eleven_multilingual_v2",
   "request_id": "KIcfazidUKmtgJCu2vqh",
   "text": "Me duelen las rodillas.",
+  "voice_id": "WMpAKHr8NOKA29XOHZkk",
+  "voice_name": "Mateo"
+ },
+ "es/manuel/e7p_itch_ojo": {
+  "bytes": 23448,
+  "created": "2026-12-21T12:16:09",
+  "hash": "0853d6ab5b0a",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "jwJbtWfmuJSDzVDRStrS",
+  "text": "Me pican los ojos.",
   "voice_id": "WMpAKHr8NOKA29XOHZkk",
   "voice_name": "Mateo"
  },
@@ -16906,6 +18836,36 @@
   "model_id": "eleven_multilingual_v2",
   "request_id": "vvpLgrYvKjgEdPJFoLls",
   "text": "Estoy preocupado.",
+  "voice_id": "WMpAKHr8NOKA29XOHZkk",
+  "voice_name": "Mateo"
+ },
+ "es/manuel/e7p_soccer_baker": {
+  "bytes": 27628,
+  "created": "2026-12-21T12:16:12",
+  "hash": "cd2e4b7492ae",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "AIPvz8SvWR1AcAMud19g",
+  "text": "Jugué al fútbol con Gabriel.",
+  "voice_id": "WMpAKHr8NOKA29XOHZkk",
+  "voice_name": "Mateo"
+ },
+ "es/manuel/e7p_soccer_jorge": {
+  "bytes": 27210,
+  "created": "2026-12-21T12:16:11",
+  "hash": "1867c06ee95b",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "UuquOH163TjiCXD4bSyW",
+  "text": "Jugué al fútbol con Jorge.",
+  "voice_id": "WMpAKHr8NOKA29XOHZkk",
+  "voice_name": "Mateo"
+ },
+ "es/manuel/e7p_work_post": {
+  "bytes": 39749,
+  "created": "2026-12-21T12:16:11",
+  "hash": "fe88f5e45422",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "Zxu3W7oXjHUYJyLSjC7l",
+  "text": "Trabajé demasiado en la oficina de correos.",
   "voice_id": "WMpAKHr8NOKA29XOHZkk",
   "voice_name": "Mateo"
  },
@@ -22289,6 +24249,16 @@
   "voice_id": "ByzPpv6d6pT90CCpgb7k",
   "voice_name": "luisa"
  },
+ "es/you/e7_como": {
+  "bytes": 19687,
+  "created": "2026-12-21T12:15:41",
+  "hash": "fc18330564e0",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "PmrF0lSeyBYeR4Fq3jgW",
+  "text": "¿Cómo pasó?",
+  "voice_id": "ByzPpv6d6pT90CCpgb7k",
+  "voice_name": "luisa"
+ },
  "es/you/e7_que": {
   "bytes": 20523,
   "created": "2026-12-20T21:00:15",
@@ -22296,6 +24266,36 @@
   "model_id": "eleven_multilingual_v2",
   "request_id": "cMfKloVlLcGueU8jFrUf",
   "text": "¿Qué le pasa?",
+  "voice_id": "ByzPpv6d6pT90CCpgb7k",
+  "voice_name": "luisa"
+ },
+ "es/you/e7_you_cat": {
+  "bytes": 27628,
+  "created": "2026-12-21T12:15:41",
+  "hash": "a08373001b86",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "9IJokXo4ytBnBg8MgdOn",
+  "text": "¿Discutió con su gata?",
+  "voice_id": "ByzPpv6d6pT90CCpgb7k",
+  "voice_name": "luisa"
+ },
+ "es/you/e7_you_monkey": {
+  "bytes": 28464,
+  "created": "2026-12-21T12:15:41",
+  "hash": "b7e0195eb14a",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "ThpdL7eH9NOKMRvUznPK",
+  "text": "¿Discutió con su mono?",
+  "voice_id": "ByzPpv6d6pT90CCpgb7k",
+  "voice_name": "luisa"
+ },
+ "es/you/e7_you_squirrel": {
+  "bytes": 31390,
+  "created": "2026-12-21T12:15:41",
+  "hash": "32b22a400f34",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "AEjq4E3902b8XezN9htY",
+  "text": "¿Discutió con su ardilla?",
   "voice_id": "ByzPpv6d6pT90CCpgb7k",
   "voice_name": "luisa"
  },

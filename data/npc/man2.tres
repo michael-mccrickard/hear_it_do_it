@@ -200,7 +200,7 @@ head_offsets = {
 "PointAtSelf": Vector2(0, -600),
 "PointDown": Vector2(0, -600),
 "Shrug": Vector2(0, -600),
-"SideNeutral": Vector2(0, -600),
+"SideNeutral": Vector2(52, -573),
 "SidePoint": Vector2(0, -600),
 "SitProfile": Vector2(47, -541),
 "Wave": Vector2(0, -600)
@@ -216,9 +216,9 @@ head_offsets = {
 "PointAtSelf": Vector2(0, -600),
 "PointDown": Vector2(0, -600),
 "Shrug": Vector2(0, -600),
-"SideNeutral": Vector2(0, -600),
+"SideNeutral": Vector2(52, -573),
 "SidePoint": Vector2(0, -600),
-"SitProfile": Vector2(43, -548),
+"SitProfile": Vector2(47, -541),
 "Wave": Vector2(0, -600)
 },
 "Sad": {
@@ -510,7 +510,7 @@ head_scales = {
 "PointAtSelf": 1.0,
 "PointDown": 1.0,
 "Shrug": 1.0,
-"SideNeutral": 1.0,
+"SideNeutral": 0.868,
 "SidePoint": 1.0,
 "SitProfile": 0.8322064829344796,
 "Wave": 1.0
@@ -526,9 +526,9 @@ head_scales = {
 "PointAtSelf": 1.0,
 "PointDown": 1.0,
 "Shrug": 1.0,
-"SideNeutral": 1.0,
+"SideNeutral": 0.868,
 "SidePoint": 1.0,
-"SitProfile": 0.9566,
+"SitProfile": 0.8322064829344796,
 "Wave": 1.0
 },
 "Sad": {

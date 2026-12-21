@@ -13,7 +13,7 @@ extends Node2D
 ##   active             whether mouseover outlines a region (while a click is wanted)
 ##
 ## Region ids: cabeza, ojo_r/_l, oreja_r/_l, nariz, boca, cuello, hombro_r/_l,
-## pecho, estomago, brazo_r/_l, mano_r/_l, pierna_r/_l, rodilla_r/_l, pie_r/_l,
+## pecho, estomago, brazo_r/_l, codo_r/_l, mano_r/_l, pierna_r/_l, rodilla_r/_l, pie_r/_l,
 ## espalda.
 
 const BOARD := Vector2(340, 490)
@@ -39,10 +39,10 @@ var _t := 0.0
 
 ## Hit order: small parts first, so an eye wins over the head around it.
 const HIT_ORDER := ["ojo_r", "ojo_l", "nariz", "boca", "oreja_r", "oreja_l", "mano_r", "mano_l",
-	"rodilla_r", "rodilla_l", "pie_r", "pie_l", "hombro_r", "hombro_l", "cuello", "cabeza",
+	"codo_r", "codo_l", "rodilla_r", "rodilla_l", "pie_r", "pie_l", "hombro_r", "hombro_l", "cuello", "cabeza",
 	"pecho", "estomago", "brazo_r", "brazo_l", "pierna_r", "pierna_l", "espalda"]
 ## Draw order (back to front).
-const DRAW_ORDER := ["brazo_r", "brazo_l", "mano_r", "mano_l", "pierna_r", "pierna_l",
+const DRAW_ORDER := ["brazo_r", "brazo_l", "codo_r", "codo_l", "mano_r", "mano_l", "pierna_r", "pierna_l",
 	"rodilla_r", "rodilla_l", "pie_r", "pie_l", "estomago", "pecho", "hombro_r", "hombro_l",
 	"cuello", "oreja_r", "oreja_l", "cabeza", "ojo_r", "ojo_l", "nariz", "boca", "espalda"]
 
@@ -73,6 +73,8 @@ func _build() -> void:
 	_shapes["estomago"] = f.call(PackedVector2Array([Vector2(-36, 170), Vector2(36, 170), Vector2(34, 228), Vector2(-34, 228)]))
 	_shapes["brazo_r"] = f.call(PackedVector2Array([Vector2(-58, 122), Vector2(-40, 130), Vector2(-56, 242), Vector2(-76, 238)]))
 	_shapes["brazo_l"] = f.call(_mirror(PackedVector2Array([Vector2(-58, 122), Vector2(-40, 130), Vector2(-56, 242), Vector2(-76, 238)])))
+	_shapes["codo_r"] = f.call(_ellipse(Vector2(-57.5, 183), Vector2(12, 12)))
+	_shapes["codo_l"] = f.call(_ellipse(Vector2(57.5, 183), Vector2(12, 12)))
 	_shapes["mano_r"] = f.call(_ellipse(Vector2(-67, 258), Vector2(13, 17)))
 	_shapes["mano_l"] = f.call(_ellipse(Vector2(67, 258), Vector2(13, 17)))
 	var leg := PackedVector2Array([Vector2(-34, 244), Vector2(-4, 244), Vector2(-9, 390), Vector2(-30, 390)])

@@ -5,24 +5,31 @@ extends Node2D
 ## clinic partway starts the current phase over when the player comes back.
 ##
 ## At the desk (_intake): a patient comes in and stands behind the desk,
-## showing their mood. "Buenos días." / "Buenas tardes." (a returning patient:
+## looking unwell. "Buenos días." / "Buenas tardes." (a returning patient:
 ## "¡Hola otra vez!"), then the player's reply button "¿Qué le pasa?" in the
 ## bar (clicking the patient does the same). They say what hurts; the player
-## clicks that part on the chart (ClinicChart). Right: it fills red, "Sí,
-## ahí.", and they go and sit in the waiting room, red lines pulsing now and
-## then from whatever hurts (ClinicPain). Wrong: "No, no." and the
-## complaint again. The first patient of the day is Juan's demonstration: he
-## asks the question himself and points at the chart ("Mira.").
+## clicks that part on the chart (ClinicChart, _locate). Right: it fills red,
+## "Sí, ahí.", and the player asks about it with the next button (_ask_more:
+## "Cuénteme más sobre su rodilla.", "¿Sabe por qué le duele la rodilla?" or
+## "¿Qué pasó?") and they say where it came from. Isabella's quarrels with her
+## pets get one more question ("¿Discutió con su gata?"). Then they go and sit
+## in the waiting room, red lines pulsing now and then from whatever hurts
+## (ClinicPain). Wrong: "No, no." and the complaint again. The first patient of
+## the day is Juan's demonstration: he asks "¿Qué le pasa?" himself and points
+## at the chart ("Mira.").
 ##
 ## Calling them in (_call): the exam-room door opens and Juan, beside it,
 ## calls by complaint ("Llama a la persona que tiene dolor de cabeza."); the
 ## player clicks that patient (anyone else: "¿Yo? No, no."). They come over,
 ## "Pase, por favor.", and go in, Juan after them; the door closes and the
 ## exam room fades in (ClinicExam), the patient on the table and Juan on the
-## stool. He checks ("¿Le duele la rodilla?" / "Sí, doctor.") and asks for a
-## supply ("Dale el hielo."): the supply cabinet opens in the bar; click the
-## item, then the patient (the wrong item: "No, eso no."). Back in the waiting
-## room the door opens, both come out, and the patient says goodbye.
+## stool. He checks ("¿Le duele la rodilla?" / "Sí, doctor.") and asks for two
+## or three remedies ("Dale el hielo."): the supply cabinet opens in the bar;
+## click the item, then the patient (the wrong item: "No, eso no."). Then "¿Algún
+## otro problema?": "No, doctor. Eso es todo.", or a second complaint, which
+## goes the same way as at the desk, on the chart in the exam room, and gets
+## its own remedies. Back in the waiting room the door opens, both come out,
+## and the patient says goodbye.
 ##
 ## Help ladder (Episode7Story.response_window_s): level 1 the last line again,
 ## level 2 the thing to click pulses once (on the chart, the patient also
@@ -54,8 +61,10 @@ signal _picked(key: String)
 const CANELA_ART := "res://art/props/dog_brown_collar_red_sit.png"
 ## Where a patient stands with Juan, before going in and after coming out.
 const BESIDE_JUAN := ClinicRoom.JUAN_SPOT + Vector2(110, 40)
+## Every patient's face until they've been seen (_Patient.set_mood).
+const UNWELL := "sad"
 ## Supply tiles in the bar.
-const TILE := Vector2(104, 84)
+const TILE := Vector2(96, 84)
 
 var place: ClinicPlace
 var e7: Episode7Story
@@ -63,7 +72,8 @@ var room: ClinicRoom
 
 var _people: Node2D        # y-sorted: Juan and the patients
 var _juan: StandingNpc
-var _chart: ClinicChart
+var _chart: ClinicChart      # the one in use: the desk's, or the exam room's
+var _desk_chart: ClinicChart
 var _patients := {}        # who -> _Patient
 var _seats: Array = []     # seat index -> who ("" = free)
 var _canela: Sprite2D
@@ -85,7 +95,6 @@ var _cue := Callable()
 var _hint := Callable()    # (level) -> shows the level 2 / 3 cue
 var _help := HelpLadder.new()
 var _pulsing: Array = []
-var _complained := false   # the angry patient has said they've been waiting
 var _dialog: Dialog
 ## The right click(s) for the step waiting now (for tests and debugging):
 ## keys as _pick takes them, in order.
@@ -109,6 +118,7 @@ func _ready() -> void:
 	_chart.position = chart_position
 	_chart.z_index = Layers.ITEMS
 	add_child(_chart)
+	_desk_chart = _chart
 	_juan = StandingNpc.new()
 	_juan.speaker = e7.JUAN
 	_juan.height = juan_height
@@ -152,7 +162,6 @@ func _wave() -> bool:
 	var afternoon := e7.phase == "afternoon"
 	var wave := e7.wave()
 	room.clock_minutes = Episode7Story.clock_at(e7.phase, 0)
-	_complained = false
 	await _wait(0.5)
 	if not afternoon and not e7.shown:
 		_juan.set_pose("waving")
@@ -181,7 +190,7 @@ func _wave() -> bool:
 func _intake(p: Dictionary, seat: int) -> bool:
 	var who: String = p["who"]
 	var pt := _add_patient(who)
-	pt.set_mood(p["mood"])
+	pt.set_mood(UNWELL)
 	pt.place_at(ClinicRoom.ENTRANCE)
 	if not await _walk(pt, ClinicRoom.DESK_SPOT):
 		return false
@@ -193,19 +202,44 @@ func _intake(p: Dictionary, seat: int) -> bool:
 	if demo:
 		if not await _say(e7.JUAN, [[e7.WHATS_WRONG]]):
 			return false
-	elif not await _ask_whats_wrong(who, hello):
+	elif not await _ask(e7.WHATS_WRONG, who, [hello]):
 		return false
 	var turns := Episode7Story.complaint_turns(p)
 	if not await _say(who, turns):
 		return false
-	var right := Episode7Story.regions_for(p["c"])
-	var complaint: Array = turns[-1]  # its pieces
 	if demo:
 		_juan.set_pose("pointing")
 		if not await _say(e7.JUAN, [[e7.J_LOOK]], "pointing"):
 			return false
-		_chart.pulse(right, true)
-	# The click on the chart.
+		_chart.pulse(Episode7Story.regions_for(p["first"]["c"]), true)
+	if not await _locate(who, p["first"]):
+		return false
+	if demo:
+		_juan.set_pose("happy")
+		if not await _say(e7.JUAN, [[e7.J_GOOD], [e7.J_YOU]]):
+			return false
+		_juan.set_pose("waiting")
+		e7.shown = true
+	if not await _ask_more(who, p["first"]):
+		return false
+	await _wait(0.3)
+	# To the waiting room.
+	_seats[seat] = who
+	if not await _walk(pt, ClinicRoom.seat(seat)):
+		return false
+	pt.sit()
+	pt.set_mood(UNWELL)
+	pt.show_pain(p["first"]["hurts"])
+	_chart.clear()
+	await _wait(0.3)
+	return true
+
+
+## The player finds where complaint `r` hurts on the chart in use.
+func _locate(who: String, r: Dictionary) -> bool:
+	var pt: _Patient = _patients[who]
+	var right := Episode7Story.regions_for(r["c"])
+	var complaint: Array = [ClinicPhrases.hurt_id(r["c"])]
 	_chart.active = true
 	_help.reset()
 	_open_step()
@@ -216,7 +250,7 @@ func _intake(p: Dictionary, seat: int) -> bool:
 				_chart.pulse(right, true)
 			elif level >= 2:
 				pt.set_pose("introducing")
-				pt.set_mood(p["mood"])  # that pose's own face is a happy one
+				pt.set_mood(UNWELL)  # that pose's own face is a happy one
 				_chart.pulse(right)
 		debug_answer = ["chart:" + right[0]]
 		var key := await _expect(func(_l): await _say(who, [complaint]))
@@ -230,44 +264,40 @@ func _intake(p: Dictionary, seat: int) -> bool:
 		_help.raise()
 		Fx.shake(_chart, 0.03, 2)
 		pt.set_pose("waiting")
-		pt.set_mood(p["mood"])
+		pt.set_mood(UNWELL)
 		if not await _say(who, [[e7.NO_NO], complaint]):
 			return false
+	if not is_inside_tree():
+		return false
 	_close_step()
 	_chart.active = false
 	_chart.stop_pulse()
 	# What hurts: both of a pair, else the side the player clicked.
-	var hurts: Array = right if p["c"].get("plural", false) else [got]
-	_chart.mark(hurts)
+	r["hurts"] = right if r["c"].get("plural", false) else [got]
+	_chart.mark(r["hurts"])
 	pt.set_pose("waiting")
-	pt.set_mood(p["mood"])
-	if not await _say(who, [[e7.THERE]]):
-		return false
-	if demo:
-		_juan.set_pose("happy")
-		if not await _say(e7.JUAN, [[e7.J_GOOD], [e7.J_YOU]]):
-			return false
-		_juan.set_pose("waiting")
-		e7.shown = true
-	await _wait(0.3)
-	# To the waiting room.
-	_seats[seat] = who
-	if not await _walk(pt, ClinicRoom.seat(seat)):
-		return false
-	pt.sit()
-	pt.set_mood(p["mood"])
-	pt.show_pain(hurts)
-	_chart.clear()
-	if not who in ["baker", "dress_owner"]:  # their lines already say how they feel
-		if not await _say(who, [[Episode7Story.mood_line(p)]]):
-			return false
-	await _wait(0.3)
-	return true
+	pt.set_mood(UNWELL)
+	return await _say(who, [[e7.THERE]])
 
 
-## The reply button "¿Qué le pasa?" in the bar (or a click on the patient).
-func _ask_whats_wrong(who: String, hello: String) -> bool:
-	_show_reply()
+## The player asks about complaint `r`, and the patient says where it came from.
+func _ask_more(who: String, r: Dictionary) -> bool:
+	if not await _ask(r["question"], who, [ClinicPhrases.hurt_id(r["c"])]):
+		return false
+	if not await _say(who, [[r["answer"]]]):
+		return false
+	if r["ask"] == "":
+		return true
+	if not await _ask(r["ask"], who, [r["answer"]]):
+		return false
+	return await _say(who, [[r["reply"]]])
+
+
+## The player asks the patient something: the reply button in the bar (or a
+## click on the patient), then the line in the player's voice. Help says the
+## patient's last line (`cue`) again.
+func _ask(question: String, who: String, cue: Array) -> bool:
+	_show_reply(question)
 	_help.reset()
 	_open_step()
 	var pt: _Patient = _patients[who]
@@ -278,13 +308,13 @@ func _ask_whats_wrong(who: String, hello: String) -> bool:
 			elif level >= 2:
 				Cafe6Art.pulse(_reply, 0.12)
 		debug_answer = ["reply"]
-		var key := await _expect(func(_l): await _say(who, [[hello]]))
+		var key := await _expect(func(_l): await _say(who, [cue]))
 		if key == "reply" or key == "patient:" + who:
 			break
 	_close_step()
 	_clear_bar()
 	pt.set_mood(pt.mood)
-	return await Episode.play_line(e7.WHATS_WRONG, e7.YOU)
+	return await Episode.play_line(question, e7.YOU)
 
 
 ## Juan calls a patient; they go in, and come back out when he's done.
@@ -302,13 +332,6 @@ func _call(p: Dictionary) -> bool:
 	if not await _say(e7.JUAN, [[call]], "pointing"):
 		return false
 	_juan.set_pose("waiting")
-	# Whoever is angry has had enough of waiting.
-	if not _complained and p["mood"] != "mad":
-		var mad := _seated_with_mood("mad")
-		if mad != "":
-			_complained = true
-			if not await _say(mad, [[e7.WAITING]]):
-				return false
 	_help.reset()
 	_open_step()
 	while is_inside_tree():
@@ -339,7 +362,7 @@ func _call(p: Dictionary) -> bool:
 	# Over to Juan, and in through the door, the patient first.
 	_seats[_seats.find(who)] = ""
 	pt.stand()
-	pt.set_mood(p["mood"])
+	pt.set_mood(UNWELL)
 	_juan.flip_h = false
 	if not await _walk(pt, BESIDE_JUAN, 1.0):
 		return false
@@ -402,28 +425,41 @@ func _examine(p: Dictionary) -> bool:
 	_exam.people.add_child(pt)
 	pt.position = ClinicExam.PATIENT_FEET
 	pt.sit("sit_isometric", ClinicExam.PATIENT_HEIGHT)
-	pt.set_mood(p["mood"])
+	pt.set_mood(UNWELL)
 	_patients[who] = pt  # their lines, clicks and cues are here now
+	_chart = _exam.chart
+	_chart.mark(p["first"]["hurts"])
 	await _exam.show_room()
 	if not is_inside_tree():
 		return false
 	_show_waiting_room(false)
 	await _wait(0.4)
-	if not await _say(e7.JUAN, [[ClinicPhrases.question_id(p["c"])]]):
+	if not await _say(e7.JUAN, [[ClinicPhrases.question_id(p["first"]["c"])]]):
 		return false
 	if not await _say(who, [[e7.YES_DOC]]):
 		return false
-	await _wait(0.4)
-	if not await _say(e7.JUAN, [[e7.pick(e7.J_EXAM)]]):
+	if not await _treat(p, p["first"]):
 		return false
-	await _wait(0.8)
-	if not await _give(p["item"], [Episode7Story.give_line(p)], [who]):
+	if not await _say(e7.JUAN, [[p["more"]]]):
 		return false
-	_exam.give(p["item"])
-	await _wait(0.6)
+	var r: Dictionary = p["second"]
+	if r.is_empty():
+		if not await _say(who, [[e7.NO_MORE]]):
+			return false
+	else:
+		_chart.clear()
+		if not await _say(who, [[e7.YES_DOC], [ClinicPhrases.hurt_id(r["c"])]]):
+			return false
+		if not await _locate(who, r):
+			return false
+		if not await _ask_more(who, r):
+			return false
+		if not await _treat(p, r):
+			return false
 	pt.set_mood("")
 	if not await _wait(1.0):
 		return false
+	_chart = _desk_chart
 	_show_waiting_room(true)
 	_patients[who] = outside
 	await _exam.hide_room()
@@ -434,19 +470,36 @@ func _examine(p: Dictionary) -> bool:
 	return true
 
 
+## The remedies for complaint `r`, one after another.
+func _treat(p: Dictionary, r: Dictionary) -> bool:
+	await _wait(0.4)
+	if r["c"]["part"] == "pulmones":
+		if not await _say(e7.JUAN, [[e7.J_BREATHE]]):
+			return false
+		await _wait(0.8)
+	for item in r["items"]:
+		if not await _give(item, [Episode7Story.give_line(p, item)], [p["who"]], true):
+			return false
+		_exam.give(item)
+		await _wait(0.5)
+	_clear_bar()
+	return await _wait(0.5)
+
+
 ## Everything under the exam room: hidden while it covers it, so nothing there
 ## takes a click or a mouseover name.
 func _show_waiting_room(on: bool) -> void:
-	for n: CanvasItem in [room, _people, _desk, _chart]:
+	for n: CanvasItem in [room, _people, _desk, _desk_chart]:
 		n.visible = on
 
 
 ## Juan asks for a supply: the cabinet opens in the bar; the right item on
-## one of `to` (patients, or Rosa and Canela).
-func _give(item: String, give_turns: Array, to: Array) -> bool:
+## one of `to` (patients, or Rosa and Canela). `keep`: leave the cabinet open.
+func _give(item: String, give_turns: Array, to: Array, keep := false) -> bool:
 	if not await _say(e7.JUAN, [give_turns]):
 		return false
-	_show_supplies()
+	if _tiles.is_empty():
+		_show_supplies()
 	_help.reset()
 	_open_step()
 	while is_inside_tree():
@@ -471,17 +524,10 @@ func _give(item: String, give_turns: Array, to: Array) -> bool:
 			return false
 	_close_step()
 	_set_held("")
-	_clear_bar()
-	await _wait(0.3)
+	if not keep:
+		_clear_bar()
+		await _wait(0.3)
 	return true
-
-
-func _seated_with_mood(m: String) -> String:
-	var wave := e7.wave()
-	for p in wave:
-		if p["mood"] == m and _seats.has(p["who"]):
-			return p["who"]
-	return ""
 
 
 # --- between the waves -------------------------------------------------------------------------
@@ -538,7 +584,7 @@ func _rosa_and_canela() -> bool:
 	rosa.flip(false)
 	if not await _say("rosa", [[e7.AFTERNOON_HI]]):
 		return false
-	if not await _ask_whats_wrong("rosa", e7.AFTERNOON_HI):
+	if not await _ask(e7.WHATS_WRONG, "rosa", [e7.AFTERNOON_HI]):
 		return false
 	rosa.flip(true)  # to Canela (and Juan)
 	rosa.set_pose("pointing_down")
@@ -590,7 +636,7 @@ func _carlos() -> bool:
 	carlos.flip(false)
 	if not await _say("wine_seller", [[e7.AFTERNOON_HI]]):
 		return false
-	if not await _ask_whats_wrong("wine_seller", e7.AFTERNOON_HI):
+	if not await _ask(e7.WHATS_WRONG, "wine_seller", [e7.AFTERNOON_HI]):
 		return false
 	if not await _say("wine_seller", [[e7.CARLOS_HEART]]):
 		return false
@@ -928,11 +974,11 @@ func _clear_bar() -> void:
 	_bar.visible = false
 
 
-func _show_reply() -> void:
+func _show_reply(line: String) -> void:
 	_clear_bar()
 	var b := Button.new()
-	b.text = Phrases.text(Episode.language, e7.WHATS_WRONG)
-	b.set_meta(HoverNames.META_TRANSLATE, func(): return Phrases.translation(Episode.l1(), e7.WHATS_WRONG))
+	b.text = Phrases.text(Episode.language, line)
+	b.set_meta(HoverNames.META_TRANSLATE, func(): return Phrases.translation(Episode.l1(), line))
 	b.custom_minimum_size = Vector2(340, 72)
 	_style_button(b, Color(0.32, 0.55, 0.36))
 	b.pressed.connect(func(): _pick("reply"))
@@ -970,6 +1016,8 @@ func _style_button(b: Button, color: Color) -> void:
 		sb.set_corner_radius_all(16)
 		sb.border_color = Color(0.1, 0.1, 0.1)
 		sb.set_border_width_all(3)
+		sb.content_margin_left = 24.0
+		sb.content_margin_right = 24.0
 		b.add_theme_stylebox_override(state, sb)
 	for k in ["font_color", "font_hover_color", "font_pressed_color"]:
 		b.add_theme_color_override(k, Color.WHITE)
@@ -1041,8 +1089,8 @@ class _Patient:
 			return
 		_figure.set_pose(p)
 
-	## A mood (Episode7Story's: tired, sick, worried, sad, mad) or "happy",
-	## "laughing": the face, on whatever pose they're in.
+	## Their face, on whatever pose they're in: "sad" (UNWELL), "happy",
+	## "laughing", or "" for the pose's own.
 	func set_mood(m: String) -> void:
 		mood = m
 		match m:
@@ -1054,12 +1102,6 @@ class _Patient:
 				_figure.set_face("Laughing", "Laughing")
 			"sad":
 				_figure.set_face("Sad", "TalkSad")
-			"mad":
-				_figure.set_face("Mad", "TalkMad")
-			_:
-				var m_: Array = ClinicPhrases.MOODS.get(m, [])
-				if not m_.is_empty():
-					_figure.set_face(m_[0], "TalkSad")  # TalkNeutral looks too cheerful
 
 	func set_talking(on: bool) -> void:
 		_figure.set_talking(on)
@@ -1092,7 +1134,7 @@ class _Patient:
 		visible = to > 0.0
 
 
-## A supply tile in the bar: the item drawn in code. Click it to pick it up
+## A supply tile in the bar. Click it to pick it up
 ## (it lights up), then click the patient.
 class _Tile:
 	extends Control
@@ -1120,4 +1162,4 @@ class _Tile:
 		sb.border_color = Color(0.25, 0.2, 0.15)
 		sb.set_border_width_all(3 if selected else 2)
 		draw_style_box(sb, Rect2(Vector2.ZERO, sz))
-		ClinicSupplies.draw_item(self, item, sz / 2.0, minf(sz.x, sz.y) * 0.7)
+		ClinicSupplies.draw_item(self, item, sz / 2.0, minf(sz.x, sz.y) * 0.86)

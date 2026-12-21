@@ -5,18 +5,28 @@ extends RefCounted
 ## here for them. Each is a whole sentence (no joins): the English word order
 ## differs too much from the Spanish to split them into pieces.
 ##
-## Patients (every patient records all of these):
+## Patients, the complaint:
 ##   e7p_hurt_rodilla      "Me duele la rodilla."           a part, no side
 ##   e7p_hurt_rodilla_r    "Me duele la rodilla derecha."   the patient's own right
 ##   e7p_hurt_rodilla_l    "Me duele la rodilla izquierda."
-##   e7p_hurts_rodilla     "Me duelen las rodillas."        both (PLURAL parts)
-##   e7p_mood_tired_m      "Estoy cansado."                 a mood, by the speaker's gender
+##   e7p_hurts_rodilla     "Me duelen las rodillas."        PLURAL parts
+##   e7p_itch_ojo          "Me pican los ojos."             ITCHY parts
+## and where it came from (Episode7Story draws which):
+##   e7p_fall_park         "Me caí en el parque."           PLACES
+##   e7p_work_garden       "Trabajé demasiado en mi jardín."
+##   e7p_soccer_baker      "Jugué al fútbol con Gabriel."
+##   e7p_baseball_manuel   "Jugué al béisbol con Manuel."
+## The player, asking for more (no sides):
+##   e7p_more_rodilla      "Cuénteme más sobre su rodilla."       (_mores_, _moreitch_)
+##   e7p_why_rodilla       "¿Sabe por qué le duele la rodilla?"   (_whys_, _whyitch_)
 ## Juan:
 ##   e7p_q_rodilla_r       "¿Le duele la rodilla derecha?"  checking with the patient (usted)
 ##   e7p_qs_rodilla        "¿Le duelen las rodillas?"
+##   e7p_qitch_ojo         "¿Le pican los ojos?"
 ##   e7p_who_cabeza        "Llama a la persona que tiene dolor de cabeza."
 ##   e7p_who_rodilla_r     "Llama a la persona que tiene dolor en la rodilla derecha."
 ##   e7p_whos_pie          "Llama a la persona que tiene dolor en los pies."
+##   e7p_whoitch_ojo       "Llama a la persona que tiene picazón en los ojos."
 ##   e7p_give_m_hielo      "Dale el hielo."  (_m / _f: the same in Spanish, "Give
 ##                         him / her" in English, so there are two)
 
@@ -24,112 +34,79 @@ extends RefCounted
 ## derecho / izquierdo (agreeing with FEMININE).
 const PARTS := {
 	"cabeza": ["la cabeza", "head"],
-	"cuello": ["el cuello", "neck"],
-	"nariz": ["la nariz", "nose"],
-	"boca": ["la boca", "mouth"],
-	"diente": ["un diente", "tooth"],
-	"pecho": ["el pecho", "chest"],
-	"corazon": ["el corazón", "heart"],
 	"estomago": ["el estómago", "stomach"],
-	"espalda": ["la espalda", "back"],
-	"ojo": ["el ojo", "eye"],
-	"oreja": ["la oreja", "ear"],
+	"nariz": ["la nariz", "nose"],
+	"oido": ["el oído", "ear"],
 	"hombro": ["el hombro", "shoulder"],
+	"codo": ["el codo", "elbow"],
 	"brazo": ["el brazo", "arm"],
 	"mano": ["la mano", "hand"],
 	"pierna": ["la pierna", "leg"],
 	"rodilla": ["la rodilla", "knee"],
 	"pie": ["el pie", "foot"],
+	"espalda": ["la espalda", "back"],
+	"cuello": ["el cuello", "neck"],
 }
-## Parts with a left and a right.
-const SIDED := ["ojo", "oreja", "hombro", "brazo", "mano", "pierna", "rodilla", "pie"]
-const FEMININE := ["cabeza", "nariz", "boca", "espalda", "oreja", "mano", "pierna", "rodilla"]
-## Parts said as a pair: "Me duelen los pies." [Spanish, English].
+## Chart regions with a left and a right.
+const SIDED := ["ojo", "oreja", "hombro", "codo", "brazo", "mano", "pierna", "rodilla", "pie"]
+const FEMININE := ["cabeza", "nariz", "mano", "pierna", "rodilla"]
+## Parts said in the plural: "Me duelen los pies." [Spanish, English].
 const PLURAL := {
 	"pie": ["los pies", "feet"],
-	"ojo": ["los ojos", "eyes"],
-	"oreja": ["las orejas", "ears"],
 	"rodilla": ["las rodillas", "knees"],
+	"pulmones": ["los pulmones", "lungs"],
 }
-## The part the chart region stands for, when the complaint names something
-## inside it: a tooth is clicked on the mouth, the heart on the chest.
-const REGION_OF := {"diente": "boca", "corazon": "pecho"}
-
-## Moods: [the head sprite, Spanish masculine, feminine, English].
-const MOODS := {
-	"tired": ["Tired", "cansado", "cansada", "tired"],
-	"sick": ["Sick", "enfermo", "enferma", "sick"],
-	"worried": ["Worried", "preocupado", "preocupada", "worried"],
-	"sad": ["Sad", "triste", "triste", "sad"],
-	"mad": ["Mad", "enojado", "enojada", "angry"],
-}
+## Parts that itch instead: "Me pican los ojos."
+const ITCHY := {"ojo": ["los ojos", "eyes"]}
+## The chart region to click, when it isn't named like the part: the ear for
+## an earache, the chest for the lungs.
+const REGION_OF := {"oido": "oreja", "pulmones": "pecho"}
 
 ## Parts with a "dolor de …" of their own for Juan's calls: [Spanish, English].
 ## The others are "dolor en la rodilla derecha" / "whose right knee hurts".
 const DOLOR := {
 	"cabeza": ["dolor de cabeza", "a headache"],
 	"estomago": ["dolor de estómago", "a stomachache"],
+	"oido": ["dolor de oído", "an earache"],
 	"espalda": ["dolor de espalda", "a backache"],
 	"cuello": ["dolor de cuello", "a sore neck"],
-	"diente": ["dolor de muelas", "a toothache"],
 }
 
-## The supply cabinet, in cabinet order: [Spanish with its article, English].
+## Where people fall and overwork: [Spanish, English].
+const PLACES := {
+	"park": ["en el parque", "at the park"],
+	"stand": ["en el puesto de frutas", "at the produce stand"],
+	"post": ["en la oficina de correos", "at the post office"],
+	"bakery": ["en la panadería", "at the bakery"],
+	"cafe": ["en el café", "at the café"],
+	"clothing": ["en la tienda de ropa", "at the clothing store"],
+	"drinks": ["en la tienda de bebidas", "at the beverage store"],
+	"garden": ["en mi jardín", "in my garden"],
+	"office": ["en la oficina", "at the office"],
+}
+## Who the men play sports with, by speaker: [Spanish, English].
+const PLAYERS := {"jorge": ["Jorge", "Jorge"], "baker": ["Gabriel", "Gabriel"], "manuel": ["Manuel", "Manny"]}
+
+## The remedies in the supply cabinet (the bar), in order: [Spanish with its
+## article, English].
 const ITEMS := {
 	"hielo": ["el hielo", "the ice pack"],
 	"venda": ["la venda", "the bandage"],
-	"curita": ["la curita", "the small bandage"],
 	"muleta": ["la muleta", "the crutch"],
 	"agua": ["el agua", "the water"],
-	"te": ["el té", "the tea"],
 	"bolsa": ["la bolsa de agua caliente", "the hot water bottle"],
 	"termometro": ["el termómetro", "the thermometer"],
+	"medicina": ["la medicina", "the medicine"],
+	"aspirina": ["la aspirina", "the aspirin"],
+	"gotas": ["las gotas", "the drops"],
 }
-## What Juan asks for, by part (one is drawn).
-const ITEM_FOR := {
-	"cabeza": ["agua", "te"], "cuello": ["bolsa"], "nariz": ["curita"],
-	"boca": ["agua"], "diente": ["hielo"], "pecho": ["termometro"],
-	"estomago": ["te"], "espalda": ["bolsa"], "ojo": ["agua"],
-	"oreja": ["termometro"], "hombro": ["hielo"], "brazo": ["venda"],
-	"mano": ["venda", "curita"], "pierna": ["venda"], "rodilla": ["hielo", "muleta"],
-	"pie": ["hielo", "muleta"],
-}
+## Not used for now (its art and hover name are there): "curita", the small
+## bandage.
 
 
-## Every id here, for the dashboard (speaker_lines): the patients' and Juan's.
-static func patient_ids() -> Array:
+## Juan's requests (his other lines depend on who can have what: Episode7Story).
+static func give_ids() -> Array:
 	var out: Array = []
-	for p in PARTS:
-		if p == "corazon":
-			continue  # Carlos's heart is a story line
-		out.append("e7p_hurt_" + p)
-		if p in SIDED:
-			out.append("e7p_hurt_%s_r" % p)
-			out.append("e7p_hurt_%s_l" % p)
-	for p in PLURAL:
-		out.append("e7p_hurts_" + p)
-	for m in MOODS:
-		for g in ["m", "f"]:
-			out.append("e7p_mood_%s_%s" % [m, g])
-	return out
-
-
-static func juan_ids() -> Array:
-	var out: Array = []
-	for p in PARTS:
-		if p == "corazon":
-			continue
-		out.append("e7p_q_" + p)
-		if p in SIDED:
-			out.append("e7p_q_%s_r" % p)
-			out.append("e7p_q_%s_l" % p)
-		out.append("e7p_who_" + p)
-		if p in SIDED:
-			out.append("e7p_who_%s_r" % p)
-			out.append("e7p_who_%s_l" % p)
-	for p in PLURAL:
-		out.append("e7p_qs_" + p)
-		out.append("e7p_whos_" + p)
 	for g in ["m", "f"]:
 		for it in ITEMS:
 			out.append("e7p_give_%s_%s" % [g, it])
@@ -138,23 +115,31 @@ static func juan_ids() -> Array:
 
 ## A complaint's line id: {part, side ("", "r", "l"), plural}.
 static func hurt_id(c: Dictionary) -> String:
-	if c.get("plural", false):
-		return "e7p_hurts_" + c["part"]
-	return "e7p_hurt_" + c["part"] + ("_" + c["side"] if c.get("side", "") != "" else "")
+	return _complaint_id(c, "hurt", "hurts", "itch")
 
 
 ## Juan checking it with the patient.
 static func question_id(c: Dictionary) -> String:
-	if c.get("plural", false):
-		return "e7p_qs_" + c["part"]
-	return "e7p_q_" + c["part"] + ("_" + c["side"] if c.get("side", "") != "" else "")
+	return _complaint_id(c, "q", "qs", "qitch")
 
 
 ## Juan calling in whoever has it.
 static func call_id(c: Dictionary) -> String:
+	return _complaint_id(c, "who", "whos", "whoitch")
+
+
+## The player asking for more about it (`kind`: "more" or "why").
+static func more_id(kind: String, c: Dictionary) -> String:
+	var plain := {"part": c["part"], "side": "", "plural": c.get("plural", false)}
+	return _complaint_id(plain, kind, kind + "s", kind + "itch")
+
+
+static func _complaint_id(c: Dictionary, one: String, many: String, itch: String) -> String:
+	if ITCHY.has(c["part"]):
+		return "e7p_%s_%s" % [itch, c["part"]]
 	if c.get("plural", false):
-		return "e7p_whos_" + c["part"]
-	return "e7p_who_" + c["part"] + ("_" + c["side"] if c.get("side", "") != "" else "")
+		return "e7p_%s_%s" % [many, c["part"]]
+	return "e7p_%s_%s" % [one, c["part"]] + ("_" + c["side"] if c.get("side", "") != "" else "")
 
 
 static func text(lang: String, id: String) -> String:
@@ -181,18 +166,56 @@ static func text(lang: String, id: String) -> String:
 			if kind == "hurts":
 				return ("Me duelen %s." % pl[0]) if es else ("My %s hurt." % pl[1])
 			return ("¿Le duelen %s?" % pl[0]) if es else ("Do your %s hurt?" % pl[1])
-		"mood":
-			var m: Array = MOODS.get(bits[1], [])
-			if m.is_empty():
+		"itch", "qitch", "whoitch":
+			var it: Array = ITCHY.get(bits[1], [])
+			if it.is_empty():
 				return ""
-			var adj: String = m[2] if bits[2] == "f" else m[1]
-			return ("Estoy %s." % adj) if es else ("I'm %s." % m[3])
+			match kind:
+				"itch":
+					return ("Me pican %s." % it[0]) if es else ("My %s itch." % it[1])
+				"qitch":
+					return ("¿Le pican %s?" % it[0]) if es else ("Do your %s itch?" % it[1])
+			return ("Llama a la persona que tiene picazón en %s." % it[0]) if es else ("Call the person whose %s itch." % it[1])
+		"more", "mores", "moreitch":
+			var table: Dictionary = {"more": PARTS, "mores": PLURAL, "moreitch": ITCHY}[kind]
+			if not table.has(bits[1]):
+				return ""
+			if not es:
+				return "Tell me more about your %s." % table[bits[1]][1]
+			var noun: String = table[bits[1]][0].get_slice(" ", 1)
+			return "Cuénteme más sobre %s %s." % ["su" if kind == "more" else "sus", noun]
+		"why":
+			if not PARTS.has(bits[1]):
+				return ""
+			return ("¿Sabe por qué le duele %s?" % PARTS[bits[1]][0]) if es else ("Do you know why your %s hurts?" % PARTS[bits[1]][1])
+		"whys":
+			if not PLURAL.has(bits[1]):
+				return ""
+			return ("¿Sabe por qué le duelen %s?" % PLURAL[bits[1]][0]) if es else ("Do you know why your %s hurt?" % PLURAL[bits[1]][1])
+		"whyitch":
+			if not ITCHY.has(bits[1]):
+				return ""
+			return ("¿Sabe por qué le pican %s?" % ITCHY[bits[1]][0]) if es else ("Do you know why your %s itch?" % ITCHY[bits[1]][1])
+		"fall", "work":
+			var at: Array = PLACES.get(bits[1], [])
+			if at.is_empty():
+				return ""
+			if kind == "fall":
+				return ("Me caí %s." % at[0]) if es else ("I fell %s." % at[1])
+			return ("Trabajé demasiado %s." % at[0]) if es else ("I worked too much %s." % at[1])
+		"soccer", "baseball":
+			var pal: Array = PLAYERS.get(bits[1], [])
+			if pal.is_empty():
+				return ""
+			if es:
+				return "Jugué al %s con %s." % ["fútbol" if kind == "soccer" else "béisbol", pal[0]]
+			return "I played %s with %s." % [kind, pal[1]]
 		"who":
 			var part := bits[1]
 			if not PARTS.has(part):
 				return ""
 			var side := bits[2] if bits.size() > 2 else ""
-			if DOLOR.has(part):
+			if DOLOR.has(part) and side == "":
 				return ("Llama a la persona que tiene %s." % DOLOR[part][0]) if es else ("Call the person who has %s." % DOLOR[part][1])
 			var what := _part(es, part, side)
 			return ("Llama a la persona que tiene dolor en %s." % what) if es else ("Call the person whose %s hurts." % what)
