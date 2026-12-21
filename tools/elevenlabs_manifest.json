@@ -3999,6 +3999,16 @@
   "voice_id": "ALPVsXNxWz0MEE7UXVTx",
   "voice_name": "Alex"
  },
+ "es/baker/e7_bye": {
+  "bytes": 28464,
+  "created": "2026-12-21T10:58:35",
+  "hash": "bb28dd77fb27",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "7HIwvMwWIL3iKR8zbRGb",
+  "text": "Gracias, doctor. Adiós.",
+  "voice_id": "ALPVsXNxWz0MEE7UXVTx",
+  "voice_name": "Alex"
+ },
  "es/baker/e7_c_cake": {
   "bytes": 23448,
   "created": "2026-12-20T21:00:41",
@@ -8629,6 +8639,16 @@
   "voice_id": "bhgqRDLyu59DnGyrLFoz",
   "voice_name": "Patricia"
  },
+ "es/dress_owner/e7_bye": {
+  "bytes": 29300,
+  "created": "2026-12-21T10:58:35",
+  "hash": "1c3a3145f721",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "9b0G0qsC16pJh6nnHIfa",
+  "text": "Gracias, doctor. Adiós.",
+  "voice_id": "bhgqRDLyu59DnGyrLFoz",
+  "voice_name": "Patricia"
+ },
  "es/dress_owner/e7_ju_worried": {
   "bytes": 35151,
   "created": "2026-12-20T21:00:48",
@@ -9586,6 +9606,16 @@
   "model_id": "eleven_multilingual_v2",
   "request_id": "FxAbVaBka45QZmTSVY3S",
   "text": "Buenas tardes.",
+  "voice_id": "aYQAm4rWuigkeuRA5i92",
+  "voice_name": "grandma aurora"
+ },
+ "es/isabella/e7_bye": {
+  "bytes": 41003,
+  "created": "2026-12-21T10:58:35",
+  "hash": "d73c512039a0",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "x81xTKrLJ0SBAy8wXUXs",
+  "text": "Gracias, doctor. Adiós.",
   "voice_id": "aYQAm4rWuigkeuRA5i92",
   "voice_name": "grandma aurora"
  },
@@ -12089,6 +12119,16 @@
   "voice_id": "PyiXdGfy8z7Qvqtx4ruL",
   "voice_name": "Brian"
  },
+ "es/jorge/e7_bye": {
+  "bytes": 27628,
+  "created": "2026-12-21T10:58:35",
+  "hash": "24493e9f8daf",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "fNPyJ6OZZkXMoZ3Qt92x",
+  "text": "Gracias, doctor. Adiós.",
+  "voice_id": "PyiXdGfy8z7Qvqtx4ruL",
+  "voice_name": "Brian"
+ },
  "es/jorge/e7_c_cake": {
   "bytes": 23448,
   "created": "2026-12-20T21:00:16",
@@ -14179,6 +14219,306 @@
   "voice_id": "qISX2J5G5SLRVbFM18YS",
   "voice_name": "Ricardo Malaga"
  },
+ "es/juan/e7p_who_boca": {
+  "bytes": 40585,
+  "created": "2026-12-21T10:58:34",
+  "hash": "3b2640370bb9",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "FhJaScftL6J4VdYWueC0",
+  "text": "Llama a la persona que tiene dolor en la boca.",
+  "voice_id": "qISX2J5G5SLRVbFM18YS",
+  "voice_name": "Ricardo Malaga"
+ },
+ "es/juan/e7p_who_brazo": {
+  "bytes": 43510,
+  "created": "2026-12-21T10:58:29",
+  "hash": "531afe5ba052",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "7C5e5DKil7cm79O6aXcv",
+  "text": "Llama a la persona que tiene dolor en el brazo.",
+  "voice_id": "qISX2J5G5SLRVbFM18YS",
+  "voice_name": "Ricardo Malaga"
+ },
+ "es/juan/e7p_who_brazo_l": {
+  "bytes": 51034,
+  "created": "2026-12-21T10:58:31",
+  "hash": "84495dc79ed2",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "5nzunpEBrrlTI8AN1ZMh",
+  "text": "Llama a la persona que tiene dolor en el brazo izquierdo.",
+  "voice_id": "qISX2J5G5SLRVbFM18YS",
+  "voice_name": "Ricardo Malaga"
+ },
+ "es/juan/e7p_who_brazo_r": {
+  "bytes": 53959,
+  "created": "2026-12-21T10:58:30",
+  "hash": "3bc9263dc8db",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "rQYIEUfqUVd5OKx4yn09",
+  "text": "Llama a la persona que tiene dolor en el brazo derecho.",
+  "voice_id": "qISX2J5G5SLRVbFM18YS",
+  "voice_name": "Ricardo Malaga"
+ },
+ "es/juan/e7p_who_cabeza": {
+  "bytes": 41003,
+  "created": "2026-12-21T10:58:28",
+  "hash": "599738ba987d",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "tLPTfKUQFUGLLGYdwa2e",
+  "text": "Llama a la persona que tiene dolor de cabeza.",
+  "voice_id": "qISX2J5G5SLRVbFM18YS",
+  "voice_name": "Ricardo Malaga"
+ },
+ "es/juan/e7p_who_cuello": {
+  "bytes": 41003,
+  "created": "2026-12-21T10:58:29",
+  "hash": "36ef5735686c",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "8kQ6fU0O5Kztw23NFI2K",
+  "text": "Llama a la persona que tiene dolor de cuello.",
+  "voice_id": "qISX2J5G5SLRVbFM18YS",
+  "voice_name": "Ricardo Malaga"
+ },
+ "es/juan/e7p_who_diente": {
+  "bytes": 42674,
+  "created": "2026-12-21T10:58:34",
+  "hash": "1557b55795c0",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "JLxfk8yQcLKhkYN3Rm31",
+  "text": "Llama a la persona que tiene dolor de muelas.",
+  "voice_id": "qISX2J5G5SLRVbFM18YS",
+  "voice_name": "Ricardo Malaga"
+ },
+ "es/juan/e7p_who_espalda": {
+  "bytes": 40585,
+  "created": "2026-12-21T10:58:28",
+  "hash": "a035b0c1115f",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "29l0SGEyrDmMlrY7rQyt",
+  "text": "Llama a la persona que tiene dolor de espalda.",
+  "voice_id": "qISX2J5G5SLRVbFM18YS",
+  "voice_name": "Ricardo Malaga"
+ },
+ "es/juan/e7p_who_estomago": {
+  "bytes": 43510,
+  "created": "2026-12-21T10:58:28",
+  "hash": "8cc03de5a9dc",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "BBhSzQyuTPcgu2xhJGFc",
+  "text": "Llama a la persona que tiene dolor de estómago.",
+  "voice_id": "qISX2J5G5SLRVbFM18YS",
+  "voice_name": "Ricardo Malaga"
+ },
+ "es/juan/e7p_who_hombro": {
+  "bytes": 43510,
+  "created": "2026-12-21T10:58:29",
+  "hash": "2242bc69cc5c",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "AUT7sl8k3Q2aidiWSXsQ",
+  "text": "Llama a la persona que tiene dolor en el hombro.",
+  "voice_id": "qISX2J5G5SLRVbFM18YS",
+  "voice_name": "Ricardo Malaga"
+ },
+ "es/juan/e7p_who_hombro_l": {
+  "bytes": 49362,
+  "created": "2026-12-21T10:58:32",
+  "hash": "0e40ccc538bf",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "gIUwDKtCf8KSPMYxhNOp",
+  "text": "Llama a la persona que tiene dolor en el hombro izquierdo.",
+  "voice_id": "qISX2J5G5SLRVbFM18YS",
+  "voice_name": "Ricardo Malaga"
+ },
+ "es/juan/e7p_who_hombro_r": {
+  "bytes": 53959,
+  "created": "2026-12-21T10:58:32",
+  "hash": "44183f72a31f",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "DLkkI6Mp5lgjGZF77BqU",
+  "text": "Llama a la persona que tiene dolor en el hombro derecho.",
+  "voice_id": "qISX2J5G5SLRVbFM18YS",
+  "voice_name": "Ricardo Malaga"
+ },
+ "es/juan/e7p_who_mano_l": {
+  "bytes": 50198,
+  "created": "2026-12-21T10:58:30",
+  "hash": "ea79c776dcf9",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "3ZbBZxX55GmX5Hgc8FK7",
+  "text": "Llama a la persona que tiene dolor en la mano izquierda.",
+  "voice_id": "qISX2J5G5SLRVbFM18YS",
+  "voice_name": "Ricardo Malaga"
+ },
+ "es/juan/e7p_who_mano_r": {
+  "bytes": 51034,
+  "created": "2026-12-21T10:58:30",
+  "hash": "340dfab58208",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "qEf1i2PvTYFZxPpEQ7R7",
+  "text": "Llama a la persona que tiene dolor en la mano derecha.",
+  "voice_id": "qISX2J5G5SLRVbFM18YS",
+  "voice_name": "Ricardo Malaga"
+ },
+ "es/juan/e7p_who_nariz": {
+  "bytes": 45600,
+  "created": "2026-12-21T10:58:34",
+  "hash": "50f8d9d7d812",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "vGwtmexGjGRpniv5xAwW",
+  "text": "Llama a la persona que tiene dolor en la nariz.",
+  "voice_id": "qISX2J5G5SLRVbFM18YS",
+  "voice_name": "Ricardo Malaga"
+ },
+ "es/juan/e7p_who_ojo_r": {
+  "bytes": 50198,
+  "created": "2026-12-21T10:58:33",
+  "hash": "adf57e1c9679",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "rOc9HaQzZF6D7Kahmshz",
+  "text": "Llama a la persona que tiene dolor en el ojo derecho.",
+  "voice_id": "qISX2J5G5SLRVbFM18YS",
+  "voice_name": "Ricardo Malaga"
+ },
+ "es/juan/e7p_who_oreja_l": {
+  "bytes": 51452,
+  "created": "2026-12-21T10:58:33",
+  "hash": "b3910a5c519b",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "sO9FlHFzxNltaaGJiV0V",
+  "text": "Llama a la persona que tiene dolor en la oreja izquierda.",
+  "voice_id": "qISX2J5G5SLRVbFM18YS",
+  "voice_name": "Ricardo Malaga"
+ },
+ "es/juan/e7p_who_pie": {
+  "bytes": 41838,
+  "created": "2026-12-21T10:58:29",
+  "hash": "9187c88a5c09",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "Q4TqsG5yzwt1H47eGi9A",
+  "text": "Llama a la persona que tiene dolor en el pie.",
+  "voice_id": "qISX2J5G5SLRVbFM18YS",
+  "voice_name": "Ricardo Malaga"
+ },
+ "es/juan/e7p_who_pie_l": {
+  "bytes": 50198,
+  "created": "2026-12-21T10:58:32",
+  "hash": "c49dcc256795",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "siW1KUqya9mQxVzs25Hx",
+  "text": "Llama a la persona que tiene dolor en el pie izquierdo.",
+  "voice_id": "qISX2J5G5SLRVbFM18YS",
+  "voice_name": "Ricardo Malaga"
+ },
+ "es/juan/e7p_who_pie_r": {
+  "bytes": 50198,
+  "created": "2026-12-21T10:58:31",
+  "hash": "f9308a5f2995",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "4Dg7pseBhPU8egatMuon",
+  "text": "Llama a la persona que tiene dolor en el pie derecho.",
+  "voice_id": "qISX2J5G5SLRVbFM18YS",
+  "voice_name": "Ricardo Malaga"
+ },
+ "es/juan/e7p_who_pierna": {
+  "bytes": 44764,
+  "created": "2026-12-21T10:58:29",
+  "hash": "e7516565386d",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "jWk41TpBgZUNWmY0YkqC",
+  "text": "Llama a la persona que tiene dolor en la pierna.",
+  "voice_id": "qISX2J5G5SLRVbFM18YS",
+  "voice_name": "Ricardo Malaga"
+ },
+ "es/juan/e7p_who_pierna_l": {
+  "bytes": 51452,
+  "created": "2026-12-21T10:58:31",
+  "hash": "0462e2a2d729",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "rxXCVJWkjqa4AUg5dECz",
+  "text": "Llama a la persona que tiene dolor en la pierna izquierda.",
+  "voice_id": "qISX2J5G5SLRVbFM18YS",
+  "voice_name": "Ricardo Malaga"
+ },
+ "es/juan/e7p_who_pierna_r": {
+  "bytes": 52287,
+  "created": "2026-12-21T10:58:31",
+  "hash": "371804add792",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "eaMIL1tC6mUSNQDsAiPG",
+  "text": "Llama a la persona que tiene dolor en la pierna derecha.",
+  "voice_id": "qISX2J5G5SLRVbFM18YS",
+  "voice_name": "Ricardo Malaga"
+ },
+ "es/juan/e7p_who_rodilla": {
+  "bytes": 44346,
+  "created": "2026-12-21T10:58:29",
+  "hash": "f35a7284dfb6",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "llNDChpsGOe0mRwpTzco",
+  "text": "Llama a la persona que tiene dolor en la rodilla.",
+  "voice_id": "qISX2J5G5SLRVbFM18YS",
+  "voice_name": "Ricardo Malaga"
+ },
+ "es/juan/e7p_who_rodilla_l": {
+  "bytes": 51034,
+  "created": "2026-12-21T10:58:31",
+  "hash": "2f685698cd90",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "ERoukJHZUahW9vOH0Kla",
+  "text": "Llama a la persona que tiene dolor en la rodilla izquierda.",
+  "voice_id": "qISX2J5G5SLRVbFM18YS",
+  "voice_name": "Ricardo Malaga"
+ },
+ "es/juan/e7p_who_rodilla_r": {
+  "bytes": 53959,
+  "created": "2026-12-21T10:58:31",
+  "hash": "9e17d604ad09",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "8IS3Rxw2WXu8XMtSSZnH",
+  "text": "Llama a la persona que tiene dolor en la rodilla derecha.",
+  "voice_id": "qISX2J5G5SLRVbFM18YS",
+  "voice_name": "Ricardo Malaga"
+ },
+ "es/juan/e7p_whos_ojo": {
+  "bytes": 46436,
+  "created": "2026-12-21T10:58:33",
+  "hash": "526fda04e7f8",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "ePEfzjMVh3JCCG24nT1i",
+  "text": "Llama a la persona que tiene dolor en los ojos.",
+  "voice_id": "qISX2J5G5SLRVbFM18YS",
+  "voice_name": "Ricardo Malaga"
+ },
+ "es/juan/e7p_whos_oreja": {
+  "bytes": 51034,
+  "created": "2026-12-21T10:58:33",
+  "hash": "498e5fcf144b",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "CNauQroi1ak5Upt8E9sc",
+  "text": "Llama a la persona que tiene dolor en las orejas.",
+  "voice_id": "qISX2J5G5SLRVbFM18YS",
+  "voice_name": "Ricardo Malaga"
+ },
+ "es/juan/e7p_whos_pie": {
+  "bytes": 47272,
+  "created": "2026-12-21T10:58:33",
+  "hash": "3fc7b55ef5f7",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "0SlaJb6MgJsBnaui0avN",
+  "text": "Llama a la persona que tiene dolor en los pies.",
+  "voice_id": "qISX2J5G5SLRVbFM18YS",
+  "voice_name": "Ricardo Malaga"
+ },
+ "es/juan/e7p_whos_rodilla": {
+  "bytes": 47690,
+  "created": "2026-12-21T10:58:33",
+  "hash": "9de1995e0adb",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "dsXtGkEfHf9O1Yv2ssiz",
+  "text": "Llama a la persona que tiene dolor en las rodillas.",
+  "voice_id": "qISX2J5G5SLRVbFM18YS",
+  "voice_name": "Ricardo Malaga"
+ },
  "es/juan/r1": {
   "bytes": 18851,
   "created": "2026-12-17T12:48:57",
@@ -15689,6 +16029,16 @@
   "voice_id": "g10k86KeEUyBqW9lcKYg",
   "voice_name": "lizy"
  },
+ "es/lucia/e7_bye": {
+  "bytes": 23448,
+  "created": "2026-12-21T10:58:35",
+  "hash": "ac96d2c61807",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "vP02IWH0MGg3X8PFzkIk",
+  "text": "Gracias, doctor. Adiós.",
+  "voice_id": "g10k86KeEUyBqW9lcKYg",
+  "voice_name": "lizy"
+ },
  "es/lucia/e7_c_cake": {
   "bytes": 27210,
   "created": "2026-12-20T21:00:33",
@@ -16206,6 +16556,16 @@
   "model_id": "eleven_multilingual_v2",
   "request_id": "wqyCmbQ9pEtWzzqkKLBB",
   "text": "Buenas tardes.",
+  "voice_id": "WMpAKHr8NOKA29XOHZkk",
+  "voice_name": "Mateo"
+ },
+ "es/manuel/e7_bye": {
+  "bytes": 27628,
+  "created": "2026-12-21T10:58:35",
+  "hash": "9520384b8af0",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "ACdowtxr0uWpaVb9K82I",
+  "text": "Gracias, doctor. Adiós.",
   "voice_id": "WMpAKHr8NOKA29XOHZkk",
   "voice_name": "Mateo"
  },

@@ -14,16 +14,15 @@ extends Story
 ##                the player's "¿Qué le pasa?", what hurts (sometimes what
 ##                happened first), a click on the body chart, and a seat in
 ##                the waiting room with a mood. Then Juan calls them in one at
-##                a time by gender and mood ("Llama al hombre que está
-##                cansado."), checks the complaint with them ("¿Le duele la
-##                rodilla?" / "Sí, doctor."), asks for a supply ("Dale el
-##                hielo."), and they go in and come back out feeling better.
+##                a time by complaint ("Llama a la persona que tiene dolor de
+##                cabeza."). In the exam room he checks it with them ("¿Le
+##                duele la cabeza?" / "Sí, doctor.") and asks for a supply
+##                ("Dale el agua."); they come back out and say goodbye.
 ##   "lunch"      "¡Qué día! Vamos a comer." The clock jumps to 1:00.
 ##   "afternoon"  Four more: Julia (worried about the café), Manuel (new in
 ##                town) and two of the morning's patients back again (one man,
 ##                one woman: "¡Hola otra vez! Ahora me duele otra cosa."). Harder complaints (left
-##                and right, pairs, the face). Some calls name the complaint
-##                ("…que tiene dolor de espalda."). Whoever is angry waits for
+##                and right, pairs, the face). Whoever is angry waits for
 ##                last and complains when someone else goes first.
 ##   "canela"     Rosa brings Canela: "A Canela le duele la pata."
 ##   "carlos"     After hours, Carlos: "Me duele... el corazón." Juan finds
@@ -64,12 +63,7 @@ const AFTERNOON_POOL := [
 	{"part": "ojo", "side": "r"}, {"part": "oreja", "side": "l"},
 	{"part": "pie", "plural": true}, {"part": "ojo", "plural": true},
 	{"part": "rodilla", "plural": true}, {"part": "oreja", "plural": true},
-	{"part": "nariz"}, {"part": "boca"}, {"part": "diente"},
-]
-## Complaints a returning patient can be called by ("…que tiene dolor de muelas.").
-const CALLABLE_POOL := [
-	{"part": "diente"}, {"part": "rodilla", "side": "r"}, {"part": "rodilla", "side": "l"},
-	{"part": "pie", "plural": true}, {"part": "cabeza"}, {"part": "estomago"},
+	{"part": "nariz"}, {"part": "boca"}, {"part": "diente"}, {"part": "cabeza"}, {"part": "estomago"},
 ]
 ## What happened, said before the complaint: line -> the parts it fits.
 const CAUSES := {
@@ -91,7 +85,8 @@ const J_LOOK := "e7_j_look"            # Mira.
 const J_GOOD := "e5_r1"                # Muy bien.
 const J_YOU := "e7_j_you"              # Ahora tú.
 const J_COME_IN := "e7_j_pase"         # Pase, por favor.
-const J_INSIDE := ["e7_j_sit", "e7_j_mouth", "e7_j_breathe"]  # heard through the door
+const J_SIT := "e7_j_sit"              # Siéntese, por favor. (heard through the door)
+const J_EXAM := ["e7_j_mouth", "e7_j_breathe"]  # Abra la boca. / Respire hondo. (one per patient)
 const J_NOT_THAT := "e7_j_no"          # No, eso no.
 const J_LUNCH := "e7_j_lunch"          # ¡Qué día! Vamos a comer.
 const J_VET := "e7_j_vet"              # ¡Pero soy doctor, no veterinario!
@@ -106,7 +101,7 @@ const THERE := "e7_there"              # Sí, ahí.
 const NO_NO := "e6_nono"               # No, no.
 const NOT_ME := "e7_me"                # ¿Yo? No, no.
 const YES_DOC := "e7_yes_doc"          # Sí, doctor.
-const BETTER := "e7_better"            # Me siento mejor. ¡Gracias, doctor!
+const BYE := "e7_bye"                  # Gracias, doctor. Adiós.
 const THANKS_DOC := "e7_thanks_doc"    # ¡Gracias, doctor!
 const AGAIN := "e7_again"              # ¡Hola otra vez! (a returning patient's greeting)
 const SOMETHING_ELSE := "e7_other"     # Ahora me duele otra cosa.
@@ -128,8 +123,7 @@ const CARLOS_JULIA := "e7_ca_julia"    # De Julia.
 ## "arrive", "morning", "lunch", "afternoon", "canela", "carlos", "done".
 var phase := "arrive"
 ## Each wave's patients, in the order they come in: {who, gender, c (the
-## complaint: {part, side, plural}), cause (a line or ""), mood, item, call
-## ("mood" or "part"), lead (a line said before the complaint, or ""),
+## complaint: {part, side, plural}), cause (a line or ""), mood, item, lead (a line said before the complaint, or ""),
 ## returning (bool)}.
 var morning: Array = []
 var afternoon: Array = []
@@ -186,10 +180,10 @@ func place_component(place_id: String, place: Node) -> Node:
 func speaker_lines() -> Dictionary:
 	var juan: Array = [NOTE_LINE, J_HELLO, J_CLINIC, J_HELP, WHATS_WRONG, J_LOOK, J_GOOD, J_YOU,
 		J_COME_IN, J_NOT_THAT, J_LUNCH, J_VET, J_ROSA, J_CLOSE, J_HEART_OK, J_LOVE, J_AYAY,
-		MORNING_HI, AFTERNOON_HI, LAUGH] + J_INSIDE
-	juan.append_array(ClinicPhrases.juan_ids().filter(func(id): return not id.begins_with("e7p_q")))
+		MORNING_HI, AFTERNOON_HI, LAUGH, J_SIT] + J_EXAM
+	juan.append_array(ClinicPhrases.juan_ids().filter(func(id): return id.begins_with("e7p_give")))
 	var out := {JUAN: juan, YOU: [WHATS_WRONG]}
-	var common: Array = [MORNING_HI, AFTERNOON_HI, THERE, NO_NO, NOT_ME, YES_DOC, BETTER, AGAIN,
+	var common: Array = [MORNING_HI, AFTERNOON_HI, THERE, NO_NO, NOT_ME, YES_DOC, BYE, AGAIN,
 		SOMETHING_ELSE, WAITING]
 	for p in PATIENTS:
 		var g: String = GENDER[p]
@@ -199,16 +193,17 @@ func speaker_lines() -> Dictionary:
 			"baker":
 				out[p] = common + CAUSES.keys() + hurts + [GABE_TIRED]  # his line says how he feels
 			"dress_owner":
-				out[p] = [AFTERNOON_HI, THERE, NO_NO, NOT_ME, YES_DOC, BETTER, JULIA_WORRIED] + hurts
+				out[p] = [AFTERNOON_HI, THERE, NO_NO, NOT_ME, YES_DOC, BYE, JULIA_WORRIED] + hurts
 			"manuel":
 				out[p] = common + hurts + moods + [MANUEL_NEW]
 			_:
 				out[p] = common + CAUSES.keys() + hurts + moods
-	# Juan checks only the complaints someone can have.
+	# Juan calls and checks only the complaints someone can have.
 	var asked := {}
 	for p in PATIENTS:
 		for c in complaints_for(p):
 			asked[ClinicPhrases.question_id(c)] = true
+			asked[ClinicPhrases.call_id(c)] = true
 	juan.append_array(asked.keys())
 	out["rosa"] = [AFTERNOON_HI, ROSA_PAW, THANKS_DOC, LAUGH]
 	out["wine_seller"] = [AFTERNOON_HI, CARLOS_HEART, CARLOS_LOVE, CARLOS_JULIA]
@@ -222,11 +217,10 @@ static func complaints_for(who: String) -> Array:
 	if who == "dress_owner":
 		return [{"part": "espalda", "side": "", "plural": false}]
 	var out: Array = []
-	var pools: Array = AFTERNOON_POOL + CALLABLE_POOL
 	if who != "manuel":
 		for part in MORNING_PARTS:
 			out.append({"part": part, "side": "", "plural": false})
-	for c in pools:
+	for c in AFTERNOON_POOL:
 		var x := {"part": c["part"], "side": c.get("side", ""), "plural": c.get("plural", false)}
 		if not out.has(x):
 			out.append(x)
@@ -256,7 +250,6 @@ func _draw_day() -> void:
 	_fix_repeats(morning)
 	for p in morning:
 		p["item"] = pick(ClinicPhrases.ITEM_FOR[p["c"]["part"]])
-		p["call"] = "mood"
 	morning_calls = _call_order(morning)
 
 	afternoon = []
@@ -264,8 +257,8 @@ func _draw_day() -> void:
 	var back_f: String = pick(RETURNING_F)
 	var who_list: Array = shuffled(AFTERNOON_NEW + [back_m, back_f])
 	var pm_moods: Array = shuffled(["tired", "sick", "sad", "mad"])
-	# One of the returning patients is called by their complaint.
-	var by_part: String = pick([back_m, back_f])
+	# No two with the same place on the chart (a tooth and the mouth are one):
+	# Juan calls them by it.
 	var used: Array = ["espalda"]  # Julia's
 	for who in who_list:
 		var p := _patient(who)
@@ -274,14 +267,11 @@ func _draw_day() -> void:
 			p["c"] = {"part": "espalda", "side": "", "plural": false}
 			p["mood"] = "worried"
 			p["lead"] = JULIA_WORRIED
-			p["call"] = "part"
 		else:
-			var pool: Array = CALLABLE_POOL if who == by_part else AFTERNOON_POOL
-			var c: Dictionary = pick(pool.filter(func(x): return not x["part"] in used))
-			used.append(c["part"])
+			var c: Dictionary = pick(AFTERNOON_POOL.filter(func(x): return not _place_of(x) in used))
+			used.append(_place_of(c))
 			p["c"] = {"part": c["part"], "side": c.get("side", ""), "plural": c.get("plural", false)}
 			p["mood"] = pm_moods.pop_back()
-			p["call"] = "part" if who == by_part else "mood"
 			if who == "manuel":
 				p["lead"] = MANUEL_NEW
 			elif p["returning"]:
@@ -295,7 +285,11 @@ func _draw_day() -> void:
 
 func _patient(who: String) -> Dictionary:
 	return {"who": who, "gender": GENDER[who], "c": {}, "cause": "", "mood": "", "item": "",
-		"call": "mood", "lead": "", "returning": false}
+		"lead": "", "returning": false}
+
+
+static func _place_of(c: Dictionary) -> String:
+	return ClinicPhrases.REGION_OF.get(c["part"], c["part"])
 
 
 func _unused(part: String, wave: Array) -> bool:
@@ -348,13 +342,9 @@ func wave_calls() -> Array:
 
 # --- what Juan says --------------------------------------------------------------------
 
-## The call for patient p: "Llama al hombre que está cansado." or, by their
-## complaint, "…que tiene dolor de cabeza."
+## The call for patient p: "Llama a la persona que tiene dolor de cabeza."
 static func call_line(p: Dictionary) -> String:
-	var d := ClinicPhrases.dolor_key(p["c"])
-	if p["call"] == "part" and d != "":
-		return "e7p_callp_%s_%s" % [p["gender"], d]
-	return "e7p_call_%s_%s" % [p["gender"], p["mood"]]
+	return ClinicPhrases.call_id(p["c"])
 
 
 static func give_line(p: Dictionary) -> String:

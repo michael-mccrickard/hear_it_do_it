@@ -47,21 +47,6 @@ body_sprites = {
 full_sprites = {
 "Distressed": "res://art/npc/man2/full/man2_Distressed.png"
 }
-clothes = {
-"body/SitFacing": {
-"bottom": [Vector2(-114.9, 359.6)],
-"top": [Vector2(-98.4, -320.1), Vector2(99.8, -320.1), Vector2(-123.2, -217.1), Vector2(124.5, -217.1), Vector2(-263.5, -40.1), Vector2(235.9, -40.1)]
-},
-"body/SitIsometric": {
-"bottom": [Vector2(41, 402.3)],
-"top": [Vector2(-82.8, -262), Vector2(109, -266), Vector2(-166.5, -189.9), Vector2(144.8, -186), Vector2(220.7, 22.1), Vector2(-226.4, 74.1), Vector2(-218.5, 214.2)]
-},
-"body/SitProfile": {
-"bottom": [Vector2(305.9, 321.7)],
-"keep": [Vector2(403, 672)],
-"top": [Vector2(-49.2, -323.2), Vector2(-142.1, 176.5), Vector2(75.9, -303.2), Vector2(82, -205), Vector2(128.4, -45.2), Vector2(-16.9, 59.6)]
-}
-}
 head_offsets = {
 "Amused": {
 "Accept": Vector2(0, -600),
@@ -186,6 +171,24 @@ head_offsets = {
 "SitProfile": Vector2(43, -548),
 "Wave": Vector2(0, -600)
 },
+"NeutralFacing": {
+"Accept": Vector2(0, -600),
+"ArmsCrossed": Vector2(0, -600),
+"Give": Vector2(0, -600),
+"Handshake": Vector2(0, -575),
+"Joy": Vector2(0, -481),
+"Neutral": Vector2(0, -600),
+"Point": Vector2(0, -600),
+"PointAtSelf": Vector2(0, -600),
+"PointDown": Vector2(0, -600),
+"Shrug": Vector2(0, -600),
+"SideNeutral": Vector2(0, -600),
+"SidePoint": Vector2(0, -600),
+"SitFacing": Vector2(-10, -604),
+"SitIsometric": Vector2(3, -517),
+"SitProfile": Vector2(43, -548),
+"Wave": Vector2(0, -600)
+},
 "ProfileSilent": {
 "Accept": Vector2(0, -600),
 "ArmsCrossed": Vector2(0, -600),
@@ -199,7 +202,7 @@ head_offsets = {
 "Shrug": Vector2(0, -600),
 "SideNeutral": Vector2(0, -600),
 "SidePoint": Vector2(0, -600),
-"SitProfile": Vector2(43, -548),
+"SitProfile": Vector2(47, -541),
 "Wave": Vector2(0, -600)
 },
 "ProfileTalk": {
@@ -351,24 +354,6 @@ head_offsets = {
 "Shrug": Vector2(0, -600),
 "SideNeutral": Vector2(0, -600),
 "SidePoint": Vector2(0, -600),
-"Wave": Vector2(0, -600)
-},
-"NeutralFacing": {
-"Accept": Vector2(0, -600),
-"ArmsCrossed": Vector2(0, -600),
-"Give": Vector2(0, -600),
-"Handshake": Vector2(0, -575),
-"Joy": Vector2(0, -481),
-"Neutral": Vector2(0, -600),
-"Point": Vector2(0, -600),
-"PointAtSelf": Vector2(0, -600),
-"PointDown": Vector2(0, -600),
-"Shrug": Vector2(0, -600),
-"SideNeutral": Vector2(0, -600),
-"SidePoint": Vector2(0, -600),
-"SitFacing": Vector2(-10, -604),
-"SitIsometric": Vector2(3, -517),
-"SitProfile": Vector2(43, -548),
 "Wave": Vector2(0, -600)
 }
 }
@@ -496,6 +481,24 @@ head_scales = {
 "SitProfile": 0.9566,
 "Wave": 1.0
 },
+"NeutralFacing": {
+"Accept": 1.0,
+"ArmsCrossed": 1.0,
+"Give": 1.0,
+"Handshake": 1.0,
+"Joy": 1.0,
+"Neutral": 1.0,
+"Point": 1.0,
+"PointAtSelf": 1.0,
+"PointDown": 1.0,
+"Shrug": 1.0,
+"SideNeutral": 1.0,
+"SidePoint": 1.0,
+"SitFacing": 0.8989,
+"SitIsometric": 1.0,
+"SitProfile": 0.9566,
+"Wave": 1.0
+},
 "ProfileSilent": {
 "Accept": 1.0,
 "ArmsCrossed": 1.0,
@@ -509,7 +512,7 @@ head_scales = {
 "Shrug": 1.0,
 "SideNeutral": 1.0,
 "SidePoint": 1.0,
-"SitProfile": 0.9566,
+"SitProfile": 0.8322064829344796,
 "Wave": 1.0
 },
 "ProfileTalk": {
@@ -662,24 +665,6 @@ head_scales = {
 "SideNeutral": 1.0,
 "SidePoint": 1.0,
 "Wave": 1.0
-},
-"NeutralFacing": {
-"Accept": 1.0,
-"ArmsCrossed": 1.0,
-"Give": 1.0,
-"Handshake": 1.0,
-"Joy": 1.0,
-"Neutral": 1.0,
-"Point": 1.0,
-"PointAtSelf": 1.0,
-"PointDown": 1.0,
-"Shrug": 1.0,
-"SideNeutral": 1.0,
-"SidePoint": 1.0,
-"SitFacing": 0.8989,
-"SitIsometric": 1.0,
-"SitProfile": 0.9566,
-"Wave": 1.0
 }
 }
 worn_fits = {
@@ -690,7 +675,23 @@ worn_fits = {
 "Neutral": [Vector2(9.5, -176.6), 0.724, "front"]
 }
 }
+clothes = {
+"body/SitFacing": {
+"bottom": [Vector2(-114.9, 359.6)],
+"top": [Vector2(-98.4, -320.1), Vector2(99.8, -320.1), Vector2(-123.2, -217.1), Vector2(124.5, -217.1), Vector2(-263.5, -40.1), Vector2(235.9, -40.1)]
+},
+"body/SitIsometric": {
+"bottom": [Vector2(41, 402.3)],
+"top": [Vector2(-82.8, -262), Vector2(109, -266), Vector2(-166.5, -189.9), Vector2(144.8, -186), Vector2(220.7, 22.1), Vector2(-226.4, 74.1), Vector2(-218.5, 214.2)]
+},
+"body/SitProfile": {
+"bottom": [Vector2(305.9, 321.7)],
+"keep": [Vector2(403, 672)],
+"top": [Vector2(-49.2, -323.2), Vector2(-142.1, 176.5), Vector2(75.9, -303.2), Vector2(82, -205), Vector2(128.4, -45.2), Vector2(-16.9, 59.6)]
+}
+}
 poses = {
+"annoyed": ["ArmsCrossed", "Mad", "TalkMad"],
 "arms_crossed": ["ArmsCrossed", "Neutral", "TalkNeutral"],
 "asking": ["Accept", "Neutral", "TalkNeutral"],
 "asleep": ["Neutral", "Asleep", "Asleep"],
@@ -700,6 +701,7 @@ poses = {
 "introducing": ["PointAtSelf", "Happy", "TalkHappy"],
 "laughing": ["Neutral", "Laughing", "Laughing"],
 "oops": ["Shrug", "Startled", "TalkNeutral"],
+"outraged": ["Shrug", "Mad", "TalkMad"],
 "pleased": ["Joy", "Happy", "TalkHappy"],
 "pointing": ["Point", "Neutral", "TalkNeutral"],
 "pointing_down": ["PointDown", "Neutral", "TalkNeutral"],

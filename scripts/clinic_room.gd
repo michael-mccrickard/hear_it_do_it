@@ -17,13 +17,16 @@ extends Node2D
 const WALL_BOTTOM := 452.0
 const SEAT_XS := [20.0, 220.0, 420.0, 620.0]
 const SEAT_FEET_Y := 690.0
-const CHAIR_SCALE := 1.5
-const DESK_SPOT := Vector2(830, 712)
-const DOOR_SPOT := Vector2(655, 452)
+const CHAIR_SCALE := 1.875
+const DESK_SPOT := Vector2(834, 712)
+const DOOR_SPOT := Vector2(680, 454)
 const JUAN_SPOT := Vector2(520, 470)
 const ENTRANCE := Vector2(-140, 700)
+## The exam-room door, in its frame; open, it's a picture over the closed one.
+const DOOR_RECT := Rect2(592, 150, 126, WALL_BOTTOM - 150)
+const DOOR_OPEN_ART := "res://art/Buildings/clinic_exam_door.png"
 ## The desk's front panel (Desk draws it).
-const DESK_RECT := Rect2(752, 575, 540, 160)
+const DESK_RECT := Rect2(730, 575, 562, 160)
 
 var wall_color := Color(0.84, 0.92, 0.89)
 var trim_color := Color(0.62, 0.74, 0.72)
@@ -37,6 +40,28 @@ var clock_minutes := 9 * 60:
 	set(v):
 		clock_minutes = v
 		queue_redraw()
+
+
+var _open_door: Sprite2D
+
+
+func _ready() -> void:
+	_open_door = Sprite2D.new()
+	_open_door.texture = load(DOOR_OPEN_ART)
+	_open_door.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
+	_open_door.centered = false
+	var frame := DOOR_RECT.grow(8)
+	_open_door.position = frame.position
+	_open_door.scale = frame.size / _open_door.texture.get_size()
+	_open_door.modulate.a = 0.0
+	add_child(_open_door)
+
+
+## Opens or closes the exam-room door (awaitable).
+func set_door(open: bool, secs := 0.3) -> void:
+	var t := create_tween()
+	t.tween_property(_open_door, "modulate:a", 1.0 if open else 0.0, secs)
+	await t.finished
 
 
 static func seat(i: int) -> Vector2:
@@ -65,7 +90,7 @@ func _draw() -> void:
 		draw_line(Vector2(x, WALL_BOTTOM), Vector2(x + (x - 640.0) * 0.6, 740), tile_line, 2.0)
 	draw_rect(Rect2(-200, WALL_BOTTOM - 14, 1680, 14), trim_color)
 	_draw_window(Rect2(110, 128, 300, 200))
-	_draw_door(Rect2(592, 150, 126, WALL_BOTTOM - 150))
+	_draw_door(DOOR_RECT)
 	_draw_clock(Rect2(452, 136, 108, 52))
 
 
@@ -107,14 +132,18 @@ func _draw_door(r: Rect2) -> void:
 func _draw_clock(r: Rect2) -> void:
 	draw_rect(r.grow(4), Color(0.3, 0.3, 0.3))
 	draw_rect(r, Color(0.08, 0.1, 0.08))
-	var h := (clock_minutes / 60) % 12
+	draw_time(self, r, clock_minutes, 36)
+
+
+## The clock's digits, centered in `r` on `ci` (the exam room's clock too).
+static func draw_time(ci: CanvasItem, r: Rect2, minutes: int, size: int) -> void:
+	var h := (minutes / 60) % 12
 	if h == 0:
 		h = 12
-	var text := "%d:%02d" % [h, clock_minutes % 60]
+	var text := "%d:%02d" % [h, minutes % 60]
 	var font := ThemeDB.fallback_font
-	var size := 36
 	var w := font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, size).x
-	draw_string(font, Vector2(r.get_center().x - w / 2.0, r.position.y + 39), text,
+	ci.draw_string(font, Vector2(r.get_center().x - w / 2.0, r.get_center().y + size * 0.36), text,
 		HORIZONTAL_ALIGNMENT_LEFT, -1, size, Color(0.4, 1.0, 0.5))
 
 

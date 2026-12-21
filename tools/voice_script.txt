@@ -1183,18 +1183,6 @@
 [es/juan/e7_j_sit] Siéntese, por favor.
 [es/juan/e7_j_mouth] Abra la boca.
 [es/juan/e7_j_breathe] Respire hondo.
-[es/juan/e7p_call_m_tired] Llama al hombre que está cansado.
-[es/juan/e7p_call_m_sick] Llama al hombre que está enfermo.
-[es/juan/e7p_call_m_worried] Llama al hombre que está preocupado.
-[es/juan/e7p_call_m_sad] Llama al hombre que está triste.
-[es/juan/e7p_call_m_mad] Llama al hombre que está enojado.
-[es/juan/e7p_callp_m_cabeza] Llama al hombre que tiene dolor de cabeza.
-[es/juan/e7p_callp_m_estomago] Llama al hombre que tiene dolor de estómago.
-[es/juan/e7p_callp_m_espalda] Llama al hombre que tiene dolor de espalda.
-[es/juan/e7p_callp_m_cuello] Llama al hombre que tiene dolor de cuello.
-[es/juan/e7p_callp_m_diente] Llama al hombre que tiene dolor de muelas.
-[es/juan/e7p_callp_m_rodilla] Llama al hombre que tiene dolor de rodilla.
-[es/juan/e7p_callp_m_pies] Llama al hombre que tiene dolor de pies.
 [es/juan/e7p_give_m_hielo] Dale el hielo.
 [es/juan/e7p_give_m_venda] Dale la venda.
 [es/juan/e7p_give_m_curita] Dale la curita.
@@ -1203,18 +1191,6 @@
 [es/juan/e7p_give_m_te] Dale el té.
 [es/juan/e7p_give_m_bolsa] Dale la bolsa de agua caliente.
 [es/juan/e7p_give_m_termometro] Dale el termómetro.
-[es/juan/e7p_call_f_tired] Llama a la mujer que está cansada.
-[es/juan/e7p_call_f_sick] Llama a la mujer que está enferma.
-[es/juan/e7p_call_f_worried] Llama a la mujer que está preocupada.
-[es/juan/e7p_call_f_sad] Llama a la mujer que está triste.
-[es/juan/e7p_call_f_mad] Llama a la mujer que está enojada.
-[es/juan/e7p_callp_f_cabeza] Llama a la mujer que tiene dolor de cabeza.
-[es/juan/e7p_callp_f_estomago] Llama a la mujer que tiene dolor de estómago.
-[es/juan/e7p_callp_f_espalda] Llama a la mujer que tiene dolor de espalda.
-[es/juan/e7p_callp_f_cuello] Llama a la mujer que tiene dolor de cuello.
-[es/juan/e7p_callp_f_diente] Llama a la mujer que tiene dolor de muelas.
-[es/juan/e7p_callp_f_rodilla] Llama a la mujer que tiene dolor de rodilla.
-[es/juan/e7p_callp_f_pies] Llama a la mujer que tiene dolor de pies.
 [es/juan/e7p_give_f_hielo] Dale el hielo.
 [es/juan/e7p_give_f_venda] Dale la venda.
 [es/juan/e7p_give_f_curita] Dale la curita.
@@ -1224,42 +1200,72 @@
 [es/juan/e7p_give_f_bolsa] Dale la bolsa de agua caliente.
 [es/juan/e7p_give_f_termometro] Dale el termómetro.
 [es/juan/e7p_q_cabeza] ¿Le duele la cabeza?
+[es/juan/e7p_who_cabeza] Llama a la persona que tiene dolor de cabeza.
 [es/juan/e7p_q_estomago] ¿Le duele el estómago?
+[es/juan/e7p_who_estomago] Llama a la persona que tiene dolor de estómago.
 [es/juan/e7p_q_espalda] ¿Le duele la espalda?
+[es/juan/e7p_who_espalda] Llama a la persona que tiene dolor de espalda.
 [es/juan/e7p_q_cuello] ¿Le duele el cuello?
+[es/juan/e7p_who_cuello] Llama a la persona que tiene dolor de cuello.
 [es/juan/e7p_q_hombro] ¿Le duele el hombro?
+[es/juan/e7p_who_hombro] Llama a la persona que tiene dolor en el hombro.
 [es/juan/e7p_q_brazo] ¿Le duele el brazo?
+[es/juan/e7p_who_brazo] Llama a la persona que tiene dolor en el brazo.
 [es/juan/e7p_q_pierna] ¿Le duele la pierna?
+[es/juan/e7p_who_pierna] Llama a la persona que tiene dolor en la pierna.
 [es/juan/e7p_q_rodilla] ¿Le duele la rodilla?
+[es/juan/e7p_who_rodilla] Llama a la persona que tiene dolor en la rodilla.
 [es/juan/e7p_q_pie] ¿Le duele el pie?
+[es/juan/e7p_who_pie] Llama a la persona que tiene dolor en el pie.
 [es/juan/e7p_q_mano_r] ¿Le duele la mano derecha?
+[es/juan/e7p_who_mano_r] Llama a la persona que tiene dolor en la mano derecha.
 [es/juan/e7p_q_mano_l] ¿Le duele la mano izquierda?
+[es/juan/e7p_who_mano_l] Llama a la persona que tiene dolor en la mano izquierda.
 [es/juan/e7p_q_brazo_r] ¿Le duele el brazo derecho?
+[es/juan/e7p_who_brazo_r] Llama a la persona que tiene dolor en el brazo derecho.
 [es/juan/e7p_q_brazo_l] ¿Le duele el brazo izquierdo?
+[es/juan/e7p_who_brazo_l] Llama a la persona que tiene dolor en el brazo izquierdo.
 [es/juan/e7p_q_pierna_r] ¿Le duele la pierna derecha?
+[es/juan/e7p_who_pierna_r] Llama a la persona que tiene dolor en la pierna derecha.
 [es/juan/e7p_q_pierna_l] ¿Le duele la pierna izquierda?
+[es/juan/e7p_who_pierna_l] Llama a la persona que tiene dolor en la pierna izquierda.
 [es/juan/e7p_q_rodilla_r] ¿Le duele la rodilla derecha?
+[es/juan/e7p_who_rodilla_r] Llama a la persona que tiene dolor en la rodilla derecha.
 [es/juan/e7p_q_rodilla_l] ¿Le duele la rodilla izquierda?
+[es/juan/e7p_who_rodilla_l] Llama a la persona que tiene dolor en la rodilla izquierda.
 [es/juan/e7p_q_pie_r] ¿Le duele el pie derecho?
+[es/juan/e7p_who_pie_r] Llama a la persona que tiene dolor en el pie derecho.
 [es/juan/e7p_q_pie_l] ¿Le duele el pie izquierdo?
+[es/juan/e7p_who_pie_l] Llama a la persona que tiene dolor en el pie izquierdo.
 [es/juan/e7p_q_hombro_r] ¿Le duele el hombro derecho?
+[es/juan/e7p_who_hombro_r] Llama a la persona que tiene dolor en el hombro derecho.
 [es/juan/e7p_q_hombro_l] ¿Le duele el hombro izquierdo?
+[es/juan/e7p_who_hombro_l] Llama a la persona que tiene dolor en el hombro izquierdo.
 [es/juan/e7p_q_ojo_r] ¿Le duele el ojo derecho?
+[es/juan/e7p_who_ojo_r] Llama a la persona que tiene dolor en el ojo derecho.
 [es/juan/e7p_q_oreja_l] ¿Le duele la oreja izquierda?
+[es/juan/e7p_who_oreja_l] Llama a la persona que tiene dolor en la oreja izquierda.
 [es/juan/e7p_qs_pie] ¿Le duelen los pies?
+[es/juan/e7p_whos_pie] Llama a la persona que tiene dolor en los pies.
 [es/juan/e7p_qs_ojo] ¿Le duelen los ojos?
+[es/juan/e7p_whos_ojo] Llama a la persona que tiene dolor en los ojos.
 [es/juan/e7p_qs_rodilla] ¿Le duelen las rodillas?
+[es/juan/e7p_whos_rodilla] Llama a la persona que tiene dolor en las rodillas.
 [es/juan/e7p_qs_oreja] ¿Le duelen las orejas?
+[es/juan/e7p_whos_oreja] Llama a la persona que tiene dolor en las orejas.
 [es/juan/e7p_q_nariz] ¿Le duele la nariz?
+[es/juan/e7p_who_nariz] Llama a la persona que tiene dolor en la nariz.
 [es/juan/e7p_q_boca] ¿Le duele la boca?
+[es/juan/e7p_who_boca] Llama a la persona que tiene dolor en la boca.
 [es/juan/e7p_q_diente] ¿Le duele un diente?
+[es/juan/e7p_who_diente] Llama a la persona que tiene dolor de muelas.
 [es/you/e7_que] ¿Qué le pasa?
 [es/jorge/e7_bd] Buenos días.
 [es/jorge/e7_bt] Buenas tardes.
 [es/jorge/e7_there] Sí, ahí.
 [es/jorge/e7_me] ¿Yo? No, no.
 [es/jorge/e7_yes_doc] Sí, doctor.
-[es/jorge/e7_better] Me siento mejor. ¡Gracias, doctor!
+[es/jorge/e7_bye] Gracias, doctor. Adiós.
 [es/jorge/e7_again] ¡Hola otra vez!
 [es/jorge/e7_other] Ahora me duele otra cosa.
 [es/jorge/e7_wait] ¡Estoy esperando mucho!
@@ -1308,7 +1314,7 @@
 [es/isabella/e7_there] Sí, ahí.
 [es/isabella/e7_me] ¿Yo? No, no.
 [es/isabella/e7_yes_doc] Sí, doctor.
-[es/isabella/e7_better] Me siento mejor. ¡Gracias, doctor!
+[es/isabella/e7_bye] Gracias, doctor. Adiós.
 [es/isabella/e7_again] ¡Hola otra vez!
 [es/isabella/e7_other] Ahora me duele otra cosa.
 [es/isabella/e7_wait] ¡Estoy esperando mucho!
@@ -1357,7 +1363,7 @@
 [es/lucia/e7_there] Sí, ahí.
 [es/lucia/e7_me] ¿Yo? No, no.
 [es/lucia/e7_yes_doc] Sí, doctor.
-[es/lucia/e7_better] Me siento mejor. ¡Gracias, doctor!
+[es/lucia/e7_bye] Gracias, doctor. Adiós.
 [es/lucia/e7_again] ¡Hola otra vez!
 [es/lucia/e7_other] Ahora me duele otra cosa.
 [es/lucia/e7_wait] ¡Estoy esperando mucho!
@@ -1407,7 +1413,7 @@
 [es/baker/e6_nono] No, no.
 [es/baker/e7_me] ¿Yo? No, no.
 [es/baker/e7_yes_doc] Sí, doctor.
-[es/baker/e7_better] Me siento mejor. ¡Gracias, doctor!
+[es/baker/e7_bye] Gracias, doctor. Adiós.
 [es/baker/e7_again] ¡Hola otra vez!
 [es/baker/e7_other] Ahora me duele otra cosa.
 [es/baker/e7_wait] ¡Estoy esperando mucho!
@@ -1452,7 +1458,7 @@
 [es/dress_owner/e6_nono] No, no.
 [es/dress_owner/e7_me] ¿Yo? No, no.
 [es/dress_owner/e7_yes_doc] Sí, doctor.
-[es/dress_owner/e7_better] Me siento mejor. ¡Gracias, doctor!
+[es/dress_owner/e7_bye] Gracias, doctor. Adiós.
 [es/dress_owner/e7_ju_worried] Estoy muy preocupada por el café.
 [es/dress_owner/e7p_hurt_espalda] Me duele la espalda.
 [es/manuel/e7_bd] Buenos días.
@@ -1461,7 +1467,7 @@
 [es/manuel/e6_nono] No, no.
 [es/manuel/e7_me] ¿Yo? No, no.
 [es/manuel/e7_yes_doc] Sí, doctor.
-[es/manuel/e7_better] Me siento mejor. ¡Gracias, doctor!
+[es/manuel/e7_bye] Gracias, doctor. Adiós.
 [es/manuel/e7_again] ¡Hola otra vez!
 [es/manuel/e7_other] Ahora me duele otra cosa.
 [es/manuel/e7_wait] ¡Estoy esperando mucho!
@@ -2690,18 +2696,6 @@
 [en/juan/e7_j_sit] Have a seat, please.
 [en/juan/e7_j_mouth] Open your mouth.
 [en/juan/e7_j_breathe] Take a deep breath.
-[en/juan/e7p_call_m_tired] Call the man who's tired.
-[en/juan/e7p_call_m_sick] Call the man who's sick.
-[en/juan/e7p_call_m_worried] Call the man who's worried.
-[en/juan/e7p_call_m_sad] Call the man who's sad.
-[en/juan/e7p_call_m_mad] Call the man who's angry.
-[en/juan/e7p_callp_m_cabeza] Call the man who has a headache.
-[en/juan/e7p_callp_m_estomago] Call the man who has a stomachache.
-[en/juan/e7p_callp_m_espalda] Call the man who has a backache.
-[en/juan/e7p_callp_m_cuello] Call the man who has a sore neck.
-[en/juan/e7p_callp_m_diente] Call the man who has a toothache.
-[en/juan/e7p_callp_m_rodilla] Call the man who has a sore knee.
-[en/juan/e7p_callp_m_pies] Call the man who has sore feet.
 [en/juan/e7p_give_m_hielo] Give him the ice pack.
 [en/juan/e7p_give_m_venda] Give him the bandage.
 [en/juan/e7p_give_m_curita] Give him the small bandage.
@@ -2710,18 +2704,6 @@
 [en/juan/e7p_give_m_te] Give him the tea.
 [en/juan/e7p_give_m_bolsa] Give him the hot water bottle.
 [en/juan/e7p_give_m_termometro] Give him the thermometer.
-[en/juan/e7p_call_f_tired] Call the woman who's tired.
-[en/juan/e7p_call_f_sick] Call the woman who's sick.
-[en/juan/e7p_call_f_worried] Call the woman who's worried.
-[en/juan/e7p_call_f_sad] Call the woman who's sad.
-[en/juan/e7p_call_f_mad] Call the woman who's angry.
-[en/juan/e7p_callp_f_cabeza] Call the woman who has a headache.
-[en/juan/e7p_callp_f_estomago] Call the woman who has a stomachache.
-[en/juan/e7p_callp_f_espalda] Call the woman who has a backache.
-[en/juan/e7p_callp_f_cuello] Call the woman who has a sore neck.
-[en/juan/e7p_callp_f_diente] Call the woman who has a toothache.
-[en/juan/e7p_callp_f_rodilla] Call the woman who has a sore knee.
-[en/juan/e7p_callp_f_pies] Call the woman who has sore feet.
 [en/juan/e7p_give_f_hielo] Give her the ice pack.
 [en/juan/e7p_give_f_venda] Give her the bandage.
 [en/juan/e7p_give_f_curita] Give her the small bandage.
@@ -2731,42 +2713,72 @@
 [en/juan/e7p_give_f_bolsa] Give her the hot water bottle.
 [en/juan/e7p_give_f_termometro] Give her the thermometer.
 [en/juan/e7p_q_cabeza] Does your head hurt?
+[en/juan/e7p_who_cabeza] Call the person who has a headache.
 [en/juan/e7p_q_estomago] Does your stomach hurt?
+[en/juan/e7p_who_estomago] Call the person who has a stomachache.
 [en/juan/e7p_q_espalda] Does your back hurt?
+[en/juan/e7p_who_espalda] Call the person who has a backache.
 [en/juan/e7p_q_cuello] Does your neck hurt?
+[en/juan/e7p_who_cuello] Call the person who has a sore neck.
 [en/juan/e7p_q_hombro] Does your shoulder hurt?
+[en/juan/e7p_who_hombro] Call the person whose shoulder hurts.
 [en/juan/e7p_q_brazo] Does your arm hurt?
+[en/juan/e7p_who_brazo] Call the person whose arm hurts.
 [en/juan/e7p_q_pierna] Does your leg hurt?
+[en/juan/e7p_who_pierna] Call the person whose leg hurts.
 [en/juan/e7p_q_rodilla] Does your knee hurt?
+[en/juan/e7p_who_rodilla] Call the person whose knee hurts.
 [en/juan/e7p_q_pie] Does your foot hurt?
+[en/juan/e7p_who_pie] Call the person whose foot hurts.
 [en/juan/e7p_q_mano_r] Does your right hand hurt?
+[en/juan/e7p_who_mano_r] Call the person whose right hand hurts.
 [en/juan/e7p_q_mano_l] Does your left hand hurt?
+[en/juan/e7p_who_mano_l] Call the person whose left hand hurts.
 [en/juan/e7p_q_brazo_r] Does your right arm hurt?
+[en/juan/e7p_who_brazo_r] Call the person whose right arm hurts.
 [en/juan/e7p_q_brazo_l] Does your left arm hurt?
+[en/juan/e7p_who_brazo_l] Call the person whose left arm hurts.
 [en/juan/e7p_q_pierna_r] Does your right leg hurt?
+[en/juan/e7p_who_pierna_r] Call the person whose right leg hurts.
 [en/juan/e7p_q_pierna_l] Does your left leg hurt?
+[en/juan/e7p_who_pierna_l] Call the person whose left leg hurts.
 [en/juan/e7p_q_rodilla_r] Does your right knee hurt?
+[en/juan/e7p_who_rodilla_r] Call the person whose right knee hurts.
 [en/juan/e7p_q_rodilla_l] Does your left knee hurt?
+[en/juan/e7p_who_rodilla_l] Call the person whose left knee hurts.
 [en/juan/e7p_q_pie_r] Does your right foot hurt?
+[en/juan/e7p_who_pie_r] Call the person whose right foot hurts.
 [en/juan/e7p_q_pie_l] Does your left foot hurt?
+[en/juan/e7p_who_pie_l] Call the person whose left foot hurts.
 [en/juan/e7p_q_hombro_r] Does your right shoulder hurt?
+[en/juan/e7p_who_hombro_r] Call the person whose right shoulder hurts.
 [en/juan/e7p_q_hombro_l] Does your left shoulder hurt?
+[en/juan/e7p_who_hombro_l] Call the person whose left shoulder hurts.
 [en/juan/e7p_q_ojo_r] Does your right eye hurt?
+[en/juan/e7p_who_ojo_r] Call the person whose right eye hurts.
 [en/juan/e7p_q_oreja_l] Does your left ear hurt?
+[en/juan/e7p_who_oreja_l] Call the person whose left ear hurts.
 [en/juan/e7p_qs_pie] Do your feet hurt?
+[en/juan/e7p_whos_pie] Call the person whose feet hurt.
 [en/juan/e7p_qs_ojo] Do your eyes hurt?
+[en/juan/e7p_whos_ojo] Call the person whose eyes hurt.
 [en/juan/e7p_qs_rodilla] Do your knees hurt?
+[en/juan/e7p_whos_rodilla] Call the person whose knees hurt.
 [en/juan/e7p_qs_oreja] Do your ears hurt?
+[en/juan/e7p_whos_oreja] Call the person whose ears hurt.
 [en/juan/e7p_q_nariz] Does your nose hurt?
+[en/juan/e7p_who_nariz] Call the person whose nose hurts.
 [en/juan/e7p_q_boca] Does your mouth hurt?
+[en/juan/e7p_who_boca] Call the person whose mouth hurts.
 [en/juan/e7p_q_diente] Does your tooth hurt?
+[en/juan/e7p_who_diente] Call the person who has a toothache.
 [en/you/e7_que] What's the matter?
 [en/jorge/e7_bd] Good morning.
 [en/jorge/e7_bt] Good afternoon.
 [en/jorge/e7_there] Yes, there.
 [en/jorge/e7_me] Me? No, no.
 [en/jorge/e7_yes_doc] Yes, doctor.
-[en/jorge/e7_better] I feel better. Thank you, doctor!
+[en/jorge/e7_bye] Thank you, doctor. Goodbye.
 [en/jorge/e7_again] Hello again!
 [en/jorge/e7_other] Now something else hurts.
 [en/jorge/e7_wait] I've been waiting so long!
@@ -2815,7 +2827,7 @@
 [en/isabella/e7_there] Yes, there.
 [en/isabella/e7_me] Me? No, no.
 [en/isabella/e7_yes_doc] Yes, doctor.
-[en/isabella/e7_better] I feel better. Thank you, doctor!
+[en/isabella/e7_bye] Thank you, doctor. Goodbye.
 [en/isabella/e7_again] Hello again!
 [en/isabella/e7_other] Now something else hurts.
 [en/isabella/e7_wait] I've been waiting so long!
@@ -2864,7 +2876,7 @@
 [en/lucia/e7_there] Yes, there.
 [en/lucia/e7_me] Me? No, no.
 [en/lucia/e7_yes_doc] Yes, doctor.
-[en/lucia/e7_better] I feel better. Thank you, doctor!
+[en/lucia/e7_bye] Thank you, doctor. Goodbye.
 [en/lucia/e7_again] Hello again!
 [en/lucia/e7_other] Now something else hurts.
 [en/lucia/e7_wait] I've been waiting so long!
@@ -2914,7 +2926,7 @@
 [en/baker/e6_nono] No, no.
 [en/baker/e7_me] Me? No, no.
 [en/baker/e7_yes_doc] Yes, doctor.
-[en/baker/e7_better] I feel better. Thank you, doctor!
+[en/baker/e7_bye] Thank you, doctor. Goodbye.
 [en/baker/e7_again] Hello again!
 [en/baker/e7_other] Now something else hurts.
 [en/baker/e7_wait] I've been waiting so long!
@@ -2959,7 +2971,7 @@
 [en/dress_owner/e6_nono] No, no.
 [en/dress_owner/e7_me] Me? No, no.
 [en/dress_owner/e7_yes_doc] Yes, doctor.
-[en/dress_owner/e7_better] I feel better. Thank you, doctor!
+[en/dress_owner/e7_bye] Thank you, doctor. Goodbye.
 [en/dress_owner/e7_ju_worried] I'm very worried about the café.
 [en/dress_owner/e7p_hurt_espalda] My back hurts.
 [en/manuel/e7_bd] Good morning.
@@ -2968,7 +2980,7 @@
 [en/manuel/e6_nono] No, no.
 [en/manuel/e7_me] Me? No, no.
 [en/manuel/e7_yes_doc] Yes, doctor.
-[en/manuel/e7_better] I feel better. Thank you, doctor!
+[en/manuel/e7_bye] Thank you, doctor. Goodbye.
 [en/manuel/e7_again] Hello again!
 [en/manuel/e7_other] Now something else hurts.
 [en/manuel/e7_wait] I've been waiting so long!

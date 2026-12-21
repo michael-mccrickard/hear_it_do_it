@@ -14,13 +14,15 @@ extends Node2D
 ## complaint again. The first patient of the day is Juan's demonstration: he
 ## asks the question himself and points at the chart ("Mira.").
 ##
-## Calling them in (_call): Juan, at the exam-room door, calls by gender and
-## mood or complaint; the player clicks that patient (anyone else: "¿Yo? No,
-## no."). They come over, Juan checks ("¿Le duele la rodilla?" / "Sí,
-## doctor.") and asks for a supply ("Dale el hielo."): the supply cabinet
-## opens in the bar; click the item, then the patient (the wrong item: "No,
-## eso no."). "Pase, por favor."; they go in, Juan is heard through the door,
-## and they come back out: "Me siento mejor. ¡Gracias, doctor!"
+## Calling them in (_call): the exam-room door opens and Juan, beside it,
+## calls by complaint ("Llama a la persona que tiene dolor de cabeza."); the
+## player clicks that patient (anyone else: "¿Yo? No, no."). They come over,
+## "Pase, por favor.", and go in, Juan after them; the door closes and the
+## exam room fades in (ClinicExam), the patient on the table and Juan on the
+## stool. He checks ("¿Le duele la rodilla?" / "Sí, doctor.") and asks for a
+## supply ("Dale el hielo."): the supply cabinet opens in the bar; click the
+## item, then the patient (the wrong item: "No, eso no."). Back in the waiting
+## room the door opens, both come out, and the patient says goodbye.
 ##
 ## Help ladder (Episode7Story.response_window_s): level 1 the last line again,
 ## level 2 the thing to click pulses once (on the chart, the patient also
@@ -32,16 +34,19 @@ signal _picked(key: String)
 
 ## Heights (feet to the top of the head): standing at the desk, standing at
 ## the back of the room (in between, by how far back they are), seated.
+## Patients are drawn patient_scale times bigger standing, except by the exam-
+## room door, where they're the plain size, next to Juan.
 @export var front_height := 400.0
 @export var back_height := 262.0
-@export var seated_height := 294.0
+@export var patient_scale := 1.25
+@export var seated_height := 367.5
 @export var juan_height := 272.0
 @export var walk_speed := 520.0
 ## The chart on the desk: its top left.
 @export var chart_position := Vector2(928, 112)
 ## Canela beside the desk, and her height.
-@export var canela_position := Vector2(706, 712)
-@export var canela_height := 108.0
+@export var canela_position := Vector2(682, 712)
+@export var canela_height := 135.0
 ## The broken heart over Carlos at the end.
 @export var heart_color := Color(0.9, 0.15, 0.25)
 @export var heart_size := 70.0
@@ -62,6 +67,9 @@ var _chart: ClinicChart
 var _patients := {}        # who -> _Patient
 var _seats: Array = []     # seat index -> who ("" = free)
 var _canela: Sprite2D
+var _exam: ClinicExam     # the exam room, while a patient is in it
+var _juan_k := 1.0        # Juan's size, times what his spot on the floor gives him
+var _desk: ClinicRoom.Desk
 
 var _bar: CanvasLayer
 var _bar_row: HBoxContainer
@@ -96,6 +104,7 @@ func _ready() -> void:
 	var desk := ClinicRoom.Desk.new()
 	desk.z_index = Layers.COUNTER
 	add_child(desk)
+	_desk = desk
 	_chart = ClinicChart.new()
 	_chart.position = chart_position
 	_chart.z_index = Layers.ITEMS
@@ -278,13 +287,16 @@ func _ask_whats_wrong(who: String, hello: String) -> bool:
 	return await Episode.play_line(e7.WHATS_WRONG, e7.YOU)
 
 
-## Juan calls a patient in, checks, gets a supply, and in they go.
+## Juan calls a patient; they go in, and come back out when he's done.
 func _call(p: Dictionary) -> bool:
 	var who: String = p["who"]
 	var pt: _Patient = _patients.get(who)
 	if pt == null:
 		return true
 	var call := Episode7Story.call_line(p)
+	await room.set_door(true)
+	if not is_inside_tree():
+		return false
 	_juan.flip_h = true  # toward the waiting room
 	_juan.set_pose("pointing")
 	if not await _say(e7.JUAN, [[call]], "pointing"):
@@ -324,51 +336,109 @@ func _call(p: Dictionary) -> bool:
 	_clear_hints()
 	pt.hop(10.0)
 	await _wait(0.3)
-	# Over to Juan.
+	# Over to Juan, and in through the door, the patient first.
 	_seats[_seats.find(who)] = ""
 	pt.stand()
 	pt.set_mood(p["mood"])
 	_juan.flip_h = false
-	if not await _walk(pt, BESIDE_JUAN):
+	if not await _walk(pt, BESIDE_JUAN, 1.0):
 		return false
 	pt.flip(true)  # facing Juan
+	if not await _say(e7.JUAN, [[e7.J_COME_IN]]):
+		return false
+	pt.flip(false)
+	pt.fade(0.0, 0.5)
+	if not await _walk(pt, ClinicRoom.DOOR_SPOT, 0.88, 0.5):
+		return false
+	if not await _move_juan(ClinicRoom.DOOR_SPOT + Vector2(-20, 14)):
+		return false
+	_juan.fade_out(0.4)
+	if not await _move_juan(ClinicRoom.DOOR_SPOT, 0.88, 0.4):
+		return false
+	await _wait(0.1)
+	await room.set_door(false)
+	if not is_inside_tree():
+		return false
+	if not await _say(e7.JUAN, [[e7.J_SIT]]):  # through the door
+		return false
+	if not await _examine(p):
+		return false
+	# Out again: the door opens, the patient comes out, then Juan.
+	await _wait(0.4)
+	await room.set_door(true)
+	if not is_inside_tree():
+		return false
+	pt.set_mood("")
+	pt.flip(true)
+	pt.fade(1.0, 0.35)
+	if not await _walk(pt, BESIDE_JUAN, 1.0, 0.5):
+		return false
+	_juan.visible = true
+	_juan.flip_h = true
+	_juan_appear()
+	if not await _move_juan(ClinicRoom.JUAN_SPOT, 1.0):
+		return false
+	_juan.flip_h = false  # to the patient
+	pt.flip(true)
+	if not await _say(who, [[e7.BYE]]):
+		return false
+	room.set_door(false)
+	if not await _walk(pt, ClinicRoom.ENTRANCE, patient_scale):
+		return false
+	_remove_patient(who)
+	return true
+
+
+## In the exam room: it fades in over the waiting room, Juan checks and asks
+## for the supply, the patient gets it, and it fades out again.
+func _examine(p: Dictionary) -> bool:
+	var who: String = p["who"]
+	var outside: _Patient = _patients[who]
+	_exam = ClinicExam.new()
+	_exam.z_index = Layers.ITEMS + 2
+	_exam.clock_minutes = room.clock_minutes
+	add_child(_exam)
+	var pt := _Patient.new(who, self)
+	_exam.people.add_child(pt)
+	pt.position = ClinicExam.PATIENT_FEET
+	pt.sit("sit_isometric", ClinicExam.PATIENT_HEIGHT)
+	pt.set_mood(p["mood"])
+	_patients[who] = pt  # their lines, clicks and cues are here now
+	await _exam.show_room()
+	if not is_inside_tree():
+		return false
+	_show_waiting_room(false)
+	await _wait(0.4)
 	if not await _say(e7.JUAN, [[ClinicPhrases.question_id(p["c"])]]):
 		return false
 	if not await _say(who, [[e7.YES_DOC]]):
 		return false
+	await _wait(0.4)
+	if not await _say(e7.JUAN, [[e7.pick(e7.J_EXAM)]]):
+		return false
+	await _wait(0.8)
 	if not await _give(p["item"], [Episode7Story.give_line(p)], [who]):
 		return false
-	# In they go; Juan is heard through the door.
-	if not await _say(e7.JUAN, [[e7.J_COME_IN]]):
+	_exam.give(p["item"])
+	await _wait(0.6)
+	pt.set_mood("")
+	if not await _wait(1.0):
 		return false
-	_walk(pt, ClinicRoom.DOOR_SPOT)
-	await _wait(0.5)
-	_juan.fade_out(0.5)
-	await pt.fade(0.0, 0.6)
-	if not await _wait(0.1):
+	_show_waiting_room(true)
+	_patients[who] = outside
+	await _exam.hide_room()
+	if not is_inside_tree():
 		return false
-	var inside: Array = e7.shuffled(e7.J_INSIDE).slice(0, 2)
-	for line in inside:
-		if not await _wait(0.5):
-			return false
-		if not await e7.play_turns([[line]], e7.JUAN):
-			return false
-	await _wait(0.8)
-	# Out again, feeling better.
-	pt.set_mood("happy")
-	pt.place_at(ClinicRoom.DOOR_SPOT)
-	pt.fade(1.0, 0.4)
-	_juan.visible = true
-	_juan_appear()
-	await _wait(0.5)
-	if not await _walk(pt, BESIDE_JUAN):
-		return false
-	pt.flip(true)  # to Juan
-	if not await _say(who, [[e7.BETTER]]):
-		return false
-	await _walk(pt, ClinicRoom.ENTRANCE)
-	_remove_patient(who)
+	_exam.queue_free()
+	_exam = null
 	return true
+
+
+## Everything under the exam room: hidden while it covers it, so nothing there
+## takes a click or a mouseover name.
+func _show_waiting_room(on: bool) -> void:
+	for n: CanvasItem in [room, _people, _desk, _chart]:
+		n.visible = on
 
 
 ## Juan asks for a supply: the cabinet opens in the bar; the right item on
@@ -554,10 +624,9 @@ func _carlos() -> bool:
 	carlos.set_mood("sad")
 	await _wait(0.4)
 	# Juan comes over and listens.
-	var near := Vector2(676, 704)
-	var jt := create_tween()
-	jt.tween_method(func(v: Vector2): _place_juan(v), _juan.position, near, _juan.position.distance_to(near) / walk_speed)
-	await jt.finished
+	var near := Vector2(654, 704)
+	if not await _move_juan(near, patient_scale):
+		return false
 	_juan.set_pose("asking")
 	await _wait(0.8)
 	_juan.set_pose("waiting")
@@ -589,7 +658,7 @@ func _carlos() -> bool:
 func _broken_heart(who: _Patient) -> void:
 	var heart := WineErrand._heart_points()
 	var s := heart_size / 32.0
-	var top := who.position + Vector2(0, -front_height - 95)
+	var top := who.position + Vector2(0, -front_height * who.size - 70)
 	# The crack: a zigzag down the middle.
 	var zig := PackedVector2Array([Vector2(0, -40), Vector2(-3, -6), Vector2(3, 0), Vector2(-3, 6), Vector2(0, 40)])
 	var left_cut := PackedVector2Array([Vector2(-60, -40)])
@@ -645,7 +714,9 @@ func height_at(y: float) -> float:
 	return lerpf(back_height, front_height, t)
 
 
-func _walk(pt: _Patient, to: Vector2) -> bool:
+## Walks to `to` (place coordinates), changing to `size` on the way (times the
+## height the floor there gives them; -1: no change), in `secs` if given.
+func _walk(pt: _Patient, to: Vector2, size := -1.0, secs := 0.0) -> bool:
 	if not is_instance_valid(pt):
 		return false
 	var from := pt.position
@@ -654,14 +725,29 @@ func _walk(pt: _Patient, to: Vector2) -> bool:
 	elif to.x > from.x + 4:
 		pt.flip(false)
 	var t := create_tween()
-	t.tween_method(func(v: Vector2): if is_instance_valid(pt): pt.place_at(v), from, to, maxf(0.2, from.distance_to(to) / walk_speed))
+	var size0 := pt.size
+	var size1 := size if size > 0.0 else size0
+	t.tween_method(func(f: float):
+		if is_instance_valid(pt):
+			pt.size = lerpf(size0, size1, f)
+			pt.place_at(from.lerp(to, f)),
+		0.0, 1.0, secs if secs > 0.0 else maxf(0.2, from.distance_to(to) / walk_speed))
 	await t.finished
 	return is_inside_tree()
 
 
-func _place_juan(v: Vector2) -> void:
-	_juan.position = v
-	_juan.scale = Vector2.ONE * (height_at(v.y) / height_at(ClinicRoom.JUAN_SPOT.y))
+## Juan walks to `to`, changing to `k` times his usual size there.
+func _move_juan(to: Vector2, k := 1.0, secs := 0.0) -> bool:
+	var from := _juan.position
+	var k0 := _juan_k
+	var t := create_tween()
+	t.tween_method(func(f: float):
+		_juan_k = lerpf(k0, k, f)
+		_juan.position = from.lerp(to, f)
+		_juan.scale = Vector2.ONE * (_juan_k * height_at(_juan.position.y) / height_at(ClinicRoom.JUAN_SPOT.y)),
+		0.0, 1.0, secs if secs > 0.0 else maxf(0.2, from.distance_to(to) / walk_speed))
+	await t.finished
+	return is_inside_tree()
 
 
 func _juan_appear() -> void:
@@ -676,14 +762,21 @@ func _say(sp: String, turns: Array, pose := "") -> bool:
 	if _open and not _early.is_empty():
 		return true  # the player already clicked: on to the step
 	var talk := 0
+	var exam_juan: NpcFigure = _exam.juan if _exam else null
 	if sp == e7.JUAN:
-		if pose != "":
-			_juan.set_pose(pose)
-		talk = _juan.start_talking()
+		if exam_juan:
+			exam_juan.set_talking(true)
+		else:
+			if pose != "":
+				_juan.set_pose(pose)
+			talk = _juan.start_talking()
 	elif _patients.has(sp):
 		_patients[sp].set_talking(true)
 	var ok: bool = await e7.play_turns(turns, sp)
-	if sp == e7.JUAN and is_instance_valid(_juan):
+	if sp == e7.JUAN and exam_juan:
+		if is_instance_valid(exam_juan):
+			exam_juan.set_talking(false)
+	elif sp == e7.JUAN and is_instance_valid(_juan):
 		_juan.stop_talking(talk)
 	elif _patients.has(sp) and is_instance_valid(_patients[sp]):
 		_patients[sp].set_talking(false)
@@ -802,7 +895,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		_pick("patient:" + front.who)
 		return
 	# Juan: his last line again (no help step).
-	if _accepting and not _busy and _juan.hit_screen(pos) and _cue.is_valid():
+	if _accepting and not _busy and (_exam.hit_juan(pos) if _exam else _juan.hit_screen(pos)) and _cue.is_valid():
 		get_viewport().set_input_as_handled()
 		_help.cancel()
 		_busy = true
@@ -889,6 +982,9 @@ class _Patient:
 	var who := ""
 	var mood := ""
 	var seated := false
+	var size := 1.0  # times the height their spot on the floor gives them
+	var _sit_pose := "sit_facing"
+	var _sit_height := 0.0
 	var _day: ClinicDay
 	var _figure: NpcFigure
 	var _pain: ClinicPain
@@ -896,6 +992,7 @@ class _Patient:
 	func _init(speaker: String, day: ClinicDay) -> void:
 		who = speaker
 		_day = day
+		size = day.patient_scale
 
 	func _ready() -> void:
 		texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
@@ -916,14 +1013,17 @@ class _Patient:
 		if _figure == null:
 			return
 		if seated:
-			_figure.sit_at(Vector2.ZERO, _day.seated_height, "sit_facing")
+			_figure.sit_at(Vector2.ZERO, _sit_height, _sit_pose)
 		else:
-			_figure.stand_at(Vector2.ZERO, _day.height_at(position.y))
+			_figure.stand_at(Vector2.ZERO, _day.height_at(position.y) * size)
 
-	func sit() -> void:
+	## Sits, `h` tall as it looks (the waiting room's seated_height if 0).
+	func sit(pose := "sit_facing", h := 0.0) -> void:
 		seated = true
+		_sit_pose = pose
+		_sit_height = h if h > 0.0 else _day.seated_height
 		_figure.set_flipped(false, true)
-		_figure.set_pose("sit_facing", true)
+		_figure.set_pose(pose, true)
 		_size()
 
 	## Red lines from what hurts (chart regions), while they're seated.

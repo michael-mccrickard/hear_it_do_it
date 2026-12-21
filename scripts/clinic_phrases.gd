@@ -14,8 +14,9 @@ extends RefCounted
 ## Juan:
 ##   e7p_q_rodilla_r       "¿Le duele la rodilla derecha?"  checking with the patient (usted)
 ##   e7p_qs_rodilla        "¿Le duelen las rodillas?"
-##   e7p_call_m_tired      "Llama al hombre que está cansado."
-##   e7p_callp_f_cabeza    "Llama a la mujer que tiene dolor de cabeza."
+##   e7p_who_cabeza        "Llama a la persona que tiene dolor de cabeza."
+##   e7p_who_rodilla_r     "Llama a la persona que tiene dolor en la rodilla derecha."
+##   e7p_whos_pie          "Llama a la persona que tiene dolor en los pies."
 ##   e7p_give_m_hielo      "Dale el hielo."  (_m / _f: the same in Spanish, "Give
 ##                         him / her" in English, so there are two)
 
@@ -63,16 +64,14 @@ const MOODS := {
 	"mad": ["Mad", "enojado", "enojada", "angry"],
 }
 
-## "Tiene dolor de …" for a complaint call: [Spanish, English]. Only these
-## parts are called by their complaint (a plural one only as the plural).
+## Parts with a "dolor de …" of their own for Juan's calls: [Spanish, English].
+## The others are "dolor en la rodilla derecha" / "whose right knee hurts".
 const DOLOR := {
 	"cabeza": ["dolor de cabeza", "a headache"],
 	"estomago": ["dolor de estómago", "a stomachache"],
 	"espalda": ["dolor de espalda", "a backache"],
 	"cuello": ["dolor de cuello", "a sore neck"],
 	"diente": ["dolor de muelas", "a toothache"],
-	"rodilla": ["dolor de rodilla", "a sore knee"],
-	"pies": ["dolor de pies", "sore feet"],
 }
 
 ## The supply cabinet, in cabinet order: [Spanish with its article, English].
@@ -124,13 +123,14 @@ static func juan_ids() -> Array:
 		if p in SIDED:
 			out.append("e7p_q_%s_r" % p)
 			out.append("e7p_q_%s_l" % p)
+		out.append("e7p_who_" + p)
+		if p in SIDED:
+			out.append("e7p_who_%s_r" % p)
+			out.append("e7p_who_%s_l" % p)
 	for p in PLURAL:
 		out.append("e7p_qs_" + p)
+		out.append("e7p_whos_" + p)
 	for g in ["m", "f"]:
-		for m in MOODS:
-			out.append("e7p_call_%s_%s" % [g, m])
-		for d in DOLOR:
-			out.append("e7p_callp_%s_%s" % [g, d])
 		for it in ITEMS:
 			out.append("e7p_give_%s_%s" % [g, it])
 	return out
@@ -150,14 +150,11 @@ static func question_id(c: Dictionary) -> String:
 	return "e7p_q_" + c["part"] + ("_" + c["side"] if c.get("side", "") != "" else "")
 
 
-## The DOLOR key for a complaint, or "" if it can't be called that way.
-static func dolor_key(c: Dictionary) -> String:
-	var p: String = c["part"]
+## Juan calling in whoever has it.
+static func call_id(c: Dictionary) -> String:
 	if c.get("plural", false):
-		return "pies" if p == "pie" else ""
-	if p == "pie":
-		return ""
-	return p if DOLOR.has(p) else ""
+		return "e7p_whos_" + c["part"]
+	return "e7p_who_" + c["part"] + ("_" + c["side"] if c.get("side", "") != "" else "")
 
 
 static func text(lang: String, id: String) -> String:
@@ -190,22 +187,20 @@ static func text(lang: String, id: String) -> String:
 				return ""
 			var adj: String = m[2] if bits[2] == "f" else m[1]
 			return ("Estoy %s." % adj) if es else ("I'm %s." % m[3])
-		"call":
-			var m: Array = MOODS.get(bits[2], [])
-			if m.is_empty():
+		"who":
+			var part := bits[1]
+			if not PARTS.has(part):
 				return ""
-			var f := bits[1] == "f"
-			if es:
-				return "Llama %s que está %s." % ["a la mujer" if f else "al hombre", m[2] if f else m[1]]
-			return "Call the %s who's %s." % ["woman" if f else "man", m[3]]
-		"callp":
-			var d: Array = DOLOR.get(bits[2], [])
-			if d.is_empty():
+			var side := bits[2] if bits.size() > 2 else ""
+			if DOLOR.has(part):
+				return ("Llama a la persona que tiene %s." % DOLOR[part][0]) if es else ("Call the person who has %s." % DOLOR[part][1])
+			var what := _part(es, part, side)
+			return ("Llama a la persona que tiene dolor en %s." % what) if es else ("Call the person whose %s hurts." % what)
+		"whos":
+			var pl: Array = PLURAL.get(bits[1], [])
+			if pl.is_empty():
 				return ""
-			var f := bits[1] == "f"
-			if es:
-				return "Llama %s que tiene %s." % ["a la mujer" if f else "al hombre", d[0]]
-			return "Call the %s who has %s." % ["woman" if f else "man", d[1]]
+			return ("Llama a la persona que tiene dolor en %s." % pl[0]) if es else ("Call the person whose %s hurt." % pl[1])
 		"give":
 			var it: Array = ITEMS.get(bits[2], [])
 			if it.is_empty():
