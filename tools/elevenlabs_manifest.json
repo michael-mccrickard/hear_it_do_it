@@ -3959,6 +3959,156 @@
   "voice_id": "ALPVsXNxWz0MEE7UXVTx",
   "voice_name": "Alex"
  },
+ "es/baker/e7_a_fall1": {
+  "bytes": 12999,
+  "created": "2026-12-22T17:38:30",
+  "hash": "952ebeaaccc2",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "61yrIWeHUboIXQh433aV",
+  "text": "Ayer.",
+  "voice_id": "ALPVsXNxWz0MEE7UXVTx",
+  "voice_name": "Alex"
+ },
+ "es/baker/e7_a_fall2": {
+  "bytes": 19687,
+  "created": "2026-12-22T17:38:30",
+  "hash": "4a6ed3295b07",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "WdRjmGXKIyTujwFTTimg",
+  "text": "Hace dos días.",
+  "voice_id": "ALPVsXNxWz0MEE7UXVTx",
+  "voice_name": "Alex"
+ },
+ "es/baker/e7_a_fall3": {
+  "bytes": 20941,
+  "created": "2026-12-22T17:38:31",
+  "hash": "9b41c9f5c86e",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "UdWQNkSvxCBvnlhrGCIi",
+  "text": "La semana pasada.",
+  "voice_id": "ALPVsXNxWz0MEE7UXVTx",
+  "voice_name": "Alex"
+ },
+ "es/baker/e7_a_kind": {
+  "bytes": 17597,
+  "created": "2026-12-22T17:38:32",
+  "hash": "36b17472b01a",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "M5U47g5YsLlHnE3RWulu",
+  "text": "Más o menos.",
+  "voice_id": "ALPVsXNxWz0MEE7UXVTx",
+  "voice_name": "Alex"
+ },
+ "es/baker/e7_a_long1": {
+  "bytes": 23448,
+  "created": "2026-12-22T17:38:31",
+  "hash": "133629bd0f70",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "SJ6LQR2eKq9LQdZUm3su",
+  "text": "Desde hace dos días.",
+  "voice_id": "ALPVsXNxWz0MEE7UXVTx",
+  "voice_name": "Alex"
+ },
+ "es/baker/e7_a_long2": {
+  "bytes": 24702,
+  "created": "2026-12-22T17:38:31",
+  "hash": "2e67b60c30be",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "4MfvzwXrGoYdwHbH6jL7",
+  "text": "Desde hace tres días.",
+  "voice_id": "ALPVsXNxWz0MEE7UXVTx",
+  "voice_name": "Alex"
+ },
+ "es/baker/e7_a_long3": {
+  "bytes": 24284,
+  "created": "2026-12-22T17:38:31",
+  "hash": "a85699b7931b",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "Z4ew7AI3zZRpTjMbebfi",
+  "text": "Desde hace cuatro días.",
+  "voice_id": "ALPVsXNxWz0MEE7UXVTx",
+  "voice_name": "Alex"
+ },
+ "es/baker/e7_a_long4": {
+  "bytes": 24284,
+  "created": "2026-12-22T17:38:32",
+  "hash": "fd638813abfc",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "rf3MVMS8XhIqKoeXeYq1",
+  "text": "Desde hace cinco días.",
+  "voice_id": "ALPVsXNxWz0MEE7UXVTx",
+  "voice_name": "Alex"
+ },
+ "es/baker/e7_a_long5": {
+  "bytes": 22612,
+  "created": "2026-12-22T17:38:32",
+  "hash": "5e61902507fa",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "02ElnjKLyK5iQ0c0LKCs",
+  "text": "Desde hace una semana.",
+  "voice_id": "ALPVsXNxWz0MEE7UXVTx",
+  "voice_name": "Alex"
+ },
+ "es/baker/e7_a_long6": {
+  "bytes": 23448,
+  "created": "2026-12-22T17:38:32",
+  "hash": "4c9b02290de8",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "Rz83RlWTuWVTCNKdBXov",
+  "text": "Desde hace dos semanas.",
+  "voice_id": "ALPVsXNxWz0MEE7UXVTx",
+  "voice_name": "Alex"
+ },
+ "es/baker/e7_a_no": {
+  "bytes": 10074,
+  "created": "2026-12-22T17:38:32",
+  "hash": "a04b947f22b1",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "0TG8ohYkPxWexsi9lS9d",
+  "text": "No.",
+  "voice_id": "ALPVsXNxWz0MEE7UXVTx",
+  "voice_name": "Alex"
+ },
+ "es/baker/e7_a_often1": {
+  "bytes": 27628,
+  "created": "2026-12-22T17:38:30",
+  "hash": "b331428481aa",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "ge0xslEPCBP9tqwXXX1h",
+  "text": "Dos o tres veces por semana.",
+  "voice_id": "ALPVsXNxWz0MEE7UXVTx",
+  "voice_name": "Alex"
+ },
+ "es/baker/e7_a_often2": {
+  "bytes": 30972,
+  "created": "2026-12-22T17:38:30",
+  "hash": "0b8768568f5f",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "vRNj2pbSEB1rlwzZAwOh",
+  "text": "Tres o cuatro veces por semana.",
+  "voice_id": "ALPVsXNxWz0MEE7UXVTx",
+  "voice_name": "Alex"
+ },
+ "es/baker/e7_a_often3": {
+  "bytes": 20523,
+  "created": "2026-12-22T17:38:30",
+  "hash": "f6e88812d417",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "FpxpUvf3dIhHMFfrsYdW",
+  "text": "Todos los días.",
+  "voice_id": "ALPVsXNxWz0MEE7UXVTx",
+  "voice_name": "Alex"
+ },
+ "es/baker/e7_a_yes": {
+  "bytes": 11327,
+  "created": "2026-12-22T17:38:32",
+  "hash": "48a3ff4e3ef6",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "kwu0upBIR8PmDnbcAtvs",
+  "text": "Sí.",
+  "voice_id": "ALPVsXNxWz0MEE7UXVTx",
+  "voice_name": "Alex"
+ },
  "es/baker/e7_again": {
   "bytes": 18015,
   "created": "2026-12-20T21:00:41",
@@ -4146,6 +4296,16 @@
   "model_id": "eleven_multilingual_v2",
   "request_id": "bjeRzHIMCAko1HekAOEN",
   "text": "Ahora me duele otra cosa.",
+  "voice_id": "ALPVsXNxWz0MEE7UXVTx",
+  "voice_name": "Alex"
+ },
+ "es/baker/e7_photo": {
+  "bytes": 18851,
+  "created": "2026-12-22T15:34:27",
+  "hash": "d254aec19475",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "AltmwuA2oDXouLXucVoG",
+  "text": "Tengo una foto.",
   "voice_id": "ALPVsXNxWz0MEE7UXVTx",
   "voice_name": "Alex"
  },
@@ -8909,6 +9069,126 @@
   "voice_id": "bhgqRDLyu59DnGyrLFoz",
   "voice_name": "Patricia"
  },
+ "es/dress_owner/e7_a_fall1": {
+  "bytes": 14253,
+  "created": "2026-12-22T17:38:33",
+  "hash": "31580bf16b87",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "mJdObPpM61dpIAy5HjPq",
+  "text": "Ayer.",
+  "voice_id": "bhgqRDLyu59DnGyrLFoz",
+  "voice_name": "Patricia"
+ },
+ "es/dress_owner/e7_a_fall2": {
+  "bytes": 21776,
+  "created": "2026-12-22T17:38:33",
+  "hash": "193c44f9aed7",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "9uCRRmN3hUyN2KoTVT8B",
+  "text": "Hace dos días.",
+  "voice_id": "bhgqRDLyu59DnGyrLFoz",
+  "voice_name": "Patricia"
+ },
+ "es/dress_owner/e7_a_fall3": {
+  "bytes": 24284,
+  "created": "2026-12-22T17:38:33",
+  "hash": "d71643622025",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "a3RKqdiFgR9RqJkhRon9",
+  "text": "La semana pasada.",
+  "voice_id": "bhgqRDLyu59DnGyrLFoz",
+  "voice_name": "Patricia"
+ },
+ "es/dress_owner/e7_a_kind": {
+  "bytes": 18851,
+  "created": "2026-12-22T17:38:34",
+  "hash": "f830a62b9654",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "FiCorGzxWydgAKRuCUUz",
+  "text": "Más o menos.",
+  "voice_id": "bhgqRDLyu59DnGyrLFoz",
+  "voice_name": "Patricia"
+ },
+ "es/dress_owner/e7_a_long1": {
+  "bytes": 26374,
+  "created": "2026-12-22T17:38:33",
+  "hash": "3d694638d50f",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "b9JOtwKEyWFkrCv6tgJi",
+  "text": "Desde hace dos días.",
+  "voice_id": "bhgqRDLyu59DnGyrLFoz",
+  "voice_name": "Patricia"
+ },
+ "es/dress_owner/e7_a_long2": {
+  "bytes": 26374,
+  "created": "2026-12-22T17:38:33",
+  "hash": "97d6d5733edc",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "6LM0BOqhIjrxah3roda4",
+  "text": "Desde hace tres días.",
+  "voice_id": "bhgqRDLyu59DnGyrLFoz",
+  "voice_name": "Patricia"
+ },
+ "es/dress_owner/e7_a_long3": {
+  "bytes": 27210,
+  "created": "2026-12-22T17:38:33",
+  "hash": "b58da90f413d",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "PNLadge9CDHDDpWgbuJt",
+  "text": "Desde hace cuatro días.",
+  "voice_id": "bhgqRDLyu59DnGyrLFoz",
+  "voice_name": "Patricia"
+ },
+ "es/dress_owner/e7_a_long4": {
+  "bytes": 24702,
+  "created": "2026-12-22T17:38:34",
+  "hash": "85c23e2bdb68",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "bQ6ZDsL6JAiUAUOrEL7M",
+  "text": "Desde hace cinco días.",
+  "voice_id": "bhgqRDLyu59DnGyrLFoz",
+  "voice_name": "Patricia"
+ },
+ "es/dress_owner/e7_a_long5": {
+  "bytes": 25538,
+  "created": "2026-12-22T17:38:34",
+  "hash": "b7d15913a9cd",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "9EYRRQtmQixC6YUWDS6O",
+  "text": "Desde hace una semana.",
+  "voice_id": "bhgqRDLyu59DnGyrLFoz",
+  "voice_name": "Patricia"
+ },
+ "es/dress_owner/e7_a_long6": {
+  "bytes": 27628,
+  "created": "2026-12-22T17:38:34",
+  "hash": "15aca20411c2",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "IqmfOBs9jgJxdfRlhSSQ",
+  "text": "Desde hace dos semanas.",
+  "voice_id": "bhgqRDLyu59DnGyrLFoz",
+  "voice_name": "Patricia"
+ },
+ "es/dress_owner/e7_a_no": {
+  "bytes": 11327,
+  "created": "2026-12-22T17:38:34",
+  "hash": "6cb4c34074d3",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "Sf3MyWXs9BEJEEOgYYwc",
+  "text": "No.",
+  "voice_id": "bhgqRDLyu59DnGyrLFoz",
+  "voice_name": "Patricia"
+ },
+ "es/dress_owner/e7_a_yes": {
+  "bytes": 12999,
+  "created": "2026-12-22T17:38:34",
+  "hash": "2da9b61b18c4",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "Xsygb6i9BdTeFP8BPANv",
+  "text": "Sí.",
+  "voice_id": "bhgqRDLyu59DnGyrLFoz",
+  "voice_name": "Patricia"
+ },
  "es/dress_owner/e7_allergy": {
   "bytes": 20941,
   "created": "2026-12-21T12:16:08",
@@ -9026,6 +9306,16 @@
   "model_id": "eleven_multilingual_v2",
   "request_id": "zlMf5y95KqRMibKLRhbZ",
   "text": "No, doctor. Eso es todo.",
+  "voice_id": "bhgqRDLyu59DnGyrLFoz",
+  "voice_name": "Patricia"
+ },
+ "es/dress_owner/e7_photo": {
+  "bytes": 20941,
+  "created": "2026-12-22T15:34:27",
+  "hash": "b7a61b24039e",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "lcY0dy3Kq5HiZ9URhXBC",
+  "text": "Tengo una foto.",
   "voice_id": "bhgqRDLyu59DnGyrLFoz",
   "voice_name": "Patricia"
  },
@@ -10269,6 +10559,126 @@
   "voice_id": "aYQAm4rWuigkeuRA5i92",
   "voice_name": "grandma aurora"
  },
+ "es/isabella/e7_a_fall1": {
+  "bytes": 15089,
+  "created": "2026-12-22T17:38:25",
+  "hash": "7e2639987d5e",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "cGnb23zSSTuJqZmLAqaI",
+  "text": "Ayer.",
+  "voice_id": "aYQAm4rWuigkeuRA5i92",
+  "voice_name": "grandma aurora"
+ },
+ "es/isabella/e7_a_fall2": {
+  "bytes": 30972,
+  "created": "2026-12-22T17:38:25",
+  "hash": "956da78791e7",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "q4SYnmDOIYqh7gwFhVg1",
+  "text": "Hace dos días.",
+  "voice_id": "aYQAm4rWuigkeuRA5i92",
+  "voice_name": "grandma aurora"
+ },
+ "es/isabella/e7_a_fall3": {
+  "bytes": 30972,
+  "created": "2026-12-22T17:38:25",
+  "hash": "14568a87948e",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "VPHpHpcv7KBnrliOpFMX",
+  "text": "La semana pasada.",
+  "voice_id": "aYQAm4rWuigkeuRA5i92",
+  "voice_name": "grandma aurora"
+ },
+ "es/isabella/e7_a_kind": {
+  "bytes": 24284,
+  "created": "2026-12-22T17:38:27",
+  "hash": "9e2346ead0c0",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "bOqeO3LW3NTJuglvNSFf",
+  "text": "Más o menos.",
+  "voice_id": "aYQAm4rWuigkeuRA5i92",
+  "voice_name": "grandma aurora"
+ },
+ "es/isabella/e7_a_long1": {
+  "bytes": 32225,
+  "created": "2026-12-22T17:38:26",
+  "hash": "66e7a2ecd05e",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "4NeY2AOXAEe46TCG7mJa",
+  "text": "Desde hace dos días.",
+  "voice_id": "aYQAm4rWuigkeuRA5i92",
+  "voice_name": "grandma aurora"
+ },
+ "es/isabella/e7_a_long2": {
+  "bytes": 35151,
+  "created": "2026-12-22T17:38:26",
+  "hash": "e65609c37c99",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "1KLtHlTzADTjbxrYJx7Z",
+  "text": "Desde hace tres días.",
+  "voice_id": "aYQAm4rWuigkeuRA5i92",
+  "voice_name": "grandma aurora"
+ },
+ "es/isabella/e7_a_long3": {
+  "bytes": 36823,
+  "created": "2026-12-22T17:38:26",
+  "hash": "3a50e2f4fc99",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "iLfupFcZvXcsghm7iozL",
+  "text": "Desde hace cuatro días.",
+  "voice_id": "aYQAm4rWuigkeuRA5i92",
+  "voice_name": "grandma aurora"
+ },
+ "es/isabella/e7_a_long4": {
+  "bytes": 39749,
+  "created": "2026-12-22T17:38:26",
+  "hash": "96f8a9684ef5",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "EU7r0DbASsHxV5OUVx2J",
+  "text": "Desde hace cinco días.",
+  "voice_id": "aYQAm4rWuigkeuRA5i92",
+  "voice_name": "grandma aurora"
+ },
+ "es/isabella/e7_a_long5": {
+  "bytes": 33061,
+  "created": "2026-12-22T17:38:26",
+  "hash": "ec5a94fb2f20",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "woIgAUdKeIx6LfChXrvC",
+  "text": "Desde hace una semana.",
+  "voice_id": "aYQAm4rWuigkeuRA5i92",
+  "voice_name": "grandma aurora"
+ },
+ "es/isabella/e7_a_long6": {
+  "bytes": 33897,
+  "created": "2026-12-22T17:38:27",
+  "hash": "b16885f37866",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "6BzYac29m6SuOb8ClAot",
+  "text": "Desde hace dos semanas.",
+  "voice_id": "aYQAm4rWuigkeuRA5i92",
+  "voice_name": "grandma aurora"
+ },
+ "es/isabella/e7_a_no": {
+  "bytes": 10910,
+  "created": "2026-12-22T17:38:27",
+  "hash": "90d353ab5d87",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "rwqeg5bA9737QrKf1TJo",
+  "text": "No.",
+  "voice_id": "aYQAm4rWuigkeuRA5i92",
+  "voice_name": "grandma aurora"
+ },
+ "es/isabella/e7_a_yes": {
+  "bytes": 12163,
+  "created": "2026-12-22T17:38:27",
+  "hash": "69195a314794",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "4EfLbyY8H21LCZXBnh35",
+  "text": "Sí.",
+  "voice_id": "aYQAm4rWuigkeuRA5i92",
+  "voice_name": "grandma aurora"
+ },
  "es/isabella/e7_again": {
   "bytes": 27628,
   "created": "2026-12-20T21:00:24",
@@ -10536,6 +10946,16 @@
   "model_id": "eleven_multilingual_v2",
   "request_id": "jTDBbBy8WI9qd7e0w9th",
   "text": "Sí, es un pequeño pícaro.",
+  "voice_id": "aYQAm4rWuigkeuRA5i92",
+  "voice_name": "grandma aurora"
+ },
+ "es/isabella/e7_photo": {
+  "bytes": 27628,
+  "created": "2026-12-22T15:34:27",
+  "hash": "f8fd0587f642",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "vHYrGHNI9m9EBg5C581k",
+  "text": "Tengo una foto.",
   "voice_id": "aYQAm4rWuigkeuRA5i92",
   "voice_name": "grandma aurora"
  },
@@ -13119,6 +13539,156 @@
   "voice_id": "PyiXdGfy8z7Qvqtx4ruL",
   "voice_name": "Brian"
  },
+ "es/jorge/e7_a_fall1": {
+  "bytes": 14253,
+  "created": "2026-12-22T17:38:23",
+  "hash": "17665bd48753",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "u6dJs0zIXZ0GHjXhoQ0L",
+  "text": "Ayer.",
+  "voice_id": "PyiXdGfy8z7Qvqtx4ruL",
+  "voice_name": "Brian"
+ },
+ "es/jorge/e7_a_fall2": {
+  "bytes": 23448,
+  "created": "2026-12-22T17:38:23",
+  "hash": "5ab3d1ebe2e3",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "yiQL9RdNHskoYLRGQcPf",
+  "text": "Hace dos días.",
+  "voice_id": "PyiXdGfy8z7Qvqtx4ruL",
+  "voice_name": "Brian"
+ },
+ "es/jorge/e7_a_fall3": {
+  "bytes": 21776,
+  "created": "2026-12-22T17:38:23",
+  "hash": "29608ff35236",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "j84XpdTYuoC8ZgNSGAu9",
+  "text": "La semana pasada.",
+  "voice_id": "PyiXdGfy8z7Qvqtx4ruL",
+  "voice_name": "Brian"
+ },
+ "es/jorge/e7_a_kind": {
+  "bytes": 18851,
+  "created": "2026-12-22T17:38:25",
+  "hash": "d043c88fcd6b",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "rxFz9qUMROEFx9dKXJvf",
+  "text": "Más o menos.",
+  "voice_id": "PyiXdGfy8z7Qvqtx4ruL",
+  "voice_name": "Brian"
+ },
+ "es/jorge/e7_a_long1": {
+  "bytes": 25538,
+  "created": "2026-12-22T17:38:24",
+  "hash": "d16a74af1418",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "CCJUmv4cbSxlnGOluGwF",
+  "text": "Desde hace dos días.",
+  "voice_id": "PyiXdGfy8z7Qvqtx4ruL",
+  "voice_name": "Brian"
+ },
+ "es/jorge/e7_a_long2": {
+  "bytes": 25538,
+  "created": "2026-12-22T17:38:24",
+  "hash": "8be159d4dbf8",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "ecbUS4NkKc32aEOXi9f3",
+  "text": "Desde hace tres días.",
+  "voice_id": "PyiXdGfy8z7Qvqtx4ruL",
+  "voice_name": "Brian"
+ },
+ "es/jorge/e7_a_long3": {
+  "bytes": 26374,
+  "created": "2026-12-22T17:38:24",
+  "hash": "3806b77f13b8",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "T5uG5kJ0VdMsFZ4n0OdM",
+  "text": "Desde hace cuatro días.",
+  "voice_id": "PyiXdGfy8z7Qvqtx4ruL",
+  "voice_name": "Brian"
+ },
+ "es/jorge/e7_a_long4": {
+  "bytes": 25538,
+  "created": "2026-12-22T17:38:24",
+  "hash": "5a1b50f9c0b8",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "UelY0fqoWbotmuvAaHU0",
+  "text": "Desde hace cinco días.",
+  "voice_id": "PyiXdGfy8z7Qvqtx4ruL",
+  "voice_name": "Brian"
+ },
+ "es/jorge/e7_a_long5": {
+  "bytes": 23448,
+  "created": "2026-12-22T17:38:24",
+  "hash": "32ff099e7302",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "NfyHWUQQtOOuYEt6dQlt",
+  "text": "Desde hace una semana.",
+  "voice_id": "PyiXdGfy8z7Qvqtx4ruL",
+  "voice_name": "Brian"
+ },
+ "es/jorge/e7_a_long6": {
+  "bytes": 27628,
+  "created": "2026-12-22T17:38:24",
+  "hash": "e8f7c315096b",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "WUxIAD9ttfTOsfckLYuq",
+  "text": "Desde hace dos semanas.",
+  "voice_id": "PyiXdGfy8z7Qvqtx4ruL",
+  "voice_name": "Brian"
+ },
+ "es/jorge/e7_a_no": {
+  "bytes": 7566,
+  "created": "2026-12-22T17:38:25",
+  "hash": "f1ed64dd47a2",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "wMOowhANP0SRR2Xlr6x5",
+  "text": "No.",
+  "voice_id": "PyiXdGfy8z7Qvqtx4ruL",
+  "voice_name": "Brian"
+ },
+ "es/jorge/e7_a_often1": {
+  "bytes": 30972,
+  "created": "2026-12-22T17:38:22",
+  "hash": "e3d48fe9eb52",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "5SQpyUrm6IHDhyjBZGid",
+  "text": "Dos o tres veces por semana.",
+  "voice_id": "PyiXdGfy8z7Qvqtx4ruL",
+  "voice_name": "Brian"
+ },
+ "es/jorge/e7_a_often2": {
+  "bytes": 34315,
+  "created": "2026-12-22T17:38:22",
+  "hash": "118ee150c8ba",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "3SRYe7Xyv0BPZSrIoqE3",
+  "text": "Tres o cuatro veces por semana.",
+  "voice_id": "PyiXdGfy8z7Qvqtx4ruL",
+  "voice_name": "Brian"
+ },
+ "es/jorge/e7_a_often3": {
+  "bytes": 24702,
+  "created": "2026-12-22T17:38:23",
+  "hash": "b90bc977e79b",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "q45ei96UFrcqSJq8hWzs",
+  "text": "Todos los días.",
+  "voice_id": "PyiXdGfy8z7Qvqtx4ruL",
+  "voice_name": "Brian"
+ },
+ "es/jorge/e7_a_yes": {
+  "bytes": 12163,
+  "created": "2026-12-22T17:38:25",
+  "hash": "e7a880c89bd7",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "5zGyDy8OWk1JgSRfwWPa",
+  "text": "Sí.",
+  "voice_id": "PyiXdGfy8z7Qvqtx4ruL",
+  "voice_name": "Brian"
+ },
  "es/jorge/e7_again": {
   "bytes": 21776,
   "created": "2026-12-20T21:00:16",
@@ -13296,6 +13866,16 @@
   "model_id": "eleven_multilingual_v2",
   "request_id": "LBNCgh9u9PJKZKm4gMNo",
   "text": "Ahora me duele otra cosa.",
+  "voice_id": "PyiXdGfy8z7Qvqtx4ruL",
+  "voice_name": "Brian"
+ },
+ "es/jorge/e7_photo": {
+  "bytes": 23448,
+  "created": "2026-12-22T15:34:26",
+  "hash": "5d0bd8b8ed2c",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "BB4ca1yW2Qqc7jOIWpjR",
+  "text": "Tengo una foto.",
   "voice_id": "PyiXdGfy8z7Qvqtx4ruL",
   "voice_name": "Brian"
  },
@@ -14719,6 +15299,16 @@
   "voice_id": "qISX2J5G5SLRVbFM18YS",
   "voice_name": "Ricardo Malaga"
  },
+ "es/juan/e7_j_hmm": {
+  "bytes": 20105,
+  "created": "2026-12-22T15:34:26",
+  "hash": "d5c385be8ad0",
+  "model_id": "eleven_v3",
+  "request_id": "gOy5KAXfyb33kH5OLtHW",
+  "text": "[thoughtful, examining something] Hmmmm...",
+  "voice_id": "qISX2J5G5SLRVbFM18YS",
+  "voice_name": "Ricardo Malaga"
+ },
  "es/juan/e7_j_last": {
   "bytes": 34315,
   "created": "2026-12-21T21:15:03",
@@ -14839,6 +15429,36 @@
   "voice_id": "qISX2J5G5SLRVbFM18YS",
   "voice_name": "Ricardo Malaga"
  },
+ "es/juan/e7_j_see1": {
+  "bytes": 25538,
+  "created": "2026-12-22T15:34:26",
+  "hash": "c49fb1dbddd0",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "iI3oo4aH7crnLNEOjMVR",
+  "text": "Ah, sí. Ya veo.",
+  "voice_id": "qISX2J5G5SLRVbFM18YS",
+  "voice_name": "Ricardo Malaga"
+ },
+ "es/juan/e7_j_see2": {
+  "bytes": 27628,
+  "created": "2026-12-22T15:34:26",
+  "hash": "785983ba357f",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "wQJyr7voqilcLnOInm7c",
+  "text": "Sí, sí. Entiendo.",
+  "voice_id": "qISX2J5G5SLRVbFM18YS",
+  "voice_name": "Ricardo Malaga"
+ },
+ "es/juan/e7_j_see3": {
+  "bytes": 35987,
+  "created": "2026-12-22T15:34:26",
+  "hash": "971dc76b9b53",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "SX1VEtVTsgwNnpivuEnk",
+  "text": "Ajá. Eso lo explica todo.",
+  "voice_id": "qISX2J5G5SLRVbFM18YS",
+  "voice_name": "Ricardo Malaga"
+ },
  "es/juan/e7_j_sit": {
   "bytes": 28464,
   "created": "2026-12-20T21:00:02",
@@ -14889,6 +15509,56 @@
   "voice_id": "qISX2J5G5SLRVbFM18YS",
   "voice_name": "Ricardo Malaga"
  },
+ "es/juan/e7_q_exercise": {
+  "bytes": 22612,
+  "created": "2026-12-22T17:38:20",
+  "hash": "51dd61631410",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "GotXyUbrUiOmc2ZbmerB",
+  "text": "¿Hace ejercicio?",
+  "voice_id": "qISX2J5G5SLRVbFM18YS",
+  "voice_name": "Ricardo Malaga"
+ },
+ "es/juan/e7_q_fall": {
+  "bytes": 20941,
+  "created": "2026-12-22T17:38:19",
+  "hash": "3606d618a19f",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "8kMKE4KSUBSdnwwVpdL0",
+  "text": "¿Cuándo se cayó?",
+  "voice_id": "qISX2J5G5SLRVbFM18YS",
+  "voice_name": "Ricardo Malaga"
+ },
+ "es/juan/e7_q_long": {
+  "bytes": 32225,
+  "created": "2026-12-22T17:38:19",
+  "hash": "02247c3dc1fa",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "dsCSny0VhJhCmw7jEaf8",
+  "text": "¿Desde hace cuánto se siente mal?",
+  "voice_id": "qISX2J5G5SLRVbFM18YS",
+  "voice_name": "Ricardo Malaga"
+ },
+ "es/juan/e7_q_often": {
+  "bytes": 27628,
+  "created": "2026-12-22T17:38:19",
+  "hash": "7f85fc8e84cb",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "uQu9Y9Wn5bMSXFUwX9w6",
+  "text": "¿Con qué frecuencia juega?",
+  "voice_id": "qISX2J5G5SLRVbFM18YS",
+  "voice_name": "Ricardo Malaga"
+ },
+ "es/juan/e7_q_sleep": {
+  "bytes": 18015,
+  "created": "2026-12-22T17:38:20",
+  "hash": "6f75ecb79f05",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "ZFjn4rIT4lQ0Msyx3DWf",
+  "text": "¿Duerme bien?",
+  "voice_id": "qISX2J5G5SLRVbFM18YS",
+  "voice_name": "Ricardo Malaga"
+ },
  "es/juan/e7_que": {
   "bytes": 19687,
   "created": "2026-12-20T21:00:00",
@@ -14896,6 +15566,116 @@
   "model_id": "eleven_multilingual_v2",
   "request_id": "P78t7yxiePV5EChppQIV",
   "text": "¿Qué le pasa?",
+  "voice_id": "qISX2J5G5SLRVbFM18YS",
+  "voice_name": "Ricardo Malaga"
+ },
+ "es/juan/e7_rx_baseball": {
+  "bytes": 20523,
+  "created": "2026-12-22T17:38:20",
+  "hash": "ff49b45638ec",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "Y769zl3FLpabCZwxpb74",
+  "text": "Menos béisbol.",
+  "voice_id": "qISX2J5G5SLRVbFM18YS",
+  "voice_name": "Ricardo Malaga"
+ },
+ "es/juan/e7_rx_exercise": {
+  "bytes": 24702,
+  "created": "2026-12-22T17:38:22",
+  "hash": "c15230ceea0d",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "g8p61f9ZuS57dMYafsPL",
+  "text": "Haga más ejercicio.",
+  "voice_id": "qISX2J5G5SLRVbFM18YS",
+  "voice_name": "Ricardo Malaga"
+ },
+ "es/juan/e7_rx_floors": {
+  "bytes": 39749,
+  "created": "2026-12-22T17:38:21",
+  "hash": "6c83ea1726d2",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "Gsv27DPdAKXeXu46GUmy",
+  "text": "Tenga cuidado con los pisos resbalosos.",
+  "voice_id": "qISX2J5G5SLRVbFM18YS",
+  "voice_name": "Ricardo Malaga"
+ },
+ "es/juan/e7_rx_fluids": {
+  "bytes": 27628,
+  "created": "2026-12-22T17:38:21",
+  "hash": "a648d7e26da1",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "sjdLciOvOwU1n1aytxF0",
+  "text": "Beba muchos líquidos.",
+  "voice_id": "qISX2J5G5SLRVbFM18YS",
+  "voice_name": "Ricardo Malaga"
+ },
+ "es/juan/e7_rx_medicine": {
+  "bytes": 24284,
+  "created": "2026-12-22T17:38:20",
+  "hash": "263931ee0560",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "IcMPLPsbTmscXercAvoF",
+  "text": "Tome su medicina.",
+  "voice_id": "qISX2J5G5SLRVbFM18YS",
+  "voice_name": "Ricardo Malaga"
+ },
+ "es/juan/e7_rx_rest": {
+  "bytes": 23448,
+  "created": "2026-12-22T17:38:22",
+  "hash": "a8f30ee4ef6e",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "BumJHjRFq50iLBSL42mK",
+  "text": "Descanse mucho.",
+  "voice_id": "qISX2J5G5SLRVbFM18YS",
+  "voice_name": "Ricardo Malaga"
+ },
+ "es/juan/e7_rx_shoes": {
+  "bytes": 30972,
+  "created": "2026-12-22T17:38:21",
+  "hash": "d4d0163d6caa",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "Ce34uOXdMlqCfPRSFQjs",
+  "text": "Use zapatos con buen agarre.",
+  "voice_id": "qISX2J5G5SLRVbFM18YS",
+  "voice_name": "Ricardo Malaga"
+ },
+ "es/juan/e7_rx_sleep": {
+  "bytes": 21776,
+  "created": "2026-12-22T17:38:22",
+  "hash": "f7b90d305a35",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "yv6wjthcYZkTLvigAyrF",
+  "text": "Descanse más.",
+  "voice_id": "qISX2J5G5SLRVbFM18YS",
+  "voice_name": "Ricardo Malaga"
+ },
+ "es/juan/e7_rx_soccer": {
+  "bytes": 19687,
+  "created": "2026-12-22T17:38:20",
+  "hash": "e665f7bc5149",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "8bQtUWwGluzpUFoB2aNS",
+  "text": "Menos fútbol.",
+  "voice_id": "qISX2J5G5SLRVbFM18YS",
+  "voice_name": "Ricardo Malaga"
+ },
+ "es/juan/e7_rx_stretch": {
+  "bytes": 29300,
+  "created": "2026-12-22T17:38:20",
+  "hash": "c4b458269a1b",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "QNdCxqWf2wymulEGg7WF",
+  "text": "Estírese antes de jugar.",
+  "voice_id": "qISX2J5G5SLRVbFM18YS",
+  "voice_name": "Ricardo Malaga"
+ },
+ "es/juan/e7_rx_yoga": {
+  "bytes": 20941,
+  "created": "2026-12-22T17:38:22",
+  "hash": "706c9b7f4b66",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "DPHfG5PnMBcIKwO9iCZi",
+  "text": "Pruebe el yoga.",
   "voice_id": "qISX2J5G5SLRVbFM18YS",
   "voice_name": "Ricardo Malaga"
  },
@@ -18149,6 +18929,126 @@
   "voice_id": "g10k86KeEUyBqW9lcKYg",
   "voice_name": "lizy"
  },
+ "es/lucia/e7_a_fall1": {
+  "bytes": 12999,
+  "created": "2026-12-22T17:38:27",
+  "hash": "d4c1a4219f53",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "wZtc5gqxqvn41ICLtAnw",
+  "text": "Ayer.",
+  "voice_id": "g10k86KeEUyBqW9lcKYg",
+  "voice_name": "lizy"
+ },
+ "es/lucia/e7_a_fall2": {
+  "bytes": 21776,
+  "created": "2026-12-22T17:38:28",
+  "hash": "893e401d4b10",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "WUgN9jJ67GnXKsdCmHHX",
+  "text": "Hace dos días.",
+  "voice_id": "g10k86KeEUyBqW9lcKYg",
+  "voice_name": "lizy"
+ },
+ "es/lucia/e7_a_fall3": {
+  "bytes": 24284,
+  "created": "2026-12-22T17:38:28",
+  "hash": "7fef7a9fb03e",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "RMuq9fkIIOqxUFiNkD8S",
+  "text": "La semana pasada.",
+  "voice_id": "g10k86KeEUyBqW9lcKYg",
+  "voice_name": "lizy"
+ },
+ "es/lucia/e7_a_kind": {
+  "bytes": 20941,
+  "created": "2026-12-22T17:38:29",
+  "hash": "f20ad95d8569",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "H0ALvNg97My0RKy0pz1H",
+  "text": "Más o menos.",
+  "voice_id": "g10k86KeEUyBqW9lcKYg",
+  "voice_name": "lizy"
+ },
+ "es/lucia/e7_a_long1": {
+  "bytes": 25538,
+  "created": "2026-12-22T17:38:28",
+  "hash": "d67f4e2c27b0",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "jKb4WpPzHOj1adZkRlBf",
+  "text": "Desde hace dos días.",
+  "voice_id": "g10k86KeEUyBqW9lcKYg",
+  "voice_name": "lizy"
+ },
+ "es/lucia/e7_a_long2": {
+  "bytes": 24702,
+  "created": "2026-12-22T17:38:28",
+  "hash": "320753a34dd9",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "yTkA6hXNoEQBbQNSrPkh",
+  "text": "Desde hace tres días.",
+  "voice_id": "g10k86KeEUyBqW9lcKYg",
+  "voice_name": "lizy"
+ },
+ "es/lucia/e7_a_long3": {
+  "bytes": 25538,
+  "created": "2026-12-22T17:38:28",
+  "hash": "2a8b2b66f42d",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "hFHtYfq1UXoHCGg1Nu9m",
+  "text": "Desde hace cuatro días.",
+  "voice_id": "g10k86KeEUyBqW9lcKYg",
+  "voice_name": "lizy"
+ },
+ "es/lucia/e7_a_long4": {
+  "bytes": 24702,
+  "created": "2026-12-22T17:38:29",
+  "hash": "f50906ea8cb6",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "4WHg9s8N8ZygLedTyBRu",
+  "text": "Desde hace cinco días.",
+  "voice_id": "g10k86KeEUyBqW9lcKYg",
+  "voice_name": "lizy"
+ },
+ "es/lucia/e7_a_long5": {
+  "bytes": 24702,
+  "created": "2026-12-22T17:38:29",
+  "hash": "784e32e65d36",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "PT1iIUOFPBYVLV4iHg2m",
+  "text": "Desde hace una semana.",
+  "voice_id": "g10k86KeEUyBqW9lcKYg",
+  "voice_name": "lizy"
+ },
+ "es/lucia/e7_a_long6": {
+  "bytes": 23448,
+  "created": "2026-12-22T17:38:29",
+  "hash": "faa07e3aac42",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "KpMbQF9SHrAkoDL8HLEM",
+  "text": "Desde hace dos semanas.",
+  "voice_id": "g10k86KeEUyBqW9lcKYg",
+  "voice_name": "lizy"
+ },
+ "es/lucia/e7_a_no": {
+  "bytes": 10074,
+  "created": "2026-12-22T17:38:29",
+  "hash": "a74c1a9e615e",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "axq8axnA04lUIHIH6hw8",
+  "text": "No.",
+  "voice_id": "g10k86KeEUyBqW9lcKYg",
+  "voice_name": "lizy"
+ },
+ "es/lucia/e7_a_yes": {
+  "bytes": 12163,
+  "created": "2026-12-22T17:38:29",
+  "hash": "b83b697321de",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "HC9edXE7UDLRDcmT0Ise",
+  "text": "Sí.",
+  "voice_id": "g10k86KeEUyBqW9lcKYg",
+  "voice_name": "lizy"
+ },
  "es/lucia/e7_again": {
   "bytes": 22612,
   "created": "2026-12-20T21:00:32",
@@ -18336,6 +19236,16 @@
   "model_id": "eleven_multilingual_v2",
   "request_id": "gifiyOMe2ItyAbgB5sHs",
   "text": "Ahora me duele otra cosa.",
+  "voice_id": "g10k86KeEUyBqW9lcKYg",
+  "voice_name": "lizy"
+ },
+ "es/lucia/e7_photo": {
+  "bytes": 19687,
+  "created": "2026-12-22T15:34:27",
+  "hash": "cc9bb6e69780",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "AUZIUwbd02kW7Nq6bnCY",
+  "text": "Tengo una foto.",
   "voice_id": "g10k86KeEUyBqW9lcKYg",
   "voice_name": "lizy"
  },
@@ -18939,6 +19849,126 @@
   "voice_id": "WMpAKHr8NOKA29XOHZkk",
   "voice_name": "Mateo"
  },
+ "es/manuel/e7_a_fall1": {
+  "bytes": 16761,
+  "created": "2026-12-22T17:38:35",
+  "hash": "dbe343115918",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "IJKKQvAM8X8zTFWruqqQ",
+  "text": "Ayer.",
+  "voice_id": "WMpAKHr8NOKA29XOHZkk",
+  "voice_name": "Mateo"
+ },
+ "es/manuel/e7_a_fall2": {
+  "bytes": 19687,
+  "created": "2026-12-22T17:38:35",
+  "hash": "cc3e03dcfa11",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "6WEOVt7FvPryzamzETyF",
+  "text": "Hace dos días.",
+  "voice_id": "WMpAKHr8NOKA29XOHZkk",
+  "voice_name": "Mateo"
+ },
+ "es/manuel/e7_a_fall3": {
+  "bytes": 20941,
+  "created": "2026-12-22T17:38:35",
+  "hash": "2e57541494c8",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "yF6woMHj2DYl2TdkzwCq",
+  "text": "La semana pasada.",
+  "voice_id": "WMpAKHr8NOKA29XOHZkk",
+  "voice_name": "Mateo"
+ },
+ "es/manuel/e7_a_kind": {
+  "bytes": 16761,
+  "created": "2026-12-22T17:38:36",
+  "hash": "1f463c23de98",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "UDZAAoQvQHBKbCk4MTw1",
+  "text": "Más o menos.",
+  "voice_id": "WMpAKHr8NOKA29XOHZkk",
+  "voice_name": "Mateo"
+ },
+ "es/manuel/e7_a_long1": {
+  "bytes": 24702,
+  "created": "2026-12-22T17:38:35",
+  "hash": "4275d15930af",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "dD7Doy5Se6ZccaLZXK7A",
+  "text": "Desde hace dos días.",
+  "voice_id": "WMpAKHr8NOKA29XOHZkk",
+  "voice_name": "Mateo"
+ },
+ "es/manuel/e7_a_long2": {
+  "bytes": 23448,
+  "created": "2026-12-22T17:38:35",
+  "hash": "227d2f7d0f68",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "9DPeYdT94jhuiaSyXYvn",
+  "text": "Desde hace tres días.",
+  "voice_id": "WMpAKHr8NOKA29XOHZkk",
+  "voice_name": "Mateo"
+ },
+ "es/manuel/e7_a_long3": {
+  "bytes": 24702,
+  "created": "2026-12-22T17:38:35",
+  "hash": "c08f1de1ee41",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "wMZED1qMZ32SnB3xTsjw",
+  "text": "Desde hace cuatro días.",
+  "voice_id": "WMpAKHr8NOKA29XOHZkk",
+  "voice_name": "Mateo"
+ },
+ "es/manuel/e7_a_long4": {
+  "bytes": 25538,
+  "created": "2026-12-22T17:38:36",
+  "hash": "851346965357",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "RhWRjmYSDKQYS0r5oLIz",
+  "text": "Desde hace cinco días.",
+  "voice_id": "WMpAKHr8NOKA29XOHZkk",
+  "voice_name": "Mateo"
+ },
+ "es/manuel/e7_a_long5": {
+  "bytes": 22612,
+  "created": "2026-12-22T17:38:36",
+  "hash": "2cc25f1618ab",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "nGGo1rAWXaiE33HsTvhI",
+  "text": "Desde hace una semana.",
+  "voice_id": "WMpAKHr8NOKA29XOHZkk",
+  "voice_name": "Mateo"
+ },
+ "es/manuel/e7_a_long6": {
+  "bytes": 24284,
+  "created": "2026-12-22T17:38:36",
+  "hash": "00b2cb815a85",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "Ak1DrPVJwwdj6BUHq67P",
+  "text": "Desde hace dos semanas.",
+  "voice_id": "WMpAKHr8NOKA29XOHZkk",
+  "voice_name": "Mateo"
+ },
+ "es/manuel/e7_a_no": {
+  "bytes": 10910,
+  "created": "2026-12-22T17:38:36",
+  "hash": "d7e4fb16c428",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "2QSPPX8GqO0gnTXDespB",
+  "text": "No.",
+  "voice_id": "WMpAKHr8NOKA29XOHZkk",
+  "voice_name": "Mateo"
+ },
+ "es/manuel/e7_a_yes": {
+  "bytes": 10074,
+  "created": "2026-12-22T17:38:36",
+  "hash": "3d3cec6e4b73",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "1r2oFBkUfRekMoKF7R9c",
+  "text": "Sí.",
+  "voice_id": "WMpAKHr8NOKA29XOHZkk",
+  "voice_name": "Mateo"
+ },
  "es/manuel/e7_again": {
   "bytes": 18851,
   "created": "2026-12-20T21:00:54",
@@ -19076,6 +20106,16 @@
   "model_id": "eleven_multilingual_v2",
   "request_id": "D6uPAS3hoTzVBZ91MBy1",
   "text": "Ahora me duele otra cosa.",
+  "voice_id": "WMpAKHr8NOKA29XOHZkk",
+  "voice_name": "Mateo"
+ },
+ "es/manuel/e7_photo": {
+  "bytes": 19687,
+  "created": "2026-12-22T15:34:28",
+  "hash": "346880a441e4",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "YHRAWHTk0k7B8bf4vHdY",
+  "text": "Tengo una foto.",
   "voice_id": "WMpAKHr8NOKA29XOHZkk",
   "voice_name": "Mateo"
  },

@@ -4,6 +4,49 @@
 
 [resource]
 script = ExtResource("1_man3")
+head_sprites = {
+"Amused": "res://art/npc/man3/head/man3_Amused.png",
+"Angry": "res://art/npc/man3/head/man3_Angry.png",
+"Asleep": "res://art/npc/man3/head/man3_Asleep.png",
+"Happy": "res://art/npc/man3/head/man3_Happy.png",
+"Laughing": "res://art/npc/man3/head/man3_Laughing.png",
+"Mad": "res://art/npc/man3/head/man3_Mad.png",
+"Mischief": "res://art/npc/man3/head/man3_Mischief.png",
+"Neutral": "res://art/npc/man3/head/man3_Neutral.png",
+"NeutralFacing": "res://art/npc/man3/head/man3_NeutralFacing.png",
+"ProfileSilent": "res://art/npc/man3/head/man3_ProfileSilent.png",
+"ProfileTalk": "res://art/npc/man3/head/man3_ProfileTalk.png",
+"Sad": "res://art/npc/man3/head/man3_Sad.png",
+"Sick": "res://art/npc/man3/head/man3_Sick.png",
+"Startled": "res://art/npc/man3/head/man3_Startled.png",
+"TalkHappy": "res://art/npc/man3/head/man3_TalkHappy.png",
+"TalkMad": "res://art/npc/man3/head/man3_TalkMad.png",
+"TalkNeutral": "res://art/npc/man3/head/man3_TalkNeutral.png",
+"TalkSad": "res://art/npc/man3/head/man3_TalkSad.png",
+"Tired": "res://art/npc/man3/head/man3_Tired.png",
+"Worried": "res://art/npc/man3/head/man3_Worried.png"
+}
+body_sprites = {
+"Accept": "res://art/npc/man3/body/man3_Accept.png",
+"ArmsCrossed": "res://art/npc/man3/body/man3_ArmsCrossed.png",
+"Give": "res://art/npc/man3/body/man3_Give.png",
+"Handshake": "res://art/npc/man3/body/man3_Handshake.png",
+"Joy": "res://art/npc/man3/body/man3_Joy.png",
+"Neutral": "res://art/npc/man3/body/man3_Neutral.png",
+"Point": "res://art/npc/man3/body/man3_Point.png",
+"PointAtSelf": "res://art/npc/man3/body/man3_PointAtSelf.png",
+"PointDown": "res://art/npc/man3/body/man3_PointDown.png",
+"Shrug": "res://art/npc/man3/body/man3_Shrug.png",
+"SideNeutral": "res://art/npc/man3/body/man3_SideNeutral.png",
+"SidePoint": "res://art/npc/man3/body/man3_SidePoint.png",
+"SitFacing": "res://art/npc/man3/body/man3_SitFacing.png",
+"SitIsometric": "res://art/npc/man3/body/man3_SitIsometric.png",
+"SitProfile": "res://art/npc/man3/body/man3_SitProfile.png",
+"Wave": "res://art/npc/man3/body/man3_Wave.png"
+}
+full_sprites = {
+"Distressed": "res://art/npc/man3/full/man3_Distressed.png"
+}
 head_offsets = {
 "Amused": {
 "Accept": Vector2(-16, -662),
@@ -178,7 +221,7 @@ head_offsets = {
 "PointAtSelf": Vector2(-16, -684),
 "PointDown": Vector2(-16, -662),
 "Shrug": Vector2(-16, -650),
-"SideNeutral": Vector2(-16, -662),
+"SideNeutral": Vector2(55, -612),
 "SidePoint": Vector2(-16, -662),
 "SitFacing": Vector2(-16, -662),
 "SitIsometric": Vector2(-16, -662),
@@ -728,50 +771,8 @@ head_scales = {
 "Wave": 1.0
 }
 }
-head_sprites = {
-"Amused": "res://art/npc/man3/head/man3_Amused.png",
-"Angry": "res://art/npc/man3/head/man3_Angry.png",
-"Asleep": "res://art/npc/man3/head/man3_Asleep.png",
-"Happy": "res://art/npc/man3/head/man3_Happy.png",
-"Laughing": "res://art/npc/man3/head/man3_Laughing.png",
-"Mad": "res://art/npc/man3/head/man3_Mad.png",
-"Mischief": "res://art/npc/man3/head/man3_Mischief.png",
-"Neutral": "res://art/npc/man3/head/man3_Neutral.png",
-"NeutralFacing": "res://art/npc/man3/head/man3_NeutralFacing.png",
-"ProfileSilent": "res://art/npc/man3/head/man3_ProfileSilent.png",
-"ProfileTalk": "res://art/npc/man3/head/man3_ProfileTalk.png",
-"Sad": "res://art/npc/man3/head/man3_Sad.png",
-"Sick": "res://art/npc/man3/head/man3_Sick.png",
-"Startled": "res://art/npc/man3/head/man3_Startled.png",
-"TalkHappy": "res://art/npc/man3/head/man3_TalkHappy.png",
-"TalkMad": "res://art/npc/man3/head/man3_TalkMad.png",
-"TalkNeutral": "res://art/npc/man3/head/man3_TalkNeutral.png",
-"TalkSad": "res://art/npc/man3/head/man3_TalkSad.png",
-"Tired": "res://art/npc/man3/head/man3_Tired.png",
-"Worried": "res://art/npc/man3/head/man3_Worried.png"
-}
-body_sprites = {
-"Accept": "res://art/npc/man3/body/man3_Accept.png",
-"ArmsCrossed": "res://art/npc/man3/body/man3_ArmsCrossed.png",
-"Give": "res://art/npc/man3/body/man3_Give.png",
-"Handshake": "res://art/npc/man3/body/man3_Handshake.png",
-"Joy": "res://art/npc/man3/body/man3_Joy.png",
-"Neutral": "res://art/npc/man3/body/man3_Neutral.png",
-"Point": "res://art/npc/man3/body/man3_Point.png",
-"PointAtSelf": "res://art/npc/man3/body/man3_PointAtSelf.png",
-"PointDown": "res://art/npc/man3/body/man3_PointDown.png",
-"Shrug": "res://art/npc/man3/body/man3_Shrug.png",
-"SideNeutral": "res://art/npc/man3/body/man3_SideNeutral.png",
-"SidePoint": "res://art/npc/man3/body/man3_SidePoint.png",
-"SitFacing": "res://art/npc/man3/body/man3_SitFacing.png",
-"SitIsometric": "res://art/npc/man3/body/man3_SitIsometric.png",
-"SitProfile": "res://art/npc/man3/body/man3_SitProfile.png",
-"Wave": "res://art/npc/man3/body/man3_Wave.png"
-}
-full_sprites = {
-"Distressed": "res://art/npc/man3/full/man3_Distressed.png"
-}
 poses = {
+"annoyed": ["ArmsCrossed", "Mad", "TalkMad"],
 "arms_crossed": ["ArmsCrossed", "Neutral", "TalkNeutral"],
 "asking": ["Accept", "Neutral", "TalkNeutral"],
 "asleep": ["Neutral", "Asleep", "Asleep"],
@@ -781,6 +782,7 @@ poses = {
 "introducing": ["PointAtSelf", "Happy", "TalkHappy"],
 "laughing": ["Neutral", "Laughing", "Laughing"],
 "oops": ["Shrug", "Startled", "TalkNeutral"],
+"outraged": ["Shrug", "Mad", "TalkMad"],
 "pleased": ["Joy", "Happy", "TalkHappy"],
 "pointing": ["Point", "Neutral", "TalkNeutral"],
 "pointing_down": ["PointDown", "Neutral", "TalkNeutral"],

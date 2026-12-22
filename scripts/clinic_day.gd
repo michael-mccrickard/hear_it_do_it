@@ -27,11 +27,13 @@ extends Node2D
 ## exam room fades in (ClinicExam), the patient on the table and Juan on the
 ## stool. He checks ("¿Le duele la rodilla?" / "Sí, doctor."), the patient shows a
 ## photo of what happened on the board ("Tengo una foto.", _show_photo; not if
-## they don't know), which he turns to look at, and then he turns to the
+## they don't know), which he turns to look at, he asks them something about it
+## without turning around ("¿Cuándo se cayó?" / "Ayer.", _consult), and then he turns to the
 ## player as the supply cabinet opens in the bar, and lists the remedies in one
 ## go ("Por favor, dale el hielo y la venda."); each item clicked goes
 ## straight to the patient, in any order (the wrong item: "No, eso no."); they
-## line up on the patient, the thermometer in their mouth. He turns back. Then
+## line up on the patient, the thermometer in their mouth. He turns back and
+## prescribes something ("Tenga cuidado con los pisos resbalosos."). Then
 ## "¿Algún otro problema?": "No, doctor. Eso es todo.", or a second complaint,
 ## which goes the same way as at the desk, on the chart in the exam room, and
 ## gets its own remedies. Back in the waiting room the door opens, both come
@@ -65,9 +67,13 @@ signal _solved
 ## The chart on the desk: its top left.
 @export var chart_position := Vector2(928, 170)
 ## A patient's photo in the exam room: how long Juan looks before he says
-## something, and how long it stays after that.
+## something, and how long it stays after that if he has no questions.
 @export var photo_look_s := 0.8
 @export var photo_hold_s := 1.4
+## Juan's questions in the exam room: the pause before each one (and after the
+## last answer), and before each answer.
+@export var question_gap_s := 0.6
+@export var answer_gap_s := 0.25
 ## Canela beside the desk, and her height.
 @export var canela_position := Vector2(682, 712)
 @export var canela_height := 135.0
@@ -458,7 +464,7 @@ func _examine(p: Dictionary) -> bool:
 		return false
 	if not await _say(who, [[e7.YES_DOC]]):
 		return false
-	if not await _show_photo(who, p["first"]):
+	if not await _consult(who, p["first"]):
 		return false
 	if not await _treat(p, p["first"]):
 		return false
@@ -479,7 +485,7 @@ func _examine(p: Dictionary) -> bool:
 			return false
 		if not await _ask_more(who, r):
 			return false
-		if not await _show_photo(who, r):
+		if not await _consult(who, r):
 			return false
 		if not await _treat(p, r):
 			return false
@@ -500,8 +506,44 @@ func _examine(p: Dictionary) -> bool:
 	return true
 
 
+## What Juan wants to know about complaint `r` before he treats it: the photo,
+## then his questions, facing the board all along. He's still facing it at the
+## end: _treat turns him straight to the player.
+func _consult(who: String, r: Dictionary) -> bool:
+	if r["c"]["part"] == "pulmones":
+		if not await _wait(0.4):
+			return false
+		if not await _say(e7.JUAN, [[e7.J_BREATHE]]):
+			return false
+		if not await _wait(0.8):
+			return false
+	if not await _show_photo(who, r):
+		return false
+	if not r["asks"].is_empty():
+		_exam.face_board(true)
+		if not await _wait(question_gap_s):
+			return false
+		for ask in r["asks"]:
+			if not await _say(e7.JUAN, [[ask[0]]]):
+				return false
+			if not await _wait(answer_gap_s):
+				return false
+			if not await _say(who, [[ask[1]]]):
+				return false
+			if not await _wait(question_gap_s):
+				return false
+	if r["photo"].is_empty():
+		return true
+	var known := _diagnosis(r["c"])
+	_chart.show_status(known[0], known[1])
+	_chart.lit = false
+	await _chart.hide_photo()
+	return is_inside_tree()
+
+
 ## "Tengo una foto.": the board lights up with the patient's photo of where
-## complaint `r` came from (nothing, if they don't know), and Juan turns to look at it.
+## complaint `r` came from (nothing, if they don't know), and Juan turns to look
+## at it. It stays up for his questions (_consult).
 func _show_photo(who: String, r: Dictionary) -> bool:
 	if r["photo"].is_empty():
 		return true
@@ -518,14 +560,8 @@ func _show_photo(who: String, r: Dictionary) -> bool:
 		return false
 	if not await _say(e7.JUAN, [[r["see"]]]):
 		return false
-	if not await _wait(photo_hold_s):
-		return false
-	_exam.face_board(false)
-	var known := _diagnosis(r["c"])
-	_chart.show_status(known[0], known[1])
-	_chart.lit = false
-	await _chart.hide_photo()
-	return await _wait(0.3)
+	# With nothing to ask, a moment more to look.
+	return not r["asks"].is_empty() or await _wait(photo_hold_s)
 
 
 ## The exam room with `who` on the table fades in over the waiting room; the
@@ -554,16 +590,10 @@ func _open_exam(who: String, hurts: Array, known: Array) -> bool:
 
 ## The remedies for complaint `r`: Juan turns to the player and asks for them
 ## in one list ("Por favor, dale el hielo y la venda."), and turns back to the
-## patient once they have them all.
+## patient once they have them all, with what he prescribes ("Descanse mucho.").
 func _treat(p: Dictionary, r: Dictionary) -> bool:
-	await _wait(0.4)
-	if r["c"]["part"] == "pulmones":
-		if not await _say(e7.JUAN, [[e7.J_BREATHE]]):
-			return false
-		await _wait(0.8)
+	await _wait(0.2)
 	var items: Array = r["items"]
-	if items.is_empty():
-		return true
 	_exam.face_player(true)
 	var list := ClinicPhrases.give_list(p["gender"], items)
 	if not await _give(items, [e7.J_PLEASE] + list, _exam.give.bind(Cast.npc_for(p["who"])), list):
@@ -572,7 +602,11 @@ func _treat(p: Dictionary, r: Dictionary) -> bool:
 	if not await _wait(0.5):
 		return false
 	await _exam.take_thermometer()
-	return is_inside_tree()
+	if not is_inside_tree():
+		return false
+	if not await _say(e7.JUAN, r["rx"].map(func(x): return [x])):
+		return false
+	return await _wait(0.4)
 
 
 ## Everything under the exam room: hidden while it covers it, so nothing there

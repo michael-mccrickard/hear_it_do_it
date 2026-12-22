@@ -1174,6 +1174,7 @@
 [es/juan/e7_j_vet] ¡Pero soy doctor, no veterinario!
 [es/juan/e7_j_rosa] Dale la venda a Rosa.
 [es/juan/e7_j_close] Ya está. ¡Hasta mañana!
+[es/juan/e7_j_hmm] Hmmmm...
 [es/juan/e7_j_heart_ok] Su corazón está bien.
 [es/juan/e7_j_love] ¿Enamorado? ¿De quién?
 [es/juan/e7_j_ayay] ¡Ay, ay, ay!
@@ -1187,6 +1188,25 @@
 [es/juan/e7_j_more1] ¿Alguna otra molestia?
 [es/juan/e7_j_more2] ¿Algún otro problema?
 [es/juan/e7_j_more3] ¿Algún otro síntoma?
+[es/juan/e7_j_see1] Ah, sí. Ya veo.
+[es/juan/e7_j_see2] Sí, sí. Entiendo.
+[es/juan/e7_j_see3] Ajá. Eso lo explica todo.
+[es/juan/e7_q_often] ¿Con qué frecuencia juega?
+[es/juan/e7_q_fall] ¿Cuándo se cayó?
+[es/juan/e7_q_long] ¿Desde hace cuánto se siente mal?
+[es/juan/e7_q_sleep] ¿Duerme bien?
+[es/juan/e7_q_exercise] ¿Hace ejercicio?
+[es/juan/e7_rx_soccer] Menos fútbol.
+[es/juan/e7_rx_baseball] Menos béisbol.
+[es/juan/e7_rx_medicine] Tome su medicina.
+[es/juan/e7_rx_stretch] Estírese antes de jugar.
+[es/juan/e7_rx_floors] Tenga cuidado con los pisos resbalosos.
+[es/juan/e7_rx_shoes] Use zapatos con buen agarre.
+[es/juan/e7_rx_fluids] Beba muchos líquidos.
+[es/juan/e7_rx_rest] Descanse mucho.
+[es/juan/e7_rx_yoga] Pruebe el yoga.
+[es/juan/e7_rx_sleep] Descanse más.
+[es/juan/e7_rx_exercise] Haga más ejercicio.
 [es/juan/e7p_give_m_hielo] Dale el hielo.
 [es/juan/e7p_givelead_m_hielo] Dale el hielo
 [es/juan/e7p_givecomma_m_hielo] Dale el hielo,
@@ -1370,6 +1390,7 @@
 [es/jorge/e7_no_more] No, doctor. Eso es todo.
 [es/jorge/e7_bye] Gracias, doctor. Adiós.
 [es/jorge/e7_bt] Buenas tardes.
+[es/jorge/e7_photo] Tengo una foto.
 [es/jorge/e7_bd] Buenos días.
 [es/jorge/e7_again] ¡Hola otra vez!
 [es/jorge/e7_other] Ahora me duele otra cosa.
@@ -1422,12 +1443,28 @@
 [es/jorge/e7_idk1] No sé.
 [es/jorge/e7_idk2] No sé cómo pasó.
 [es/jorge/e7_idk3] No me preguntes por qué.
+[es/jorge/e7_a_often1] Dos o tres veces por semana.
+[es/jorge/e7_a_often2] Tres o cuatro veces por semana.
+[es/jorge/e7_a_often3] Todos los días.
+[es/jorge/e7_a_fall1] Ayer.
+[es/jorge/e7_a_fall2] Hace dos días.
+[es/jorge/e7_a_fall3] La semana pasada.
+[es/jorge/e7_a_long1] Desde hace dos días.
+[es/jorge/e7_a_long2] Desde hace tres días.
+[es/jorge/e7_a_long3] Desde hace cuatro días.
+[es/jorge/e7_a_long4] Desde hace cinco días.
+[es/jorge/e7_a_long5] Desde hace una semana.
+[es/jorge/e7_a_long6] Desde hace dos semanas.
+[es/jorge/e7_a_yes] Sí.
+[es/jorge/e7_a_no] No.
+[es/jorge/e7_a_kind] Más o menos.
 [es/isabella/e7_there] Sí, ahí.
 [es/isabella/e7_me] ¿Yo? No, no.
 [es/isabella/e7_yes_doc] Sí, doctor.
 [es/isabella/e7_no_more] No, doctor. Eso es todo.
 [es/isabella/e7_bye] Gracias, doctor. Adiós.
 [es/isabella/e7_bt] Buenas tardes.
+[es/isabella/e7_photo] Tengo una foto.
 [es/isabella/e7_bd] Buenos días.
 [es/isabella/e7_again] ¡Hola otra vez!
 [es/isabella/e7_other] Ahora me duele otra cosa.
@@ -1484,12 +1521,25 @@
 [es/isabella/e7_idk1] No sé.
 [es/isabella/e7_idk2] No sé cómo pasó.
 [es/isabella/e7_idk3] No me preguntes por qué.
+[es/isabella/e7_a_fall1] Ayer.
+[es/isabella/e7_a_fall2] Hace dos días.
+[es/isabella/e7_a_fall3] La semana pasada.
+[es/isabella/e7_a_long1] Desde hace dos días.
+[es/isabella/e7_a_long2] Desde hace tres días.
+[es/isabella/e7_a_long3] Desde hace cuatro días.
+[es/isabella/e7_a_long4] Desde hace cinco días.
+[es/isabella/e7_a_long5] Desde hace una semana.
+[es/isabella/e7_a_long6] Desde hace dos semanas.
+[es/isabella/e7_a_yes] Sí.
+[es/isabella/e7_a_no] No.
+[es/isabella/e7_a_kind] Más o menos.
 [es/lucia/e7_there] Sí, ahí.
 [es/lucia/e7_me] ¿Yo? No, no.
 [es/lucia/e7_yes_doc] Sí, doctor.
 [es/lucia/e7_no_more] No, doctor. Eso es todo.
 [es/lucia/e7_bye] Gracias, doctor. Adiós.
 [es/lucia/e7_bt] Buenas tardes.
+[es/lucia/e7_photo] Tengo una foto.
 [es/lucia/e7_bd] Buenos días.
 [es/lucia/e7_again] ¡Hola otra vez!
 [es/lucia/e7_other] Ahora me duele otra cosa.
@@ -1541,6 +1591,18 @@
 [es/lucia/e7_idk1] No sé.
 [es/lucia/e7_idk2] No sé cómo pasó.
 [es/lucia/e7_idk3] No me preguntes por qué.
+[es/lucia/e7_a_fall1] Ayer.
+[es/lucia/e7_a_fall2] Hace dos días.
+[es/lucia/e7_a_fall3] La semana pasada.
+[es/lucia/e7_a_long1] Desde hace dos días.
+[es/lucia/e7_a_long2] Desde hace tres días.
+[es/lucia/e7_a_long3] Desde hace cuatro días.
+[es/lucia/e7_a_long4] Desde hace cinco días.
+[es/lucia/e7_a_long5] Desde hace una semana.
+[es/lucia/e7_a_long6] Desde hace dos semanas.
+[es/lucia/e7_a_yes] Sí.
+[es/lucia/e7_a_no] No.
+[es/lucia/e7_a_kind] Más o menos.
 [es/baker/e7_there] Sí, ahí.
 [es/baker/e6_nono] No, no.
 [es/baker/e7_me] ¿Yo? No, no.
@@ -1548,6 +1610,7 @@
 [es/baker/e7_no_more] No, doctor. Eso es todo.
 [es/baker/e7_bye] Gracias, doctor. Adiós.
 [es/baker/e7_bt] Buenas tardes.
+[es/baker/e7_photo] Tengo una foto.
 [es/baker/e7_bd] Buenos días.
 [es/baker/e7_again] ¡Hola otra vez!
 [es/baker/e7_other] Ahora me duele otra cosa.
@@ -1601,6 +1664,21 @@
 [es/baker/e7_idk1] No sé.
 [es/baker/e7_idk2] No sé cómo pasó.
 [es/baker/e7_idk3] No me preguntes por qué.
+[es/baker/e7_a_often1] Dos o tres veces por semana.
+[es/baker/e7_a_often2] Tres o cuatro veces por semana.
+[es/baker/e7_a_often3] Todos los días.
+[es/baker/e7_a_fall1] Ayer.
+[es/baker/e7_a_fall2] Hace dos días.
+[es/baker/e7_a_fall3] La semana pasada.
+[es/baker/e7_a_long1] Desde hace dos días.
+[es/baker/e7_a_long2] Desde hace tres días.
+[es/baker/e7_a_long3] Desde hace cuatro días.
+[es/baker/e7_a_long4] Desde hace cinco días.
+[es/baker/e7_a_long5] Desde hace una semana.
+[es/baker/e7_a_long6] Desde hace dos semanas.
+[es/baker/e7_a_yes] Sí.
+[es/baker/e7_a_no] No.
+[es/baker/e7_a_kind] Más o menos.
 [es/dress_owner/e7_there] Sí, ahí.
 [es/dress_owner/e6_nono] No, no.
 [es/dress_owner/e7_me] ¿Yo? No, no.
@@ -1608,6 +1686,7 @@
 [es/dress_owner/e7_no_more] No, doctor. Eso es todo.
 [es/dress_owner/e7_bye] Gracias, doctor. Adiós.
 [es/dress_owner/e7_bt] Buenas tardes.
+[es/dress_owner/e7_photo] Tengo una foto.
 [es/dress_owner/e7p_hurt_rodilla_r] Me duele la rodilla derecha.
 [es/dress_owner/e7p_hurt_rodilla_l] Me duele la rodilla izquierda.
 [es/dress_owner/e7p_hurts_rodilla] Me duelen las rodillas.
@@ -1649,6 +1728,18 @@
 [es/dress_owner/e7_idk1] No sé.
 [es/dress_owner/e7_idk2] No sé cómo pasó.
 [es/dress_owner/e7_idk3] No me preguntes por qué.
+[es/dress_owner/e7_a_fall1] Ayer.
+[es/dress_owner/e7_a_fall2] Hace dos días.
+[es/dress_owner/e7_a_fall3] La semana pasada.
+[es/dress_owner/e7_a_long1] Desde hace dos días.
+[es/dress_owner/e7_a_long2] Desde hace tres días.
+[es/dress_owner/e7_a_long3] Desde hace cuatro días.
+[es/dress_owner/e7_a_long4] Desde hace cinco días.
+[es/dress_owner/e7_a_long5] Desde hace una semana.
+[es/dress_owner/e7_a_long6] Desde hace dos semanas.
+[es/dress_owner/e7_a_yes] Sí.
+[es/dress_owner/e7_a_no] No.
+[es/dress_owner/e7_a_kind] Más o menos.
 [es/manuel/e7_there] Sí, ahí.
 [es/manuel/e6_nono] No, no.
 [es/manuel/e7_me] ¿Yo? No, no.
@@ -1656,7 +1747,7 @@
 [es/manuel/e7_no_more] No, doctor. Eso es todo.
 [es/manuel/e7_bye] Gracias, doctor. Adiós.
 [es/manuel/e7_bt] Buenas tardes.
-[es/manuel/e7_m_new] Me llamo Manuel. Soy nuevo aquí.
+[es/manuel/e7_photo] Tengo una foto.
 [es/manuel/e7p_hurt_rodilla_r] Me duele la rodilla derecha.
 [es/manuel/e7p_hurt_rodilla_l] Me duele la rodilla izquierda.
 [es/manuel/e7p_hurts_rodilla] Me duelen las rodillas.
@@ -1696,6 +1787,18 @@
 [es/manuel/e7_idk1] No sé.
 [es/manuel/e7_idk2] No sé cómo pasó.
 [es/manuel/e7_idk3] No me preguntes por qué.
+[es/manuel/e7_a_fall1] Ayer.
+[es/manuel/e7_a_fall2] Hace dos días.
+[es/manuel/e7_a_fall3] La semana pasada.
+[es/manuel/e7_a_long1] Desde hace dos días.
+[es/manuel/e7_a_long2] Desde hace tres días.
+[es/manuel/e7_a_long3] Desde hace cuatro días.
+[es/manuel/e7_a_long4] Desde hace cinco días.
+[es/manuel/e7_a_long5] Desde hace una semana.
+[es/manuel/e7_a_long6] Desde hace dos semanas.
+[es/manuel/e7_a_yes] Sí.
+[es/manuel/e7_a_no] No.
+[es/manuel/e7_a_kind] Más o menos.
 [es/rosa/e7_bt] Buenas tardes.
 [es/rosa/e7_r_paw] A Canela le duele la pata.
 [es/rosa/e7_thanks_doc] ¡Gracias, doctor!
@@ -2883,6 +2986,7 @@
 [en/juan/e7_j_vet] But I'm a doctor, not a vet!
 [en/juan/e7_j_rosa] Give Rosa the bandage.
 [en/juan/e7_j_close] That's it. See you tomorrow!
+[en/juan/e7_j_hmm] Hmmmm...
 [en/juan/e7_j_heart_ok] Your heart is fine.
 [en/juan/e7_j_love] In love? With whom?
 [en/juan/e7_j_ayay] Oh, dear, oh, dear!
@@ -2896,6 +3000,25 @@
 [en/juan/e7_j_more1] Any other complaints?
 [en/juan/e7_j_more2] Any other problems?
 [en/juan/e7_j_more3] Any other symptoms?
+[en/juan/e7_j_see1] Ah, yes. I see.
+[en/juan/e7_j_see2] Yes, yes. I understand.
+[en/juan/e7_j_see3] Aha. That explains everything.
+[en/juan/e7_q_often] How often do you play?
+[en/juan/e7_q_fall] When did you fall?
+[en/juan/e7_q_long] How long have you felt bad?
+[en/juan/e7_q_sleep] Are you sleeping well?
+[en/juan/e7_q_exercise] Do you exercise?
+[en/juan/e7_rx_soccer] Less soccer.
+[en/juan/e7_rx_baseball] Less baseball.
+[en/juan/e7_rx_medicine] Take your medicine.
+[en/juan/e7_rx_stretch] Stretch before you play.
+[en/juan/e7_rx_floors] Be careful on slippery floors.
+[en/juan/e7_rx_shoes] Wear shoes with plenty of traction.
+[en/juan/e7_rx_fluids] Drink plenty of fluids.
+[en/juan/e7_rx_rest] Get lots of rest.
+[en/juan/e7_rx_yoga] Try some yoga.
+[en/juan/e7_rx_sleep] Get more rest.
+[en/juan/e7_rx_exercise] Exercise more.
 [en/juan/e7p_give_m_hielo] Give him the ice pack.
 [en/juan/e7p_givelead_m_hielo] Give him the ice pack
 [en/juan/e7p_givecomma_m_hielo] Give him the ice pack,
@@ -3079,6 +3202,7 @@
 [en/jorge/e7_no_more] No, doctor. That's all.
 [en/jorge/e7_bye] Thank you, doctor. Goodbye.
 [en/jorge/e7_bt] Good afternoon.
+[en/jorge/e7_photo] I have a photo.
 [en/jorge/e7_bd] Good morning.
 [en/jorge/e7_again] Hello again!
 [en/jorge/e7_other] Now something else hurts.
@@ -3131,12 +3255,28 @@
 [en/jorge/e7_idk1] I don't know.
 [en/jorge/e7_idk2] I don't know how it happened.
 [en/jorge/e7_idk3] Don't ask me why.
+[en/jorge/e7_a_often1] Two or three times a week.
+[en/jorge/e7_a_often2] Three or four times a week.
+[en/jorge/e7_a_often3] Every day.
+[en/jorge/e7_a_fall1] Yesterday.
+[en/jorge/e7_a_fall2] Two days ago.
+[en/jorge/e7_a_fall3] Last week.
+[en/jorge/e7_a_long1] For two days.
+[en/jorge/e7_a_long2] For three days.
+[en/jorge/e7_a_long3] For four days.
+[en/jorge/e7_a_long4] For five days.
+[en/jorge/e7_a_long5] For a week.
+[en/jorge/e7_a_long6] For two weeks.
+[en/jorge/e7_a_yes] Yes.
+[en/jorge/e7_a_no] No.
+[en/jorge/e7_a_kind] Kind of.
 [en/isabella/e7_there] Yes, there.
 [en/isabella/e7_me] Me? No, no.
 [en/isabella/e7_yes_doc] Yes, doctor.
 [en/isabella/e7_no_more] No, doctor. That's all.
 [en/isabella/e7_bye] Thank you, doctor. Goodbye.
 [en/isabella/e7_bt] Good afternoon.
+[en/isabella/e7_photo] I have a photo.
 [en/isabella/e7_bd] Good morning.
 [en/isabella/e7_again] Hello again!
 [en/isabella/e7_other] Now something else hurts.
@@ -3193,12 +3333,25 @@
 [en/isabella/e7_idk1] I don't know.
 [en/isabella/e7_idk2] I don't know how it happened.
 [en/isabella/e7_idk3] Don't ask me why.
+[en/isabella/e7_a_fall1] Yesterday.
+[en/isabella/e7_a_fall2] Two days ago.
+[en/isabella/e7_a_fall3] Last week.
+[en/isabella/e7_a_long1] For two days.
+[en/isabella/e7_a_long2] For three days.
+[en/isabella/e7_a_long3] For four days.
+[en/isabella/e7_a_long4] For five days.
+[en/isabella/e7_a_long5] For a week.
+[en/isabella/e7_a_long6] For two weeks.
+[en/isabella/e7_a_yes] Yes.
+[en/isabella/e7_a_no] No.
+[en/isabella/e7_a_kind] Kind of.
 [en/lucia/e7_there] Yes, there.
 [en/lucia/e7_me] Me? No, no.
 [en/lucia/e7_yes_doc] Yes, doctor.
 [en/lucia/e7_no_more] No, doctor. That's all.
 [en/lucia/e7_bye] Thank you, doctor. Goodbye.
 [en/lucia/e7_bt] Good afternoon.
+[en/lucia/e7_photo] I have a photo.
 [en/lucia/e7_bd] Good morning.
 [en/lucia/e7_again] Hello again!
 [en/lucia/e7_other] Now something else hurts.
@@ -3250,6 +3403,18 @@
 [en/lucia/e7_idk1] I don't know.
 [en/lucia/e7_idk2] I don't know how it happened.
 [en/lucia/e7_idk3] Don't ask me why.
+[en/lucia/e7_a_fall1] Yesterday.
+[en/lucia/e7_a_fall2] Two days ago.
+[en/lucia/e7_a_fall3] Last week.
+[en/lucia/e7_a_long1] For two days.
+[en/lucia/e7_a_long2] For three days.
+[en/lucia/e7_a_long3] For four days.
+[en/lucia/e7_a_long4] For five days.
+[en/lucia/e7_a_long5] For a week.
+[en/lucia/e7_a_long6] For two weeks.
+[en/lucia/e7_a_yes] Yes.
+[en/lucia/e7_a_no] No.
+[en/lucia/e7_a_kind] Kind of.
 [en/baker/e7_there] Yes, there.
 [en/baker/e6_nono] No, no.
 [en/baker/e7_me] Me? No, no.
@@ -3257,6 +3422,7 @@
 [en/baker/e7_no_more] No, doctor. That's all.
 [en/baker/e7_bye] Thank you, doctor. Goodbye.
 [en/baker/e7_bt] Good afternoon.
+[en/baker/e7_photo] I have a photo.
 [en/baker/e7_bd] Good morning.
 [en/baker/e7_again] Hello again!
 [en/baker/e7_other] Now something else hurts.
@@ -3310,6 +3476,21 @@
 [en/baker/e7_idk1] I don't know.
 [en/baker/e7_idk2] I don't know how it happened.
 [en/baker/e7_idk3] Don't ask me why.
+[en/baker/e7_a_often1] Two or three times a week.
+[en/baker/e7_a_often2] Three or four times a week.
+[en/baker/e7_a_often3] Every day.
+[en/baker/e7_a_fall1] Yesterday.
+[en/baker/e7_a_fall2] Two days ago.
+[en/baker/e7_a_fall3] Last week.
+[en/baker/e7_a_long1] For two days.
+[en/baker/e7_a_long2] For three days.
+[en/baker/e7_a_long3] For four days.
+[en/baker/e7_a_long4] For five days.
+[en/baker/e7_a_long5] For a week.
+[en/baker/e7_a_long6] For two weeks.
+[en/baker/e7_a_yes] Yes.
+[en/baker/e7_a_no] No.
+[en/baker/e7_a_kind] Kind of.
 [en/dress_owner/e7_there] Yes, there.
 [en/dress_owner/e6_nono] No, no.
 [en/dress_owner/e7_me] Me? No, no.
@@ -3317,6 +3498,7 @@
 [en/dress_owner/e7_no_more] No, doctor. That's all.
 [en/dress_owner/e7_bye] Thank you, doctor. Goodbye.
 [en/dress_owner/e7_bt] Good afternoon.
+[en/dress_owner/e7_photo] I have a photo.
 [en/dress_owner/e7p_hurt_rodilla_r] My right knee hurts.
 [en/dress_owner/e7p_hurt_rodilla_l] My left knee hurts.
 [en/dress_owner/e7p_hurts_rodilla] My knees hurt.
@@ -3358,6 +3540,18 @@
 [en/dress_owner/e7_idk1] I don't know.
 [en/dress_owner/e7_idk2] I don't know how it happened.
 [en/dress_owner/e7_idk3] Don't ask me why.
+[en/dress_owner/e7_a_fall1] Yesterday.
+[en/dress_owner/e7_a_fall2] Two days ago.
+[en/dress_owner/e7_a_fall3] Last week.
+[en/dress_owner/e7_a_long1] For two days.
+[en/dress_owner/e7_a_long2] For three days.
+[en/dress_owner/e7_a_long3] For four days.
+[en/dress_owner/e7_a_long4] For five days.
+[en/dress_owner/e7_a_long5] For a week.
+[en/dress_owner/e7_a_long6] For two weeks.
+[en/dress_owner/e7_a_yes] Yes.
+[en/dress_owner/e7_a_no] No.
+[en/dress_owner/e7_a_kind] Kind of.
 [en/manuel/e7_there] Yes, there.
 [en/manuel/e6_nono] No, no.
 [en/manuel/e7_me] Me? No, no.
@@ -3365,7 +3559,7 @@
 [en/manuel/e7_no_more] No, doctor. That's all.
 [en/manuel/e7_bye] Thank you, doctor. Goodbye.
 [en/manuel/e7_bt] Good afternoon.
-[en/manuel/e7_m_new] My name is Manny. I'm new here.
+[en/manuel/e7_photo] I have a photo.
 [en/manuel/e7p_hurt_rodilla_r] My right knee hurts.
 [en/manuel/e7p_hurt_rodilla_l] My left knee hurts.
 [en/manuel/e7p_hurts_rodilla] My knees hurt.
@@ -3405,6 +3599,18 @@
 [en/manuel/e7_idk1] I don't know.
 [en/manuel/e7_idk2] I don't know how it happened.
 [en/manuel/e7_idk3] Don't ask me why.
+[en/manuel/e7_a_fall1] Yesterday.
+[en/manuel/e7_a_fall2] Two days ago.
+[en/manuel/e7_a_fall3] Last week.
+[en/manuel/e7_a_long1] For two days.
+[en/manuel/e7_a_long2] For three days.
+[en/manuel/e7_a_long3] For four days.
+[en/manuel/e7_a_long4] For five days.
+[en/manuel/e7_a_long5] For a week.
+[en/manuel/e7_a_long6] For two weeks.
+[en/manuel/e7_a_yes] Yes.
+[en/manuel/e7_a_no] No.
+[en/manuel/e7_a_kind] Kind of.
 [en/rosa/e7_bt] Good afternoon.
 [en/rosa/e7_r_paw] Canela's paw hurts.
 [en/rosa/e7_thanks_doc] Thank you, doctor!
