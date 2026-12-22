@@ -109,13 +109,10 @@ const ITEMS := {
 ## bandage.
 
 
-## Juan's requests for the patients' remedies (not the thermometer, which he
-## asks for himself).
+## Juan's requests for the patients' remedies.
 static func give_ids() -> Array:
 	var out: Array = []
 	for it in ITEMS:
-		if it == "termometro":
-			continue
 		for g in ["m", "f"]:
 			for form in ["give", "givelead", "givecomma"]:
 				out.append("e7p_%s_%s_%s" % [form, g, it])
@@ -154,6 +151,24 @@ static func call_id(c: Dictionary) -> String:
 static func more_id(kind: String, c: Dictionary) -> String:
 	var plain := {"part": c["part"], "side": "", "plural": c.get("plural", false)}
 	return _complaint_id(plain, kind, kind + "s", kind + "itch")
+
+
+## The diagnosis on the chart's sign, as short as it goes: "Dolor de cabeza",
+## "Duele la pierna", "Pican los ojos" / "Headache", "Leg hurts", "Eyes itch".
+static func diagnosis(lang: String, c: Dictionary) -> String:
+	var es := lang == "es"
+	var part: String = c["part"]
+	var out := ""
+	if ITCHY.has(part):
+		out = ("pican %s" % ITCHY[part][0]) if es else ("%s itch" % ITCHY[part][1])
+	elif c.get("plural", false):
+		out = ("duelen %s" % PLURAL[part][0]) if es else ("%s hurt" % PLURAL[part][1])
+	elif DOLOR.has(part) and c.get("side", "") == "":
+		out = DOLOR[part][0] if es else DOLOR[part][1].trim_prefix("a ").trim_prefix("an ")
+	else:
+		var what := _part(es, part, c.get("side", ""))
+		out = ("duele %s" % what) if es else ("%s hurts" % what)
+	return out[0].to_upper() + out.substr(1)
 
 
 static func _complaint_id(c: Dictionary, one: String, many: String, itch: String) -> String:

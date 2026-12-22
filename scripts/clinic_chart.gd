@@ -11,12 +11,20 @@ extends Node2D
 ##   clear()            unmarks everything
 ##   pulse(ids, keep)   a help cue: regions glow once, or until stop_pulse()
 ##   active             whether mouseover outlines a region (while a click is wanted)
+##   patient            the name shown above the board ("" for none)
+##   status             the text on the sign at the top ("" for the default, "Ficha")
+##   lit                the board's outline in its active color: this patient's
+##                      problem is still to be found
 ##
 ## Region ids: cabeza, ojo_r/_l, oreja_r/_l, nariz, boca, cuello, hombro_r/_l,
 ## pecho, estomago, brazo_r/_l, codo_r/_l, mano_r/_l, pierna_r/_l, rodilla_r/_l, pie_r/_l,
 ## espalda.
 
 const BOARD := Vector2(340, 490)
+## The Status sign: the gray plate at the top of the board.
+const SIGN := Rect2(14, -24, 312, 60)
+const SIGN_FONT := 32
+const NAME_FONT := 40
 ## The front figure: its middle and top (it's FRONT_H tall), and the back one.
 const FRONT_ORIGIN := Vector2(112, 44)
 const FRONT_SCALE := 1.04
@@ -29,7 +37,27 @@ var marked_color := Color(0.9, 0.22, 0.2)
 var hover_color := Color(1.0, 0.55, 0.1)
 var glow_color := Color(1.0, 0.85, 0.2)
 
+## The board's edge, resting and lit.
+var edge_color := Color(0.38, 0.25, 0.13)
+var lit_color := Color(0.1, 0.78, 0.35)
+var sign_color := Color(0.72, 0.74, 0.78)
+var ink := Color(0.12, 0.12, 0.15)
+
 var active := false
+var patient := "":
+	set(v):
+		patient = v
+		queue_redraw()
+var status := "":
+	set(v):
+		status = v
+		queue_redraw()
+## What the sign says in the learner's own language (its mouseover popup).
+var status_l1 := ""
+var lit := false:
+	set(v):
+		lit = v
+		queue_redraw()
 var _shapes := {}       # region -> PackedVector2Array (this node's coordinates)
 var _plain: Array = []  # drawn but not clickable: [PackedVector2Array, ...]
 var _marked := {}
@@ -50,6 +78,11 @@ const DRAW_ORDER := ["brazo_r", "brazo_l", "codo_r", "codo_l", "mano_r", "mano_l
 func _ready() -> void:
 	texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
 	set_meta(HoverNames.META_ID, "name_e7_chart")
+	var sign_area := Node2D.new()  # for the sign's mouseover translation
+	sign_area.set_meta(HoverNames.META_RECT, SIGN)
+	sign_area.set_meta(HoverNames.META_TRANSLATE, func():
+		return status_l1 if status != "" else UiText.t("e7_chart_sign", Episode.l1()))
+	add_child(sign_area)
 	_build()
 
 
@@ -140,10 +173,20 @@ func mark(ids: Array) -> void:
 	queue_redraw()
 
 
+## A blank chart: nothing marked, no patient, the sign's default text.
 func clear() -> void:
 	_marked.clear()
+	patient = ""
+	show_status()
+	lit = false
 	stop_pulse()
 	queue_redraw()
+
+
+## Puts `text` on the sign (`l1`: the same in the learner's language).
+func show_status(text := "", l1 := "") -> void:
+	status_l1 = l1
+	status = text
 
 
 func pulse(ids: Array, keep := false) -> void:
@@ -187,8 +230,12 @@ func _draw() -> void:
 	# The clipboard and its paper.
 	draw_rect(Rect2(Vector2.ZERO, BOARD), Color(0.55, 0.38, 0.22))
 	draw_rect(Rect2(Vector2(14, 24), BOARD - Vector2(28, 38)), Color.WHITE)
-	draw_rect(Rect2(Vector2(120, -8), Vector2(100, 34)), Color(0.72, 0.74, 0.78))
-	draw_rect(Rect2(Vector2(120, -8), Vector2(100, 34)), Color(0.4, 0.42, 0.45), false, 3.0)
+	draw_rect(Rect2(Vector2.ZERO, BOARD), lit_color if lit else edge_color, false, 10.0 if lit else 4.0)
+	draw_rect(SIGN, sign_color)
+	draw_rect(SIGN, Color(0.4, 0.42, 0.45), false, 3.0)
+	_draw_text(status if status != "" else UiText.t("e7_chart_sign", Episode.language), SIGN.grow(-8), SIGN_FONT)
+	if patient != "":
+		_draw_text(patient, Rect2(0, SIGN.position.y - 54, BOARD.x, 48), NAME_FONT, true)
 	for pts in _plain:
 		draw_colored_polygon(pts, skin)
 		draw_polyline(_closed(pts), line, 2.0, true)
@@ -202,6 +249,21 @@ func _draw() -> void:
 		draw_polyline(_closed(pts), line, 2.0, true)
 	if _hover != "":
 		draw_polyline(_closed(_shapes[_hover]), hover_color, 4.0, true)
+
+
+## One line of text centered in `r`, smaller if it doesn't fit; `edged`: with
+## a white edge, to read on the wall.
+func _draw_text(text: String, r: Rect2, font_size: int, edged := false) -> void:
+	var font := ThemeDB.fallback_font
+	var size := font_size
+	var w := font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, size).x
+	if w > r.size.x:
+		size = int(size * r.size.x / w)
+		w = font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, size).x
+	var at := Vector2(r.get_center().x - w / 2.0, r.get_center().y + size * 0.36)
+	if edged:
+		draw_string_outline(font, at, text, HORIZONTAL_ALIGNMENT_LEFT, -1, size, 10, Color.WHITE)
+	draw_string(font, at, text, HORIZONTAL_ALIGNMENT_LEFT, -1, size, ink)
 
 
 static func _closed(pts: PackedVector2Array) -> PackedVector2Array:

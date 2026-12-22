@@ -144,8 +144,7 @@ const J_GOOD := "e5_r1"                # Muy bien.
 const J_YOU := "e7_j_you"              # Ahora tú.
 const J_COME_IN := "e7_j_pase"         # Pase, por favor.
 const J_SIT := "e7_j_sit"              # Siéntese, por favor. (heard through the door)
-const J_GIVE_ME := "e7_j_give_me"      # Dame el termómetro, por favor.
-const J_MOUTH := "e7_j_mouth"          # Abra la boca.
+const J_PLEASE := "e7_j_please"        # Por favor, (before a list of remedies, joined to it)
 const J_LAST := "e7_j_last"            # Haz pasar a la última persona. (the call for the wave's last patient)
 const J_BREATHE := "e7_j_breathe"      # Respire hondo. (for the lungs)
 const J_MORE := ["e7_j_more1", "e7_j_more2", "e7_j_more3"]  # ¿Alguna otra molestia? / ¿Algún otro problema? / ¿Algún otro síntoma?
@@ -244,7 +243,7 @@ func place_component(place_id: String, place: Node) -> Node:
 func speaker_lines() -> Dictionary:
 	var juan: Array = [NOTE_LINE, J_HELLO, J_CLINIC, J_HELP, WHATS_WRONG, J_LOOK, J_GOOD, J_YOU,
 		J_COME_IN, J_NOT_THAT, J_LUNCH, J_VET, J_ROSA, J_CLOSE, J_HEART_OK, J_LOVE, J_AYAY,
-		MORNING_HI, AFTERNOON_HI, LAUGH, J_SIT, J_BREATHE, J_GIVE_ME, J_MOUTH, J_LAST] + J_MORE
+		MORNING_HI, AFTERNOON_HI, LAUGH, J_SIT, J_BREATHE, J_PLEASE, J_LAST] + J_MORE
 	juan.append_array(ClinicPhrases.give_ids())
 	var out := {JUAN: juan, YOU: [WHATS_WRONG, WHAT_HAPPENED] + PETS.values().map(func(x): return x[0])}
 	for p in PATIENTS:
@@ -425,7 +424,7 @@ func _answer_groups(kind: String, who: String, part: String, pal: String) -> Arr
 	return [DONT_KNOW]
 
 
-## Two or three remedies, the thermometer first. `count`: how often the wave
+## Two or three remedies, in any order. `count`: how often the wave
 ## has had each.
 func _draw_items(part: String, answer: String, given: Array, count: Dictionary) -> Array:
 	var lists: Array
@@ -449,9 +448,6 @@ func _draw_items(part: String, answer: String, given: Array, count: Dictionary) 
 			rest.erase(least)
 			out.append(least)
 	out = shuffled(out)
-	if "termometro" in out:
-		out.erase("termometro")
-		out.push_front("termometro")
 	for x in out:
 		count[x] = count.get(x, 0) + 1
 	return out

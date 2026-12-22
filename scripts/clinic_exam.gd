@@ -18,32 +18,28 @@ const PATIENT_HEIGHT := 400.0
 const JUAN_FEET := Vector2(866, 660)
 const JUAN_HEIGHT := 410.0
 ## The chart, on the wall behind Juan.
-const CHART_AT := Vector2(1000, 84)
+const CHART_AT := Vector2(1012, 152)
+const CHART_SCALE := 0.92
 ## The remedies they've been given: a row centered on the patient.
 const ROW_AT := Vector2(588, 436)
 const ITEM_SIZE := 72.0
 const ITEM_GAP := 62.0
-## The temperature: both stand in front of the exam table, in profile.
-const PATIENT_STANDS := Vector2(640, 700)
-const JUAN_STANDS := Vector2(934, 704)
-const STANDING_HEIGHT := 520.0
+## The thermometer goes in the patient's mouth instead: its size, how far it's
+## turned, and where each patient's mouth is on the exam table (place
+## coordinates, from PATIENT_FEET; a new patient needs an entry).
 const THERMOMETER_SIZE := 84.0
-## Where each patient's mouth is in the talking profile (SideNeutral body):
-## from the feet, in fractions of their height.
+const THERMOMETER_TURN := 0.35
 const MOUTH := {
-	"man1": Vector2(0.06, -0.70), "granny": Vector2(0.085, -0.78), "wom2": Vector2(0.105, -0.79),
-	"baker": Vector2(0.135, -0.735), "dress_store_owner": Vector2(0.115, -0.77), "man3": Vector2(0.1, -0.755),
+	"man1": Vector2(3, -298), "granny": Vector2(24, -299), "wom2": Vector2(13, -312),
+	"baker": Vector2(21, -295), "dress_store_owner": Vector2(17, -302), "man3": Vector2(19, -299),
 }
 
 @export var fade_s := 0.7
 
 var people: Node2D
-var juan: NpcFigure  # the one showing: on the stool, or standing
+var juan: NpcFigure
 var chart: ClinicChart
 var clock_minutes := 0
-var _seated_juan: NpcFigure
-var _standing: Node2D
-var _patient: NpcFigure    # standing
 var _thermometer: Sprite2D
 var _row: Node2D
 
@@ -62,6 +58,7 @@ func _ready() -> void:
 	add_child(clock)
 	chart = ClinicChart.new()
 	chart.position = CHART_AT
+	chart.scale = Vector2.ONE * CHART_SCALE
 	add_child(chart)
 	people = Node2D.new()
 	add_child(people)
@@ -72,7 +69,6 @@ func _ready() -> void:
 	juan.set_flipped(true, true)
 	juan.set_pose("sit_profile", true)
 	juan.sit_at(JUAN_FEET, JUAN_HEIGHT, "sit_profile")
-	_seated_juan = juan
 	_row = Node2D.new()
 	_row.position = ROW_AT
 	add_child(_row)
@@ -94,8 +90,19 @@ func hit_juan(pos: Vector2) -> bool:
 	return juan.is_on(get_canvas_transform().affine_inverse() * pos)
 
 
-## The patient has the remedy: it pops up in the row.
-func give(item: String) -> void:
+## Juan turns on his stool to the player, to ask for something, or back to
+## the patient.
+func face_player(on: bool) -> void:
+	juan.set_pose("sit_facing" if on else "sit_profile")
+	juan.set_flipped(not on, true)
+
+
+## The patient (`npc`) has the remedy: it pops up in the row, or, the
+## thermometer, in their mouth.
+func give(item: String, npc: String) -> void:
+	if item == "termometro":
+		_give_thermometer(npc)
+		return
 	var n := Node2D.new()
 	n.scale = Vector2.ZERO
 	n.draw.connect(func(): ClinicSupplies.draw_item(n, item, Vector2.ZERO, ITEM_SIZE))
@@ -111,62 +118,34 @@ func give(item: String) -> void:
 	n.create_tween().tween_property(n, "scale", Vector2.ONE, 0.25).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 
 
+func _give_thermometer(npc: String) -> void:
+	_thermometer = Sprite2D.new()
+	_thermometer.texture = ClinicSupplies.texture("termometro")
+	_thermometer.rotation = THERMOMETER_TURN
+	# Its bulb (the lower left of the picture) is in the mouth.
+	var bulb := Vector2(-0.42, 0.42) * THERMOMETER_SIZE
+	_thermometer.position = PATIENT_FEET + MOUTH.get(npc, Vector2(0, -300)) - bulb.rotated(THERMOMETER_TURN)
+	add_child(_thermometer)
+	var s := Vector2.ONE * THERMOMETER_SIZE / _thermometer.texture.get_height()
+	_thermometer.scale = Vector2.ZERO
+	_thermometer.create_tween().tween_property(_thermometer, "scale", s, 0.25).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+
+
+## Takes the thermometer out of the patient's mouth, so they can talk.
+func take_thermometer(secs := 0.3) -> void:
+	if _thermometer == null:
+		return
+	var n := _thermometer
+	_thermometer = null
+	var t := create_tween()
+	t.tween_property(n, "modulate:a", 0.0, secs)
+	await t.finished
+	n.queue_free()
+
+
 func fade_items(secs := 0.5) -> void:
 	if _row.get_child_count() == 0:
 		return
 	var t := create_tween()
 	t.tween_property(_row, "modulate:a", 0.0, secs)
 	await t.finished
-
-
-## Both on their feet for the temperature, Juan holding out the thermometer
-## (ClinicDay dissolves to it, and back with sit_down).
-func stand_up(npc: String) -> void:
-	people.visible = false
-	_row.visible = false
-	_standing = Node2D.new()
-	add_child(_standing)
-	_patient = _figure(npc)
-	_patient.set_pose("reading", true)  # the standing profile
-	_patient.stand_at(PATIENT_STANDS, STANDING_HEIGHT)
-	juan = _figure(_seated_juan.npc)
-	juan.set_flipped(true, true)
-	juan.set_pose("giving", true)
-	juan.set_face("ProfileSilent", "ProfileTalk", true)
-	juan.stand_at(JUAN_STANDS, STANDING_HEIGHT)
-	_thermometer = Sprite2D.new()
-	_thermometer.texture = ClinicSupplies.texture("termometro")
-	_thermometer.scale = Vector2.ONE * THERMOMETER_SIZE / _thermometer.texture.get_height()
-	var hand := NPC_Data.for_npc(juan.npc).prop_offset("Give")
-	hand.x = -hand.x  # he faces left
-	_thermometer.position = juan.position + (juan.canvas / 2.0 + hand) * juan.scale + Vector2(-6, -24)
-	_standing.add_child(_thermometer)
-
-
-func _figure(npc: String) -> NpcFigure:
-	var f := NpcFigure.new()
-	f.npc = npc
-	f.tappable = false
-	_standing.add_child(f)
-	return f
-
-
-## The patient opens their mouth (the talking profile, saying nothing) and
-## the thermometer goes to it, level, the bulb first.
-func take_temperature() -> void:
-	_patient.set_talking(true)
-	var turn := 0.6
-	var bulb := Vector2(-0.42, 0.42) * THERMOMETER_SIZE  # in the picture, from its middle
-	var mouth: Vector2 = PATIENT_STANDS + MOUTH.get(_patient.npc, Vector2(0.1, -0.75)) * STANDING_HEIGHT
-	var t := create_tween().set_parallel().set_trans(Tween.TRANS_SINE)
-	t.tween_property(_thermometer, "position", mouth - bulb.rotated(turn), 0.5)
-	t.tween_property(_thermometer, "rotation", turn, 0.5)
-	await t.finished
-
-
-func sit_down() -> void:
-	_standing.queue_free()
-	_standing = null
-	juan = _seated_juan
-	people.visible = true
-	_row.visible = true

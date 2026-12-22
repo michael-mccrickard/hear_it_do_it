@@ -25,12 +25,17 @@ extends CanvasGroup
 @export var pulse_reach := 0.45
 ## How solid the lines are at their strongest (1 = not see-through).
 @export_range(0.0, 1.0, 0.05) var opacity := 0.5
+## The small parts of the head (SMALL_PARTS): their lines are drawn this much
+## the size of the others, and this solid.
+@export_range(0.1, 1.0, 0.05) var small_scale := 0.5
+@export_range(0.0, 1.0, 0.05) var small_opacity := 0.35
 ## Line thickness, in the units above.
 @export var thickness := 1.3
 @export var line_color := Color(0.92, 0.1, 0.1)
 ## A light edge, so the red shows on black clothes.
 @export var edge_color := Color(1, 1, 1, 0.9)
 
+const SMALL_PARTS := ["ojo", "oreja", "nariz", "boca"]
 ## Each patient's spots. Sided parts are [the patient's right, their left].
 const SPOTS := {
 	"man1": {
@@ -118,6 +123,8 @@ var _strokes: Node2D
 var _lines: Array = []  # [start, end] in canvas units (hundredths of its height)
 var _t := 0.0
 var _reach := 0.0
+var _size := 1.0     # small_scale for the small parts
+var _solid := 0.5    # their opacity
 
 
 func _ready() -> void:
@@ -132,6 +139,9 @@ func start(figure: NpcFigure, regions: Array) -> void:
 	_figure = figure
 	var spots: Dictionary = SPOTS.get(figure.npc, {})
 	var behind := false
+	var small: bool = not regions.is_empty() and regions.all(func(x): return x.trim_suffix("_r").trim_suffix("_l") in SMALL_PARTS)
+	_size = small_scale if small else 1.0
+	_solid = small_opacity if small else opacity
 	for region: String in regions:
 		var part := region.trim_suffix("_r").trim_suffix("_l")
 		if not spots.has(part):
@@ -159,13 +169,13 @@ func stop() -> void:
 
 
 func _add_lines(at: Vector2, shape: Array) -> void:
-	var oval: Vector2 = shape[0]
+	var oval: Vector2 = shape[0] * _size
 	var n: int = shape[2]
 	var full: bool = shape[4] - shape[3] >= 360.0
 	for i in n:
 		var a := deg_to_rad(lerpf(shape[3], shape[4], float(i) / (n if full else n - 1)))
 		var dir := Vector2(cos(a), sin(a))
-		var length: float = shape[1] * (1.0 if i % 2 == 0 else 0.7)
+		var length: float = shape[1] * _size * (1.0 if i % 2 == 0 else 0.7)
 		_lines.append([at + dir * oval, dir * length])
 
 
@@ -180,22 +190,22 @@ func _process(delta: float) -> void:
 	_t = fmod(_t + delta, fade_in_s + beat + fade_out_s + rest_s)
 	var t := _t
 	if t < fade_in_s:
-		self_modulate.a = opacity * t / fade_in_s
+		self_modulate.a = _solid * t / fade_in_s
 		_reach = 0.0
 	elif t < fade_in_s + beat:
-		self_modulate.a = opacity
+		self_modulate.a = _solid
 		_reach = 0.5 - 0.5 * cos(TAU * (t - fade_in_s) / pulse_s)
 	else:
-		self_modulate.a = opacity * maxf(0.0, 1.0 - (t - fade_in_s - beat) / fade_out_s)
+		self_modulate.a = _solid * maxf(0.0, 1.0 - (t - fade_in_s - beat) / fade_out_s)
 		_reach = 0.0
 	_strokes.queue_redraw()
 
 
 func _draw_strokes() -> void:
-	var w := thickness * (1.0 + 0.25 * _reach)
+	var w := thickness * _size * (1.0 + 0.25 * _reach)
 	for edge: bool in [true, false]:
 		var color := edge_color if edge else line_color
-		var r := w / 2.0 + (0.45 if edge else 0.0)
+		var r := w / 2.0 + (0.45 * _size if edge else 0.0)
 		for l in _lines:
 			var from: Vector2 = l[0] + l[1] * pulse_reach * _reach * 0.5
 			var to: Vector2 = from + l[1] * (1.0 + pulse_reach * _reach * 0.5)

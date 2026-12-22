@@ -1,0 +1,36 @@
+class_name Sfx
+extends RefCounted
+## Short sound effects, each on an audio player of its own: they never touch
+## the voice player (Episode._player), so they can overlap whoever is talking,
+## and each other. Files are in audio/effects_common/.
+##
+##   Sfx.play(node, Sfx.CHOICE)   plays it and forgets it (the player is a
+##                                child of `node` and frees itself when done)
+
+const DIR := "res://audio/effects_common/"
+const ACTIVATE := "activate.mp3"
+const CHOICE := "choice.mp3"
+const WRONG := "wrongChoice.mp3"
+const ITEM := "item.wav"
+const CONFIRM := "confirm.mp3"
+
+## Levels in dB: the files are recorded at quite different volumes.
+const GAIN_DB := {ACTIVATE: -8.0, CONFIRM: -4.0, ITEM: 4.0}
+## How long until the next sound of a sequence starts (s). The files end in
+## silence, so this is shorter than they are.
+const CHOICE_S := 0.32
+const ITEM_S := 0.4
+
+
+static func play(node: Node, sound: String) -> void:
+	if not is_instance_valid(node) or not node.is_inside_tree():
+		return
+	if not ResourceLoader.exists(DIR + sound):
+		push_warning("Missing sound effect: " + DIR + sound)
+		return
+	var p := AudioStreamPlayer.new()
+	p.stream = load(DIR + sound)
+	p.volume_db = GAIN_DB.get(sound, 0.0)
+	node.add_child(p)
+	p.finished.connect(p.queue_free)
+	p.play()
