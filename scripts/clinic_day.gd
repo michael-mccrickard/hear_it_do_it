@@ -23,13 +23,20 @@ extends Node2D
 ## player clicks that patient (anyone else: "¿Yo? No, no."). They come over,
 ## "Pase, por favor.", and go in, Juan after them; the door closes and the
 ## exam room fades in (ClinicExam), the patient on the table and Juan on the
-## stool. He checks ("¿Le duele la rodilla?" / "Sí, doctor.") and asks for two
-## or three remedies ("Dale el hielo."): the supply cabinet opens in the bar;
-## click the item, then the patient (the wrong item: "No, eso no."). Then "¿Algún
-## otro problema?": "No, doctor. Eso es todo.", or a second complaint, which
-## goes the same way as at the desk, on the chart in the exam room, and gets
-## its own remedies. Back in the waiting room the door opens, both come out,
-## and the patient says goodbye.
+## stool. He checks ("¿Le duele la rodilla?" / "Sí, doctor."). If he needs the
+## thermometer he asks the player for it ("Dame el termómetro, por favor.":
+## the supply cabinet opens in the bar; click it, then Juan), and both stand up
+## to take the temperature ("Abra la boca."). The other remedies he lists in
+## one go ("Dale el hielo y la venda."); click each item, then the patient, in
+## any order (the wrong item: "No, eso no."); they line up on the patient. Then
+## "¿Algún otro problema?": "No, doctor. Eso es todo.", or a second complaint,
+## which goes the same way as at the desk, on the chart in the exam room, and
+## gets its own remedies. Back in the waiting room the door opens, both come
+## out, and the patient says goodbye. The last patient of a wave is called with
+## "Haz pasar a la última persona."
+##
+## Clicking a patient when that isn't the answer to anything: they say their
+## last complaint again (_said).
 ##
 ## Help ladder (Episode7Story.response_window_s): level 1 the last line again,
 ## level 2 the thing to click pulses once (on the chart, the patient also
@@ -75,6 +82,8 @@ var _juan: StandingNpc
 var _chart: ClinicChart      # the one in use: the desk's, or the exam room's
 var _desk_chart: ClinicChart
 var _patients := {}        # who -> _Patient
+var _said := {}            # who -> the line of their last complaint
+var _wants := Callable()   # (who) -> whether a click on them is an answer in this step
 var _seats: Array = []     # seat index -> who ("" = free)
 var _canela: Sprite2D
 var _exam: ClinicExam     # the exam room, while a patient is in it
@@ -179,7 +188,7 @@ func _wave() -> bool:
 	var calls := e7.wave_calls()
 	for n in calls.size():
 		room.clock_minutes = Episode7Story.clock_at(e7.phase, wave.size() + n)
-		if not await _call(wave[calls[n]]):
+		if not await _call(wave[calls[n]], n == calls.size() - 1):
 			return false
 	e7.phase = "canela" if afternoon else "lunch"
 	e7.changed.emit()
@@ -293,13 +302,13 @@ func _ask_more(who: String, r: Dictionary) -> bool:
 	return await _say(who, [[r["reply"]]])
 
 
-## The player asks the patient something: the reply button in the bar (or a
-## click on the patient), then the line in the player's voice. Help says the
+## The player asks the patient something: the reply button in the bar (or, for
+## "¿Qué le pasa?", a click on the patient), then the line in the player's voice. Help says the
 ## patient's last line (`cue`) again.
 func _ask(question: String, who: String, cue: Array) -> bool:
 	_show_reply(question)
 	_help.reset()
-	_open_step()
+	_open_step(func(w): return w == who and not _said.has(w))
 	var pt: _Patient = _patients[who]
 	while is_inside_tree():
 		_hint = func(level: int):
@@ -318,12 +327,15 @@ func _ask(question: String, who: String, cue: Array) -> bool:
 
 
 ## Juan calls a patient; they go in, and come back out when he's done.
-func _call(p: Dictionary) -> bool:
+func _call(p: Dictionary, last := false) -> bool:
 	var who: String = p["who"]
 	var pt: _Patient = _patients.get(who)
 	if pt == null:
 		return true
-	var call := Episode7Story.call_line(p)
+	var call := e7.J_LAST if last else Episode7Story.call_line(p)
+	var again := func(_l):
+		await _say(e7.JUAN, [[call]], "pointing")
+		_juan.set_pose("waiting")
 	await room.set_door(true)
 	if not is_inside_tree():
 		return false
@@ -333,7 +345,7 @@ func _call(p: Dictionary) -> bool:
 		return false
 	_juan.set_pose("waiting")
 	_help.reset()
-	_open_step()
+	_open_step(func(w): return _seats.has(w))
 	while is_inside_tree():
 		_hint = func(level: int):
 			if level >= 3:
@@ -341,7 +353,7 @@ func _call(p: Dictionary) -> bool:
 			elif level >= 2:
 				pt.hop(14.0)
 		debug_answer = ["patient:" + who]
-		var key := await _expect(func(_l): await _say(e7.JUAN, [[call]], "pointing"))
+		var key := await _expect(again)
 		if not key.begins_with("patient:"):
 			continue
 		var clicked := key.trim_prefix("patient:")
@@ -353,13 +365,14 @@ func _call(p: Dictionary) -> bool:
 		_help.raise()
 		var other: _Patient = _patients[clicked]
 		other.hop(8.0)
-		if not await _say(clicked, [[e7.NOT_ME]]):
+		if not await _say(clicked, [[e7.NOT_ME], [_said[clicked]]]):
 			return false
 	_close_step()
 	_clear_hints()
 	pt.hop(10.0)
 	await _wait(0.3)
 	# Over to Juan, and in through the door, the patient first.
+	_juan.set_pose("waiting")
 	_seats[_seats.find(who)] = ""
 	pt.stand()
 	pt.set_mood(UNWELL)
@@ -406,7 +419,11 @@ func _call(p: Dictionary) -> bool:
 	if not await _say(who, [[e7.BYE]]):
 		return false
 	room.set_door(false)
-	if not await _walk(pt, ClinicRoom.ENTRANCE, patient_scale):
+	# A step forward, then straight out to the left, behind the chairs.
+	var ahead := pt.position + Vector2(-20, 46)
+	if not await _walk(pt, ahead):
+		return false
+	if not await _walk(pt, Vector2(ClinicRoom.ENTRANCE.x - 60, ahead.y)):
 		return false
 	_remove_patient(who)
 	return true
@@ -457,7 +474,10 @@ func _examine(p: Dictionary) -> bool:
 		if not await _treat(p, r):
 			return false
 	pt.set_mood("")
-	if not await _wait(1.0):
+	if not await _wait(0.6):
+		return false
+	await _exam.fade_items()
+	if not await _wait(0.2):
 		return false
 	_chart = _desk_chart
 	_show_waiting_room(true)
@@ -470,20 +490,63 @@ func _examine(p: Dictionary) -> bool:
 	return true
 
 
-## The remedies for complaint `r`, one after another.
+## The remedies for complaint `r`: the temperature first, if he takes it, then
+## the others, asked for in one list.
 func _treat(p: Dictionary, r: Dictionary) -> bool:
 	await _wait(0.4)
 	if r["c"]["part"] == "pulmones":
 		if not await _say(e7.JUAN, [[e7.J_BREATHE]]):
 			return false
 		await _wait(0.8)
-	for item in r["items"]:
-		if not await _give(item, [Episode7Story.give_line(p, item)], [p["who"]], true):
+	var items: Array = r["items"].duplicate()
+	if "termometro" in items:
+		items.erase("termometro")
+		if not await _temperature(p["who"]):
 			return false
-		_exam.give(item)
-		await _wait(0.5)
-	_clear_bar()
+	if items.is_empty():
+		return true
+	if not await _give(items, ClinicPhrases.give_list(p["gender"], items), [p["who"]], _exam.give):
+		return false
 	return await _wait(0.5)
+
+
+## Juan asks the player for the thermometer; they stand, he takes the
+## patient's temperature, and they sit down again.
+func _temperature(who: String) -> bool:
+	if not await _give(["termometro"], [e7.J_GIVE_ME], ["juan"]):
+		return false
+	if not await _dissolve(_exam.stand_up.bind(Cast.npc_for(who))):
+		return false
+	if not await _say(e7.JUAN, [[e7.J_MOUTH]]):
+		return false
+	await _exam.take_temperature()
+	if not await _wait(1.6):
+		return false
+	return await _dissolve(_exam.sit_down)
+
+
+## Crossfades from the screen as it is to how it looks after `change`.
+func _dissolve(change: Callable, secs := 0.5) -> bool:
+	await RenderingServer.frame_post_draw
+	if not is_inside_tree():
+		return false
+	var shot := get_viewport().get_texture().get_image()
+	var layer := CanvasLayer.new()
+	layer.layer = 3  # over the place, under the bar and the buttons
+	add_child(layer)
+	var pic := TextureRect.new()
+	if shot:
+		pic.texture = ImageTexture.create_from_image(shot)
+	pic.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	pic.size = Vector2(1280, 720)
+	pic.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	layer.add_child(pic)
+	change.call()
+	var t := create_tween()
+	t.tween_property(pic, "modulate:a", 0.0, secs)
+	await t.finished
+	layer.queue_free()
+	return is_inside_tree()
 
 
 ## Everything under the exam room: hidden while it covers it, so nothing there
@@ -493,41 +556,46 @@ func _show_waiting_room(on: bool) -> void:
 		n.visible = on
 
 
-## Juan asks for a supply: the cabinet opens in the bar; the right item on
-## one of `to` (patients, or Rosa and Canela). `keep`: leave the cabinet open.
-func _give(item: String, give_turns: Array, to: Array, keep := false) -> bool:
-	if not await _say(e7.JUAN, [give_turns]):
+## Juan asks for `items` (`line`: its pieces, said as one): the cabinet opens
+## in the bar, and each goes to one of `to` (patients, Rosa and Canela, or
+## Juan), in any order. `given` is called with each as it's handed over.
+func _give(items: Array, line: Array, to: Array, given := Callable()) -> bool:
+	if not await _say(e7.JUAN, [line]):
 		return false
-	if _tiles.is_empty():
-		_show_supplies()
+	_show_supplies()
 	_help.reset()
-	_open_step()
-	while is_inside_tree():
+	_open_step(func(w): return _held != "" and w in to)
+	var left: Array = items.duplicate()
+	while is_inside_tree() and not left.is_empty():
 		_hint = func(level: int):
-			var t: Control = _tiles.get(item)
+			var t: Control = _tiles.get(left[0])
 			if level >= 3:
 				_pulse_loop(t)
 			elif level >= 2:
 				Cafe6Art.pulse(t, 0.12)
-		debug_answer = ["tile:" + item, "patient:" + to[0]]
-		var key := await _expect(func(_l): await _say(e7.JUAN, [give_turns]))
-		if not key.begins_with("patient:") or not key.trim_prefix("patient:") in to:
+		debug_answer = ["tile:" + left[0], "patient:" + to[0]]
+		var key := await _expect(func(_l): await _say(e7.JUAN, [line]))
+		if not key.begins_with("patient:") or not key.trim_prefix("patient:") in to or _held == "":
 			continue
-		if _held == "":
+		var item := _held
+		_set_held("")
+		if item in left:
+			left.erase(item)
+			_tiles[item].used = true
+			_help.reset()
+			if given.is_valid():
+				given.call(item)
 			continue
-		if _held == item:
-			break
 		_busy = true
 		_help.raise()
-		_set_held("")
-		if not await _say(e7.JUAN, [[e7.J_NOT_THAT], give_turns]):
+		if not await _say(e7.JUAN, [[e7.J_NOT_THAT], line]):
 			return false
+	if not is_inside_tree():
+		return false
 	_close_step()
-	_set_held("")
-	if not keep:
-		_clear_bar()
-		await _wait(0.3)
-	return true
+	await _wait(0.4)
+	_clear_bar()
+	return is_inside_tree()
 
 
 # --- between the waves -------------------------------------------------------------------------
@@ -604,7 +672,7 @@ func _rosa_and_canela() -> bool:
 		return false
 	_juan.set_pose("waiting")
 	rosa.set_mood("happy")
-	if not await _give("venda", [e7.J_ROSA], ["rosa", "canela"]):
+	if not await _give(["venda"], [e7.J_ROSA], ["rosa", "canela"], rosa.hold):
 		return false
 	if not await _say("rosa", [[e7.THANKS_DOC]]):
 		return false
@@ -738,6 +806,7 @@ func _broken_heart(who: _Patient) -> void:
 
 func _add_patient(who: String) -> _Patient:
 	_remove_patient(who)
+	_said.erase(who)
 	var pt := _Patient.new(who, self)
 	_people.add_child(pt)
 	_patients[who] = pt
@@ -807,6 +876,10 @@ func _juan_appear() -> void:
 func _say(sp: String, turns: Array, pose := "") -> bool:
 	if _open and not _early.is_empty():
 		return true  # the player already clicked: on to the step
+	for turn in turns:
+		var id: String = turn[0]
+		if id.begins_with("e7p_hurt") or id.begins_with("e7p_itch") or id in [e7.ROSA_PAW, e7.CARLOS_HEART]:
+			_said[sp] = id
 	var talk := 0
 	var exam_juan: NpcFigure = _exam.juan if _exam else null
 	if sp == e7.JUAN:
@@ -876,12 +949,16 @@ func _after_line() -> void:
 		_arm_help()
 
 
-func _open_step() -> void:
+## `wants`: whether a click on a patient is an answer now (else they say their
+## complaint again).
+func _open_step(wants := Callable()) -> void:
+	_wants = wants
 	_open = true
 	_early.clear()
 
 
 func _close_step() -> void:
+	_wants = Callable()
 	_open = false
 	_early.clear()
 	_clear_hints()
@@ -938,10 +1015,21 @@ func _unhandled_input(event: InputEvent) -> void:
 			front = pt
 	if front:
 		get_viewport().set_input_as_handled()
-		_pick("patient:" + front.who)
+		if _wants.is_valid() and _wants.call(front.who):
+			_pick("patient:" + front.who)
+		elif _accepting and not _busy and _said.has(front.who):
+			_help.cancel()
+			_busy = true
+			await _say(front.who, [[_said[front.who]]])
+			_after_line()
+		return
+	var on_juan := _exam.hit_juan(pos) if _exam else _juan.hit_screen(pos)
+	if on_juan and _wants.is_valid() and _wants.call("juan"):
+		get_viewport().set_input_as_handled()
+		_pick("patient:juan")
 		return
 	# Juan: his last line again (no help step).
-	if _accepting and not _busy and (_exam.hit_juan(pos) if _exam else _juan.hit_screen(pos)) and _cue.is_valid():
+	if _accepting and not _busy and on_juan and _cue.is_valid():
 		get_viewport().set_input_as_handled()
 		_help.cancel()
 		_busy = true
@@ -1036,6 +1124,7 @@ class _Patient:
 	var _day: ClinicDay
 	var _figure: NpcFigure
 	var _pain: ClinicPain
+	var _holding: Node2D  # a remedy they carry off (hold)
 
 	func _init(speaker: String, day: ClinicDay) -> void:
 		who = speaker
@@ -1063,7 +1152,11 @@ class _Patient:
 		if seated:
 			_figure.sit_at(Vector2.ZERO, _sit_height, _sit_pose)
 		else:
-			_figure.stand_at(Vector2.ZERO, _day.height_at(position.y) * size)
+			var h := _day.height_at(position.y) * size
+			_figure.stand_at(Vector2.ZERO, h)
+			if _holding:
+				_holding.position = Vector2(0, -h * 0.5)
+				_holding.scale = Vector2.ONE * h * 0.18
 
 	## Sits, `h` tall as it looks (the waiting room's seated_height if 0).
 	func sit(pose := "sit_facing", h := 0.0) -> void:
@@ -1072,6 +1165,13 @@ class _Patient:
 		_sit_height = h if h > 0.0 else _day.seated_height
 		_figure.set_flipped(false, true)
 		_figure.set_pose(pose, true)
+		_size()
+
+	## Carries `item` in front of them from now on.
+	func hold(item: String) -> void:
+		_holding = Node2D.new()
+		_holding.draw.connect(func(): ClinicSupplies.draw_item(_holding, item, Vector2.ZERO, 1.0))
+		add_child(_holding)
 		_size()
 
 	## Red lines from what hurts (chart regions), while they're seated.
@@ -1144,6 +1244,12 @@ class _Tile:
 		set(v):
 			selected = v
 			queue_redraw()
+	## Handed over already: faint, and no clicks.
+	var used := false:
+		set(v):
+			used = v
+			modulate.a = 0.35 if v else 1.0
+			mouse_filter = Control.MOUSE_FILTER_IGNORE if v else Control.MOUSE_FILTER_STOP
 
 	func _init() -> void:
 		mouse_filter = Control.MOUSE_FILTER_STOP

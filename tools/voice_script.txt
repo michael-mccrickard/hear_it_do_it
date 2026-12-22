@@ -1182,27 +1182,76 @@
 [es/juan/e7_laugh] ¡Ja, ja, ja!
 [es/juan/e7_j_sit] Siéntese, por favor.
 [es/juan/e7_j_breathe] Respire hondo.
+[es/juan/e7_j_give_me] Dame el termómetro, por favor.
+[es/juan/e7_j_mouth] Abra la boca.
+[es/juan/e7_j_last] Haz pasar a la última persona.
 [es/juan/e7_j_more1] ¿Alguna otra molestia?
 [es/juan/e7_j_more2] ¿Algún otro problema?
 [es/juan/e7_j_more3] ¿Algún otro síntoma?
 [es/juan/e7p_give_m_hielo] Dale el hielo.
-[es/juan/e7p_give_m_venda] Dale la venda.
-[es/juan/e7p_give_m_muleta] Dale la muleta.
-[es/juan/e7p_give_m_agua] Dale el agua.
-[es/juan/e7p_give_m_bolsa] Dale la bolsa de agua caliente.
-[es/juan/e7p_give_m_termometro] Dale el termómetro.
-[es/juan/e7p_give_m_medicina] Dale la medicina.
-[es/juan/e7p_give_m_aspirina] Dale la aspirina.
-[es/juan/e7p_give_m_gotas] Dale las gotas.
+[es/juan/e7p_givelead_m_hielo] Dale el hielo
+[es/juan/e7p_givecomma_m_hielo] Dale el hielo,
 [es/juan/e7p_give_f_hielo] Dale el hielo.
+[es/juan/e7p_givelead_f_hielo] Dale el hielo
+[es/juan/e7p_givecomma_f_hielo] Dale el hielo,
+[es/juan/e7p_item_hielo] el hielo
+[es/juan/e7p_itemfin_hielo] y el hielo.
+[es/juan/e7p_give_m_venda] Dale la venda.
+[es/juan/e7p_givelead_m_venda] Dale la venda
+[es/juan/e7p_givecomma_m_venda] Dale la venda,
 [es/juan/e7p_give_f_venda] Dale la venda.
+[es/juan/e7p_givelead_f_venda] Dale la venda
+[es/juan/e7p_givecomma_f_venda] Dale la venda,
+[es/juan/e7p_item_venda] la venda
+[es/juan/e7p_itemfin_venda] y la venda.
+[es/juan/e7p_give_m_muleta] Dale la muleta.
+[es/juan/e7p_givelead_m_muleta] Dale la muleta
+[es/juan/e7p_givecomma_m_muleta] Dale la muleta,
 [es/juan/e7p_give_f_muleta] Dale la muleta.
+[es/juan/e7p_givelead_f_muleta] Dale la muleta
+[es/juan/e7p_givecomma_f_muleta] Dale la muleta,
+[es/juan/e7p_item_muleta] la muleta
+[es/juan/e7p_itemfin_muleta] y la muleta.
+[es/juan/e7p_give_m_agua] Dale el agua.
+[es/juan/e7p_givelead_m_agua] Dale el agua
+[es/juan/e7p_givecomma_m_agua] Dale el agua,
 [es/juan/e7p_give_f_agua] Dale el agua.
+[es/juan/e7p_givelead_f_agua] Dale el agua
+[es/juan/e7p_givecomma_f_agua] Dale el agua,
+[es/juan/e7p_item_agua] el agua
+[es/juan/e7p_itemfin_agua] y el agua.
+[es/juan/e7p_give_m_bolsa] Dale la bolsa de agua caliente.
+[es/juan/e7p_givelead_m_bolsa] Dale la bolsa de agua caliente
+[es/juan/e7p_givecomma_m_bolsa] Dale la bolsa de agua caliente,
 [es/juan/e7p_give_f_bolsa] Dale la bolsa de agua caliente.
-[es/juan/e7p_give_f_termometro] Dale el termómetro.
+[es/juan/e7p_givelead_f_bolsa] Dale la bolsa de agua caliente
+[es/juan/e7p_givecomma_f_bolsa] Dale la bolsa de agua caliente,
+[es/juan/e7p_item_bolsa] la bolsa de agua caliente
+[es/juan/e7p_itemfin_bolsa] y la bolsa de agua caliente.
+[es/juan/e7p_give_m_medicina] Dale la medicina.
+[es/juan/e7p_givelead_m_medicina] Dale la medicina
+[es/juan/e7p_givecomma_m_medicina] Dale la medicina,
 [es/juan/e7p_give_f_medicina] Dale la medicina.
+[es/juan/e7p_givelead_f_medicina] Dale la medicina
+[es/juan/e7p_givecomma_f_medicina] Dale la medicina,
+[es/juan/e7p_item_medicina] la medicina
+[es/juan/e7p_itemfin_medicina] y la medicina.
+[es/juan/e7p_give_m_aspirina] Dale la aspirina.
+[es/juan/e7p_givelead_m_aspirina] Dale la aspirina
+[es/juan/e7p_givecomma_m_aspirina] Dale la aspirina,
 [es/juan/e7p_give_f_aspirina] Dale la aspirina.
+[es/juan/e7p_givelead_f_aspirina] Dale la aspirina
+[es/juan/e7p_givecomma_f_aspirina] Dale la aspirina,
+[es/juan/e7p_item_aspirina] la aspirina
+[es/juan/e7p_itemfin_aspirina] y la aspirina.
+[es/juan/e7p_give_m_gotas] Dale las gotas.
+[es/juan/e7p_givelead_m_gotas] Dale las gotas
+[es/juan/e7p_givecomma_m_gotas] Dale las gotas,
 [es/juan/e7p_give_f_gotas] Dale las gotas.
+[es/juan/e7p_givelead_f_gotas] Dale las gotas
+[es/juan/e7p_givecomma_f_gotas] Dale las gotas,
+[es/juan/e7p_item_gotas] las gotas
+[es/juan/e7p_itemfin_gotas] y las gotas.
 [es/juan/e7p_q_rodilla] ¿Le duele la rodilla?
 [es/juan/e7p_who_rodilla] Llama a la persona que tiene dolor en la rodilla.
 [es/juan/e7p_q_rodilla_r] ¿Le duele la rodilla derecha?
@@ -2847,27 +2896,76 @@
 [en/juan/e7_laugh] Ha, ha, ha!
 [en/juan/e7_j_sit] Have a seat, please.
 [en/juan/e7_j_breathe] Take a deep breath.
+[en/juan/e7_j_give_me] Give me the thermometer, please.
+[en/juan/e7_j_mouth] Open your mouth.
+[en/juan/e7_j_last] Send the last person in.
 [en/juan/e7_j_more1] Any other complaints?
 [en/juan/e7_j_more2] Any other problems?
 [en/juan/e7_j_more3] Any other symptoms?
 [en/juan/e7p_give_m_hielo] Give him the ice pack.
-[en/juan/e7p_give_m_venda] Give him the bandage.
-[en/juan/e7p_give_m_muleta] Give him the crutch.
-[en/juan/e7p_give_m_agua] Give him the water.
-[en/juan/e7p_give_m_bolsa] Give him the hot water bottle.
-[en/juan/e7p_give_m_termometro] Give him the thermometer.
-[en/juan/e7p_give_m_medicina] Give him the medicine.
-[en/juan/e7p_give_m_aspirina] Give him the aspirin.
-[en/juan/e7p_give_m_gotas] Give him the drops.
+[en/juan/e7p_givelead_m_hielo] Give him the ice pack
+[en/juan/e7p_givecomma_m_hielo] Give him the ice pack,
 [en/juan/e7p_give_f_hielo] Give her the ice pack.
+[en/juan/e7p_givelead_f_hielo] Give her the ice pack
+[en/juan/e7p_givecomma_f_hielo] Give her the ice pack,
+[en/juan/e7p_item_hielo] the ice pack
+[en/juan/e7p_itemfin_hielo] and the ice pack.
+[en/juan/e7p_give_m_venda] Give him the bandage.
+[en/juan/e7p_givelead_m_venda] Give him the bandage
+[en/juan/e7p_givecomma_m_venda] Give him the bandage,
 [en/juan/e7p_give_f_venda] Give her the bandage.
+[en/juan/e7p_givelead_f_venda] Give her the bandage
+[en/juan/e7p_givecomma_f_venda] Give her the bandage,
+[en/juan/e7p_item_venda] the bandage
+[en/juan/e7p_itemfin_venda] and the bandage.
+[en/juan/e7p_give_m_muleta] Give him the crutch.
+[en/juan/e7p_givelead_m_muleta] Give him the crutch
+[en/juan/e7p_givecomma_m_muleta] Give him the crutch,
 [en/juan/e7p_give_f_muleta] Give her the crutch.
+[en/juan/e7p_givelead_f_muleta] Give her the crutch
+[en/juan/e7p_givecomma_f_muleta] Give her the crutch,
+[en/juan/e7p_item_muleta] the crutch
+[en/juan/e7p_itemfin_muleta] and the crutch.
+[en/juan/e7p_give_m_agua] Give him the water.
+[en/juan/e7p_givelead_m_agua] Give him the water
+[en/juan/e7p_givecomma_m_agua] Give him the water,
 [en/juan/e7p_give_f_agua] Give her the water.
+[en/juan/e7p_givelead_f_agua] Give her the water
+[en/juan/e7p_givecomma_f_agua] Give her the water,
+[en/juan/e7p_item_agua] the water
+[en/juan/e7p_itemfin_agua] and the water.
+[en/juan/e7p_give_m_bolsa] Give him the hot water bottle.
+[en/juan/e7p_givelead_m_bolsa] Give him the hot water bottle
+[en/juan/e7p_givecomma_m_bolsa] Give him the hot water bottle,
 [en/juan/e7p_give_f_bolsa] Give her the hot water bottle.
-[en/juan/e7p_give_f_termometro] Give her the thermometer.
+[en/juan/e7p_givelead_f_bolsa] Give her the hot water bottle
+[en/juan/e7p_givecomma_f_bolsa] Give her the hot water bottle,
+[en/juan/e7p_item_bolsa] the hot water bottle
+[en/juan/e7p_itemfin_bolsa] and the hot water bottle.
+[en/juan/e7p_give_m_medicina] Give him the medicine.
+[en/juan/e7p_givelead_m_medicina] Give him the medicine
+[en/juan/e7p_givecomma_m_medicina] Give him the medicine,
 [en/juan/e7p_give_f_medicina] Give her the medicine.
+[en/juan/e7p_givelead_f_medicina] Give her the medicine
+[en/juan/e7p_givecomma_f_medicina] Give her the medicine,
+[en/juan/e7p_item_medicina] the medicine
+[en/juan/e7p_itemfin_medicina] and the medicine.
+[en/juan/e7p_give_m_aspirina] Give him the aspirin.
+[en/juan/e7p_givelead_m_aspirina] Give him the aspirin
+[en/juan/e7p_givecomma_m_aspirina] Give him the aspirin,
 [en/juan/e7p_give_f_aspirina] Give her the aspirin.
+[en/juan/e7p_givelead_f_aspirina] Give her the aspirin
+[en/juan/e7p_givecomma_f_aspirina] Give her the aspirin,
+[en/juan/e7p_item_aspirina] the aspirin
+[en/juan/e7p_itemfin_aspirina] and the aspirin.
+[en/juan/e7p_give_m_gotas] Give him the drops.
+[en/juan/e7p_givelead_m_gotas] Give him the drops
+[en/juan/e7p_givecomma_m_gotas] Give him the drops,
 [en/juan/e7p_give_f_gotas] Give her the drops.
+[en/juan/e7p_givelead_f_gotas] Give her the drops
+[en/juan/e7p_givecomma_f_gotas] Give her the drops,
+[en/juan/e7p_item_gotas] the drops
+[en/juan/e7p_itemfin_gotas] and the drops.
 [en/juan/e7p_q_rodilla] Does your knee hurt?
 [en/juan/e7p_who_rodilla] Call the person whose knee hurts.
 [en/juan/e7p_q_rodilla_r] Does your right knee hurt?

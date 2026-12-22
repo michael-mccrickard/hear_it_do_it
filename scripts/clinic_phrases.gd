@@ -29,6 +29,11 @@ extends RefCounted
 ##   e7p_whoitch_ojo       "Llama a la persona que tiene picazón en los ojos."
 ##   e7p_give_m_hielo      "Dale el hielo."  (_m / _f: the same in Spanish, "Give
 ##                         him / her" in English, so there are two)
+## and a list of remedies, in pieces said as one line (give_list):
+##   e7p_givelead_m_hielo  "Dale el hielo"    the first of two
+##   e7p_givecomma_m_hielo "Dale el hielo,"   the first of three
+##   e7p_item_venda        "la venda"         the middle one
+##   e7p_itemfin_aspirina  "y la aspirina."   the last one
 
 ## Body parts: [Spanish with its article, English]. Sided parts also take
 ## derecho / izquierdo (agreeing with FEMININE).
@@ -104,12 +109,29 @@ const ITEMS := {
 ## bandage.
 
 
-## Juan's requests (his other lines depend on who can have what: Episode7Story).
+## Juan's requests for the patients' remedies (not the thermometer, which he
+## asks for himself).
 static func give_ids() -> Array:
 	var out: Array = []
-	for g in ["m", "f"]:
-		for it in ITEMS:
-			out.append("e7p_give_%s_%s" % [g, it])
+	for it in ITEMS:
+		if it == "termometro":
+			continue
+		for g in ["m", "f"]:
+			for form in ["give", "givelead", "givecomma"]:
+				out.append("e7p_%s_%s_%s" % [form, g, it])
+		out.append("e7p_item_" + it)
+		out.append("e7p_itemfin_" + it)
+	return out
+
+
+## The pieces of "Dale el hielo, la venda y la aspirina."
+static func give_list(gender: String, items: Array) -> Array:
+	if items.size() == 1:
+		return ["e7p_give_%s_%s" % [gender, items[0]]]
+	var out: Array = ["e7p_%s_%s_%s" % ["givelead" if items.size() == 2 else "givecomma", gender, items[0]]]
+	for it in items.slice(1, -1):
+		out.append("e7p_item_" + it)
+	out.append("e7p_itemfin_" + items[-1])
 	return out
 
 
@@ -224,13 +246,20 @@ static func text(lang: String, id: String) -> String:
 			if pl.is_empty():
 				return ""
 			return ("Llama a la persona que tiene dolor en %s." % pl[0]) if es else ("Call the person whose %s hurt." % pl[1])
-		"give":
+		"give", "givelead", "givecomma":
 			var it: Array = ITEMS.get(bits[2], [])
 			if it.is_empty():
 				return ""
+			var end: String = {"give": ".", "givelead": "", "givecomma": ","}[kind]
 			if es:
-				return "Dale %s." % it[0]
-			return "Give %s %s." % ["her" if bits[1] == "f" else "him", it[1]]
+				return "Dale %s%s" % [it[0], end]
+			return "Give %s %s%s" % ["her" if bits[1] == "f" else "him", it[1], end]
+		"item", "itemfin":
+			var it: Array = ITEMS.get(bits[1], [])
+			if it.is_empty():
+				return ""
+			var word: String = it[0] if es else it[1]
+			return word if kind == "item" else "%s %s." % ["y" if es else "and", word]
 	return ""
 
 

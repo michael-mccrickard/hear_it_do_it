@@ -4129,6 +4129,16 @@
   "voice_id": "ALPVsXNxWz0MEE7UXVTx",
   "voice_name": "Alex"
  },
+ "es/baker/e7_no_more": {
+  "bytes": 29300,
+  "created": "2026-12-21T14:01:15",
+  "hash": "db759f23ef87",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "nLCakK7tFP1oBHfcYDIK",
+  "text": "No, doctor. Eso es todo.",
+  "voice_id": "ALPVsXNxWz0MEE7UXVTx",
+  "voice_name": "Alex"
+ },
  "es/baker/e7_other": {
   "bytes": 24702,
   "created": "2026-12-20T21:00:41",
@@ -8999,6 +9009,16 @@
   "voice_id": "bhgqRDLyu59DnGyrLFoz",
   "voice_name": "Patricia"
  },
+ "es/dress_owner/e7_no_more": {
+  "bytes": 27628,
+  "created": "2026-12-21T14:01:16",
+  "hash": "a3f2f767f9f1",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "zlMf5y95KqRMibKLRhbZ",
+  "text": "No, doctor. Eso es todo.",
+  "voice_id": "bhgqRDLyu59DnGyrLFoz",
+  "voice_name": "Patricia"
+ },
  "es/dress_owner/e7_stress_cafe": {
   "bytes": 31390,
   "created": "2026-12-21T12:16:07",
@@ -10426,6 +10446,16 @@
   "model_id": "eleven_multilingual_v2",
   "request_id": "vizHdqxLrkbbPFSO7XfA",
   "text": "¿Yo? No, no.",
+  "voice_id": "aYQAm4rWuigkeuRA5i92",
+  "voice_name": "grandma aurora"
+ },
+ "es/isabella/e7_no_more": {
+  "bytes": 38913,
+  "created": "2026-12-21T14:01:15",
+  "hash": "143ff809dd92",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "6TQNpprm9Jc82OMbFAFv",
+  "text": "No, doctor. Eso es todo.",
   "voice_id": "aYQAm4rWuigkeuRA5i92",
   "voice_name": "grandma aurora"
  },
@@ -13239,6 +13269,16 @@
   "voice_id": "PyiXdGfy8z7Qvqtx4ruL",
   "voice_name": "Brian"
  },
+ "es/jorge/e7_no_more": {
+  "bytes": 29300,
+  "created": "2026-12-21T14:01:14",
+  "hash": "3ac984e447d2",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "u87zDDpUJmLbos80eN5G",
+  "text": "No, doctor. Eso es todo.",
+  "voice_id": "PyiXdGfy8z7Qvqtx4ruL",
+  "voice_name": "Brian"
+ },
  "es/jorge/e7_other": {
   "bytes": 26374,
   "created": "2026-12-20T21:00:16",
@@ -14649,6 +14689,16 @@
   "voice_id": "qISX2J5G5SLRVbFM18YS",
   "voice_name": "Ricardo Malaga"
  },
+ "es/juan/e7_j_give_me": {
+  "bytes": 32225,
+  "created": "2026-12-21T21:15:03",
+  "hash": "25c44d32c5a6",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "NsidmV40mksaaFJVQ6tu",
+  "text": "Dame el termómetro, por favor.",
+  "voice_id": "qISX2J5G5SLRVbFM18YS",
+  "voice_name": "Ricardo Malaga"
+ },
  "es/juan/e7_j_heart_ok": {
   "bytes": 25538,
   "created": "2026-12-20T21:00:01",
@@ -14656,6 +14706,16 @@
   "model_id": "eleven_multilingual_v2",
   "request_id": "MEx5wiqIplAg8F6HLzwu",
   "text": "Su corazón está bien.",
+  "voice_id": "qISX2J5G5SLRVbFM18YS",
+  "voice_name": "Ricardo Malaga"
+ },
+ "es/juan/e7_j_last": {
+  "bytes": 34315,
+  "created": "2026-12-21T21:15:03",
+  "hash": "eca97f9ac797",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "kz7lwfi0lU18vxDzDFpa",
+  "text": "Haz pasar a la última persona.",
   "voice_id": "qISX2J5G5SLRVbFM18YS",
   "voice_name": "Ricardo Malaga"
  },
@@ -14686,6 +14746,36 @@
   "model_id": "eleven_multilingual_v2",
   "request_id": "kGxNHU7ivxWZze1IWHP4",
   "text": "¡Qué día! Vamos a comer.",
+  "voice_id": "qISX2J5G5SLRVbFM18YS",
+  "voice_name": "Ricardo Malaga"
+ },
+ "es/juan/e7_j_more1": {
+  "bytes": 26374,
+  "created": "2026-12-21T14:01:06",
+  "hash": "19e5f97789c7",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "XLPAQCAEC66EmmS2bpKV",
+  "text": "¿Alguna otra molestia?",
+  "voice_id": "qISX2J5G5SLRVbFM18YS",
+  "voice_name": "Ricardo Malaga"
+ },
+ "es/juan/e7_j_more2": {
+  "bytes": 24702,
+  "created": "2026-12-21T14:01:06",
+  "hash": "5cd53de50eff",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "NewHeuUOtmetHF4FaAg9",
+  "text": "¿Algún otro problema?",
+  "voice_id": "qISX2J5G5SLRVbFM18YS",
+  "voice_name": "Ricardo Malaga"
+ },
+ "es/juan/e7_j_more3": {
+  "bytes": 25538,
+  "created": "2026-12-21T14:01:06",
+  "hash": "60157ed0d735",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "KasQS0B4SND0medgDfQb",
+  "text": "¿Algún otro síntoma?",
   "voice_id": "qISX2J5G5SLRVbFM18YS",
   "voice_name": "Ricardo Malaga"
  },
@@ -15039,6 +15129,16 @@
   "voice_id": "qISX2J5G5SLRVbFM18YS",
   "voice_name": "Ricardo Malaga"
  },
+ "es/juan/e7p_give_f_aspirina": {
+  "bytes": 23448,
+  "created": "2026-12-21T14:01:07",
+  "hash": "ef950caf58dd",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "RfLTdRAanjJkwHrHgbfH",
+  "text": "Dale la aspirina.",
+  "voice_id": "qISX2J5G5SLRVbFM18YS",
+  "voice_name": "Ricardo Malaga"
+ },
  "es/juan/e7p_give_f_bolsa": {
   "bytes": 34315,
   "created": "2026-12-20T21:00:09",
@@ -15059,6 +15159,16 @@
   "voice_id": "qISX2J5G5SLRVbFM18YS",
   "voice_name": "Ricardo Malaga"
  },
+ "es/juan/e7p_give_f_gotas": {
+  "bytes": 22612,
+  "created": "2026-12-21T14:01:07",
+  "hash": "d963fc3c13c7",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "Cl6IZReayAxxphE0ib4J",
+  "text": "Dale las gotas.",
+  "voice_id": "qISX2J5G5SLRVbFM18YS",
+  "voice_name": "Ricardo Malaga"
+ },
  "es/juan/e7p_give_f_hielo": {
   "bytes": 19687,
   "created": "2026-12-20T21:00:09",
@@ -15066,6 +15176,16 @@
   "model_id": "eleven_multilingual_v2",
   "request_id": "1ZlUNCwtvqXlwy1LSD2e",
   "text": "Dale el hielo.",
+  "voice_id": "qISX2J5G5SLRVbFM18YS",
+  "voice_name": "Ricardo Malaga"
+ },
+ "es/juan/e7p_give_f_medicina": {
+  "bytes": 24284,
+  "created": "2026-12-21T14:01:07",
+  "hash": "e2c7e5719e61",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "N7cvAtL0IKE75G2Degx4",
+  "text": "Dale la medicina.",
   "voice_id": "qISX2J5G5SLRVbFM18YS",
   "voice_name": "Ricardo Malaga"
  },
@@ -15119,6 +15239,16 @@
   "voice_id": "qISX2J5G5SLRVbFM18YS",
   "voice_name": "Ricardo Malaga"
  },
+ "es/juan/e7p_give_m_aspirina": {
+  "bytes": 24702,
+  "created": "2026-12-21T14:01:06",
+  "hash": "ef950caf58dd",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "NJe87jQGKal6Wgju0LUL",
+  "text": "Dale la aspirina.",
+  "voice_id": "qISX2J5G5SLRVbFM18YS",
+  "voice_name": "Ricardo Malaga"
+ },
  "es/juan/e7p_give_m_bolsa": {
   "bytes": 34315,
   "created": "2026-12-20T21:00:06",
@@ -15139,6 +15269,16 @@
   "voice_id": "qISX2J5G5SLRVbFM18YS",
   "voice_name": "Ricardo Malaga"
  },
+ "es/juan/e7p_give_m_gotas": {
+  "bytes": 23448,
+  "created": "2026-12-21T14:01:06",
+  "hash": "d963fc3c13c7",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "Q5w0JxTPB55LGfRExQOH",
+  "text": "Dale las gotas.",
+  "voice_id": "qISX2J5G5SLRVbFM18YS",
+  "voice_name": "Ricardo Malaga"
+ },
  "es/juan/e7p_give_m_hielo": {
   "bytes": 20941,
   "created": "2026-12-20T21:00:05",
@@ -15146,6 +15286,16 @@
   "model_id": "eleven_multilingual_v2",
   "request_id": "NgE7S2gbYsWy06TpyuUf",
   "text": "Dale el hielo.",
+  "voice_id": "qISX2J5G5SLRVbFM18YS",
+  "voice_name": "Ricardo Malaga"
+ },
+ "es/juan/e7p_give_m_medicina": {
+  "bytes": 26374,
+  "created": "2026-12-21T14:01:06",
+  "hash": "e2c7e5719e61",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "hk8gI5QDCdHIYWphhWuA",
+  "text": "Dale la medicina.",
   "voice_id": "qISX2J5G5SLRVbFM18YS",
   "voice_name": "Ricardo Malaga"
  },
@@ -15186,6 +15336,486 @@
   "model_id": "eleven_multilingual_v2",
   "request_id": "fAXq7gHwSZEf4zOIpyTT",
   "text": "Dale la venda.",
+  "voice_id": "qISX2J5G5SLRVbFM18YS",
+  "voice_name": "Ricardo Malaga"
+ },
+ "es/juan/e7p_givecomma_f_agua": {
+  "bytes": 23448,
+  "created": "2026-12-21T21:15:07",
+  "hash": "4af45622443a",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "WLjnjwcGLKJvhOY7sM0L",
+  "text": "Dale el agua,",
+  "voice_id": "qISX2J5G5SLRVbFM18YS",
+  "voice_name": "Ricardo Malaga"
+ },
+ "es/juan/e7p_givecomma_f_aspirina": {
+  "bytes": 24702,
+  "created": "2026-12-21T21:15:10",
+  "hash": "6c5bad31c276",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "T0tWFeKrtSYan9aqYXiV",
+  "text": "Dale la aspirina,",
+  "voice_id": "qISX2J5G5SLRVbFM18YS",
+  "voice_name": "Ricardo Malaga"
+ },
+ "es/juan/e7p_givecomma_f_bolsa": {
+  "bytes": 34315,
+  "created": "2026-12-21T21:15:08",
+  "hash": "b8c181bb571c",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "5BibdVxcccouzNZxgRKx",
+  "text": "Dale la bolsa de agua caliente,",
+  "voice_id": "qISX2J5G5SLRVbFM18YS",
+  "voice_name": "Ricardo Malaga"
+ },
+ "es/juan/e7p_givecomma_f_gotas": {
+  "bytes": 24284,
+  "created": "2026-12-21T21:15:11",
+  "hash": "7eeb065de516",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "f9tCcmgac1AuP644OSEg",
+  "text": "Dale las gotas,",
+  "voice_id": "qISX2J5G5SLRVbFM18YS",
+  "voice_name": "Ricardo Malaga"
+ },
+ "es/juan/e7p_givecomma_f_hielo": {
+  "bytes": 22612,
+  "created": "2026-12-21T21:15:04",
+  "hash": "47cbc79a5c67",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "kV4v6ALxwL0ujKOyFt4d",
+  "text": "Dale el hielo,",
+  "voice_id": "qISX2J5G5SLRVbFM18YS",
+  "voice_name": "Ricardo Malaga"
+ },
+ "es/juan/e7p_givecomma_f_medicina": {
+  "bytes": 26374,
+  "created": "2026-12-21T21:15:09",
+  "hash": "d3af21b59c86",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "9COSE73YZHQiU4zIJMbI",
+  "text": "Dale la medicina,",
+  "voice_id": "qISX2J5G5SLRVbFM18YS",
+  "voice_name": "Ricardo Malaga"
+ },
+ "es/juan/e7p_givecomma_f_muleta": {
+  "bytes": 24702,
+  "created": "2026-12-21T21:15:06",
+  "hash": "9bf51719b01b",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "GSRJx1TTXva4SBWcUZcJ",
+  "text": "Dale la muleta,",
+  "voice_id": "qISX2J5G5SLRVbFM18YS",
+  "voice_name": "Ricardo Malaga"
+ },
+ "es/juan/e7p_givecomma_f_venda": {
+  "bytes": 24284,
+  "created": "2026-12-21T21:15:05",
+  "hash": "5aea5f6ebdd2",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "M0QJr8j4zuMnw1gb7UeK",
+  "text": "Dale la venda,",
+  "voice_id": "qISX2J5G5SLRVbFM18YS",
+  "voice_name": "Ricardo Malaga"
+ },
+ "es/juan/e7p_givecomma_m_agua": {
+  "bytes": 22612,
+  "created": "2026-12-21T21:15:06",
+  "hash": "4af45622443a",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "gehl9jDx1JbxZj0gydNg",
+  "text": "Dale el agua,",
+  "voice_id": "qISX2J5G5SLRVbFM18YS",
+  "voice_name": "Ricardo Malaga"
+ },
+ "es/juan/e7p_givecomma_m_aspirina": {
+  "bytes": 24702,
+  "created": "2026-12-21T21:15:10",
+  "hash": "6c5bad31c276",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "5mMxDJ6OGaFe7UEVSJek",
+  "text": "Dale la aspirina,",
+  "voice_id": "qISX2J5G5SLRVbFM18YS",
+  "voice_name": "Ricardo Malaga"
+ },
+ "es/juan/e7p_givecomma_m_bolsa": {
+  "bytes": 34315,
+  "created": "2026-12-21T21:15:07",
+  "hash": "b8c181bb571c",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "8FSI9SEDJ837CIkAlw3w",
+  "text": "Dale la bolsa de agua caliente,",
+  "voice_id": "qISX2J5G5SLRVbFM18YS",
+  "voice_name": "Ricardo Malaga"
+ },
+ "es/juan/e7p_givecomma_m_gotas": {
+  "bytes": 22612,
+  "created": "2026-12-21T21:15:11",
+  "hash": "7eeb065de516",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "IZtaeGdZJCBoZBKAaIyT",
+  "text": "Dale las gotas,",
+  "voice_id": "qISX2J5G5SLRVbFM18YS",
+  "voice_name": "Ricardo Malaga"
+ },
+ "es/juan/e7p_givecomma_m_hielo": {
+  "bytes": 21776,
+  "created": "2026-12-21T21:15:03",
+  "hash": "47cbc79a5c67",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "bpzyPLVR3dsCFVO5MmPw",
+  "text": "Dale el hielo,",
+  "voice_id": "qISX2J5G5SLRVbFM18YS",
+  "voice_name": "Ricardo Malaga"
+ },
+ "es/juan/e7p_givecomma_m_medicina": {
+  "bytes": 24702,
+  "created": "2026-12-21T21:15:09",
+  "hash": "d3af21b59c86",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "ISgD3bOZY6K2r9nBSbAL",
+  "text": "Dale la medicina,",
+  "voice_id": "qISX2J5G5SLRVbFM18YS",
+  "voice_name": "Ricardo Malaga"
+ },
+ "es/juan/e7p_givecomma_m_muleta": {
+  "bytes": 25538,
+  "created": "2026-12-21T21:15:05",
+  "hash": "9bf51719b01b",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "JHvC3fhVvQXRkLOX3JsZ",
+  "text": "Dale la muleta,",
+  "voice_id": "qISX2J5G5SLRVbFM18YS",
+  "voice_name": "Ricardo Malaga"
+ },
+ "es/juan/e7p_givecomma_m_venda": {
+  "bytes": 23448,
+  "created": "2026-12-21T21:15:04",
+  "hash": "5aea5f6ebdd2",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "PFZfCV0KJf6M1f5kSdKD",
+  "text": "Dale la venda,",
+  "voice_id": "qISX2J5G5SLRVbFM18YS",
+  "voice_name": "Ricardo Malaga"
+ },
+ "es/juan/e7p_givelead_f_agua": {
+  "bytes": 18851,
+  "created": "2026-12-21T21:15:06",
+  "hash": "40fe54c9bd63",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "G9Sk2lzvlvOX84aMWeQy",
+  "text": "Dale el agua",
+  "voice_id": "qISX2J5G5SLRVbFM18YS",
+  "voice_name": "Ricardo Malaga"
+ },
+ "es/juan/e7p_givelead_f_aspirina": {
+  "bytes": 23448,
+  "created": "2026-12-21T21:15:10",
+  "hash": "04eb11234cd4",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "2Ijtvi8fUsDWn31sML0d",
+  "text": "Dale la aspirina",
+  "voice_id": "qISX2J5G5SLRVbFM18YS",
+  "voice_name": "Ricardo Malaga"
+ },
+ "es/juan/e7p_givelead_f_bolsa": {
+  "bytes": 33897,
+  "created": "2026-12-21T21:15:08",
+  "hash": "a1e19f1fec2b",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "Xp4i4bKdqyM6lEiwHADX",
+  "text": "Dale la bolsa de agua caliente",
+  "voice_id": "qISX2J5G5SLRVbFM18YS",
+  "voice_name": "Ricardo Malaga"
+ },
+ "es/juan/e7p_givelead_f_gotas": {
+  "bytes": 22612,
+  "created": "2026-12-21T21:15:11",
+  "hash": "359b50e80e41",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "cn48Y2nUCiWiEWuINVNM",
+  "text": "Dale las gotas",
+  "voice_id": "qISX2J5G5SLRVbFM18YS",
+  "voice_name": "Ricardo Malaga"
+ },
+ "es/juan/e7p_givelead_f_hielo": {
+  "bytes": 21776,
+  "created": "2026-12-21T21:15:03",
+  "hash": "eb397cdcb85a",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "QlvLmvpecMVjDZAc3b6R",
+  "text": "Dale el hielo",
+  "voice_id": "qISX2J5G5SLRVbFM18YS",
+  "voice_name": "Ricardo Malaga"
+ },
+ "es/juan/e7p_givelead_f_medicina": {
+  "bytes": 24702,
+  "created": "2026-12-21T21:15:09",
+  "hash": "fbf9e1a8a386",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "2I1cuYgtwPuMUnbk3dzt",
+  "text": "Dale la medicina",
+  "voice_id": "qISX2J5G5SLRVbFM18YS",
+  "voice_name": "Ricardo Malaga"
+ },
+ "es/juan/e7p_givelead_f_muleta": {
+  "bytes": 21776,
+  "created": "2026-12-21T21:15:05",
+  "hash": "6902db809a65",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "3fb81sec4lqynz8rgOdA",
+  "text": "Dale la muleta",
+  "voice_id": "qISX2J5G5SLRVbFM18YS",
+  "voice_name": "Ricardo Malaga"
+ },
+ "es/juan/e7p_givelead_f_venda": {
+  "bytes": 19687,
+  "created": "2026-12-21T21:15:04",
+  "hash": "acfbd8993790",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "SGQGY06MvndPkmgv86nI",
+  "text": "Dale la venda",
+  "voice_id": "qISX2J5G5SLRVbFM18YS",
+  "voice_name": "Ricardo Malaga"
+ },
+ "es/juan/e7p_givelead_m_agua": {
+  "bytes": 21776,
+  "created": "2026-12-21T21:15:06",
+  "hash": "40fe54c9bd63",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "IuJV6prQkSfalf1DP9tM",
+  "text": "Dale el agua",
+  "voice_id": "qISX2J5G5SLRVbFM18YS",
+  "voice_name": "Ricardo Malaga"
+ },
+ "es/juan/e7p_givelead_m_aspirina": {
+  "bytes": 24702,
+  "created": "2026-12-21T21:15:09",
+  "hash": "04eb11234cd4",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "hit6gvADezTtwqCF1V1z",
+  "text": "Dale la aspirina",
+  "voice_id": "qISX2J5G5SLRVbFM18YS",
+  "voice_name": "Ricardo Malaga"
+ },
+ "es/juan/e7p_givelead_m_bolsa": {
+  "bytes": 32225,
+  "created": "2026-12-21T21:15:07",
+  "hash": "a1e19f1fec2b",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "2kV4bJMy1RXhwugiFCPX",
+  "text": "Dale la bolsa de agua caliente",
+  "voice_id": "qISX2J5G5SLRVbFM18YS",
+  "voice_name": "Ricardo Malaga"
+ },
+ "es/juan/e7p_givelead_m_gotas": {
+  "bytes": 23448,
+  "created": "2026-12-21T21:15:10",
+  "hash": "359b50e80e41",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "ib0i0z1oLO2PRtU8Sgxj",
+  "text": "Dale las gotas",
+  "voice_id": "qISX2J5G5SLRVbFM18YS",
+  "voice_name": "Ricardo Malaga"
+ },
+ "es/juan/e7p_givelead_m_hielo": {
+  "bytes": 20523,
+  "created": "2026-12-21T21:15:03",
+  "hash": "eb397cdcb85a",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "vRyJNuWNqUMcRN2I9TMB",
+  "text": "Dale el hielo",
+  "voice_id": "qISX2J5G5SLRVbFM18YS",
+  "voice_name": "Ricardo Malaga"
+ },
+ "es/juan/e7p_givelead_m_medicina": {
+  "bytes": 24284,
+  "created": "2026-12-21T21:15:08",
+  "hash": "fbf9e1a8a386",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "fzcAq6CSmWUGDAJBGJEr",
+  "text": "Dale la medicina",
+  "voice_id": "qISX2J5G5SLRVbFM18YS",
+  "voice_name": "Ricardo Malaga"
+ },
+ "es/juan/e7p_givelead_m_muleta": {
+  "bytes": 21776,
+  "created": "2026-12-21T21:15:05",
+  "hash": "6902db809a65",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "rRRzAuly3qaS4YEUywJI",
+  "text": "Dale la muleta",
+  "voice_id": "qISX2J5G5SLRVbFM18YS",
+  "voice_name": "Ricardo Malaga"
+ },
+ "es/juan/e7p_givelead_m_venda": {
+  "bytes": 19687,
+  "created": "2026-12-21T21:15:04",
+  "hash": "acfbd8993790",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "SNExNBqlg1mZCdHBUoPt",
+  "text": "Dale la venda",
+  "voice_id": "qISX2J5G5SLRVbFM18YS",
+  "voice_name": "Ricardo Malaga"
+ },
+ "es/juan/e7p_item_agua": {
+  "bytes": 15925,
+  "created": "2026-12-21T21:15:07",
+  "hash": "b7bcb71d54bd",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "H6v7c8VGd7CWXcYfDUai",
+  "text": "el agua",
+  "voice_id": "qISX2J5G5SLRVbFM18YS",
+  "voice_name": "Ricardo Malaga"
+ },
+ "es/juan/e7p_item_aspirina": {
+  "bytes": 19687,
+  "created": "2026-12-21T21:15:10",
+  "hash": "52553da24352",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "xzXLltebAFcClyXFQGv3",
+  "text": "la aspirina",
+  "voice_id": "qISX2J5G5SLRVbFM18YS",
+  "voice_name": "Ricardo Malaga"
+ },
+ "es/juan/e7p_item_bolsa": {
+  "bytes": 28464,
+  "created": "2026-12-21T21:15:08",
+  "hash": "2e832a166a26",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "BYnpoU0J4j3vhBxiC7BO",
+  "text": "la bolsa de agua caliente",
+  "voice_id": "qISX2J5G5SLRVbFM18YS",
+  "voice_name": "Ricardo Malaga"
+ },
+ "es/juan/e7p_item_gotas": {
+  "bytes": 18851,
+  "created": "2026-12-21T21:15:12",
+  "hash": "5f6629e2344e",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "H4xXwjmXV2IXWW84x7Uo",
+  "text": "las gotas",
+  "voice_id": "qISX2J5G5SLRVbFM18YS",
+  "voice_name": "Ricardo Malaga"
+ },
+ "es/juan/e7p_item_hielo": {
+  "bytes": 18015,
+  "created": "2026-12-21T21:15:04",
+  "hash": "f1e7e2c45c66",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "AVwAAQ0obrMLgvw4Rpro",
+  "text": "el hielo",
+  "voice_id": "qISX2J5G5SLRVbFM18YS",
+  "voice_name": "Ricardo Malaga"
+ },
+ "es/juan/e7p_item_medicina": {
+  "bytes": 20523,
+  "created": "2026-12-21T21:15:09",
+  "hash": "2388606de0c1",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "geeb2QvVPPwdbzNFG6pG",
+  "text": "la medicina",
+  "voice_id": "qISX2J5G5SLRVbFM18YS",
+  "voice_name": "Ricardo Malaga"
+ },
+ "es/juan/e7p_item_muleta": {
+  "bytes": 18851,
+  "created": "2026-12-21T21:15:06",
+  "hash": "e14494d7f61c",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "dxkmb3y4oiHXIgLMcmEA",
+  "text": "la muleta",
+  "voice_id": "qISX2J5G5SLRVbFM18YS",
+  "voice_name": "Ricardo Malaga"
+ },
+ "es/juan/e7p_item_venda": {
+  "bytes": 16761,
+  "created": "2026-12-21T21:15:05",
+  "hash": "7846584e3605",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "loUNfTX8rvvPkYsjAOs6",
+  "text": "la venda",
+  "voice_id": "qISX2J5G5SLRVbFM18YS",
+  "voice_name": "Ricardo Malaga"
+ },
+ "es/juan/e7p_itemfin_agua": {
+  "bytes": 17597,
+  "created": "2026-12-21T21:15:07",
+  "hash": "1890ec864f36",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "gJlTLWI5Q9G3wDA8w4u3",
+  "text": "y el agua.",
+  "voice_id": "qISX2J5G5SLRVbFM18YS",
+  "voice_name": "Ricardo Malaga"
+ },
+ "es/juan/e7p_itemfin_aspirina": {
+  "bytes": 25538,
+  "created": "2026-12-21T21:15:10",
+  "hash": "7a3e7cf7b9c7",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "AkLcoyvfaXzCeyHBZmKi",
+  "text": "y la aspirina.",
+  "voice_id": "qISX2J5G5SLRVbFM18YS",
+  "voice_name": "Ricardo Malaga"
+ },
+ "es/juan/e7p_itemfin_bolsa": {
+  "bytes": 29300,
+  "created": "2026-12-21T21:15:08",
+  "hash": "2389621a6554",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "HZof6SM0dnkA5NwFo9tj",
+  "text": "y la bolsa de agua caliente.",
+  "voice_id": "qISX2J5G5SLRVbFM18YS",
+  "voice_name": "Ricardo Malaga"
+ },
+ "es/juan/e7p_itemfin_gotas": {
+  "bytes": 20941,
+  "created": "2026-12-21T21:15:12",
+  "hash": "f7f51abf0a92",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "hgLn1AgCJAnSDcxc0noh",
+  "text": "y las gotas.",
+  "voice_id": "qISX2J5G5SLRVbFM18YS",
+  "voice_name": "Ricardo Malaga"
+ },
+ "es/juan/e7p_itemfin_hielo": {
+  "bytes": 17597,
+  "created": "2026-12-21T21:15:04",
+  "hash": "82a1ee4705fa",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "8oskkaKQigTi2Hq53tVn",
+  "text": "y el hielo.",
+  "voice_id": "qISX2J5G5SLRVbFM18YS",
+  "voice_name": "Ricardo Malaga"
+ },
+ "es/juan/e7p_itemfin_medicina": {
+  "bytes": 20941,
+  "created": "2026-12-21T21:15:09",
+  "hash": "716a38f31f00",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "NVnnngJZQNwY6wCG3zTe",
+  "text": "y la medicina.",
+  "voice_id": "qISX2J5G5SLRVbFM18YS",
+  "voice_name": "Ricardo Malaga"
+ },
+ "es/juan/e7p_itemfin_muleta": {
+  "bytes": 19687,
+  "created": "2026-12-21T21:15:06",
+  "hash": "727b7a1a60d3",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "5ndGDvPk1qDqSvYKWgVb",
+  "text": "y la muleta.",
+  "voice_id": "qISX2J5G5SLRVbFM18YS",
+  "voice_name": "Ricardo Malaga"
+ },
+ "es/juan/e7p_itemfin_venda": {
+  "bytes": 22612,
+  "created": "2026-12-21T21:15:05",
+  "hash": "bb39561e7a5e",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "oR5LWtlsoKShTlhbjklb",
+  "text": "y la venda.",
   "voice_id": "qISX2J5G5SLRVbFM18YS",
   "voice_name": "Ricardo Malaga"
  },
@@ -17609,6 +18239,16 @@
   "voice_id": "g10k86KeEUyBqW9lcKYg",
   "voice_name": "lizy"
  },
+ "es/lucia/e7_no_more": {
+  "bytes": 27210,
+  "created": "2026-12-21T14:01:15",
+  "hash": "8142a500b819",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "6sdNpJTWMgSPXuXuOWXG",
+  "text": "No, doctor. Eso es todo.",
+  "voice_id": "g10k86KeEUyBqW9lcKYg",
+  "voice_name": "lizy"
+ },
  "es/lucia/e7_other": {
   "bytes": 26374,
   "created": "2026-12-20T21:00:32",
@@ -18336,6 +18976,16 @@
   "model_id": "eleven_multilingual_v2",
   "request_id": "gi61Ry9uNCfiNVaWse82",
   "text": "¿Yo? No, no.",
+  "voice_id": "WMpAKHr8NOKA29XOHZkk",
+  "voice_name": "Mateo"
+ },
+ "es/manuel/e7_no_more": {
+  "bytes": 24284,
+  "created": "2026-12-21T14:01:16",
+  "hash": "f4913ac2ca82",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "GNyYPNZP9nlvnoUsiqtW",
+  "text": "No, doctor. Eso es todo.",
   "voice_id": "WMpAKHr8NOKA29XOHZkk",
   "voice_name": "Mateo"
  },
@@ -24269,6 +24919,16 @@
   "voice_id": "ByzPpv6d6pT90CCpgb7k",
   "voice_name": "luisa"
  },
+ "es/you/e7_que_paso": {
+  "bytes": 18015,
+  "created": "2026-12-21T14:01:08",
+  "hash": "1cdcf77c0609",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "8kpxHD9bDSkN4yOUEypt",
+  "text": "¿Qué pasó?",
+  "voice_id": "ByzPpv6d6pT90CCpgb7k",
+  "voice_name": "luisa"
+ },
  "es/you/e7_you_cat": {
   "bytes": 27628,
   "created": "2026-12-21T12:15:41",
@@ -24296,6 +24956,346 @@
   "model_id": "eleven_multilingual_v2",
   "request_id": "AEjq4E3902b8XezN9htY",
   "text": "¿Discutió con su ardilla?",
+  "voice_id": "ByzPpv6d6pT90CCpgb7k",
+  "voice_name": "luisa"
+ },
+ "es/you/e7p_more_brazo": {
+  "bytes": 29300,
+  "created": "2026-12-21T14:01:10",
+  "hash": "32057ef7bf5c",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "3h9GAkbvXJOyNZ3Ng0LQ",
+  "text": "Cuénteme más sobre su brazo.",
+  "voice_id": "ByzPpv6d6pT90CCpgb7k",
+  "voice_name": "luisa"
+ },
+ "es/you/e7p_more_cabeza": {
+  "bytes": 30972,
+  "created": "2026-12-21T14:01:12",
+  "hash": "2c6361b4e078",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "RRW0CuwFdnAEF2m1Cf4E",
+  "text": "Cuénteme más sobre su cabeza.",
+  "voice_id": "ByzPpv6d6pT90CCpgb7k",
+  "voice_name": "luisa"
+ },
+ "es/you/e7p_more_codo": {
+  "bytes": 28464,
+  "created": "2026-12-21T14:01:09",
+  "hash": "cfa80e500748",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "JavkKvEOFN8LWT01l0Wq",
+  "text": "Cuénteme más sobre su codo.",
+  "voice_id": "ByzPpv6d6pT90CCpgb7k",
+  "voice_name": "luisa"
+ },
+ "es/you/e7p_more_cuello": {
+  "bytes": 29300,
+  "created": "2026-12-21T14:01:12",
+  "hash": "73a11f14a427",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "jQEC9XZygjNQ3hcHtZSE",
+  "text": "Cuénteme más sobre su cuello.",
+  "voice_id": "ByzPpv6d6pT90CCpgb7k",
+  "voice_name": "luisa"
+ },
+ "es/you/e7p_more_espalda": {
+  "bytes": 31390,
+  "created": "2026-12-21T14:01:11",
+  "hash": "e6ce3a760e58",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "aJ2Kd7obwb0d6cWU9Abh",
+  "text": "Cuénteme más sobre su espalda.",
+  "voice_id": "ByzPpv6d6pT90CCpgb7k",
+  "voice_name": "luisa"
+ },
+ "es/you/e7p_more_estomago": {
+  "bytes": 32225,
+  "created": "2026-12-21T14:01:13",
+  "hash": "dbf9637aadb1",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "Gvx9RXgAAh4fMRhWqgXi",
+  "text": "Cuénteme más sobre su estómago.",
+  "voice_id": "ByzPpv6d6pT90CCpgb7k",
+  "voice_name": "luisa"
+ },
+ "es/you/e7p_more_hombro": {
+  "bytes": 29300,
+  "created": "2026-12-21T14:01:09",
+  "hash": "cd8058dae433",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "tMMv0JpOm6Mz95KPtz7R",
+  "text": "Cuénteme más sobre su hombro.",
+  "voice_id": "ByzPpv6d6pT90CCpgb7k",
+  "voice_name": "luisa"
+ },
+ "es/you/e7p_more_mano": {
+  "bytes": 27210,
+  "created": "2026-12-21T14:01:09",
+  "hash": "b976da9cf83e",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "8ZIsrtqiBQGEoZk9713T",
+  "text": "Cuénteme más sobre su mano.",
+  "voice_id": "ByzPpv6d6pT90CCpgb7k",
+  "voice_name": "luisa"
+ },
+ "es/you/e7p_more_nariz": {
+  "bytes": 30136,
+  "created": "2026-12-21T14:01:14",
+  "hash": "ef0cfb4f3b6c",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "xkMXFkng6BkYn420MNUg",
+  "text": "Cuénteme más sobre su nariz.",
+  "voice_id": "ByzPpv6d6pT90CCpgb7k",
+  "voice_name": "luisa"
+ },
+ "es/you/e7p_more_oido": {
+  "bytes": 30136,
+  "created": "2026-12-21T14:01:14",
+  "hash": "b3b7dbd5c7dc",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "pBPzNYgnqKC99hETcd24",
+  "text": "Cuénteme más sobre su oído.",
+  "voice_id": "ByzPpv6d6pT90CCpgb7k",
+  "voice_name": "luisa"
+ },
+ "es/you/e7p_more_pie": {
+  "bytes": 25538,
+  "created": "2026-12-21T14:01:10",
+  "hash": "d04e1bfe4366",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "hBVsvozuqXro43YnBDde",
+  "text": "Cuénteme más sobre su pie.",
+  "voice_id": "ByzPpv6d6pT90CCpgb7k",
+  "voice_name": "luisa"
+ },
+ "es/you/e7p_more_pierna": {
+  "bytes": 30136,
+  "created": "2026-12-21T14:01:11",
+  "hash": "9a57e705c413",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "VRX1lmAPHWZXe9fNwV6p",
+  "text": "Cuénteme más sobre su pierna.",
+  "voice_id": "ByzPpv6d6pT90CCpgb7k",
+  "voice_name": "luisa"
+ },
+ "es/you/e7p_more_rodilla": {
+  "bytes": 30972,
+  "created": "2026-12-21T14:01:08",
+  "hash": "74b60a1562ef",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "Ng4yus9ycqaUTTAAG4YA",
+  "text": "Cuénteme más sobre su rodilla.",
+  "voice_id": "ByzPpv6d6pT90CCpgb7k",
+  "voice_name": "luisa"
+ },
+ "es/you/e7p_moreitch_ojo": {
+  "bytes": 32225,
+  "created": "2026-12-21T14:01:13",
+  "hash": "087db7daeb4d",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "I2URIvlVNCJB5eRnssWd",
+  "text": "Cuénteme más sobre sus ojos.",
+  "voice_id": "ByzPpv6d6pT90CCpgb7k",
+  "voice_name": "luisa"
+ },
+ "es/you/e7p_mores_pie": {
+  "bytes": 28464,
+  "created": "2026-12-21T14:01:10",
+  "hash": "19ddb71fed0a",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "CNpJBS8lTn1wGMZ8g3el",
+  "text": "Cuénteme más sobre sus pies.",
+  "voice_id": "ByzPpv6d6pT90CCpgb7k",
+  "voice_name": "luisa"
+ },
+ "es/you/e7p_mores_pulmones": {
+  "bytes": 34315,
+  "created": "2026-12-21T14:01:13",
+  "hash": "5e5f38fc7f8d",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "X72LrqTKaLprbqWV7XiS",
+  "text": "Cuénteme más sobre sus pulmones.",
+  "voice_id": "ByzPpv6d6pT90CCpgb7k",
+  "voice_name": "luisa"
+ },
+ "es/you/e7p_mores_rodilla": {
+  "bytes": 33061,
+  "created": "2026-12-21T14:01:08",
+  "hash": "b65eb1343d52",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "NkUytOI059mMjmrBVpfu",
+  "text": "Cuénteme más sobre sus rodillas.",
+  "voice_id": "ByzPpv6d6pT90CCpgb7k",
+  "voice_name": "luisa"
+ },
+ "es/you/e7p_why_brazo": {
+  "bytes": 30972,
+  "created": "2026-12-21T14:01:10",
+  "hash": "f81b8d4dd04a",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "tlQpHWZoeiSLrr9LIIpn",
+  "text": "¿Sabe por qué le duele el brazo?",
+  "voice_id": "ByzPpv6d6pT90CCpgb7k",
+  "voice_name": "luisa"
+ },
+ "es/you/e7p_why_cabeza": {
+  "bytes": 37659,
+  "created": "2026-12-21T14:01:12",
+  "hash": "a6c1b7c8b24c",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "NMUx0JIbSd1JicO6eVIJ",
+  "text": "¿Sabe por qué le duele la cabeza?",
+  "voice_id": "ByzPpv6d6pT90CCpgb7k",
+  "voice_name": "luisa"
+ },
+ "es/you/e7p_why_codo": {
+  "bytes": 29300,
+  "created": "2026-12-21T14:01:09",
+  "hash": "d75ab8a70101",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "zzbsdo3lWzg0MhOFXVfS",
+  "text": "¿Sabe por qué le duele el codo?",
+  "voice_id": "ByzPpv6d6pT90CCpgb7k",
+  "voice_name": "luisa"
+ },
+ "es/you/e7p_why_cuello": {
+  "bytes": 30972,
+  "created": "2026-12-21T14:01:12",
+  "hash": "3c2dbb80bf26",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "RR9C11LWfTU4ycMxa9Iy",
+  "text": "¿Sabe por qué le duele el cuello?",
+  "voice_id": "ByzPpv6d6pT90CCpgb7k",
+  "voice_name": "luisa"
+ },
+ "es/you/e7p_why_espalda": {
+  "bytes": 35987,
+  "created": "2026-12-21T14:01:11",
+  "hash": "9e8086e99f05",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "CgUDtWbXCTIPRiHoglJh",
+  "text": "¿Sabe por qué le duele la espalda?",
+  "voice_id": "ByzPpv6d6pT90CCpgb7k",
+  "voice_name": "luisa"
+ },
+ "es/you/e7p_why_estomago": {
+  "bytes": 33897,
+  "created": "2026-12-21T14:01:13",
+  "hash": "133202a4d7f2",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "OEDWuZnpvmtTV6nPnRsf",
+  "text": "¿Sabe por qué le duele el estómago?",
+  "voice_id": "ByzPpv6d6pT90CCpgb7k",
+  "voice_name": "luisa"
+ },
+ "es/you/e7p_why_hombro": {
+  "bytes": 32225,
+  "created": "2026-12-21T14:01:09",
+  "hash": "91f02d0b1fc5",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "qjBAKCtRqLITuiuwPJR8",
+  "text": "¿Sabe por qué le duele el hombro?",
+  "voice_id": "ByzPpv6d6pT90CCpgb7k",
+  "voice_name": "luisa"
+ },
+ "es/you/e7p_why_mano": {
+  "bytes": 29300,
+  "created": "2026-12-21T14:01:10",
+  "hash": "6fe25e3cb481",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "lDzZQeA8ligSA1atozNm",
+  "text": "¿Sabe por qué le duele la mano?",
+  "voice_id": "ByzPpv6d6pT90CCpgb7k",
+  "voice_name": "luisa"
+ },
+ "es/you/e7p_why_nariz": {
+  "bytes": 30972,
+  "created": "2026-12-21T14:01:14",
+  "hash": "7c8361c9d213",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "hOjaLqaxf7M5YDJYoG98",
+  "text": "¿Sabe por qué le duele la nariz?",
+  "voice_id": "ByzPpv6d6pT90CCpgb7k",
+  "voice_name": "luisa"
+ },
+ "es/you/e7p_why_oido": {
+  "bytes": 30136,
+  "created": "2026-12-21T14:01:14",
+  "hash": "e5b5a94703ee",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "6qnRY2t90vA0xTtsRuRP",
+  "text": "¿Sabe por qué le duele el oído?",
+  "voice_id": "ByzPpv6d6pT90CCpgb7k",
+  "voice_name": "luisa"
+ },
+ "es/you/e7p_why_pie": {
+  "bytes": 28464,
+  "created": "2026-12-21T14:01:10",
+  "hash": "773a6b63e2c9",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "YsT5FMYzEM8bP30tco9G",
+  "text": "¿Sabe por qué le duele el pie?",
+  "voice_id": "ByzPpv6d6pT90CCpgb7k",
+  "voice_name": "luisa"
+ },
+ "es/you/e7p_why_pierna": {
+  "bytes": 33061,
+  "created": "2026-12-21T14:01:11",
+  "hash": "84a1a1ff98c9",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "yYyYzu0IMNfoL2XUD46W",
+  "text": "¿Sabe por qué le duele la pierna?",
+  "voice_id": "ByzPpv6d6pT90CCpgb7k",
+  "voice_name": "luisa"
+ },
+ "es/you/e7p_why_rodilla": {
+  "bytes": 33061,
+  "created": "2026-12-21T14:01:08",
+  "hash": "5e44b6481a7e",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "VolmxPQpC0Z8TBqhxJHU",
+  "text": "¿Sabe por qué le duele la rodilla?",
+  "voice_id": "ByzPpv6d6pT90CCpgb7k",
+  "voice_name": "luisa"
+ },
+ "es/you/e7p_whyitch_ojo": {
+  "bytes": 33897,
+  "created": "2026-12-21T14:01:14",
+  "hash": "ce6c615b2442",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "3ISzyxtD9xoQrrGejegy",
+  "text": "¿Sabe por qué le pican los ojos?",
+  "voice_id": "ByzPpv6d6pT90CCpgb7k",
+  "voice_name": "luisa"
+ },
+ "es/you/e7p_whys_pie": {
+  "bytes": 33061,
+  "created": "2026-12-21T14:01:11",
+  "hash": "86a27fcf92dd",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "4oYTJNs972nBm3m1egxr",
+  "text": "¿Sabe por qué le duelen los pies?",
+  "voice_id": "ByzPpv6d6pT90CCpgb7k",
+  "voice_name": "luisa"
+ },
+ "es/you/e7p_whys_pulmones": {
+  "bytes": 35987,
+  "created": "2026-12-21T14:01:13",
+  "hash": "b04b0b04f9c1",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "STOAKnAsStTv3v8VIyC4",
+  "text": "¿Sabe por qué le duelen los pulmones?",
+  "voice_id": "ByzPpv6d6pT90CCpgb7k",
+  "voice_name": "luisa"
+ },
+ "es/you/e7p_whys_rodilla": {
+  "bytes": 38077,
+  "created": "2026-12-21T14:01:08",
+  "hash": "b537a3d694c2",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "olmdeYj7NJbViger42pv",
+  "text": "¿Sabe por qué le duelen las rodillas?",
   "voice_id": "ByzPpv6d6pT90CCpgb7k",
   "voice_name": "luisa"
  },

@@ -192,7 +192,7 @@ head_offsets = {
 "ProfileSilent": {
 "Accept": Vector2(0, -600),
 "ArmsCrossed": Vector2(0, -600),
-"Give": Vector2(0, -600),
+"Give": Vector2(64, -610),
 "Handshake": Vector2(0, -575),
 "Joy": Vector2(0, -481),
 "Neutral": Vector2(0, -600),
@@ -208,7 +208,7 @@ head_offsets = {
 "ProfileTalk": {
 "Accept": Vector2(0, -600),
 "ArmsCrossed": Vector2(0, -600),
-"Give": Vector2(0, -600),
+"Give": Vector2(64, -610),
 "Handshake": Vector2(0, -575),
 "Joy": Vector2(0, -481),
 "Neutral": Vector2(0, -600),
@@ -502,7 +502,7 @@ head_scales = {
 "ProfileSilent": {
 "Accept": 1.0,
 "ArmsCrossed": 1.0,
-"Give": 1.0,
+"Give": 1.067,
 "Handshake": 1.0,
 "Joy": 1.0,
 "Neutral": 1.0,
@@ -518,7 +518,7 @@ head_scales = {
 "ProfileTalk": {
 "Accept": 1.0,
 "ArmsCrossed": 1.0,
-"Give": 1.0,
+"Give": 1.067,
 "Handshake": 1.0,
 "Joy": 1.0,
 "Neutral": 1.0,
@@ -666,6 +666,9 @@ head_scales = {
 "SidePoint": 1.0,
 "Wave": 1.0
 }
+}
+prop_offsets = {
+"Give": Vector2(628, -39)
 }
 worn_fits = {
 "Bowler_hat_facing": {

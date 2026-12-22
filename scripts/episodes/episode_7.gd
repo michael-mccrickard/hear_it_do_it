@@ -144,6 +144,9 @@ const J_GOOD := "e5_r1"                # Muy bien.
 const J_YOU := "e7_j_you"              # Ahora tú.
 const J_COME_IN := "e7_j_pase"         # Pase, por favor.
 const J_SIT := "e7_j_sit"              # Siéntese, por favor. (heard through the door)
+const J_GIVE_ME := "e7_j_give_me"      # Dame el termómetro, por favor.
+const J_MOUTH := "e7_j_mouth"          # Abra la boca.
+const J_LAST := "e7_j_last"            # Haz pasar a la última persona. (the call for the wave's last patient)
 const J_BREATHE := "e7_j_breathe"      # Respire hondo. (for the lungs)
 const J_MORE := ["e7_j_more1", "e7_j_more2", "e7_j_more3"]  # ¿Alguna otra molestia? / ¿Algún otro problema? / ¿Algún otro síntoma?
 const J_NOT_THAT := "e7_j_no"          # No, eso no.
@@ -241,7 +244,7 @@ func place_component(place_id: String, place: Node) -> Node:
 func speaker_lines() -> Dictionary:
 	var juan: Array = [NOTE_LINE, J_HELLO, J_CLINIC, J_HELP, WHATS_WRONG, J_LOOK, J_GOOD, J_YOU,
 		J_COME_IN, J_NOT_THAT, J_LUNCH, J_VET, J_ROSA, J_CLOSE, J_HEART_OK, J_LOVE, J_AYAY,
-		MORNING_HI, AFTERNOON_HI, LAUGH, J_SIT, J_BREATHE] + J_MORE
+		MORNING_HI, AFTERNOON_HI, LAUGH, J_SIT, J_BREATHE, J_GIVE_ME, J_MOUTH, J_LAST] + J_MORE
 	juan.append_array(ClinicPhrases.give_ids())
 	var out := {JUAN: juan, YOU: [WHATS_WRONG, WHAT_HAPPENED] + PETS.values().map(func(x): return x[0])}
 	for p in PATIENTS:
@@ -482,10 +485,6 @@ func wave_calls() -> Array:
 ## The call for patient p: "Llama a la persona que tiene dolor de cabeza."
 static func call_line(p: Dictionary) -> String:
 	return ClinicPhrases.call_id(p["first"]["c"])
-
-
-static func give_line(p: Dictionary, item: String) -> String:
-	return "e7p_give_%s_%s" % [p["gender"], item]
 
 
 ## What the patient says at the desk, after their greeting and the player's
