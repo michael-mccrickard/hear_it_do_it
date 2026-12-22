@@ -24,6 +24,7 @@ const BOARD := Vector2(340, 490)
 ## The Status sign: the gray plate at the top of the board.
 const SIGN := Rect2(14, -24, 312, 60)
 const SIGN_FONT := 32
+const SIGN_MIN_FONT := 25  # smaller than this on one line: two lines
 const NAME_FONT := 40
 ## The front figure: its middle and top (it's FRONT_H tall), and the back one.
 const FRONT_ORIGIN := Vector2(112, 44)
@@ -233,7 +234,7 @@ func _draw() -> void:
 	draw_rect(Rect2(Vector2.ZERO, BOARD), lit_color if lit else edge_color, false, 10.0 if lit else 4.0)
 	draw_rect(SIGN, sign_color)
 	draw_rect(SIGN, Color(0.4, 0.42, 0.45), false, 3.0)
-	_draw_text(status if status != "" else UiText.t("e7_chart_sign", Episode.language), SIGN.grow(-8), SIGN_FONT)
+	_draw_sign(status if status != "" else UiText.t("e7_chart_sign", Episode.language))
 	if patient != "":
 		_draw_text(patient, Rect2(0, SIGN.position.y - 54, BOARD.x, 48), NAME_FONT, true)
 	for pts in _plain:
@@ -249,6 +250,21 @@ func _draw() -> void:
 		draw_polyline(_closed(pts), line, 2.0, true)
 	if _hover != "":
 		draw_polyline(_closed(_shapes[_hover]), hover_color, 4.0, true)
+
+
+## The sign's text, in capitals, on two lines if it's long ("DUELE LA RODILLA /
+## IZQUIERDA").
+func _draw_sign(text: String) -> void:
+	text = text.to_upper()
+	var r := SIGN.grow_individual(-8, -4, -8, -4)
+	var w := ThemeDB.fallback_font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, SIGN_MIN_FONT).x
+	var cut := text.rfind(" ")
+	if w <= r.size.x or cut < 0:
+		_draw_text(text, r, SIGN_FONT)
+		return
+	var half := Vector2(r.size.x, r.size.y / 2.0)
+	_draw_text(text.substr(0, cut), Rect2(r.position, half), SIGN_MIN_FONT)
+	_draw_text(text.substr(cut + 1), Rect2(r.position + Vector2(0, half.y), half), SIGN_MIN_FONT)
 
 
 ## One line of text centered in `r`, smaller if it doesn't fit; `edged`: with

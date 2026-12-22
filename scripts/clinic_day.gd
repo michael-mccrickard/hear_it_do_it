@@ -26,8 +26,8 @@ extends Node2D
 ## "Pase, por favor.", and go in, Juan after them; the door closes and the
 ## exam room fades in (ClinicExam), the patient on the table and Juan on the
 ## stool. He checks ("¿Le duele la rodilla?" / "Sí, doctor."), turns to the
-## player and lists the remedies in one go ("Por favor, dale el hielo y la
-## venda."); the supply cabinet opens in the bar, and each item clicked goes
+## player as the supply cabinet opens in the bar, and lists the remedies in one
+## go ("Por favor, dale el hielo y la venda."); each item clicked goes
 ## straight to the patient, in any order (the wrong item: "No, eso no."); they
 ## line up on the patient, the thermometer in their mouth. He turns back. Then
 ## "¿Algún otro problema?": "No, doctor. Eso es todo.", or a second complaint,
@@ -513,8 +513,6 @@ func _treat(p: Dictionary, r: Dictionary) -> bool:
 	if items.is_empty():
 		return true
 	_exam.face_player(true)
-	if not await _wait(0.45):
-		return false
 	var list := ClinicPhrases.give_list(p["gender"], items)
 	if not await _give(items, [e7.J_PLEASE] + list, _exam.give.bind(Cast.npc_for(p["who"])), list):
 		return false
@@ -533,14 +531,16 @@ func _show_waiting_room(on: bool) -> void:
 
 
 ## Juan asks for `items` (`line`: its pieces, said as one; `again`: how he says
-## it after a wrong one, if not the same): the cabinet opens in the bar, and
-## each one clicked goes straight to the patient, in any order: `given` is
+## it after a wrong one, if not the same). The cabinet opens in the bar first,
+## with its sound; he speaks when that's over, and clicks count from then on.
+## Each one clicked goes straight to the patient, in any order: `given` is
 ## called with it as it gets there. A right item is taken at once, even while
 ## he's talking.
 func _give(items: Array, line: Array, given: Callable, again: Array = []) -> bool:
-	if not await _say(e7.JUAN, [line]):
-		return false
 	_show_supplies()
+	Sfx.play(self, Sfx.REMEDIES)
+	if not await _wait(Sfx.REMEDIES_S):
+		return false
 	_help.reset()
 	var left: Array = items.duplicate()
 	_open_step(Callable(), func(key: String) -> bool:
@@ -564,6 +564,8 @@ func _give(items: Array, line: Array, given: Callable, again: Array = []) -> boo
 			debug_answer = ["tile:" + left[0]]
 			_arm_help()
 		return false)
+	if not await _say(e7.JUAN, [line]):
+		return false
 	while is_inside_tree() and not left.is_empty():
 		_hint = func(level: int):
 			if left.is_empty():

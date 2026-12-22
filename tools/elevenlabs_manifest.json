@@ -8959,6 +8959,16 @@
   "voice_id": "bhgqRDLyu59DnGyrLFoz",
   "voice_name": "Patricia"
  },
+ "es/dress_owner/e7_fight_rosa": {
+  "bytes": 76111,
+  "created": "2026-12-22T11:14:27",
+  "hash": "0f5f886c4191",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "YgBhtSyO5U7bq5TmWz7O",
+  "text": "Discutí con Rosa otra vez. Somos amigas, pero discutimos mucho.",
+  "voice_id": "bhgqRDLyu59DnGyrLFoz",
+  "voice_name": "Patricia"
+ },
  "es/dress_owner/e7_idk1": {
   "bytes": 15925,
   "created": "2026-12-21T12:16:08",
@@ -10470,12 +10480,12 @@
   "voice_name": "grandma aurora"
  },
  "es/isabella/e7_pet_beast_f": {
-  "bytes": 42674,
-  "created": "2026-12-21T12:15:51",
-  "hash": "42714f9bb9df",
+  "bytes": 50198,
+  "created": "2026-12-22T11:14:26",
+  "hash": "0a4ee6a930ce",
   "model_id": "eleven_multilingual_v2",
-  "request_id": "cqIdrhGAGYtFlfLIR3BT",
-  "text": "Sí, es una pequeña bestia.",
+  "request_id": "znE3BtpU4ARDSsI0k0s1",
+  "text": "Sí, ¡es toda una bestia!",
   "voice_id": "aYQAm4rWuigkeuRA5i92",
   "voice_name": "grandma aurora"
  },
@@ -10500,22 +10510,22 @@
   "voice_name": "grandma aurora"
  },
  "es/isabella/e7_pet_devil_m": {
-  "bytes": 33897,
-  "created": "2026-12-21T12:15:51",
-  "hash": "8d821bb61b9e",
+  "bytes": 41003,
+  "created": "2026-12-22T11:14:26",
+  "hash": "423678c2fa9c",
   "model_id": "eleven_multilingual_v2",
-  "request_id": "1zeswBDgPlmNdKzrLR4A",
-  "text": "Sí, es un diablito.",
+  "request_id": "kS65wnzqItMErQJuVfr3",
+  "text": "Sí, ¡es todo un diablito!",
   "voice_id": "aYQAm4rWuigkeuRA5i92",
   "voice_name": "grandma aurora"
  },
  "es/isabella/e7_pet_rascal_f": {
-  "bytes": 36823,
-  "created": "2026-12-21T12:15:51",
-  "hash": "da91b97c6973",
+  "bytes": 41838,
+  "created": "2026-12-22T11:14:26",
+  "hash": "56d5d23722f5",
   "model_id": "eleven_multilingual_v2",
-  "request_id": "xh4ddOjYpuyVHHHr4f1h",
-  "text": "Sí, es una pequeña pícara.",
+  "request_id": "ZWCfD2TasVoJHOuxfA0i",
+  "text": "Sí, ¡es toda una pícara!",
   "voice_id": "aYQAm4rWuigkeuRA5i92",
   "voice_name": "grandma aurora"
  },
@@ -14809,6 +14819,16 @@
   "voice_id": "qISX2J5G5SLRVbFM18YS",
   "voice_name": "Ricardo Malaga"
  },
+ "es/juan/e7_j_please": {
+  "bytes": 18015,
+  "created": "2026-12-22T10:30:00",
+  "hash": "b600d1d1b5b0",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "agvRz2Ydc0ZvSZxCzn8d",
+  "text": "Por favor,",
+  "voice_id": "qISX2J5G5SLRVbFM18YS",
+  "voice_name": "Ricardo Malaga"
+ },
  "es/juan/e7_j_rosa": {
   "bytes": 24702,
   "created": "2026-12-20T21:00:01",
@@ -15409,6 +15429,16 @@
   "voice_id": "qISX2J5G5SLRVbFM18YS",
   "voice_name": "Ricardo Malaga"
  },
+ "es/juan/e7p_givecomma_f_termometro": {
+  "bytes": 25538,
+  "created": "2026-12-22T10:30:00",
+  "hash": "ad6b237b18fd",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "Vbg7fm9MXFc41E2gBZkj",
+  "text": "Dale el termómetro,",
+  "voice_id": "qISX2J5G5SLRVbFM18YS",
+  "voice_name": "Ricardo Malaga"
+ },
  "es/juan/e7p_givecomma_f_venda": {
   "bytes": 24284,
   "created": "2026-12-21T21:15:05",
@@ -15486,6 +15516,16 @@
   "model_id": "eleven_multilingual_v2",
   "request_id": "JHvC3fhVvQXRkLOX3JsZ",
   "text": "Dale la muleta,",
+  "voice_id": "qISX2J5G5SLRVbFM18YS",
+  "voice_name": "Ricardo Malaga"
+ },
+ "es/juan/e7p_givecomma_m_termometro": {
+  "bytes": 25538,
+  "created": "2026-12-22T10:30:00",
+  "hash": "ad6b237b18fd",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "cP6rWk1O1Z3bS24K3Rq0",
+  "text": "Dale el termómetro,",
   "voice_id": "qISX2J5G5SLRVbFM18YS",
   "voice_name": "Ricardo Malaga"
  },
@@ -15569,6 +15609,16 @@
   "voice_id": "qISX2J5G5SLRVbFM18YS",
   "voice_name": "Ricardo Malaga"
  },
+ "es/juan/e7p_givelead_f_termometro": {
+  "bytes": 24702,
+  "created": "2026-12-22T10:30:00",
+  "hash": "f70913d611c2",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "xznrO1Z5ehH7ThSw4zPR",
+  "text": "Dale el termómetro",
+  "voice_id": "qISX2J5G5SLRVbFM18YS",
+  "voice_name": "Ricardo Malaga"
+ },
  "es/juan/e7p_givelead_f_venda": {
   "bytes": 19687,
   "created": "2026-12-21T21:15:04",
@@ -15646,6 +15696,16 @@
   "model_id": "eleven_multilingual_v2",
   "request_id": "rRRzAuly3qaS4YEUywJI",
   "text": "Dale la muleta",
+  "voice_id": "qISX2J5G5SLRVbFM18YS",
+  "voice_name": "Ricardo Malaga"
+ },
+ "es/juan/e7p_givelead_m_termometro": {
+  "bytes": 25538,
+  "created": "2026-12-22T10:30:00",
+  "hash": "f70913d611c2",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "iam7efvZtQkm7gwe7sKT",
+  "text": "Dale el termómetro",
   "voice_id": "qISX2J5G5SLRVbFM18YS",
   "voice_name": "Ricardo Malaga"
  },
@@ -15729,6 +15789,16 @@
   "voice_id": "qISX2J5G5SLRVbFM18YS",
   "voice_name": "Ricardo Malaga"
  },
+ "es/juan/e7p_item_termometro": {
+  "bytes": 20523,
+  "created": "2026-12-22T10:30:01",
+  "hash": "73553a46d1ab",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "bAq6V6KVkoCibxVZHdJh",
+  "text": "el termómetro",
+  "voice_id": "qISX2J5G5SLRVbFM18YS",
+  "voice_name": "Ricardo Malaga"
+ },
  "es/juan/e7p_item_venda": {
   "bytes": 16761,
   "created": "2026-12-21T21:15:05",
@@ -15806,6 +15876,16 @@
   "model_id": "eleven_multilingual_v2",
   "request_id": "5ndGDvPk1qDqSvYKWgVb",
   "text": "y la muleta.",
+  "voice_id": "qISX2J5G5SLRVbFM18YS",
+  "voice_name": "Ricardo Malaga"
+ },
+ "es/juan/e7p_itemfin_termometro": {
+  "bytes": 24284,
+  "created": "2026-12-22T10:30:01",
+  "hash": "10497e19e25f",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "u9wPbt6WumN8YXWDb39T",
+  "text": "y el termómetro.",
   "voice_id": "qISX2J5G5SLRVbFM18YS",
   "voice_name": "Ricardo Malaga"
  },

@@ -1182,8 +1182,7 @@
 [es/juan/e7_laugh] ¡Ja, ja, ja!
 [es/juan/e7_j_sit] Siéntese, por favor.
 [es/juan/e7_j_breathe] Respire hondo.
-[es/juan/e7_j_give_me] Dame el termómetro, por favor.
-[es/juan/e7_j_mouth] Abra la boca.
+[es/juan/e7_j_please] Por favor,
 [es/juan/e7_j_last] Haz pasar a la última persona.
 [es/juan/e7_j_more1] ¿Alguna otra molestia?
 [es/juan/e7_j_more2] ¿Algún otro problema?
@@ -1228,6 +1227,14 @@
 [es/juan/e7p_givecomma_f_bolsa] Dale la bolsa de agua caliente,
 [es/juan/e7p_item_bolsa] la bolsa de agua caliente
 [es/juan/e7p_itemfin_bolsa] y la bolsa de agua caliente.
+[es/juan/e7p_give_m_termometro] Dale el termómetro.
+[es/juan/e7p_givelead_m_termometro] Dale el termómetro
+[es/juan/e7p_givecomma_m_termometro] Dale el termómetro,
+[es/juan/e7p_give_f_termometro] Dale el termómetro.
+[es/juan/e7p_givelead_f_termometro] Dale el termómetro
+[es/juan/e7p_givecomma_f_termometro] Dale el termómetro,
+[es/juan/e7p_item_termometro] el termómetro
+[es/juan/e7p_itemfin_termometro] y el termómetro.
 [es/juan/e7p_give_m_medicina] Dale la medicina.
 [es/juan/e7p_givelead_m_medicina] Dale la medicina
 [es/juan/e7p_givecomma_m_medicina] Dale la medicina,
@@ -1409,8 +1416,6 @@
 [es/jorge/e7p_work_stand] Trabajé demasiado en el puesto de frutas.
 [es/jorge/e7p_soccer_baker] Jugué al fútbol con Gabriel.
 [es/jorge/e7p_baseball_baker] Jugué al béisbol con Gabriel.
-[es/jorge/e7p_soccer_manuel] Jugué al fútbol con Manuel.
-[es/jorge/e7p_baseball_manuel] Jugué al béisbol con Manuel.
 [es/jorge/e7_stress_jorge] Tengo mucho estrés en el trabajo.
 [es/jorge/e7_cold] Tengo un resfriado.
 [es/jorge/e7_allergy] Tengo alergias.
@@ -1468,18 +1473,14 @@
 [es/isabella/e7p_fall_clothing] Me caí en la tienda de ropa.
 [es/isabella/e7p_fall_drinks] Me caí en la tienda de bebidas.
 [es/isabella/e7p_work_garden] Trabajé demasiado en mi jardín.
-[es/isabella/e7_stress_isabella] Tengo mucho estrés. ¡Mis animales son un desastre!
 [es/isabella/e7_cold] Tengo un resfriado.
 [es/isabella/e7_allergy] Tengo alergias.
 [es/isabella/e7_fight_cat] Discutí con mi gata.
-[es/isabella/e7_pet_devil_f] Sí, es una diablita.
-[es/isabella/e7_pet_rascal_f] Sí, es una pequeña pícara.
-[es/isabella/e7_pet_beast_f] Sí, es una pequeña bestia.
+[es/isabella/e7_pet_rascal_f] Sí, ¡es toda una pícara!
 [es/isabella/e7_fight_monkey] Discutí con mi mono.
-[es/isabella/e7_pet_devil_m] Sí, es un diablito.
-[es/isabella/e7_pet_rascal_m] Sí, es un pequeño pícaro.
-[es/isabella/e7_pet_beast_m] Sí, es una pequeña bestia.
+[es/isabella/e7_pet_devil_m] Sí, ¡es todo un diablito!
 [es/isabella/e7_fight_squirrel] Discutí con mi ardilla.
+[es/isabella/e7_pet_beast_f] Sí, ¡es toda una bestia!
 [es/isabella/e7_idk1] No sé.
 [es/isabella/e7_idk2] No sé cómo pasó.
 [es/isabella/e7_idk3] No me preguntes por qué.
@@ -1537,7 +1538,6 @@
 [es/lucia/e7_stress_lucia] Tengo mucho estrés en la oficina.
 [es/lucia/e7_cold] Tengo un resfriado.
 [es/lucia/e7_allergy] Tengo alergias.
-[es/lucia/e7_fight_rosa] Discutí con Rosa.
 [es/lucia/e7_idk1] No sé.
 [es/lucia/e7_idk2] No sé cómo pasó.
 [es/lucia/e7_idk3] No me preguntes por qué.
@@ -1595,8 +1595,6 @@
 [es/baker/e7p_work_cafe] Trabajé demasiado en el café.
 [es/baker/e7p_soccer_jorge] Jugué al fútbol con Jorge.
 [es/baker/e7p_baseball_jorge] Jugué al béisbol con Jorge.
-[es/baker/e7p_soccer_manuel] Jugué al fútbol con Manuel.
-[es/baker/e7p_baseball_manuel] Jugué al béisbol con Manuel.
 [es/baker/e7_stress_cafe] Tengo mucho estrés en el café.
 [es/baker/e7_cold] Tengo un resfriado.
 [es/baker/e7_allergy] Tengo alergias.
@@ -1647,6 +1645,7 @@
 [es/dress_owner/e7_stress_cafe] Tengo mucho estrés en el café.
 [es/dress_owner/e7_cold] Tengo un resfriado.
 [es/dress_owner/e7_allergy] Tengo alergias.
+[es/dress_owner/e7_fight_rosa] Discutí con Rosa otra vez. Somos amigas, pero discutimos mucho.
 [es/dress_owner/e7_idk1] No sé.
 [es/dress_owner/e7_idk2] No sé cómo pasó.
 [es/dress_owner/e7_idk3] No me preguntes por qué.
@@ -1691,10 +1690,6 @@
 [es/manuel/e7p_fall_clothing] Me caí en la tienda de ropa.
 [es/manuel/e7p_fall_drinks] Me caí en la tienda de bebidas.
 [es/manuel/e7p_work_post] Trabajé demasiado en la oficina de correos.
-[es/manuel/e7p_soccer_jorge] Jugué al fútbol con Jorge.
-[es/manuel/e7p_baseball_jorge] Jugué al béisbol con Jorge.
-[es/manuel/e7p_soccer_baker] Jugué al fútbol con Gabriel.
-[es/manuel/e7p_baseball_baker] Jugué al béisbol con Gabriel.
 [es/manuel/e7_stress_manuel] Tengo mucho estrés. Todo es nuevo para mí.
 [es/manuel/e7_cold] Tengo un resfriado.
 [es/manuel/e7_allergy] Tengo alergias.
@@ -2896,8 +2891,7 @@
 [en/juan/e7_laugh] Ha, ha, ha!
 [en/juan/e7_j_sit] Have a seat, please.
 [en/juan/e7_j_breathe] Take a deep breath.
-[en/juan/e7_j_give_me] Give me the thermometer, please.
-[en/juan/e7_j_mouth] Open your mouth.
+[en/juan/e7_j_please] Please
 [en/juan/e7_j_last] Send the last person in.
 [en/juan/e7_j_more1] Any other complaints?
 [en/juan/e7_j_more2] Any other problems?
@@ -2942,6 +2936,14 @@
 [en/juan/e7p_givecomma_f_bolsa] Give her the hot water bottle,
 [en/juan/e7p_item_bolsa] the hot water bottle
 [en/juan/e7p_itemfin_bolsa] and the hot water bottle.
+[en/juan/e7p_give_m_termometro] Give him the thermometer.
+[en/juan/e7p_givelead_m_termometro] Give him the thermometer
+[en/juan/e7p_givecomma_m_termometro] Give him the thermometer,
+[en/juan/e7p_give_f_termometro] Give her the thermometer.
+[en/juan/e7p_givelead_f_termometro] Give her the thermometer
+[en/juan/e7p_givecomma_f_termometro] Give her the thermometer,
+[en/juan/e7p_item_termometro] the thermometer
+[en/juan/e7p_itemfin_termometro] and the thermometer.
 [en/juan/e7p_give_m_medicina] Give him the medicine.
 [en/juan/e7p_givelead_m_medicina] Give him the medicine
 [en/juan/e7p_givecomma_m_medicina] Give him the medicine,
@@ -3034,9 +3036,9 @@
 [en/juan/e7p_who_nariz] Call the person whose nose hurts.
 [en/you/e7_que] What's the matter?
 [en/you/e7_que_paso] What happened?
-[en/you/e7_you_cat] You argued with your cat?
-[en/you/e7_you_monkey] You argued with your monkey?
-[en/you/e7_you_squirrel] You argued with your squirrel?
+[en/you/e7_you_cat] You had a fight with your cat?
+[en/you/e7_you_monkey] You had a fight with your monkey?
+[en/you/e7_you_squirrel] You had a fight with your squirrel?
 [en/you/e7p_more_rodilla] Tell me more about your knee.
 [en/you/e7p_why_rodilla] Do you know why your knee hurts?
 [en/you/e7p_mores_rodilla] Tell me more about your knees.
@@ -3123,8 +3125,6 @@
 [en/jorge/e7p_work_stand] I worked too much at the produce stand.
 [en/jorge/e7p_soccer_baker] I played soccer with Gabriel.
 [en/jorge/e7p_baseball_baker] I played baseball with Gabriel.
-[en/jorge/e7p_soccer_manuel] I played soccer with Manny.
-[en/jorge/e7p_baseball_manuel] I played baseball with Manny.
 [en/jorge/e7_stress_jorge] I have a lot of stress at work.
 [en/jorge/e7_cold] I have a cold.
 [en/jorge/e7_allergy] I have allergies.
@@ -3182,18 +3182,14 @@
 [en/isabella/e7p_fall_clothing] I fell at the clothing store.
 [en/isabella/e7p_fall_drinks] I fell at the beverage store.
 [en/isabella/e7p_work_garden] I worked too much in my garden.
-[en/isabella/e7_stress_isabella] I have a lot of stress. My pets are a disaster!
 [en/isabella/e7_cold] I have a cold.
 [en/isabella/e7_allergy] I have allergies.
-[en/isabella/e7_fight_cat] I argued with my cat.
-[en/isabella/e7_pet_devil_f] Yes, she's a little devil.
-[en/isabella/e7_pet_rascal_f] Yes, she's a little rascal.
-[en/isabella/e7_pet_beast_f] Yes, she's a little beast.
-[en/isabella/e7_fight_monkey] I argued with my monkey.
-[en/isabella/e7_pet_devil_m] Yes, he's a little devil.
-[en/isabella/e7_pet_rascal_m] Yes, he's a little rascal.
-[en/isabella/e7_pet_beast_m] Yes, he's a little beast.
-[en/isabella/e7_fight_squirrel] I argued with my squirrel.
+[en/isabella/e7_fight_cat] I had a fight with my cat.
+[en/isabella/e7_pet_rascal_f] Yes, she's such a rascal!
+[en/isabella/e7_fight_monkey] I had a fight with my monkey.
+[en/isabella/e7_pet_devil_m] Yes, he's such a devil!
+[en/isabella/e7_fight_squirrel] I had a fight with my squirrel.
+[en/isabella/e7_pet_beast_f] Yes, she's such a beast!
 [en/isabella/e7_idk1] I don't know.
 [en/isabella/e7_idk2] I don't know how it happened.
 [en/isabella/e7_idk3] Don't ask me why.
@@ -3251,7 +3247,6 @@
 [en/lucia/e7_stress_lucia] I have a lot of stress at the office.
 [en/lucia/e7_cold] I have a cold.
 [en/lucia/e7_allergy] I have allergies.
-[en/lucia/e7_fight_rosa] I argued with Rosa.
 [en/lucia/e7_idk1] I don't know.
 [en/lucia/e7_idk2] I don't know how it happened.
 [en/lucia/e7_idk3] Don't ask me why.
@@ -3309,8 +3304,6 @@
 [en/baker/e7p_work_cafe] I worked too much at the café.
 [en/baker/e7p_soccer_jorge] I played soccer with Jorge.
 [en/baker/e7p_baseball_jorge] I played baseball with Jorge.
-[en/baker/e7p_soccer_manuel] I played soccer with Manny.
-[en/baker/e7p_baseball_manuel] I played baseball with Manny.
 [en/baker/e7_stress_cafe] I have a lot of stress at the café.
 [en/baker/e7_cold] I have a cold.
 [en/baker/e7_allergy] I have allergies.
@@ -3361,6 +3354,7 @@
 [en/dress_owner/e7_stress_cafe] I have a lot of stress at the café.
 [en/dress_owner/e7_cold] I have a cold.
 [en/dress_owner/e7_allergy] I have allergies.
+[en/dress_owner/e7_fight_rosa] I had a fight with Rosa again. We're friends, but we fight a lot.
 [en/dress_owner/e7_idk1] I don't know.
 [en/dress_owner/e7_idk2] I don't know how it happened.
 [en/dress_owner/e7_idk3] Don't ask me why.
@@ -3405,10 +3399,6 @@
 [en/manuel/e7p_fall_clothing] I fell at the clothing store.
 [en/manuel/e7p_fall_drinks] I fell at the beverage store.
 [en/manuel/e7p_work_post] I worked too much at the post office.
-[en/manuel/e7p_soccer_jorge] I played soccer with Jorge.
-[en/manuel/e7p_baseball_jorge] I played baseball with Jorge.
-[en/manuel/e7p_soccer_baker] I played soccer with Gabriel.
-[en/manuel/e7p_baseball_baker] I played baseball with Gabriel.
 [en/manuel/e7_stress_manuel] I have a lot of stress. Everything is new to me.
 [en/manuel/e7_cold] I have a cold.
 [en/manuel/e7_allergy] I have allergies.

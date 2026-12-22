@@ -66,21 +66,24 @@ const WITH_SIDE := LIMBS + ["oido"]
 const PAIRS := ["rodilla", "pie"]
 
 ## Where it came from (_draw_answer): kind -> how likely, against the others in
-## its list. "idk": they don't know (DONT_KNOW).
+## its list. "idk": they may not know (DONT_KNOW): never more than one in a
+## wave, and only by DONT_KNOW_CHANCE, whatever its number here.
+const DONT_KNOW_CHANCE := 0.15
 const CAUSES_BONE_M := {"sport": 2, "fall": 1, "work": 1}
 const CAUSES_BONE_F := {"fall": 1, "work": 1, "idk": 1}
 ## The head and the stomach. A woman always has a reason: FIGHTS, or stress.
 const CAUSES_HEAD_M := {"stress": 1, "idk": 1}
 const CAUSES_HEAD_F := {"fight": 1, "stress": 1}
-const CAUSES_LUNGS_M := {"cold": 1, "idk": 1}
-const CAUSES_LUNGS_F := {"cold": 1}
+const CAUSES_LUNGS_M := {"cold": 1, "allergy": 1, "idk": 1}
+const CAUSES_LUNGS_F := {"cold": 1, "allergy": 1}
 const CAUSES_OF := {
 	"ojo": {"cold": 1, "allergy": 1},
 	"oido": {"cold": 1, "idk": 1},
-	"nariz": {"fall": 1, "cold": 1, "idk": 1},
+	"nariz": {"fall": 1, "cold": 1, "allergy": 1, "idk": 1},
 }
-## The men's sport with the wave's other man: soccer for the legs, baseball
-## for the arms, the back and the neck.
+## Jorge and Gabriel play sports together (nobody else does): soccer for the
+## legs, baseball for the arms, the back and the neck.
+const SPORTS_BUDDY := {"jorge": "baker", "baker": "jorge"}
 const SOCCER_PARTS := ["rodilla", "pierna", "pie"]
 ## Where each works (ClinicPhrases.PLACES), for overwork and falls. A fall is
 ## as likely there as in the park or in one of the town's other places.
@@ -90,22 +93,34 @@ const WORKPLACES := {
 	"isabella": ["garden"], "lucia": ["office"], "manuel": ["post"],
 }
 const TOWN := ["stand", "post", "bakery", "cafe", "clothing", "drinks"]
+## (Isabella has none: with her it's always the pets.)
 const STRESS := {
 	"jorge": "e7_stress_jorge", "baker": "e7_stress_cafe", "dress_owner": "e7_stress_cafe",
-	"isabella": "e7_stress_isabella", "lucia": "e7_stress_lucia", "manuel": "e7_stress_manuel",
+	"lucia": "e7_stress_lucia", "manuel": "e7_stress_manuel",
 }
+## Julia and Rosa are friends, but they argue. Isabella argues with her pets.
 const FIGHTS := {
-	"lucia": ["e7_fight_rosa"],
+	"dress_owner": ["e7_fight_rosa"],
 	"isabella": ["e7_fight_cat", "e7_fight_monkey", "e7_fight_squirrel"],
 }
 ## Isabella's pets: the player checks they heard right ("¿Discutió con su
-## gata?"), and she calls the animal one of PET_NAMES, _m or _f.
+## gata?"), and she says what the animal is like. A running joke: it sounds
+## like an insult, but it's the pet's name, which we only find out in a later
+## episode, so each pet always gets its own. Line -> [the player's, hers].
 const PETS := {
-	"e7_fight_cat": ["e7_you_cat", "f"],
-	"e7_fight_monkey": ["e7_you_monkey", "m"],
-	"e7_fight_squirrel": ["e7_you_squirrel", "f"],
+	"e7_fight_cat": ["e7_you_cat", "e7_pet_rascal_f"],          # Pícara / Rascal
+	"e7_fight_monkey": ["e7_you_monkey", "e7_pet_devil_m"],     # Diablito / Devil
+	"e7_fight_squirrel": ["e7_you_squirrel", "e7_pet_beast_f"], # Bestia / Beast
 }
-const PET_NAMES := ["e7_pet_devil", "e7_pet_rascal", "e7_pet_beast"]  # Sí, es una diablita. / pequeña pícara. / pequeña bestia.
+## The plot points every day has to have, whatever else is drawn: in each wave,
+## [one of these people, the kind of cause]. Each comes up as their first or
+## their second complaint.
+const PLOT := {
+	"morning": [[["jorge", "baker"], "sport"], [["isabella"], "fight"]],
+	"afternoon": [[["dress_owner"], "fight"]],
+}
+## The parts that go with those causes.
+const PLOT_PARTS := {"sport": BONES, "fight": ["cabeza", "estomago"]}
 ## The remedies for a complaint: [always, then these, and only if those have
 ## all been given to this patient already, these]. Two or three are drawn
 ## (_draw_items), the least used in the wave first.
@@ -304,17 +319,15 @@ static func cause_lines_for(who: String) -> Array:
 			out.append("e7p_fall_" + at)
 	for at in WORKPLACES[who]:
 		out.append("e7p_work_" + at)
-	if GENDER[who] == "m":
-		for pal in ClinicPhrases.PLAYERS:
-			if pal != who:
-				out.append_array(["e7p_soccer_" + pal, "e7p_baseball_" + pal])
-	out.append_array([STRESS[who], COLD, ALLERGY])
+	if SPORTS_BUDDY.has(who):
+		out.append_array(["e7p_soccer_" + SPORTS_BUDDY[who], "e7p_baseball_" + SPORTS_BUDDY[who]])
+	if STRESS.has(who):
+		out.append(STRESS[who])
+	out.append_array([COLD, ALLERGY])
 	for line in FIGHTS.get(who, []):
 		out.append(line)
 		if PETS.has(line):
-			for n in PET_NAMES:
-				if not out.has("%s_%s" % [n, PETS[line][1]]):
-					out.append("%s_%s" % [n, PETS[line][1]])
+			out.append(PETS[line][1])
 	out.append_array(DONT_KNOW)
 	return out
 
@@ -332,32 +345,47 @@ func _draw_day() -> void:
 func _draw_wave(order: Array, afternoon_: bool) -> Array:
 	var out: Array = []
 	var seen := {"parts": [], "lines": [], "items": {}, "questions": []}
-	var pal_of := {}  # each one's fellow man in the wave
-	for who in order:
-		for other in order:
-			if other != who and GENDER[other] == "m":
-				pal_of[who] = other
-	var deck: Array = shuffled(CATEGORIES)
-	var firsts: Array = []  # each one's category
-	for who in order:
+	if afternoon_:  # Isabella, back again, has had it out with another pet
+		for p in morning:
+			for r in [p["first"], p["second"]]:
+				if PETS.has(r.get("answer", "")):
+					seen["lines"].append(r["answer"])
+	# Everyone's category, and the second complaints' (one of each kind, each a
+	# different one from that patient's first), drawn until the wave's plot
+	# points (PLOT) have somewhere to go.
+	var plot: Array = PLOT["afternoon" if afternoon_ else "morning"].map(func(x): return [order.find(pick(x[0])), x[1]])
+	var firsts: Array = []
+	var who_else: Array = []
+	var cats: Array = []
+	var drawn := false
+	while not drawn:
+		firsts = shuffled(CATEGORIES)
+		who_else = shuffled(range(order.size())).slice(0, SECONDS)
+		cats = shuffled([BONES, ORGANS, HEAD_PARTS])
+		drawn = not range(SECONDS).any(func(i): return cats[i] == firsts[who_else[i]]) \
+			and plot.all(func(x):
+				var group: Array = BONES if x[1] == "sport" else ORGANS
+				var i: int = who_else.find(x[0])
+				return firsts[x[0]] == group or (i >= 0 and cats[i] == group))
+	# "Which cause this complaint must have" ("": any).
+	var must := func(i: int, group: Array) -> String:
+		for x in plot:
+			if x[0] == i and group == (BONES if x[1] == "sport" else ORGANS):
+				return x[1]
+		return ""
+	for n in order.size():
+		var who: String = order[n]
 		var p := {"who": who, "gender": GENDER[who], "lead": "", "returning": afternoon_ and who in MORNING,
 			"first": {}, "second": {}, "more": ""}
-		firsts.append(deck.pop_back())
-		p["first"] = _draw_complaint(who, firsts[-1], afternoon_, pal_of.get(who, ""), seen, [])
+		p["first"] = _draw_complaint(who, firsts[n], afternoon_, seen, [], must.call(n, firsts[n]))
 		if who == "manuel":
 			p["lead"] = MANUEL_NEW
 		elif p["returning"] and not ClinicPhrases.ITCHY.has(p["first"]["c"]["part"]):
 			p["lead"] = SOMETHING_ELSE
 		out.append(p)
-	# The second complaints: one of each category, each a different one from
-	# that patient's first.
-	var who_else: Array = shuffled(range(out.size())).slice(0, SECONDS)
-	var cats: Array = shuffled([BONES, ORGANS, HEAD_PARTS])
-	while range(SECONDS).any(func(i): return cats[i] == firsts[who_else[i]]):
-		cats = shuffled(cats)
 	for i in SECONDS:
 		var p: Dictionary = out[who_else[i]]
-		p["second"] = _draw_complaint(p["who"], cats[i], afternoon_, pal_of.get(p["who"], ""), seen, p["first"]["items"])
+		p["second"] = _draw_complaint(p["who"], cats[i], afternoon_, seen, p["first"]["items"], must.call(who_else[i], cats[i]))
 	var more: Array = shuffled(J_MORE)
 	for i in out.size():
 		out[i]["more"] = more[i % more.size()]
@@ -366,8 +394,10 @@ func _draw_wave(order: Array, afternoon_: bool) -> Array:
 
 ## One complaint. `seen` is what the wave has had so far (nothing comes up
 ## twice while there's something new left), `given` the remedies this patient
-## has had already.
-func _draw_complaint(who: String, parts: Array, afternoon_: bool, pal: String, seen: Dictionary, given: Array) -> Dictionary:
+## has had already, `cause` the kind of cause it must have ("": any).
+func _draw_complaint(who: String, parts: Array, afternoon_: bool, seen: Dictionary, given: Array, cause := "") -> Dictionary:
+	if cause != "":
+		parts = PLOT_PARTS[cause]
 	var part: String = pick(parts.filter(func(x): return not x in seen["parts"]))
 	seen["parts"].append(part)
 	var c: Dictionary = pick(_complaints(part, afternoon_))
@@ -375,23 +405,30 @@ func _draw_complaint(who: String, parts: Array, afternoon_: bool, pal: String, s
 		seen["questions"] = shuffled(["more", "why", "what"])
 	var q: String = seen["questions"].pop_back()
 	var out := {"c": c, "question": WHAT_HAPPENED if q == "what" else ClinicPhrases.more_id(q, c),
-		"answer": _draw_answer(who, part, pal, seen["lines"]), "ask": "", "reply": "", "items": [], "hurts": []}
+		"answer": _draw_answer(who, part, seen["lines"], cause), "ask": "", "reply": "", "items": [], "hurts": []}
 	seen["lines"].append(out["answer"])
 	if PETS.has(out["answer"]):
 		out["ask"] = PETS[out["answer"]][0]
-		out["reply"] = "%s_%s" % [pick(PET_NAMES), PETS[out["answer"]][1]]
+		out["reply"] = PETS[out["answer"]][1]
 	out["items"] = _draw_items(part, out["answer"], given, seen["items"])
 	return out
 
 
-## Where it came from: a kind of cause by its chances, then one of its lines.
-func _draw_answer(who: String, part: String, pal: String, used: Array) -> String:
+## Where it came from: a kind of cause by its chances (or `cause`), then one of
+## its lines.
+func _draw_answer(who: String, part: String, used: Array, cause := "") -> String:
 	var chances := causes_for(who, part)
+	if cause != "":
+		chances = {cause: 1}
+	elif chances.has("idk"):
+		chances.erase("idk")
+		if rng.randf() < DONT_KNOW_CHANCE and not used.any(func(x): return x in DONT_KNOW):
+			return pick(DONT_KNOW)
 	for fresh in [true, false]:
 		var bag: Array = []
 		for kind in chances:
 			# The kind's lines, in groups that are as likely as each other.
-			var groups: Array = _answer_groups(kind, who, part, pal)
+			var groups: Array = _answer_groups(kind, who, part)
 			if fresh:
 				groups = groups.map(func(g): return g.filter(func(x): return not x in used))
 			groups = groups.filter(func(g): return not g.is_empty())
@@ -403,10 +440,10 @@ func _draw_answer(who: String, part: String, pal: String, used: Array) -> String
 	return DONT_KNOW[0]
 
 
-func _answer_groups(kind: String, who: String, part: String, pal: String) -> Array:
+func _answer_groups(kind: String, who: String, part: String) -> Array:
 	match kind:
 		"sport":
-			return [[("e7p_soccer_" if part in SOCCER_PARTS else "e7p_baseball_") + pal]]
+			return [[("e7p_soccer_" if part in SOCCER_PARTS else "e7p_baseball_") + SPORTS_BUDDY[who]]]
 		"fall":
 			var work: Array = WORKPLACES[who]
 			var others: Array = TOWN.filter(func(x): return not x in work)
@@ -457,13 +494,18 @@ func _draw_items(part: String, answer: String, given: Array, count: Dictionary) 
 static func causes_for(who: String, part: String) -> Dictionary:
 	var man: bool = GENDER[who] == "m"
 	if part in BONES:
-		return (CAUSES_BONE_M if man else CAUSES_BONE_F).duplicate()
+		var bone: Dictionary = (CAUSES_BONE_M if man else CAUSES_BONE_F).duplicate()
+		if not SPORTS_BUDDY.has(who):
+			bone.erase("sport")
+		return bone
 	if part == "pulmones":
 		return (CAUSES_LUNGS_M if man else CAUSES_LUNGS_F).duplicate()
 	if part in ORGANS:
 		var out: Dictionary = (CAUSES_HEAD_M if man else CAUSES_HEAD_F).duplicate()
 		if not FIGHTS.has(who):
 			out.erase("fight")
+		if not STRESS.has(who):
+			out.erase("stress")
 		return out
 	return CAUSES_OF[part].duplicate()
 

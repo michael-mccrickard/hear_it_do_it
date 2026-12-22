@@ -13,13 +13,15 @@ const CHOICE := "choice.mp3"
 const WRONG := "wrongChoice.mp3"
 const ITEM := "item.wav"
 const CONFIRM := "confirm.mp3"
+const REMEDIES := "activate_remedies.mp3"
 
 ## Levels in dB: the files are recorded at quite different volumes.
-const GAIN_DB := {ACTIVATE: -8.0, CONFIRM: -4.0, ITEM: 4.0}
+const GAIN_DB := {ACTIVATE: -8.0, CONFIRM: -4.0, ITEM: 4.0, REMEDIES: 6.0}
 ## How long until the next sound of a sequence starts (s). The files end in
 ## silence, so this is shorter than they are.
 const CHOICE_S := 0.32
 const ITEM_S := 0.4
+const REMEDIES_S := 1.0
 
 
 static func play(node: Node, sound: String) -> void:
