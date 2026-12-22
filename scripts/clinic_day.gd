@@ -25,7 +25,9 @@ extends Node2D
 ## player clicks that patient (anyone else: "¿Yo? No, no."). They come over,
 ## "Pase, por favor.", and go in, Juan after them; the door closes and the
 ## exam room fades in (ClinicExam), the patient on the table and Juan on the
-## stool. He checks ("¿Le duele la rodilla?" / "Sí, doctor."), turns to the
+## stool. He checks ("¿Le duele la rodilla?" / "Sí, doctor."), the patient shows a
+## photo of what happened on the board ("Tengo una foto.", _show_photo; not if
+## they don't know), which he turns to look at, and then he turns to the
 ## player as the supply cabinet opens in the bar, and lists the remedies in one
 ## go ("Por favor, dale el hielo y la venda."); each item clicked goes
 ## straight to the patient, in any order (the wrong item: "No, eso no."); they
@@ -62,6 +64,10 @@ signal _solved
 @export var walk_speed := 520.0
 ## The chart on the desk: its top left.
 @export var chart_position := Vector2(928, 170)
+## A patient's photo in the exam room: how long Juan looks before he says
+## something, and how long it stays after that.
+@export var photo_look_s := 0.8
+@export var photo_hold_s := 1.4
 ## Canela beside the desk, and her height.
 @export var canela_position := Vector2(682, 712)
 @export var canela_height := 135.0
@@ -206,7 +212,7 @@ func _intake(p: Dictionary, seat: int) -> bool:
 	var pt := _add_patient(who)
 	pt.set_mood(UNWELL)
 	pt.place_at(ClinicRoom.ENTRANCE)
-	if not await _walk(pt, ClinicRoom.DESK_SPOT):
+	if not await _stroll(pt, ClinicRoom.DESK_SPOT):
 		return false
 	pt.flip(false)
 	_light_chart(who)
@@ -241,7 +247,7 @@ func _intake(p: Dictionary, seat: int) -> bool:
 	await _wait(0.3)
 	# To the waiting room.
 	_seats[seat] = who
-	if not await _walk(pt, ClinicRoom.seat(seat)):
+	if not await _stroll(pt, ClinicRoom.seat(seat)):
 		return false
 	pt.sit()
 	pt.set_mood(UNWELL)
@@ -386,20 +392,7 @@ func _call(p: Dictionary, last := false) -> bool:
 	pt.flip(true)  # facing Juan
 	if not await _say(e7.JUAN, [[e7.J_COME_IN]]):
 		return false
-	pt.flip(false)
-	pt.fade(0.0, 0.5)
-	if not await _walk(pt, ClinicRoom.DOOR_SPOT, 0.88, 0.5):
-		return false
-	if not await _move_juan(ClinicRoom.DOOR_SPOT + Vector2(-20, 14)):
-		return false
-	_juan.fade_out(0.4)
-	if not await _move_juan(ClinicRoom.DOOR_SPOT, 0.88, 0.4):
-		return false
-	await _wait(0.1)
-	await room.set_door(false)
-	if not is_inside_tree():
-		return false
-	if not await _say(e7.JUAN, [[e7.J_SIT]]):  # through the door
+	if not await _go_in(pt):
 		return false
 	if not await _examine(p):
 		return false
@@ -427,9 +420,29 @@ func _call(p: Dictionary, last := false) -> bool:
 	var ahead := pt.position + Vector2(-20, 46)
 	if not await _walk(pt, ahead):
 		return false
-	if not await _walk(pt, Vector2(ClinicRoom.ENTRANCE.x - 60, ahead.y)):
+	if not await _stroll(pt, Vector2(ClinicRoom.ENTRANCE.x - 60, ahead.y)):
 		return false
 	_remove_patient(who)
+	return true
+
+
+## From beside Juan through the exam-room door, Juan after them, and it closes.
+func _go_in(pt: _Patient) -> bool:
+	pt.flip(false)
+	pt.fade(0.0, 0.5)
+	if not await _walk(pt, ClinicRoom.DOOR_SPOT, 0.88, 0.5):
+		return false
+	if not await _move_juan(ClinicRoom.DOOR_SPOT + Vector2(-20, 14)):
+		return false
+	_juan.fade_out(0.4)
+	if not await _move_juan(ClinicRoom.DOOR_SPOT, 0.88, 0.4):
+		return false
+	await _wait(0.1)
+	await room.set_door(false)
+	if not is_inside_tree():
+		return false
+	if not await _say(e7.JUAN, [[e7.J_SIT]]):  # through the door
+		return false
 	return true
 
 
@@ -438,29 +451,14 @@ func _call(p: Dictionary, last := false) -> bool:
 func _examine(p: Dictionary) -> bool:
 	var who: String = p["who"]
 	var outside: _Patient = _patients[who]
-	_exam = ClinicExam.new()
-	_exam.z_index = Layers.ITEMS + 2
-	_exam.clock_minutes = room.clock_minutes
-	add_child(_exam)
-	var pt := _Patient.new(who, self)
-	_exam.people.add_child(pt)
-	pt.position = ClinicExam.PATIENT_FEET
-	pt.sit("sit_isometric", ClinicExam.PATIENT_HEIGHT)
-	pt.set_mood(UNWELL)
-	_patients[who] = pt  # their lines, clicks and cues are here now
-	_chart = _exam.chart
-	var known := _diagnosis(p["first"]["c"])
-	_chart.patient = Cafe6Phrases.name_of(who, Episode.language)
-	_chart.show_status(known[0], known[1])
-	_chart.mark(p["first"]["hurts"])
-	await _exam.show_room()
-	if not is_inside_tree():
+	if not await _open_exam(who, p["first"]["hurts"], _diagnosis(p["first"]["c"])):
 		return false
-	_show_waiting_room(false)
-	await _wait(0.4)
+	var pt: _Patient = _patients[who]
 	if not await _say(e7.JUAN, [[ClinicPhrases.question_id(p["first"]["c"])]]):
 		return false
 	if not await _say(who, [[e7.YES_DOC]]):
+		return false
+	if not await _show_photo(who, p["first"]):
 		return false
 	if not await _treat(p, p["first"]):
 		return false
@@ -481,6 +479,8 @@ func _examine(p: Dictionary) -> bool:
 			return false
 		if not await _ask_more(who, r):
 			return false
+		if not await _show_photo(who, r):
+			return false
 		if not await _treat(p, r):
 			return false
 	pt.set_mood("")
@@ -498,6 +498,58 @@ func _examine(p: Dictionary) -> bool:
 	_exam.queue_free()
 	_exam = null
 	return true
+
+
+## "Tengo una foto.": the board lights up with the patient's photo of where
+## complaint `r` came from (nothing, if they don't know), and Juan turns to look at it.
+func _show_photo(who: String, r: Dictionary) -> bool:
+	if r["photo"].is_empty():
+		return true
+	if not await _wait(0.3):
+		return false
+	if not await _say(who, [[e7.PHOTO]]):
+		return false
+	_chart.show_status(UiText.t("e7_chart_photo", Episode.language), UiText.t("e7_chart_photo", Episode.l1()))
+	_chart.lit = true
+	Sfx.play(self, Sfx.ACTIVATE)
+	_exam.face_board(true)
+	await _chart.show_photo(r["photo"])
+	if not await _wait(photo_look_s):
+		return false
+	if not await _say(e7.JUAN, [[r["see"]]]):
+		return false
+	if not await _wait(photo_hold_s):
+		return false
+	_exam.face_board(false)
+	var known := _diagnosis(r["c"])
+	_chart.show_status(known[0], known[1])
+	_chart.lit = false
+	await _chart.hide_photo()
+	return await _wait(0.3)
+
+
+## The exam room with `who` on the table fades in over the waiting room; the
+## chart there has their name, `hurts` filled in and `known` ([L2, L1]) on the sign.
+func _open_exam(who: String, hurts: Array, known: Array) -> bool:
+	_exam = ClinicExam.new()
+	_exam.z_index = Layers.ITEMS + 2
+	_exam.clock_minutes = room.clock_minutes
+	add_child(_exam)
+	var pt := _Patient.new(who, self)
+	_exam.people.add_child(pt)
+	pt.position = ClinicExam.PATIENT_FEET
+	pt.sit("sit_isometric", ClinicExam.PATIENT_HEIGHT)
+	pt.set_mood(UNWELL)
+	_patients[who] = pt  # their lines, clicks and cues are here now
+	_chart = _exam.chart
+	_chart.patient = Cafe6Phrases.name_of(who, Episode.language)
+	_chart.show_status(known[0], known[1])
+	_chart.mark(hurts)
+	await _exam.show_room()
+	if not is_inside_tree():
+		return false
+	_show_waiting_room(false)
+	return await _wait(0.4)
 
 
 ## The remedies for complaint `r`: Juan turns to the player and asks for them
@@ -720,7 +772,7 @@ func _rosa_and_canela() -> bool:
 	_people.add_child(_canela)
 	var ct := create_tween()
 	ct.tween_property(_canela, "position", canela_position, ClinicRoom.ENTRANCE.distance_to(canela_position) / walk_speed)
-	if not await _walk(rosa, ClinicRoom.DESK_SPOT):
+	if not await _stroll(rosa, ClinicRoom.DESK_SPOT):
 		return false
 	rosa.flip(false)
 	if not await _say("rosa", [[e7.AFTERNOON_HI]]):
@@ -752,7 +804,7 @@ func _rosa_and_canela() -> bool:
 	_canela.flip_h = true  # the way they're going
 	var ct2 := create_tween()
 	ct2.tween_property(_canela, "position", ClinicRoom.ENTRANCE + Vector2(-60, 0), canela_position.distance_to(ClinicRoom.ENTRANCE) / walk_speed)
-	await _walk(rosa, ClinicRoom.ENTRANCE)
+	await _stroll(rosa, ClinicRoom.ENTRANCE)
 	_remove_patient("rosa")
 	_canela.queue_free()
 	_canela = null
@@ -772,7 +824,7 @@ func _carlos() -> bool:
 	var carlos := _add_patient("wine_seller")
 	carlos.set_mood("sad")
 	carlos.place_at(ClinicRoom.ENTRANCE)
-	if not await _walk(carlos, ClinicRoom.DESK_SPOT):
+	if not await _stroll(carlos, ClinicRoom.DESK_SPOT):
 		return false
 	carlos.flip(false)
 	_light_chart("wine_seller")
@@ -781,7 +833,8 @@ func _carlos() -> bool:
 	if not await _ask(e7.WHATS_WRONG, "wine_seller", [e7.AFTERNOON_HI]):
 		return false
 	var right := ["pecho"]
-	_open_chart(right, right, [UiText.t("e7_chart_heart", Episode.language), UiText.t("e7_chart_heart", Episode.l1())])
+	var ache := [UiText.t("e7_chart_heart", Episode.language), UiText.t("e7_chart_heart", Episode.l1())]
+	_open_chart(right, right, ache)
 	if not await _say("wine_seller", [[e7.CARLOS_HEART]]):
 		return false
 	while is_inside_tree():
@@ -806,42 +859,62 @@ func _carlos() -> bool:
 	carlos.set_pose("waiting")
 	carlos.set_mood("sad")
 	await _wait(0.4)
-	# Juan comes over and listens.
-	var near := Vector2(654, 704)
-	if not await _move_juan(near, patient_scale):
+	# Into the exam room, like everyone else.
+	await room.set_door(true)
+	if not is_inside_tree():
 		return false
-	_juan.set_pose("asking")
-	await _wait(0.8)
-	_juan.set_pose("waiting")
+	if not await _say(e7.JUAN, [[e7.J_COME_IN]]):
+		return false
+	if not await _walk(carlos, BESIDE_JUAN, 1.0):
+		return false
+	if not await _go_in(carlos):
+		return false
+	_chart.clear()
+	if not await _open_exam("wine_seller", right, ache):
+		return false
+	# Juan turns to the chart, and it scans his heart.
+	_exam.face_board(true)
+	if not await _wait(0.4):
+		return false
+	if not await _say(e7.JUAN, [[e7.J_HMM]]):
+		return false
+	await _chart.scan("pecho")
+	if not is_inside_tree():
+		return false
+	_chart.show_status(UiText.t("e7_chart_heart_ok", Episode.language), UiText.t("e7_chart_heart_ok", Episode.l1()))
+	Sfx.play(self, Sfx.CONFIRM)
+	if not await _wait(1.0):
+		return false
+	_exam.face_board(false)
+	if not await _wait(0.4):
+		return false
 	if not await _say(e7.JUAN, [[e7.J_HEART_OK]]):
 		return false
 	if not await _say("wine_seller", [[e7.CARLOS_LOVE]]):
 		return false
-	_juan.set_pose("puzzled")
 	if not await _say(e7.JUAN, [[e7.J_LOVE]]):
 		return false
-	# Toward the window, and the café across the street.
-	carlos.flip(true)
-	await _wait(0.6)
+	if not await _wait(0.6):
+		return false
 	if not await _say("wine_seller", [[e7.CARLOS_JULIA]]):
 		return false
-	_juan.set_pose("oops")
+	# To the player, startled.
+	_exam.face_player(true)
+	_exam.juan.set_face("Startled", "Startled", true)
 	if not await _say(e7.JUAN, [[e7.J_AYAY]]):
 		return false
-	_broken_heart(carlos)
-	await _wait(2.4)
-	if not is_inside_tree():
+	_broken_heart(ClinicExam.PATIENT_FEET + Vector2(10, -ClinicExam.PATIENT_HEIGHT - 85))
+	if not await _wait(2.4):
 		return false
 	e7.phase = "done"
 	e7.changed.emit()
 	return true
 
 
-## A heart over `who` that cracks in two and falls apart.
-func _broken_heart(who: _Patient) -> void:
+## A heart with its middle at `top` that cracks in two and falls apart.
+func _broken_heart(top: Vector2) -> void:
 	var heart := WineErrand._heart_points()
 	var s := heart_size / 32.0
-	var top := who.position + Vector2(0, -front_height * who.size - 70)
 	# The crack: a zigzag down the middle.
 	var zig := PackedVector2Array([Vector2(0, -40), Vector2(-3, -6), Vector2(3, 0), Vector2(-3, 6), Vector2(0, 40)])
 	var left_cut := PackedVector2Array([Vector2(-60, -40)])
@@ -860,7 +933,7 @@ func _broken_heart(who: _Patient) -> void:
 		poly.color = heart_color
 		poly.position = top
 		poly.scale = Vector2.ZERO
-		poly.z_index = Layers.ITEMS + 1
+		poly.z_index = Layers.ITEMS + 3  # over the exam room
 		add_child(poly)
 		var t := poly.create_tween()
 		t.tween_property(poly, "scale", Vector2.ONE * s, 0.3).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
@@ -918,6 +991,15 @@ func _walk(pt: _Patient, to: Vector2, size := -1.0, secs := 0.0) -> bool:
 		0.0, 1.0, secs if secs > 0.0 else maxf(0.2, from.distance_to(to) / walk_speed))
 	await t.finished
 	return is_inside_tree()
+
+
+## A walk straight across the room (coming in, to a chair, leaving), in profile.
+func _stroll(pt: _Patient, to: Vector2) -> bool:
+	pt.set_walking(true)
+	var ok := await _walk(pt, to)
+	if ok and is_instance_valid(pt):
+		pt.set_walking(false)
+	return ok
 
 
 ## Juan walks to `to`, changing to `k` times his usual size there.
@@ -1246,6 +1328,12 @@ class _Patient:
 		_pain.stop()
 		_figure.set_pose("waiting", true)
 		_size()
+
+	## In profile while they walk across the room, then the way they were.
+	func set_walking(on: bool) -> void:
+		_figure.set_pose("reading" if on else "waiting")  # "reading": the standing profile
+		if not on:
+			set_mood(mood)
 
 	func set_pose(p: String) -> void:
 		if seated:

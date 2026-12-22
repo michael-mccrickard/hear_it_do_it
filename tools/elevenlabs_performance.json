@@ -1664,6 +1664,20 @@
   "previous_text": "Estoy enamorado de una mujer muy linda del café, doctor. ¿De quién? ¿Cómo se llama? Se llama Julia.",
   "next_text": "Sí, doctor. Julia es la mujer más linda del pueblo."
  },
+ "es/juan/e7_j_hmm": {
+  "text": "[thoughtful, examining something] Hmmmm...",
+  "model_id": "eleven_v3",
+  "voice_settings": {
+   "stability": 0.0
+  }
+ },
+ "en/juan/e7_j_hmm": {
+  "text": "[thoughtful, examining something] Hmmmm...",
+  "model_id": "eleven_v3",
+  "voice_settings": {
+   "stability": 0.0
+  }
+ },
  "es/juan/e7_j_please": {
   "text": "Por favor,",
   "next_text": "dale el hielo, la venda y la aspirina."

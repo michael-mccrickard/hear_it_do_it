@@ -18,7 +18,7 @@ const PATIENT_HEIGHT := 400.0
 const JUAN_FEET := Vector2(866, 660)
 const JUAN_HEIGHT := 410.0
 ## The chart, on the wall behind Juan.
-const CHART_AT := Vector2(1012, 152)
+const CHART_AT := Vector2(1012, 162)
 const CHART_SCALE := 0.92
 ## The remedies they've been given: a row centered on the patient.
 const ROW_AT := Vector2(588, 436)
@@ -95,6 +95,11 @@ func hit_juan(pos: Vector2) -> bool:
 func face_player(on: bool) -> void:
 	juan.set_pose("sit_facing" if on else "sit_profile")
 	juan.set_flipped(not on, true)
+
+
+## Juan turns to the chart on the wall, or back to the patient.
+func face_board(on: bool) -> void:
+	juan.set_flipped(not on)
 
 
 ## The patient (`npc`) has the remedy: it pops up in the row, or, the

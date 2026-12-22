@@ -22,13 +22,13 @@ extends Story
 ##                of the four have a second complaint, handled the same way
 ##                there. They come back out and say goodbye.
 ##   "lunch"      "¡Qué día! Vamos a comer." The clock jumps to 1:00.
-##   "afternoon"  Four more: Julia, Manuel (new in town) and two of the
+##   "afternoon"  Four more: Julia, Manuel and two of the
 ##                morning's patients back again (one man, one woman: "¡Hola
 ##                otra vez! Ahora me duele otra cosa."). Harder complaints:
 ##                left and right, and pairs.
 ##   "canela"     Rosa brings Canela: "A Canela le duele la pata."
-##   "carlos"     After hours, Carlos: "Me duele... el corazón." Juan finds
-##                nothing wrong; Carlos is in love with Julia.
+##   "carlos"     After hours, Carlos: "Me duele... el corazón." In the exam
+##                room Juan finds nothing wrong; Carlos is in love with Julia.
 ## Leaving the clinic partway starts the current phase over on the way back.
 ##
 ## Left and right are the patient's own: on the chart (which faces the
@@ -119,6 +119,21 @@ const PLOT := {
 	"morning": [[["jorge", "baker"], "sport"], [["isabella"], "fight"]],
 	"afternoon": [[["dress_owner"], "fight"]],
 }
+## The patients' photos (art/patient_photos/): the places (the same keys as
+## ClinicPhrases.PLACES), whose figures aren't named like their speaker id, and
+## the figures too wide for the board's shape: how much of the picture's width shows.
+const PHOTO_PLACES := ["stand", "post", "bakery", "cafe", "clothing", "drinks", "park", "garden", "office"]
+const PHOTO_NAMES := {"baker": "gabriel", "dress_owner": "julia"}
+const PHOTO_WIDE := {
+	"isabella_cat_argument": 540.0,
+	"isabella_monkey_argument": 510.0,
+	"isabella_squirrel_argument": 670.0,
+	"jorge_fallen": 520.0,
+	"jorge_gabriel_baseball": 620.0,
+	"jorge_gabriel_soccer": 660.0,
+	"lucia_fallen": 550.0,
+	"rosa_julia_argument": 520.0,
+}
 ## The parts that go with those causes.
 const PLOT_PARTS := {"sport": BONES, "fight": ["cabeza", "estomago"]}
 ## The remedies for a complaint: [always, then these, and only if those have
@@ -168,6 +183,8 @@ const J_LUNCH := "e7_j_lunch"          # ¡Qué día! Vamos a comer.
 const J_VET := "e7_j_vet"              # ¡Pero soy doctor, no veterinario!
 const J_ROSA := "e7_j_rosa"            # Dale la venda a Rosa.
 const J_CLOSE := "e7_j_close"          # Ya está. ¡Hasta mañana!
+const J_SEE := ["e7_j_see1", "e7_j_see2", "e7_j_see3"]  # Ah, sí. Ya veo. / Sí, sí. Entiendo. / Ajá. Eso lo explica todo. (a patient's photo)
+const J_HMM := "e7_j_hmm"              # Hmmmm... (looking at the chart)
 const J_HEART_OK := "e7_j_heart_ok"    # Su corazón está bien.
 const J_LOVE := "e7_j_love"            # ¿Enamorado? ¿De quién?
 const J_AYAY := "e7_j_ayay"            # ¡Ay, ay, ay!
@@ -178,12 +195,12 @@ const NO_NO := "e6_nono"               # No, no.
 const NOT_ME := "e7_me"                # ¿Yo? No, no.
 const NO_MORE := "e7_no_more"          # No, doctor. Eso es todo.
 const YES_DOC := "e7_yes_doc"          # Sí, doctor.
+const PHOTO := "e7_photo"              # Tengo una foto. (the patient, in the exam room)
 const BYE := "e7_bye"                  # Gracias, doctor. Adiós.
 const THANKS_DOC := "e7_thanks_doc"    # ¡Gracias, doctor!
 const AGAIN := "e7_again"              # ¡Hola otra vez! (a returning patient's greeting)
 const SOMETHING_ELSE := "e7_other"     # Ahora me duele otra cosa.
 const LAUGH := "e7_laugh"              # ¡Ja, ja, ja!
-const MANUEL_NEW := "e7_m_new"         # Me llamo Manuel. Soy nuevo aquí.
 const ROSA_PAW := "e7_r_paw"           # A Canela le duele la pata.
 const CARLOS_HEART := "e7_ca_heart"    # Me duele... el corazón.
 const CARLOS_LOVE := "e7_ca_love"      # No, doctor. Estoy enamorado.
@@ -201,7 +218,8 @@ var phase := "arrive"
 ## second (another one, in the exam room, or {}), more (Juan's line asking if
 ## there's another)}. A complaint: {c ({part, side, plural}), question (the
 ## player's, about it), answer (where it came from), ask and reply (the player
-## and the patient once more: PETS; or ""), items (the remedies, in order),
+## and the patient once more: PETS; or ""), photo (photo_for's, or {}), see
+## (Juan's line about it), items (the remedies, in order),
 ## hurts (the chart regions, once the player has clicked)}.
 var morning: Array = []
 var afternoon: Array = []
@@ -257,16 +275,14 @@ func place_component(place_id: String, place: Node) -> Node:
 
 func speaker_lines() -> Dictionary:
 	var juan: Array = [NOTE_LINE, J_HELLO, J_CLINIC, J_HELP, WHATS_WRONG, J_LOOK, J_GOOD, J_YOU,
-		J_COME_IN, J_NOT_THAT, J_LUNCH, J_VET, J_ROSA, J_CLOSE, J_HEART_OK, J_LOVE, J_AYAY,
-		MORNING_HI, AFTERNOON_HI, LAUGH, J_SIT, J_BREATHE, J_PLEASE, J_LAST] + J_MORE
+		J_COME_IN, J_NOT_THAT, J_LUNCH, J_VET, J_ROSA, J_CLOSE, J_HMM, J_HEART_OK, J_LOVE, J_AYAY,
+		MORNING_HI, AFTERNOON_HI, LAUGH, J_SIT, J_BREATHE, J_PLEASE, J_LAST] + J_MORE + J_SEE
 	juan.append_array(ClinicPhrases.give_ids())
 	var out := {JUAN: juan, YOU: [WHATS_WRONG, WHAT_HAPPENED] + PETS.values().map(func(x): return x[0])}
 	for p in PATIENTS:
-		var lines: Array = [THERE, NO_NO, NOT_ME, YES_DOC, NO_MORE, BYE, AFTERNOON_HI]
+		var lines: Array = [THERE, NO_NO, NOT_ME, YES_DOC, NO_MORE, BYE, AFTERNOON_HI, PHOTO]
 		if p in MORNING:
 			lines.append_array([MORNING_HI, AGAIN, SOMETHING_ELSE])
-		if p == "manuel":
-			lines.append(MANUEL_NEW)
 		lines.append_array(complaints_for(p).map(func(c): return ClinicPhrases.hurt_id(c)))
 		lines.append_array(cause_lines_for(p))
 		out[p] = lines
@@ -344,7 +360,7 @@ func _draw_day() -> void:
 
 func _draw_wave(order: Array, afternoon_: bool) -> Array:
 	var out: Array = []
-	var seen := {"parts": [], "lines": [], "items": {}, "questions": []}
+	var seen := {"parts": [], "lines": [], "items": {}, "questions": [], "sees": []}
 	if afternoon_:  # Isabella, back again, has had it out with another pet
 		for p in morning:
 			for r in [p["first"], p["second"]]:
@@ -378,9 +394,7 @@ func _draw_wave(order: Array, afternoon_: bool) -> Array:
 		var p := {"who": who, "gender": GENDER[who], "lead": "", "returning": afternoon_ and who in MORNING,
 			"first": {}, "second": {}, "more": ""}
 		p["first"] = _draw_complaint(who, firsts[n], afternoon_, seen, [], must.call(n, firsts[n]))
-		if who == "manuel":
-			p["lead"] = MANUEL_NEW
-		elif p["returning"] and not ClinicPhrases.ITCHY.has(p["first"]["c"]["part"]):
+		if p["returning"] and not ClinicPhrases.ITCHY.has(p["first"]["c"]["part"]):
 			p["lead"] = SOMETHING_ELSE
 		out.append(p)
 	for i in SECONDS:
@@ -405,13 +419,46 @@ func _draw_complaint(who: String, parts: Array, afternoon_: bool, seen: Dictiona
 		seen["questions"] = shuffled(["more", "why", "what"])
 	var q: String = seen["questions"].pop_back()
 	var out := {"c": c, "question": WHAT_HAPPENED if q == "what" else ClinicPhrases.more_id(q, c),
-		"answer": _draw_answer(who, part, seen["lines"], cause), "ask": "", "reply": "", "items": [], "hurts": []}
+		"answer": _draw_answer(who, part, seen["lines"], cause), "ask": "", "reply": "", "photo": {}, "see": "", "items": [], "hurts": []}
 	seen["lines"].append(out["answer"])
 	if PETS.has(out["answer"]):
 		out["ask"] = PETS[out["answer"]][0]
 		out["reply"] = PETS[out["answer"]][1]
 	out["items"] = _draw_items(part, out["answer"], given, seen["items"])
+	out["photo"] = photo_for(who, out["answer"], pick(PHOTO_PLACES))
+	if seen["sees"].is_empty():
+		seen["sees"] = shuffled(J_SEE)
+	out["see"] = seen["sees"].pop_back()
 	return out
+
+
+## The photo that goes with where it came from (`answer`): {place, figure, wide}
+## for ClinicChart.show_photo, or {} if they don't know. `anywhere`: the place
+## for a cold or allergies, which could be anywhere.
+static func photo_for(who: String, answer: String, anywhere := "park") -> Dictionary:
+	var person: String = PHOTO_NAMES.get(who, who)
+	var kind := answer.trim_prefix("e7p_").get_slice("_", 0)
+	if answer.begins_with("e7p_"):
+		match kind:
+			"fall":
+				return _photo(answer.trim_prefix("e7p_fall_"), person + "_fallen")
+			"work":
+				return _photo(answer.trim_prefix("e7p_work_"), person + "_overworked")
+			"soccer", "baseball":
+				return _photo("park", "jorge_gabriel_" + kind)
+	elif answer in [COLD, ALLERGY]:
+		return _photo(anywhere, person + "_sneeze")
+	elif answer == STRESS.get(who, ""):
+		return _photo("cafe" if answer == "e7_stress_cafe" else WORKPLACES[who][0], person + "_distressed")
+	elif PETS.has(answer):
+		return _photo("garden", "isabella_%s_argument" % answer.trim_prefix("e7_fight_"))
+	elif answer == "e7_fight_rosa":
+		return _photo("clothing", "rosa_julia_argument")
+	return {}
+
+
+static func _photo(place: String, figure: String) -> Dictionary:
+	return {"place": place, "figure": figure, "wide": PHOTO_WIDE.get(figure, 0.0)}
 
 
 ## Where it came from: a kind of cause by its chances (or `cause`), then one of

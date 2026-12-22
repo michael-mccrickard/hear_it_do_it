@@ -187,6 +187,8 @@ const TEXT := {
 	"e7_chart_sign": {"es": "Ficha", "en": "Chart"},
 	"e7_chart_where": {"es": "¿Dónde duele?", "en": "Where does it hurt?"},
 	"e7_chart_heart": {"es": "Dolor de corazón", "en": "Heartache"},
+	"e7_chart_photo": {"es": "Foto del paciente", "en": "Patient photo"},
+	"e7_chart_heart_ok": {"es": "Corazón: OK", "en": "Heart: OK"},
 	"name_e7_hielo": {"es": "el hielo", "en": "ice pack"},
 	"name_e7_venda": {"es": "la venda", "en": "bandage"},
 	"name_e7_curita": {"es": "la curita", "en": "small bandage"},

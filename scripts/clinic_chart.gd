@@ -10,6 +10,10 @@ extends Node2D
 ##   mark(ids)          fills regions red (the complaint, once it's right)
 ##   clear()            unmarks everything
 ##   pulse(ids, keep)   a help cue: regions glow once, or until stop_pulse()
+##   scan(id, secs)     a scanner sweeps up and down a region (awaitable), which
+##                      ends up green: nothing wrong there
+##   show_photo(p) / hide_photo()  the patient's photo on the paper instead of the
+##                      bodies (awaitable): p is Episode7Story.photo_for's
 ##   active             whether mouseover outlines a region (while a click is wanted)
 ##   patient            the name shown above the board ("" for none)
 ##   status             the text on the sign at the top ("" for the default, "Ficha")
@@ -25,7 +29,11 @@ const BOARD := Vector2(340, 490)
 const SIGN := Rect2(14, -24, 312, 60)
 const SIGN_FONT := 32
 const SIGN_MIN_FONT := 25  # smaller than this on one line: two lines
-const NAME_FONT := 40
+## The patient's photo: where on the paper, and its white border.
+const PHOTO := Rect2(22, 44, 296, 424)
+const PHOTO_BORDER := 8.0
+const NAME_FONT := 60
+const NAME_HEIGHT := 60.0
 ## The front figure: its middle and top (it's FRONT_H tall), and the back one.
 const FRONT_ORIGIN := Vector2(112, 44)
 const FRONT_SCALE := 1.04
@@ -36,6 +44,8 @@ var skin := Color(0.98, 0.96, 0.93)
 var line := Color(0.3, 0.3, 0.33)
 var marked_color := Color(0.9, 0.22, 0.2)
 var hover_color := Color(1.0, 0.55, 0.1)
+var healthy_color := Color(0.45, 0.85, 0.5)
+var scan_color := Color(0.35, 1.0, 0.6)
 var glow_color := Color(1.0, 0.85, 0.2)
 
 ## The board's edge, resting and lit.
@@ -63,6 +73,10 @@ var _shapes := {}       # region -> PackedVector2Array (this node's coordinates)
 var _plain: Array = []  # drawn but not clickable: [PackedVector2Array, ...]
 var _marked := {}
 var _hover := ""
+var _photo: Photo
+var _healthy := {}      # regions scanned and found fine
+var _scanning := ""
+var _scan_t := 0.0      # 0 to 1 through the scan
 var _pulsing := {}      # region -> seconds left (INF: until stop_pulse)
 var _t := 0.0
 
@@ -84,6 +98,9 @@ func _ready() -> void:
 	sign_area.set_meta(HoverNames.META_TRANSLATE, func():
 		return status_l1 if status != "" else UiText.t("e7_chart_sign", Episode.l1()))
 	add_child(sign_area)
+	_photo = Photo.new()
+	_photo.modulate.a = 0.0
+	add_child(_photo)
 	_build()
 
 
@@ -177,6 +194,7 @@ func mark(ids: Array) -> void:
 ## A blank chart: nothing marked, no patient, the sign's default text.
 func clear() -> void:
 	_marked.clear()
+	_healthy.clear()
 	patient = ""
 	show_status()
 	lit = false
@@ -199,6 +217,47 @@ func pulse(ids: Array, keep := false) -> void:
 func stop_pulse() -> void:
 	_pulsing.clear()
 	queue_redraw()
+
+
+## `sweeps` passes of the scanner over region `id`, up and down.
+func scan(id: String, secs := 2.8, sweeps := 4) -> void:
+	_scanning = id
+	var t := create_tween()
+	t.tween_method(func(f: float):
+		_scan_t = pingpong(f, 1.0)
+		queue_redraw(),
+		0.0, float(sweeps), secs)
+	await t.finished
+	_scanning = ""
+	_marked.erase(id)
+	_healthy[id] = true
+	queue_redraw()
+
+
+## The scanner over a region: a dark screen, and a bright line with a glow.
+func _draw_scan(pts: PackedVector2Array) -> void:
+	draw_colored_polygon(pts, scan_color.darkened(0.75))
+	var box := Rect2(pts[0], Vector2.ZERO)
+	for p in pts:
+		box = box.expand(p)
+	var y := lerpf(box.position.y + 2, box.end.y - 2, _scan_t)
+	for band: Array in [[14.0, 0.3], [7.0, 0.5], [2.0, 1.0]]:
+		var strip := _rect(Vector2(box.position.x - 1, y - band[0]), Vector2(box.end.x + 1, y + band[0]))
+		for piece in Geometry2D.intersect_polygons(pts, strip):
+			draw_colored_polygon(piece, Color(scan_color, band[1]))
+
+
+func show_photo(p: Dictionary, secs := 0.35) -> void:
+	_photo.show_picture(p)
+	var t := create_tween()
+	t.tween_property(_photo, "modulate:a", 1.0, secs)
+	await t.finished
+
+
+func hide_photo(secs := 0.35) -> void:
+	var t := create_tween()
+	t.tween_property(_photo, "modulate:a", 0.0, secs)
+	await t.finished
 
 
 ## The middle of a region, in this node's coordinates.
@@ -236,14 +295,16 @@ func _draw() -> void:
 	draw_rect(SIGN, Color(0.4, 0.42, 0.45), false, 3.0)
 	_draw_sign(status if status != "" else UiText.t("e7_chart_sign", Episode.language))
 	if patient != "":
-		_draw_text(patient, Rect2(0, SIGN.position.y - 54, BOARD.x, 48), NAME_FONT, true)
+		_draw_text(patient.to_upper(), Rect2(0, SIGN.position.y - NAME_HEIGHT - 2, BOARD.x, NAME_HEIGHT), NAME_FONT, true)
 	for pts in _plain:
 		draw_colored_polygon(pts, skin)
 		draw_polyline(_closed(pts), line, 2.0, true)
 	for id in DRAW_ORDER:
 		var pts: PackedVector2Array = _shapes[id]
-		var fill := marked_color if _marked.has(id) else skin
+		var fill := marked_color if _marked.has(id) else (healthy_color if _healthy.has(id) else skin)
 		draw_colored_polygon(pts, fill)
+		if id == _scanning:
+			_draw_scan(pts)
 		if _pulsing.has(id):
 			var a := 0.35 + 0.35 * sin(_t * 9.0)
 			draw_colored_polygon(pts, Color(glow_color, a))
@@ -286,3 +347,51 @@ static func _closed(pts: PackedVector2Array) -> PackedVector2Array:
 	var out := pts.duplicate()
 	out.append(pts[0])
 	return out
+
+
+## A patient's photo: a figure over a place (art/patient_photos/), the middle of it, as
+## tall as the paper allows. Every figure is on the same canvas, so they all go in the
+## same spot (FIGURE_AT) in every place.
+class Photo:
+	extends Node2D
+	const DIR := "res://art/patient_photos/"
+	## The picture is PICTURE (px); the figure's canvas goes at FIGURE_AT in it.
+	const PICTURE := Vector2(1280, 720)
+	const FIGURE_AT := Rect2(360, 228, 640, 480)
+	var _place: Texture2D
+	var _figure: Texture2D
+	var _wide := 0.0  # how much of the picture's width shows
+
+	func _ready() -> void:
+		texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
+
+	## p: {place, figure, wide (a figure too wide for the paper's shape: this
+	## much of the picture shows, so the photo is less tall; 0: fills the paper)}
+	func show_picture(p: Dictionary) -> void:
+		_place = load(DIR + "places/%s.png" % p["place"])
+		_figure = load(DIR + "figures/%s.png" % p["figure"])
+		var inner := PHOTO.size - Vector2.ONE * PHOTO_BORDER * 2.0
+		_wide = maxf(p.get("wide", 0.0), PICTURE.y * inner.x / inner.y)
+		queue_redraw()
+
+	func _draw() -> void:
+		if _place == null:
+			return
+		draw_rect(Rect2(14, 38, BOARD.x - 28, BOARD.y - 52), Color.WHITE)  # over the bodies
+		var k := (PHOTO.size.x - PHOTO_BORDER * 2.0) / _wide
+		var size := Vector2(_wide, PICTURE.y) * k
+		var at := PHOTO.get_center() - size / 2.0
+		var card := Rect2(at, size).grow(PHOTO_BORDER)
+		draw_rect(Rect2(card.position + Vector2(3, 4), card.size), Color(0, 0, 0, 0.25))
+		draw_rect(card, Color(0.99, 0.99, 0.97))
+		draw_rect(card, Color(0.55, 0.55, 0.55), false, 1.5)
+		var view := Rect2(FIGURE_AT.get_center().x - _wide / 2.0, 0, _wide, PICTURE.y)
+		_draw_part(_place, Rect2(Vector2.ZERO, PICTURE), view, at, k)
+		_draw_part(_figure, FIGURE_AT, view, at, k)
+
+	## The part of `tex` (which covers `area` of the picture) that's in `view`.
+	func _draw_part(tex: Texture2D, area: Rect2, view: Rect2, at: Vector2, k: float) -> void:
+		var part := area.intersection(view)
+		var px := tex.get_size() / area.size
+		draw_texture_rect_region(tex, Rect2(at + (part.position - view.position) * k, part.size * k),
+			Rect2((part.position - area.position) * px, part.size * px))
