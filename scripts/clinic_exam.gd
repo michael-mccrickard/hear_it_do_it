@@ -26,7 +26,8 @@ const ITEM_SIZE := 72.0
 const ITEM_GAP := 62.0
 ## The thermometer goes in the patient's mouth instead: its size, how far it's
 ## turned, and where each patient's mouth is on the exam table (place
-## coordinates, from PATIENT_FEET; a new patient needs an entry).
+## coordinates, from PATIENT_FEET, at PATIENT_HEIGHT; a new patient needs an
+## entry).
 const THERMOMETER_SIZE := 84.0
 const THERMOMETER_TURN := 0.35
 const MOUTH := {
@@ -40,6 +41,8 @@ var people: Node2D
 var juan: NpcFigure
 var chart: ClinicChart
 var clock_minutes := 0
+## The patient's height, times PATIENT_HEIGHT (ClinicDay.STATURE).
+var stature := 1.0
 var _thermometer: Sprite2D
 var _row: Node2D
 
@@ -129,7 +132,7 @@ func _give_thermometer(npc: String) -> void:
 	_thermometer.rotation = THERMOMETER_TURN
 	# Its bulb (the lower left of the picture) is in the mouth.
 	var bulb := Vector2(-0.42, 0.42) * THERMOMETER_SIZE
-	_thermometer.position = PATIENT_FEET + MOUTH.get(npc, Vector2(0, -300)) - bulb.rotated(THERMOMETER_TURN)
+	_thermometer.position = PATIENT_FEET + MOUTH.get(npc, Vector2(0, -300)) * stature - bulb.rotated(THERMOMETER_TURN)
 	add_child(_thermometer)
 	var s := Vector2.ONE * THERMOMETER_SIZE / _thermometer.texture.get_height()
 	_thermometer.scale = Vector2.ZERO

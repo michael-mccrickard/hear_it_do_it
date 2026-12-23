@@ -162,12 +162,14 @@ const COLD := "e7_cold"                # Tengo un resfriado.
 const ALLERGY := "e7_allergy"          # Tengo alergias.
 ## The exchange in the exam room, by EXCHANGE_OF's kinds: Juan's questions, each
 ## with the answers it can get, and what he prescribes at the end ("Rx").
-## Sports: the first Rx is SPORT_RX's. The rest of the causes (they don't know,
-## stress, quarrels, overwork) get the "habits" questions.
+## Sports: the first Rx is SPORT_RX's. A fall gets one of its two questions,
+## when or where; so does a quarrel with a pet (_asks_for). The rest of the
+## causes (they don't know, stress, Julia and Rosa, overwork) get the "habits" ones.
 const EXCHANGE := {
 	"sport": {"asks": ["e7_q_often"], "rx": ["", "e7_rx_stretch"]},
-	"fall": {"asks": ["e7_q_fall"], "rx": ["e7_rx_floors", "e7_rx_shoes"]},
+	"fall": {"asks": ["e7_q_fall", "e7_q_where"], "rx": ["e7_rx_floors", "e7_rx_shoes"]},
 	"cold": {"asks": ["e7_q_long"], "rx": ["e7_rx_fluids", "e7_rx_rest"]},
+	"pet": {"asks": ["e7_q_had", "e7_q_pets"], "rx": ["e7_rx_yoga", "e7_rx_sleep"]},
 	"habits": {"asks": ["e7_q_sleep", "e7_q_exercise"], "rx": ["e7_rx_yoga", "e7_rx_sleep", "e7_rx_exercise"]},
 }
 const ANSWERS := {
@@ -177,6 +179,14 @@ const ANSWERS := {
 	"e7_q_sleep": ["e7_a_yes", "e7_a_no", "e7_a_kind"],           # Sí. / No. / Más o menos.
 	"e7_q_exercise": ["e7_a_yes", "e7_a_no", "e7_a_kind"],
 }
+## The questions whose words or answers go with the complaint:
+const Q_WHERE := "e7_q_where"          # ¿Dónde se cayó? ("e7_a_where_" + place: En la panadería. Había harina en el piso.)
+const Q_HAD := "e7_q_had_"             # + pet: ¿Desde hace cuánto tiene a su gata?
+const HAD := ["e7_a_had1", "e7_a_had2", "e7_a_had5"]  # Desde hace un año. / dos / cinco años.
+const Q_PETS := "e7_q_pets"            # ¿Tiene otras mascotas? ("e7_a_pets_" + pet: the other two, or PETS_MANY)
+const PETS_MANY := "e7_a_pets_many"    # Sí. ¡Demasiadas!
+## Never told to exercise more, whatever they answer: Jorge does too much already.
+const NO_EXERCISE_RX := ["jorge"]
 const SPORT_RX := {"soccer": "e7_rx_soccer", "baseball": "e7_rx_baseball"}  # Menos fútbol. / Menos béisbol.
 ## What each habits question leads to, unless the answer was yes.
 const HABIT_RX := {"e7_q_sleep": "e7_rx_sleep", "e7_q_exercise": "e7_rx_exercise"}  # Descanse más. / Haga más ejercicio.
@@ -222,6 +232,7 @@ const NOT_ME := "e7_me"                # ¿Yo? No, no.
 const NO_MORE := "e7_no_more"          # No, doctor. Eso es todo.
 const YES_DOC := "e7_yes_doc"          # Sí, doctor.
 const PHOTO := "e7_photo"              # Tengo una foto. (the patient, in the exam room)
+const ARGUMENT := "e7_argument"        # Tuve una discusión muy fuerte. (before the photo of a quarrel)
 const BYE := "e7_bye"                  # Gracias, doctor. Adiós.
 const THANKS_DOC := "e7_thanks_doc"    # ¡Gracias, doctor!
 const AGAIN := "e7_again"              # ¡Hola otra vez! (a returning patient's greeting)
@@ -307,7 +318,7 @@ func speaker_lines() -> Dictionary:
 	var juan: Array = [NOTE_LINE, J_HELLO, J_CLINIC, J_HELP, WHATS_WRONG, J_LOOK, J_GOOD, J_YOU,
 		J_COME_IN, J_NOT_THAT, J_LUNCH, J_VET, J_ROSA, J_CLOSE, J_HMM, J_HEART_OK, J_LOVE, J_AYAY,
 		MORNING_HI, AFTERNOON_HI, LAUGH, J_SIT, J_BREATHE, J_PLEASE, J_LAST] + J_MORE + J_SEE
-	juan.append_array(ANSWERS.keys() + SPORT_RX.values() + [RX_MEDICINE])
+	juan.append_array(ANSWERS.keys() + [Q_WHERE, Q_PETS] + PETS.keys().map(func(x): return Q_HAD + pet_of(x)) + SPORT_RX.values() + [RX_MEDICINE])
 	for kind in EXCHANGE:
 		juan.append_array(EXCHANGE[kind]["rx"].filter(func(x): return x != ""))
 	juan.append_array(ClinicPhrases.give_ids())
@@ -321,6 +332,11 @@ func speaker_lines() -> Dictionary:
 		for q in ANSWERS:
 			if q != "e7_q_often" or SPORTS_BUDDY.has(p):
 				lines.append_array(ANSWERS[q].filter(func(x): return not x in lines))
+		lines.append_array(cause_lines_for(p).filter(func(x): return x.begins_with("e7p_fall_")).map(where_line))
+		if FIGHTS.has(p):
+			lines.append(ARGUMENT)
+		if FIGHTS.get(p, []).any(func(x): return PETS.has(x)):
+			lines.append_array(HAD + [PETS_MANY] + PETS.keys().map(func(x): return "e7_a_pets_" + pet_of(x)))
 		out[p] = lines
 	# Juan calls and checks only the complaints someone can have.
 	var asked := {}
@@ -474,12 +490,24 @@ func _draw_complaint(who: String, parts: Array, afternoon_: bool, seen: Dictiona
 static func exchange_of(answer: String) -> String:
 	if answer in [COLD, ALLERGY]:
 		return "cold"
+	if PETS.has(answer):
+		return "pet"
 	match answer.trim_prefix("e7p_").get_slice("_", 0):
 		"soccer", "baseball":
 			return "sport"
 		"fall":
 			return "fall"
 	return "habits"
+
+
+## "cat", "monkey" or "squirrel", from the line about the quarrel.
+static func pet_of(answer: String) -> String:
+	return answer.trim_prefix("e7_fight_")
+
+
+## Where a fall was, in more detail, from the line about it.
+static func where_line(answer: String) -> String:
+	return "e7_a_where_" + answer.trim_prefix("e7p_fall_")
 
 
 ## What Juan asks patient `p` about each complaint, what they say, and what he
@@ -489,15 +517,24 @@ func _draw_exchanges(p: Dictionary) -> void:
 	var rs: Array = [p["first"], p["second"]].filter(func(r): return not r.is_empty())
 	var kinds: Array = rs.map(func(r): return exchange_of(r["answer"]))
 	var twice: bool = kinds.size() == 2 and kinds[0] == kinds[1]
+	# These share their prescriptions, so one each.
+	var share: bool = twice or kinds.size() == 2 and kinds.all(func(k): return k in ["habits", "pet"])
+	var asked: Array = []
 	var issued: Array = []
 	for i in rs.size():
 		var r: Dictionary = rs[i]
 		var asks: Array = EXCHANGE[kinds[i]]["asks"]
-		if twice and kinds[i] != "fall":
+		if kinds[i] in ["fall", "pet"]:
+			# One of them: not the one from this visit's other fall, or that she
+			# has answered already today.
+			var fresh: Array = asks.filter(func(q): return not q in asked and not _habits.get(p["who"], {}).has(q))
+			asks = [pick(fresh if not fresh.is_empty() else asks)]
+		elif twice:
 			asks = asks.slice(i, i + 1)  # (the second cold: nothing left to ask)
-		r["asks"] = asks.map(func(q): return [q, _draw_reply(p["who"], q)])
-		var rx: Array = _rx_for(kinds[i], r).filter(func(x): return not x in issued)
-		var n := 2 if not twice and rng.randf() < SECOND_RX_CHANCE else 1
+		asked.append_array(asks)
+		r["asks"] = asks.map(func(q): return _draw_ask(p["who"], q, r["answer"]))
+		var rx: Array = _rx_for(p["who"], kinds[i], r).filter(func(x): return not x in issued)
+		var n := 2 if not share and rng.randf() < SECOND_RX_CHANCE else 1
 		r["rx"] = rx.slice(0, n)
 		issued.append_array(r["rx"])
 	var given: Array = []
@@ -505,6 +542,20 @@ func _draw_exchanges(p: Dictionary) -> void:
 		given.append_array(r["items"])
 	if given.any(func(x): return x in MEDICINES) and rng.randf() < MEDICINE_CHANCE:
 		rs[-1]["rx"].append(RX_MEDICINE)
+
+
+## [question, answer] for `question` about the complaint that came from `answer`.
+func _draw_ask(who: String, question: String, answer: String) -> Array:
+	match question:
+		Q_WHERE:
+			return [question, where_line(answer)]
+		"e7_q_had":
+			return [Q_HAD + pet_of(answer), pick(HAD)]
+		Q_PETS:
+			_habits[who] = _habits.get(who, {})
+			_habits[who][question] = pick(["e7_a_pets_" + pet_of(answer), PETS_MANY])
+			return [question, _habits[who][question]]
+	return [question, _draw_reply(who, question)]
 
 
 func _draw_reply(who: String, question: String) -> String:
@@ -520,12 +571,14 @@ func _draw_reply(who: String, question: String) -> String:
 
 
 ## What he can prescribe for complaint `r`, the best first.
-func _rx_for(kind: String, r: Dictionary) -> Array:
+func _rx_for(who: String, kind: String, r: Dictionary) -> Array:
 	if kind == "sport":
 		return shuffled([SPORT_RX[r["answer"].trim_prefix("e7p_").get_slice("_", 0)], "e7_rx_stretch"])
 	if kind != "habits":
 		return shuffled(EXCHANGE[kind]["rx"])
 	var needs: Array = r["asks"].filter(func(a): return a[1] != "e7_a_yes").map(func(a): return HABIT_RX[a[0]])
+	if who in NO_EXERCISE_RX:
+		return ["e7_rx_sleep", RX_YOGA]
 	# Yoga does for anyone; what they said they do already is the last resort.
 	return shuffled(needs) + [RX_YOGA] + HABIT_RX.values().filter(func(x): return not x in needs)
 

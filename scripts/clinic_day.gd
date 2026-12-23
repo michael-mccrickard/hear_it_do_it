@@ -64,6 +64,15 @@ signal _solved
 @export var seated_height := 367.5
 @export var juan_height := 272.0
 @export var walk_speed := 520.0
+## Walks across the room (_glide) start slowly, speed up, and slow to a stop:
+## they take this much longer than walk_speed's time.
+@export var glide_extra_s := 0.5
+## The beats around those walks: how long a change of pose takes (_Patient.turn);
+## the pause between a change of pose and a walk, either way round; the pause at the
+## desk before a patient's first line, and after their last one.
+@export var crossfade_s := 0.3
+@export var walk_pause_s := 0.33
+@export var desk_pause_s := 1.0
 ## The chart on the desk: its top left.
 @export var chart_position := Vector2(928, 170)
 ## A patient's photo in the exam room: how long Juan looks before he says
@@ -82,8 +91,15 @@ signal _solved
 @export var heart_size := 70.0
 
 const CANELA_ART := "res://art/props/dog_brown_collar_red_sit.png"
-## Where a patient stands with Juan, before going in and after coming out.
-const BESIDE_JUAN := ClinicRoom.JUAN_SPOT + Vector2(110, 40)
+## Where a patient stands with Juan, before going in and after coming out: only
+## a little nearer than he is, so their heights compare.
+const BESIDE_JUAN := ClinicRoom.JUAN_SPOT + Vector2(110, 22)
+## How tall each patient is next to the others and Juan, standing and seated,
+## in both rooms (1 if not listed: as tall as Juan).
+const STATURE := {"jorge": 0.93, "rosa": 0.95}
+## Their standing poses stay within these heights, times the standing-still one
+## (NpcFigure.even).
+const EVEN := [0.96, 1.0]
 ## Every patient's face until they've been seen (_Patient.set_mood).
 const UNWELL := "sad"
 ## Supply tiles in the bar.
@@ -217,11 +233,11 @@ func _intake(p: Dictionary, seat: int) -> bool:
 	var who: String = p["who"]
 	var pt := _add_patient(who)
 	pt.set_mood(UNWELL)
-	pt.place_at(ClinicRoom.ENTRANCE)
-	if not await _stroll(pt, ClinicRoom.DESK_SPOT):
+	if not await _come_in(pt):
 		return false
-	pt.flip(false)
 	_light_chart(who)
+	if not await _wait(desk_pause_s):
+		return false
 	var hello: String = e7.AGAIN if p["returning"] else (e7.AFTERNOON_HI if e7.phase == "afternoon" else e7.MORNING_HI)
 	if not await _say(who, [[hello]]):
 		return false
@@ -250,13 +266,17 @@ func _intake(p: Dictionary, seat: int) -> bool:
 		e7.shown = true
 	if not await _ask_more(who, p["first"]):
 		return false
-	await _wait(0.3)
+	if not await _wait(desk_pause_s):
+		return false
 	# To the waiting room.
 	_seats[seat] = who
-	if not await _stroll(pt, ClinicRoom.seat(seat)):
+	if not await _set_off(pt, ClinicRoom.seat(seat)):
 		return false
-	pt.sit()
-	pt.set_mood(UNWELL)
+	if not await _wait(walk_pause_s):
+		return false
+	await pt.turn("sit_facing", false, crossfade_s)
+	if not is_inside_tree():
+		return false
 	pt.show_pain(p["first"]["hurts"])
 	_chart.clear()
 	await _wait(0.3)
@@ -390,10 +410,11 @@ func _call(p: Dictionary, last := false) -> bool:
 	# Over to Juan, and in through the door, the patient first.
 	_juan.set_pose("waiting")
 	_seats[_seats.find(who)] = ""
-	pt.stand()
-	pt.set_mood(UNWELL)
 	_juan.flip_h = false
-	if not await _walk(pt, BESIDE_JUAN, 1.0):
+	await pt.turn("waiting", false, crossfade_s)
+	if not is_inside_tree():
+		return false
+	if not await _glide(pt, BESIDE_JUAN, 1.0):
 		return false
 	pt.flip(true)  # facing Juan
 	if not await _say(e7.JUAN, [[e7.J_COME_IN]]):
@@ -423,10 +444,10 @@ func _call(p: Dictionary, last := false) -> bool:
 		return false
 	room.set_door(false)
 	# A step forward, then straight out to the left, behind the chairs.
-	var ahead := pt.position + Vector2(-20, 46)
+	var ahead := pt.position + Vector2(-20, 64)
 	if not await _walk(pt, ahead):
 		return false
-	if not await _stroll(pt, Vector2(ClinicRoom.ENTRANCE.x - 60, ahead.y)):
+	if not await _set_off(pt, Vector2(ClinicRoom.ENTRANCE.x - 60, ahead.y), true):
 		return false
 	_remove_patient(who)
 	return true
@@ -507,8 +528,8 @@ func _examine(p: Dictionary) -> bool:
 
 
 ## What Juan wants to know about complaint `r` before he treats it: the photo,
-## then his questions, facing the board all along. He's still facing it at the
-## end: _treat turns him straight to the player.
+## then his questions, facing the board all along (with no photo he stays facing
+## the patient). _treat turns him straight to the player from there.
 func _consult(who: String, r: Dictionary) -> bool:
 	if r["c"]["part"] == "pulmones":
 		if not await _wait(0.4):
@@ -520,7 +541,6 @@ func _consult(who: String, r: Dictionary) -> bool:
 	if not await _show_photo(who, r):
 		return false
 	if not r["asks"].is_empty():
-		_exam.face_board(true)
 		if not await _wait(question_gap_s):
 			return false
 		for ask in r["asks"]:
@@ -549,7 +569,8 @@ func _show_photo(who: String, r: Dictionary) -> bool:
 		return true
 	if not await _wait(0.3):
 		return false
-	if not await _say(who, [[e7.PHOTO]]):
+	var quarrel: bool = r["answer"] in e7.FIGHTS.get(who, [])
+	if not await _say(who, [[e7.ARGUMENT], [e7.PHOTO]] if quarrel else [[e7.PHOTO]]):
 		return false
 	_chart.show_status(UiText.t("e7_chart_photo", Episode.language), UiText.t("e7_chart_photo", Episode.l1()))
 	_chart.lit = true
@@ -574,8 +595,9 @@ func _open_exam(who: String, hurts: Array, known: Array) -> bool:
 	var pt := _Patient.new(who, self)
 	_exam.people.add_child(pt)
 	pt.position = ClinicExam.PATIENT_FEET
-	pt.sit("sit_isometric", ClinicExam.PATIENT_HEIGHT)
 	pt.set_mood(UNWELL)
+	pt.sit("sit_isometric", ClinicExam.PATIENT_HEIGHT)
+	_exam.stature = pt.stature
 	_patients[who] = pt  # their lines, clicks and cues are here now
 	_chart = _exam.chart
 	_chart.patient = Cafe6Phrases.name_of(who, Episode.language)
@@ -794,7 +816,6 @@ func _rosa_and_canela() -> bool:
 	room.clock_minutes = Episode7Story.clock_at("canela")
 	await _wait(0.5)
 	var rosa := _add_patient("rosa")
-	rosa.place_at(ClinicRoom.ENTRANCE)
 	_canela = Sprite2D.new()
 	_canela.texture = load(CANELA_ART)
 	_canela.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
@@ -804,11 +825,10 @@ func _rosa_and_canela() -> bool:
 	_canela.offset = Vector2(-_canela.texture.get_width() / 2.0, -_canela.texture.get_height())
 	_canela.position = ClinicRoom.ENTRANCE + Vector2(-60, 0)
 	_people.add_child(_canela)
-	var ct := create_tween()
-	ct.tween_property(_canela, "position", canela_position, ClinicRoom.ENTRANCE.distance_to(canela_position) / walk_speed)
-	if not await _stroll(rosa, ClinicRoom.DESK_SPOT):
+	if not await _come_in(rosa, _canela, canela_position):
 		return false
-	rosa.flip(false)
+	if not await _wait(desk_pause_s):
+		return false
 	if not await _say("rosa", [[e7.AFTERNOON_HI]]):
 		return false
 	if not await _ask(e7.WHATS_WRONG, "rosa", [e7.AFTERNOON_HI]):
@@ -835,10 +855,11 @@ func _rosa_and_canela() -> bool:
 		return false
 	if not await _say("rosa", [[e7.THANKS_DOC]]):
 		return false
+	if not await _wait(desk_pause_s):
+		return false
 	_canela.flip_h = true  # the way they're going
-	var ct2 := create_tween()
-	ct2.tween_property(_canela, "position", ClinicRoom.ENTRANCE + Vector2(-60, 0), canela_position.distance_to(ClinicRoom.ENTRANCE) / walk_speed)
-	await _stroll(rosa, ClinicRoom.ENTRANCE)
+	if not await _set_off(rosa, ClinicRoom.ENTRANCE, true, _canela, ClinicRoom.ENTRANCE + Vector2(-60, 0)):
+		return false
 	_remove_patient("rosa")
 	_canela.queue_free()
 	_canela = null
@@ -857,11 +878,11 @@ func _carlos() -> bool:
 	await _wait(1.2)
 	var carlos := _add_patient("wine_seller")
 	carlos.set_mood("sad")
-	carlos.place_at(ClinicRoom.ENTRANCE)
-	if not await _stroll(carlos, ClinicRoom.DESK_SPOT):
+	if not await _come_in(carlos):
 		return false
-	carlos.flip(false)
 	_light_chart("wine_seller")
+	if not await _wait(desk_pause_s):
+		return false
 	if not await _say("wine_seller", [[e7.AFTERNOON_HI]]):
 		return false
 	if not await _ask(e7.WHATS_WRONG, "wine_seller", [e7.AFTERNOON_HI]):
@@ -899,7 +920,7 @@ func _carlos() -> bool:
 		return false
 	if not await _say(e7.JUAN, [[e7.J_COME_IN]]):
 		return false
-	if not await _walk(carlos, BESIDE_JUAN, 1.0):
+	if not await _glide(carlos, BESIDE_JUAN, 1.0):
 		return false
 	if not await _go_in(carlos):
 		return false
@@ -1006,8 +1027,10 @@ func height_at(y: float) -> float:
 
 
 ## Walks to `to` (place coordinates), changing to `size` on the way (times the
-## height the floor there gives them; -1: no change), in `secs` if given.
-func _walk(pt: _Patient, to: Vector2, size := -1.0, secs := 0.0) -> bool:
+## height the floor there gives them; -1: no change), in `secs` if given, at
+## an even speed unless `trans` / `ease_type` say otherwise (_glide).
+func _walk(pt: _Patient, to: Vector2, size := -1.0, secs := 0.0,
+		trans := Tween.TRANS_LINEAR, ease_type := Tween.EASE_IN_OUT) -> bool:
 	if not is_instance_valid(pt):
 		return false
 	var from := pt.position
@@ -1022,18 +1045,45 @@ func _walk(pt: _Patient, to: Vector2, size := -1.0, secs := 0.0) -> bool:
 		if is_instance_valid(pt):
 			pt.size = lerpf(size0, size1, f)
 			pt.place_at(from.lerp(to, f)),
-		0.0, 1.0, secs if secs > 0.0 else maxf(0.2, from.distance_to(to) / walk_speed))
+		0.0, 1.0, secs if secs > 0.0 else maxf(0.2, from.distance_to(to) / walk_speed)) \
+		.set_trans(trans).set_ease(ease_type)
 	await t.finished
 	return is_inside_tree()
 
 
-## A walk straight across the room (coming in, to a chair, leaving), in profile.
-func _stroll(pt: _Patient, to: Vector2) -> bool:
-	pt.set_walking(true)
-	var ok := await _walk(pt, to)
-	if ok and is_instance_valid(pt):
-		pt.set_walking(false)
-	return ok
+## A walk across the room: starts slowly, speeds up, and slows to a stop, or,
+## `leaving`, is still speeding up as they go off the edge. `beside` (Canela)
+## goes along, to `beside_to`.
+func _glide(pt: _Patient, to: Vector2, size := -1.0, leaving := false,
+		beside: Node2D = null, beside_to := Vector2.ZERO) -> bool:
+	var secs := glide_extra_s + pt.position.distance_to(to) / walk_speed
+	var e := Tween.EASE_IN if leaving else Tween.EASE_IN_OUT
+	if beside:
+		beside.create_tween().tween_property(beside, "position", beside_to, secs) \
+			.set_trans(Tween.TRANS_SINE).set_ease(e)
+	return await _walk(pt, to, size, secs, Tween.TRANS_SINE, e)
+
+
+## In from the left edge to the desk, in profile; a moment there, and they
+## turn to the front. (Then desk_pause_s before anyone talks.)
+func _come_in(pt: _Patient, beside: Node2D = null, beside_to := Vector2.ZERO) -> bool:
+	pt.place_at(ClinicRoom.ENTRANCE)
+	pt.turn("reading", false)
+	if not await _glide(pt, ClinicRoom.DESK_SPOT, -1.0, false, beside, beside_to):
+		return false
+	if not await _wait(walk_pause_s):
+		return false
+	await pt.turn("waiting", false, crossfade_s)
+	return is_inside_tree()
+
+
+## Turns to profile, the way they're going; a moment, and they walk to `to`.
+func _set_off(pt: _Patient, to: Vector2, leaving := false,
+		beside: Node2D = null, beside_to := Vector2.ZERO) -> bool:
+	await pt.turn("reading", to.x < pt.position.x, crossfade_s)
+	if not await _wait(walk_pause_s):
+		return false
+	return await _glide(pt, to, -1.0, leaving, beside, beside_to)
 
 
 ## Juan walks to `to`, changing to `k` times his usual size there.
@@ -1298,6 +1348,7 @@ class _Patient:
 	var mood := ""
 	var seated := false
 	var size := 1.0  # times the height their spot on the floor gives them
+	var stature := 1.0  # their own height, times that (ClinicDay.STATURE)
 	var _sit_pose := "sit_facing"
 	var _sit_height := 0.0
 	var _day: ClinicDay
@@ -1309,17 +1360,23 @@ class _Patient:
 		who = speaker
 		_day = day
 		size = day.patient_scale
+		stature = STATURE.get(speaker, 1.0)
 
 	func _ready() -> void:
 		texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
-		_figure = NpcFigure.new()
-		_figure.npc = Cast.npc_for(who)
-		_figure.tappable = false
+		_figure = _new_figure()
 		add_child(_figure)
 		_pain = ClinicPain.new()
 		add_child(_pain)
 		_figure.set_pose("waiting", true)
 		_size()
+
+	func _new_figure() -> NpcFigure:
+		var f := NpcFigure.new()
+		f.npc = Cast.npc_for(who)
+		f.tappable = false
+		f.even = EVEN
+		return f
 
 	func place_at(v: Vector2) -> void:
 		position = v
@@ -1329,21 +1386,63 @@ class _Patient:
 		if _figure == null:
 			return
 		if seated:
-			_figure.sit_at(Vector2.ZERO, _sit_height, _sit_pose)
+			_figure.sit_at(Vector2.ZERO, _sit_height * stature, _sit_pose)
 		else:
-			var h := _day.height_at(position.y) * size
-			_figure.stand_at(Vector2.ZERO, h)
+			var h := _day.height_at(position.y) * size * stature
+			_figure.stand_at(Vector2.ZERO, h, "waiting", true)
 			if _holding:
 				_holding.position = Vector2(0, -h * 0.5)
 				_holding.scale = Vector2.ONE * h * 0.18
 
-	## Sits, `h` tall as it looks (the waiting room's seated_height if 0).
+	## Sits, `h` tall as it looks, times their stature (the waiting room's
+	## seated_height if 0).
 	func sit(pose := "sit_facing", h := 0.0) -> void:
-		seated = true
-		_sit_pose = pose
-		_sit_height = h if h > 0.0 else _day.seated_height
-		_figure.set_flipped(false, true)
-		_figure.set_pose(pose, true)
+		turn(pose, false, 0.0, h)
+
+	## Changes to pose `p` ("reading" is the standing profile, for walking; a
+	## "sit_..." one sits them down, see sit), facing left or right, with their
+	## mood's face. In `secs` the whole picture crossfades (awaitable): the new
+	## one fades in over the old, which goes as it gets solid, so the room never
+	## shows through where they overlap. NpcFigure's own dissolve can't do it:
+	## seated and standing are different sizes, and a change of face right after
+	## a change of pose cuts it short.
+	func turn(p: String, left: bool, secs := 0.0, h := 0.0) -> void:
+		var old := _figure
+		var at := old.get_index()
+		if secs > 0.0:
+			_figure = _new_figure()
+		_pain.stop()
+		seated = p.begins_with("sit")
+		if seated:
+			_sit_pose = p
+			_sit_height = h if h > 0.0 else _day.seated_height
+		if secs <= 0.0:
+			_pose_figure(p, left)
+			return
+		var under := CanvasGroup.new()
+		var over := CanvasGroup.new()
+		add_child(under)
+		move_child(under, at)
+		add_child(over)
+		move_child(over, at + 1)
+		old.reparent(under, false)
+		over.self_modulate.a = 0.0
+		over.add_child(_figure)
+		_pose_figure(p, left)
+		var t := create_tween().set_parallel()
+		t.tween_property(over, "self_modulate:a", 1.0, secs)
+		t.tween_property(under, "self_modulate:a", 0.0, secs / 2.0).set_delay(secs / 2.0)
+		await t.finished
+		_figure.reparent(self, false)
+		move_child(_figure, at)
+		over.queue_free()
+		under.queue_free()
+
+	func _pose_figure(p: String, left: bool) -> void:
+		_figure.set_flipped(left, true)
+		_figure.set_pose(p, true)
+		if p != "reading":  # the moods are front faces
+			set_mood(mood, true)
 		_size()
 
 	## Carries `item` in front of them from now on.
@@ -1357,18 +1456,6 @@ class _Patient:
 	func show_pain(regions: Array) -> void:
 		_pain.start(_figure, regions)
 
-	func stand() -> void:
-		seated = false
-		_pain.stop()
-		_figure.set_pose("waiting", true)
-		_size()
-
-	## In profile while they walk across the room, then the way they were.
-	func set_walking(on: bool) -> void:
-		_figure.set_pose("reading" if on else "waiting")  # "reading": the standing profile
-		if not on:
-			set_mood(mood)
-
 	func set_pose(p: String) -> void:
 		if seated:
 			return
@@ -1376,17 +1463,17 @@ class _Patient:
 
 	## Their face, on whatever pose they're in: "sad" (UNWELL), "happy",
 	## "laughing", or "" for the pose's own.
-	func set_mood(m: String) -> void:
+	func set_mood(m: String, instant := false) -> void:
 		mood = m
 		match m:
 			"":
-				_figure.clear_face()
+				_figure.clear_face(instant)
 			"happy":
-				_figure.set_face("Happy", "TalkHappy")
+				_figure.set_face("Happy", "TalkHappy", instant)
 			"laughing":
-				_figure.set_face("Laughing", "Laughing")
+				_figure.set_face("Laughing", "Laughing", instant)
 			"sad":
-				_figure.set_face("Sad", "TalkSad")
+				_figure.set_face("Sad", "TalkSad", instant)
 
 	func set_talking(on: bool) -> void:
 		_figure.set_talking(on)

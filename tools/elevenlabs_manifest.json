@@ -4099,6 +4099,76 @@
   "voice_id": "ALPVsXNxWz0MEE7UXVTx",
   "voice_name": "Alex"
  },
+ "es/baker/e7_a_where_bakery": {
+  "bytes": 44346,
+  "created": "2026-12-22T21:21:17",
+  "hash": "c5e87023d08b",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "TxXWsajEXftgXv98Lt1q",
+  "text": "En la panadería. Había harina en el piso.",
+  "voice_id": "ALPVsXNxWz0MEE7UXVTx",
+  "voice_name": "Alex"
+ },
+ "es/baker/e7_a_where_cafe": {
+  "bytes": 41003,
+  "created": "2026-12-22T21:21:17",
+  "hash": "ec792e660553",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "htjjtfxCsRhAAXAMkcp0",
+  "text": "En el café. Había leche en el piso.",
+  "voice_id": "ALPVsXNxWz0MEE7UXVTx",
+  "voice_name": "Alex"
+ },
+ "es/baker/e7_a_where_clothing": {
+  "bytes": 49362,
+  "created": "2026-12-22T21:21:18",
+  "hash": "645aef4c4452",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "NT3Njj8ktcnuK10PaEgs",
+  "text": "En la tienda de ropa. Me tropecé con un zapato.",
+  "voice_id": "ALPVsXNxWz0MEE7UXVTx",
+  "voice_name": "Alex"
+ },
+ "es/baker/e7_a_where_drinks": {
+  "bytes": 48526,
+  "created": "2026-12-22T21:21:18",
+  "hash": "56a186bd9bd5",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "jDxhvIEMF2YQczoNJk69",
+  "text": "En la tienda de bebidas. Había jugo en el piso.",
+  "voice_id": "ALPVsXNxWz0MEE7UXVTx",
+  "voice_name": "Alex"
+ },
+ "es/baker/e7_a_where_park": {
+  "bytes": 42674,
+  "created": "2026-12-22T21:21:17",
+  "hash": "e694e63dcb83",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "3nzWrbaZDviUM133b6N7",
+  "text": "En el parque. El césped estaba mojado.",
+  "voice_id": "ALPVsXNxWz0MEE7UXVTx",
+  "voice_name": "Alex"
+ },
+ "es/baker/e7_a_where_post": {
+  "bytes": 57721,
+  "created": "2026-12-22T21:21:18",
+  "hash": "f2ee976342e6",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "dbGbmQYMAZYmOrRWOJoA",
+  "text": "En la oficina de correos. El piso estaba mojado.",
+  "voice_id": "ALPVsXNxWz0MEE7UXVTx",
+  "voice_name": "Alex"
+ },
+ "es/baker/e7_a_where_stand": {
+  "bytes": 51452,
+  "created": "2026-12-22T21:21:18",
+  "hash": "2c58806bd328",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "7hJneMGzM1vc0L5oDRmL",
+  "text": "En el puesto de frutas. Había una cáscara de plátano.",
+  "voice_id": "ALPVsXNxWz0MEE7UXVTx",
+  "voice_name": "Alex"
+ },
  "es/baker/e7_a_yes": {
   "bytes": 11327,
   "created": "2026-12-22T17:38:32",
@@ -9179,6 +9249,76 @@
   "voice_id": "bhgqRDLyu59DnGyrLFoz",
   "voice_name": "Patricia"
  },
+ "es/dress_owner/e7_a_where_bakery": {
+  "bytes": 47272,
+  "created": "2026-12-22T21:21:20",
+  "hash": "1c1aebd70731",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "to9VjQEZMdztg5s5ZiYI",
+  "text": "En la panadería. Había harina en el piso.",
+  "voice_id": "bhgqRDLyu59DnGyrLFoz",
+  "voice_name": "Patricia"
+ },
+ "es/dress_owner/e7_a_where_cafe": {
+  "bytes": 42674,
+  "created": "2026-12-22T21:21:19",
+  "hash": "84686848bf91",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "XuhSTvzM3CM6KTFF0a6O",
+  "text": "En el café. Había leche en el piso.",
+  "voice_id": "bhgqRDLyu59DnGyrLFoz",
+  "voice_name": "Patricia"
+ },
+ "es/dress_owner/e7_a_where_clothing": {
+  "bytes": 56049,
+  "created": "2026-12-22T21:21:19",
+  "hash": "96410e6cc970",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "qfJS3qch91PZWt12IzD9",
+  "text": "En la tienda de ropa. Me tropecé con un zapato.",
+  "voice_id": "bhgqRDLyu59DnGyrLFoz",
+  "voice_name": "Patricia"
+ },
+ "es/dress_owner/e7_a_where_drinks": {
+  "bytes": 47690,
+  "created": "2026-12-22T21:21:20",
+  "hash": "201c1fa7046d",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "M9DctZJ5aWNeVGmo8VAq",
+  "text": "En la tienda de bebidas. Había jugo en el piso.",
+  "voice_id": "bhgqRDLyu59DnGyrLFoz",
+  "voice_name": "Patricia"
+ },
+ "es/dress_owner/e7_a_where_park": {
+  "bytes": 43510,
+  "created": "2026-12-22T21:21:19",
+  "hash": "7699f6b685ef",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "50ZCUoialEe1W1GqkHas",
+  "text": "En el parque. El césped estaba mojado.",
+  "voice_id": "bhgqRDLyu59DnGyrLFoz",
+  "voice_name": "Patricia"
+ },
+ "es/dress_owner/e7_a_where_post": {
+  "bytes": 51452,
+  "created": "2026-12-22T21:21:19",
+  "hash": "dd9a049d8348",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "Hfz4UYh3UYwuoQBmMOdA",
+  "text": "En la oficina de correos. El piso estaba mojado.",
+  "voice_id": "bhgqRDLyu59DnGyrLFoz",
+  "voice_name": "Patricia"
+ },
+ "es/dress_owner/e7_a_where_stand": {
+  "bytes": 59811,
+  "created": "2026-12-22T21:21:19",
+  "hash": "900d936ab6ac",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "eii9SBsYhJAKynUwbx8I",
+  "text": "En el puesto de frutas. Había una cáscara de plátano.",
+  "voice_id": "bhgqRDLyu59DnGyrLFoz",
+  "voice_name": "Patricia"
+ },
  "es/dress_owner/e7_a_yes": {
   "bytes": 12999,
   "created": "2026-12-22T17:38:34",
@@ -9196,6 +9336,16 @@
   "model_id": "eleven_multilingual_v2",
   "request_id": "kFLNv10yp76vXRUUysEJ",
   "text": "Tengo alergias.",
+  "voice_id": "bhgqRDLyu59DnGyrLFoz",
+  "voice_name": "Patricia"
+ },
+ "es/dress_owner/e7_argument": {
+  "bytes": 32225,
+  "created": "2026-12-22T21:21:20",
+  "hash": "cf73738e9d36",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "l7UxiA75ABSBCKKftBWJ",
+  "text": "Tuve una discusión muy fuerte.",
   "voice_id": "bhgqRDLyu59DnGyrLFoz",
   "voice_name": "Patricia"
  },
@@ -10589,6 +10739,36 @@
   "voice_id": "aYQAm4rWuigkeuRA5i92",
   "voice_name": "grandma aurora"
  },
+ "es/isabella/e7_a_had1": {
+  "bytes": 32225,
+  "created": "2026-12-22T21:21:13",
+  "hash": "e5d6ffe67bd5",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "jYblzwDp9x5TbPS9ymol",
+  "text": "Desde hace un año.",
+  "voice_id": "aYQAm4rWuigkeuRA5i92",
+  "voice_name": "grandma aurora"
+ },
+ "es/isabella/e7_a_had2": {
+  "bytes": 32225,
+  "created": "2026-12-22T21:21:13",
+  "hash": "cc59b3205bdc",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "XqElWfICqXfu0WnR5OjG",
+  "text": "Desde hace dos años.",
+  "voice_id": "aYQAm4rWuigkeuRA5i92",
+  "voice_name": "grandma aurora"
+ },
+ "es/isabella/e7_a_had5": {
+  "bytes": 33897,
+  "created": "2026-12-22T21:21:13",
+  "hash": "38a2da556a61",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "9ExTRd5wZWfg5cDGrSZN",
+  "text": "Desde hace cinco años.",
+  "voice_id": "aYQAm4rWuigkeuRA5i92",
+  "voice_name": "grandma aurora"
+ },
  "es/isabella/e7_a_kind": {
   "bytes": 24284,
   "created": "2026-12-22T17:38:27",
@@ -10669,6 +10849,126 @@
   "voice_id": "aYQAm4rWuigkeuRA5i92",
   "voice_name": "grandma aurora"
  },
+ "es/isabella/e7_a_pets_cat": {
+  "bytes": 42674,
+  "created": "2026-12-22T21:21:14",
+  "hash": "8dfd77a31c5b",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "BG8gCJqkhbF2dt56tFOG",
+  "text": "Sí. Tengo un mono y una ardilla.",
+  "voice_id": "aYQAm4rWuigkeuRA5i92",
+  "voice_name": "grandma aurora"
+ },
+ "es/isabella/e7_a_pets_many": {
+  "bytes": 34315,
+  "created": "2026-12-22T21:21:14",
+  "hash": "38f771375477",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "org2AARw9wXSyzZGodx1",
+  "text": "Sí. ¡Demasiadas!",
+  "voice_id": "aYQAm4rWuigkeuRA5i92",
+  "voice_name": "grandma aurora"
+ },
+ "es/isabella/e7_a_pets_monkey": {
+  "bytes": 51452,
+  "created": "2026-12-22T21:21:14",
+  "hash": "092660d53b2a",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "0SN1r3Nr80zIHI0cjiFH",
+  "text": "Sí. Tengo una gata y una ardilla.",
+  "voice_id": "aYQAm4rWuigkeuRA5i92",
+  "voice_name": "grandma aurora"
+ },
+ "es/isabella/e7_a_pets_squirrel": {
+  "bytes": 58975,
+  "created": "2026-12-22T21:21:15",
+  "hash": "9e31ec227840",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "2HCpgaBErR6i9V9NdYU0",
+  "text": "Sí. Tengo una gata y un mono.",
+  "voice_id": "aYQAm4rWuigkeuRA5i92",
+  "voice_name": "grandma aurora"
+ },
+ "es/isabella/e7_a_where_bakery": {
+  "bytes": 74021,
+  "created": "2026-12-22T21:21:12",
+  "hash": "5fd82358ea20",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "Cr5eCa6LuzFl3GPUrPA5",
+  "text": "En la panadería. Había harina en el piso.",
+  "voice_id": "aYQAm4rWuigkeuRA5i92",
+  "voice_name": "grandma aurora"
+ },
+ "es/isabella/e7_a_where_cafe": {
+  "bytes": 64826,
+  "created": "2026-12-22T21:21:12",
+  "hash": "30a4d5a90d03",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "SHdUIP1MlG5rFZfDh185",
+  "text": "En el café. Había leche en el piso.",
+  "voice_id": "aYQAm4rWuigkeuRA5i92",
+  "voice_name": "grandma aurora"
+ },
+ "es/isabella/e7_a_where_clothing": {
+  "bytes": 76947,
+  "created": "2026-12-22T21:21:13",
+  "hash": "023c1c0fd6d6",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "vLWzAnYJMMcYv98tDsrX",
+  "text": "En la tienda de ropa. Me tropecé con un zapato.",
+  "voice_id": "aYQAm4rWuigkeuRA5i92",
+  "voice_name": "grandma aurora"
+ },
+ "es/isabella/e7_a_where_drinks": {
+  "bytes": 76947,
+  "created": "2026-12-22T21:21:13",
+  "hash": "9eba4a6cce5c",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "JN1scS6zMGIZKfnfO9BU",
+  "text": "En la tienda de bebidas. Había jugo en el piso.",
+  "voice_id": "aYQAm4rWuigkeuRA5i92",
+  "voice_name": "grandma aurora"
+ },
+ "es/isabella/e7_a_where_garden": {
+  "bytes": 67752,
+  "created": "2026-12-22T21:21:11",
+  "hash": "2c48800ac392",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "T1FB5wIrquOfRXWpOYDU",
+  "text": "En mi jardín. Me tropecé con una maceta.",
+  "voice_id": "aYQAm4rWuigkeuRA5i92",
+  "voice_name": "grandma aurora"
+ },
+ "es/isabella/e7_a_where_park": {
+  "bytes": 68588,
+  "created": "2026-12-22T21:21:11",
+  "hash": "0ab91c576d76",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "KxLfa1d5UPCeCXXCn2aM",
+  "text": "En el parque. El césped estaba mojado.",
+  "voice_id": "aYQAm4rWuigkeuRA5i92",
+  "voice_name": "grandma aurora"
+ },
+ "es/isabella/e7_a_where_post": {
+  "bytes": 84888,
+  "created": "2026-12-22T21:21:12",
+  "hash": "f3925b8bb39e",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "3oReVzzx6U0amWaJCW55",
+  "text": "En la oficina de correos. El piso estaba mojado.",
+  "voice_id": "aYQAm4rWuigkeuRA5i92",
+  "voice_name": "grandma aurora"
+ },
+ "es/isabella/e7_a_where_stand": {
+  "bytes": 80709,
+  "created": "2026-12-22T21:21:11",
+  "hash": "73a73be63d7a",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "GuWrVBKASJGy0eKMOQ6A",
+  "text": "En el puesto de frutas. Había una cáscara de plátano.",
+  "voice_id": "aYQAm4rWuigkeuRA5i92",
+  "voice_name": "grandma aurora"
+ },
  "es/isabella/e7_a_yes": {
   "bytes": 12163,
   "created": "2026-12-22T17:38:27",
@@ -10696,6 +10996,16 @@
   "model_id": "eleven_multilingual_v2",
   "request_id": "Cx7GFewmv3DDaMqW84nj",
   "text": "Tengo alergias.",
+  "voice_id": "aYQAm4rWuigkeuRA5i92",
+  "voice_name": "grandma aurora"
+ },
+ "es/isabella/e7_argument": {
+  "bytes": 47272,
+  "created": "2026-12-22T21:21:13",
+  "hash": "6be70c717bd2",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "IlefVJw9msaiqPVefB8T",
+  "text": "Tuve una discusión muy fuerte.",
   "voice_id": "aYQAm4rWuigkeuRA5i92",
   "voice_name": "grandma aurora"
  },
@@ -13679,6 +13989,76 @@
   "voice_id": "PyiXdGfy8z7Qvqtx4ruL",
   "voice_name": "Brian"
  },
+ "es/jorge/e7_a_where_bakery": {
+  "bytes": 52287,
+  "created": "2026-12-22T21:21:10",
+  "hash": "cf5661b93ca9",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "X3EHVfv3HMfGyUliu8Hm",
+  "text": "En la panadería. Había harina en el piso.",
+  "voice_id": "PyiXdGfy8z7Qvqtx4ruL",
+  "voice_name": "Brian"
+ },
+ "es/jorge/e7_a_where_cafe": {
+  "bytes": 47272,
+  "created": "2026-12-22T21:21:10",
+  "hash": "6e207df075c1",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "WFoVgJBqMCjg4MI5CN9x",
+  "text": "En el café. Había leche en el piso.",
+  "voice_id": "PyiXdGfy8z7Qvqtx4ruL",
+  "voice_name": "Brian"
+ },
+ "es/jorge/e7_a_where_clothing": {
+  "bytes": 56049,
+  "created": "2026-12-22T21:21:10",
+  "hash": "223bdd055c4c",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "q40jhv8B9cASYCIikSAJ",
+  "text": "En la tienda de ropa. Me tropecé con un zapato.",
+  "voice_id": "PyiXdGfy8z7Qvqtx4ruL",
+  "voice_name": "Brian"
+ },
+ "es/jorge/e7_a_where_drinks": {
+  "bytes": 57721,
+  "created": "2026-12-22T21:21:10",
+  "hash": "2e8ebd62cccf",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "lHh6kOKRK9SxvWRRiY2h",
+  "text": "En la tienda de bebidas. Había jugo en el piso.",
+  "voice_id": "PyiXdGfy8z7Qvqtx4ruL",
+  "voice_name": "Brian"
+ },
+ "es/jorge/e7_a_where_park": {
+  "bytes": 43510,
+  "created": "2026-12-22T21:21:09",
+  "hash": "a5f8063627a6",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "5tXIbShkjnJ3r5yOOcS1",
+  "text": "En el parque. El césped estaba mojado.",
+  "voice_id": "PyiXdGfy8z7Qvqtx4ruL",
+  "voice_name": "Brian"
+ },
+ "es/jorge/e7_a_where_post": {
+  "bytes": 55213,
+  "created": "2026-12-22T21:21:10",
+  "hash": "3e1997a80329",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "DZu9EInMb2EJP2IO13Gc",
+  "text": "En la oficina de correos. El piso estaba mojado.",
+  "voice_id": "PyiXdGfy8z7Qvqtx4ruL",
+  "voice_name": "Brian"
+ },
+ "es/jorge/e7_a_where_stand": {
+  "bytes": 60647,
+  "created": "2026-12-22T21:21:10",
+  "hash": "ee25312f9e34",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "9a142QFImIV13F8iTF5R",
+  "text": "En el puesto de frutas. Había una cáscara de plátano.",
+  "voice_id": "PyiXdGfy8z7Qvqtx4ruL",
+  "voice_name": "Brian"
+ },
  "es/jorge/e7_a_yes": {
   "bytes": 12163,
   "created": "2026-12-22T17:38:25",
@@ -15529,6 +15909,36 @@
   "voice_id": "qISX2J5G5SLRVbFM18YS",
   "voice_name": "Ricardo Malaga"
  },
+ "es/juan/e7_q_had_cat": {
+  "bytes": 38913,
+  "created": "2026-12-22T21:21:08",
+  "hash": "7397fe0fb1f1",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "gmcWR2L0eNlPlqaYXTIx",
+  "text": "¿Desde hace cuánto tiene a su gata?",
+  "voice_id": "qISX2J5G5SLRVbFM18YS",
+  "voice_name": "Ricardo Malaga"
+ },
+ "es/juan/e7_q_had_monkey": {
+  "bytes": 36823,
+  "created": "2026-12-22T21:21:09",
+  "hash": "d7064c88644a",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "6tLZB03nDus8OMVgQmZb",
+  "text": "¿Desde hace cuánto tiene a su mono?",
+  "voice_id": "qISX2J5G5SLRVbFM18YS",
+  "voice_name": "Ricardo Malaga"
+ },
+ "es/juan/e7_q_had_squirrel": {
+  "bytes": 38077,
+  "created": "2026-12-22T21:21:09",
+  "hash": "4e915c193962",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "DOIiLPvrep8kgkod6B65",
+  "text": "¿Desde hace cuánto tiene a su ardilla?",
+  "voice_id": "qISX2J5G5SLRVbFM18YS",
+  "voice_name": "Ricardo Malaga"
+ },
  "es/juan/e7_q_long": {
   "bytes": 32225,
   "created": "2026-12-22T17:38:19",
@@ -15549,6 +15959,16 @@
   "voice_id": "qISX2J5G5SLRVbFM18YS",
   "voice_name": "Ricardo Malaga"
  },
+ "es/juan/e7_q_pets": {
+  "bytes": 26374,
+  "created": "2026-12-22T21:21:08",
+  "hash": "7d8f30dceebf",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "PSAc4F7UKQL8YXSHxeZJ",
+  "text": "¿Tiene otras mascotas?",
+  "voice_id": "qISX2J5G5SLRVbFM18YS",
+  "voice_name": "Ricardo Malaga"
+ },
  "es/juan/e7_q_sleep": {
   "bytes": 18015,
   "created": "2026-12-22T17:38:20",
@@ -15556,6 +15976,16 @@
   "model_id": "eleven_multilingual_v2",
   "request_id": "ZFjn4rIT4lQ0Msyx3DWf",
   "text": "¿Duerme bien?",
+  "voice_id": "qISX2J5G5SLRVbFM18YS",
+  "voice_name": "Ricardo Malaga"
+ },
+ "es/juan/e7_q_where": {
+  "bytes": 21776,
+  "created": "2026-12-22T21:21:08",
+  "hash": "2a6c6afb7aeb",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "UP1cFJwa6OHC8E2aYQnI",
+  "text": "¿Dónde se cayó?",
   "voice_id": "qISX2J5G5SLRVbFM18YS",
   "voice_name": "Ricardo Malaga"
  },
@@ -19039,6 +19469,86 @@
   "voice_id": "g10k86KeEUyBqW9lcKYg",
   "voice_name": "lizy"
  },
+ "es/lucia/e7_a_where_bakery": {
+  "bytes": 53123,
+  "created": "2026-12-22T21:21:16",
+  "hash": "6ed91ed2d6a7",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "c14FHNPFLYRU2aUbxUxu",
+  "text": "En la panadería. Había harina en el piso.",
+  "voice_id": "g10k86KeEUyBqW9lcKYg",
+  "voice_name": "lizy"
+ },
+ "es/lucia/e7_a_where_cafe": {
+  "bytes": 45600,
+  "created": "2026-12-22T21:21:16",
+  "hash": "856594ba74f2",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "SxRTqSTbeef4EYx6bMDu",
+  "text": "En el café. Había leche en el piso.",
+  "voice_id": "g10k86KeEUyBqW9lcKYg",
+  "voice_name": "lizy"
+ },
+ "es/lucia/e7_a_where_clothing": {
+  "bytes": 53959,
+  "created": "2026-12-22T21:21:16",
+  "hash": "5bda72098d5f",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "UEb3UJD6ES3dukrBW03o",
+  "text": "En la tienda de ropa. Me tropecé con un zapato.",
+  "voice_id": "g10k86KeEUyBqW9lcKYg",
+  "voice_name": "lizy"
+ },
+ "es/lucia/e7_a_where_drinks": {
+  "bytes": 59811,
+  "created": "2026-12-22T21:21:16",
+  "hash": "74a0e31e4b2b",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "mR5kcFPLoAUzWJ0IJeG1",
+  "text": "En la tienda de bebidas. Había jugo en el piso.",
+  "voice_id": "g10k86KeEUyBqW9lcKYg",
+  "voice_name": "lizy"
+ },
+ "es/lucia/e7_a_where_office": {
+  "bytes": 50198,
+  "created": "2026-12-22T21:21:15",
+  "hash": "f3691c1e1293",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "hU9VstRcMSx8XzC6NVx9",
+  "text": "En la oficina. Me tropecé con una silla.",
+  "voice_id": "g10k86KeEUyBqW9lcKYg",
+  "voice_name": "lizy"
+ },
+ "es/lucia/e7_a_where_park": {
+  "bytes": 56885,
+  "created": "2026-12-22T21:21:15",
+  "hash": "76852ee37670",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "Lsyfevz87GH5fFDBko5P",
+  "text": "En el parque. El césped estaba mojado.",
+  "voice_id": "g10k86KeEUyBqW9lcKYg",
+  "voice_name": "lizy"
+ },
+ "es/lucia/e7_a_where_post": {
+  "bytes": 58975,
+  "created": "2026-12-22T21:21:16",
+  "hash": "cd8dd3d62c3a",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "lh5DCs5OyXzNh1EEzECV",
+  "text": "En la oficina de correos. El piso estaba mojado.",
+  "voice_id": "g10k86KeEUyBqW9lcKYg",
+  "voice_name": "lizy"
+ },
+ "es/lucia/e7_a_where_stand": {
+  "bytes": 62736,
+  "created": "2026-12-22T21:21:15",
+  "hash": "c3bd255ebdb9",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "2mUV2N3IpqWjXiOjtXd9",
+  "text": "En el puesto de frutas. Había una cáscara de plátano.",
+  "voice_id": "g10k86KeEUyBqW9lcKYg",
+  "voice_name": "lizy"
+ },
  "es/lucia/e7_a_yes": {
   "bytes": 12163,
   "created": "2026-12-22T17:38:29",
@@ -19956,6 +20466,76 @@
   "model_id": "eleven_multilingual_v2",
   "request_id": "2QSPPX8GqO0gnTXDespB",
   "text": "No.",
+  "voice_id": "WMpAKHr8NOKA29XOHZkk",
+  "voice_name": "Mateo"
+ },
+ "es/manuel/e7_a_where_bakery": {
+  "bytes": 42674,
+  "created": "2026-12-22T21:21:21",
+  "hash": "12fad121d508",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "1hepMOE0GwpDcoeYJFJA",
+  "text": "En la panadería. Había harina en el piso.",
+  "voice_id": "WMpAKHr8NOKA29XOHZkk",
+  "voice_name": "Mateo"
+ },
+ "es/manuel/e7_a_where_cafe": {
+  "bytes": 38913,
+  "created": "2026-12-22T21:21:21",
+  "hash": "df1ce852c4ab",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "BVhghtnWZQdOMT4wVYqd",
+  "text": "En el café. Había leche en el piso.",
+  "voice_id": "WMpAKHr8NOKA29XOHZkk",
+  "voice_name": "Mateo"
+ },
+ "es/manuel/e7_a_where_clothing": {
+  "bytes": 48526,
+  "created": "2026-12-22T21:21:21",
+  "hash": "2ede5d88264f",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "fXNGptvSfg0BNeLNnVXm",
+  "text": "En la tienda de ropa. Me tropecé con un zapato.",
+  "voice_id": "WMpAKHr8NOKA29XOHZkk",
+  "voice_name": "Mateo"
+ },
+ "es/manuel/e7_a_where_drinks": {
+  "bytes": 50198,
+  "created": "2026-12-22T21:21:21",
+  "hash": "e4ab45c94838",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "Bj6bjqqKUSv3I5WKqU1N",
+  "text": "En la tienda de bebidas. Había jugo en el piso.",
+  "voice_id": "WMpAKHr8NOKA29XOHZkk",
+  "voice_name": "Mateo"
+ },
+ "es/manuel/e7_a_where_park": {
+  "bytes": 43510,
+  "created": "2026-12-22T21:21:20",
+  "hash": "424f2f3fdb0e",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "Bhr86ArktxDy3EbLSfqk",
+  "text": "En el parque. El césped estaba mojado.",
+  "voice_id": "WMpAKHr8NOKA29XOHZkk",
+  "voice_name": "Mateo"
+ },
+ "es/manuel/e7_a_where_post": {
+  "bytes": 48526,
+  "created": "2026-12-22T21:21:20",
+  "hash": "1ca48011f039",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "9CnCOU4cRGkodQUaKTX0",
+  "text": "En la oficina de correos. El piso estaba mojado.",
+  "voice_id": "WMpAKHr8NOKA29XOHZkk",
+  "voice_name": "Mateo"
+ },
+ "es/manuel/e7_a_where_stand": {
+  "bytes": 52287,
+  "created": "2026-12-22T21:21:20",
+  "hash": "90e51bb3db15",
+  "model_id": "eleven_multilingual_v2",
+  "request_id": "R0S4hqGEYQjGJgIOfMIh",
+  "text": "En el puesto de frutas. Había una cáscara de plátano.",
   "voice_id": "WMpAKHr8NOKA29XOHZkk",
   "voice_name": "Mateo"
  },

@@ -178,12 +178,14 @@ head_offsets = {
 "Accept": Vector2(-6, -77),
 "Neutral": Vector2(-3, -77),
 "SitFacing": Vector2(-4, -63),
+"SideNeutral": Vector2(0, -86.5),
 "SitIsometric": Vector2(-12, -64),
 "SitProfile": Vector2(-33, -63)
 },
 "ProfileTalk": {
 "Accept": Vector2(-7, -76),
 "SitFacing": Vector2(-5, -64),
+"SideNeutral": Vector2(0, -86.5),
 "SitIsometric": Vector2(-12, -64),
 "SitProfile": Vector2(-34, -65),
 "Wave": Vector2(-8, -75)
@@ -373,10 +375,12 @@ head_scales = {
 "SitIsometric": 1.0
 },
 "ProfileSilent": {
+"SideNeutral": 1.1025,
 "SitIsometric": 1.0615201127529144,
 "SitProfile": 1.1024999499320984
 },
 "ProfileTalk": {
+"SideNeutral": 1.1025,
 "SitIsometric": 1.0615201127529144,
 "SitProfile": 1.1024999499320984
 },

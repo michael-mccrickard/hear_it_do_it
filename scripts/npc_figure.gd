@@ -57,6 +57,13 @@ signal _talking_stopped
 @export var joy_hold_s := 1.0
 @export var fade_time := 0.4
 
+## [low, high]: a standing pose drawn shorter or taller than this many times
+## the "waiting" pose's height is scaled into the range, about the feet, so
+## the character doesn't grow or shrink from pose to pose (Jorge's profile is
+## 5% taller than his front). []: every pose as its art is. Set it before the
+## figure is added to the tree.
+var even: Array = []
+
 var pose := ""
 ## True while facing left, mirrored from the art (see set_flipped).
 var flipped := false
@@ -170,11 +177,12 @@ func _default_poses() -> Dictionary:
 ## Sizes and places the figure: feet at `feet` (in the parent's coordinates),
 ## `height` px from there to the top of the head in the pose `sized_by`. The
 ## other poses keep that scale. An NPC whose data has size_by_canvas (Man1,
-## Wom1) is sized by the body canvas, its bottom edge at the feet.
-func stand_at(feet: Vector2, height: float, sized_by := "waiting") -> void:
+## Wom1) is sized by the body canvas, its bottom edge at the feet, unless
+## `drawn`: then `height` is the drawn height for them too.
+func stand_at(feet: Vector2, height: float, sized_by := "waiting", drawn := false) -> void:
 	var px := canvas.y
 	var foot := canvas.y
-	if not _data.size_by_canvas:
+	if drawn or not _data.size_by_canvas:
 		px = _data.drawn_height(sized_by)
 		foot = _data.feet_y()
 		if px <= 0.0:
@@ -242,6 +250,7 @@ func set_pose(new_pose: String, instant := false) -> void:
 	if full and _body.texture and _body.texture.get_size() != canvas:
 		var sz := _body.texture.get_size()
 		_body.position = Vector2((canvas.x - sz.x) / 2.0, _data.feet_y() - sz.y)
+	_orient(_figure, flipped)
 	_dress()
 	_update_head()
 	if p[0] == "Joy":
@@ -360,10 +369,27 @@ func set_flipped(on: bool, instant := false) -> void:
 	_hand.position.x = canvas.x - _hand.position.x
 
 
-## Draws a figure node facing right, as drawn (false), or mirrored to face left (true).
+## Draws a figure node facing right, as drawn (false), or mirrored to face left
+## (true), at the current pose's size (see `even`).
 func _orient(f: Node2D, mirror: bool) -> void:
-	f.position.x = canvas.x if mirror else 0.0
-	f.scale.x = -1.0 if mirror else 1.0
+	if even.is_empty():
+		f.position.x = canvas.x if mirror else 0.0
+		f.scale.x = -1.0 if mirror else 1.0
+		return
+	var k := _even_scale()
+	f.scale = Vector2(-k if mirror else k, k)
+	f.position = Vector2(canvas.x / 2.0 * (1.0 + k if mirror else 1.0 - k), _data.feet_y() * (1.0 - k))
+
+
+## The current pose's scale that keeps its height within `even`.
+func _even_scale() -> float:
+	if pose == "" or pose.begins_with("sit"):
+		return 1.0
+	var h := _data.drawn_height(pose)
+	var full := _data.drawn_height("waiting")
+	if h <= 0.0 or full <= 0.0:
+		return 1.0
+	return clampf(h / full, even[0], even[1]) * full / h
 
 
 func set_talking(on: bool) -> void:

@@ -1196,6 +1196,11 @@
 [es/juan/e7_q_long] ¿Desde hace cuánto se siente mal?
 [es/juan/e7_q_sleep] ¿Duerme bien?
 [es/juan/e7_q_exercise] ¿Hace ejercicio?
+[es/juan/e7_q_where] ¿Dónde se cayó?
+[es/juan/e7_q_pets] ¿Tiene otras mascotas?
+[es/juan/e7_q_had_cat] ¿Desde hace cuánto tiene a su gata?
+[es/juan/e7_q_had_monkey] ¿Desde hace cuánto tiene a su mono?
+[es/juan/e7_q_had_squirrel] ¿Desde hace cuánto tiene a su ardilla?
 [es/juan/e7_rx_soccer] Menos fútbol.
 [es/juan/e7_rx_baseball] Menos béisbol.
 [es/juan/e7_rx_medicine] Tome su medicina.
@@ -1458,6 +1463,13 @@
 [es/jorge/e7_a_yes] Sí.
 [es/jorge/e7_a_no] No.
 [es/jorge/e7_a_kind] Más o menos.
+[es/jorge/e7_a_where_park] En el parque. El césped estaba mojado.
+[es/jorge/e7_a_where_stand] En el puesto de frutas. Había una cáscara de plátano.
+[es/jorge/e7_a_where_post] En la oficina de correos. El piso estaba mojado.
+[es/jorge/e7_a_where_bakery] En la panadería. Había harina en el piso.
+[es/jorge/e7_a_where_cafe] En el café. Había leche en el piso.
+[es/jorge/e7_a_where_clothing] En la tienda de ropa. Me tropecé con un zapato.
+[es/jorge/e7_a_where_drinks] En la tienda de bebidas. Había jugo en el piso.
 [es/isabella/e7_there] Sí, ahí.
 [es/isabella/e7_me] ¿Yo? No, no.
 [es/isabella/e7_yes_doc] Sí, doctor.
@@ -1533,6 +1545,22 @@
 [es/isabella/e7_a_yes] Sí.
 [es/isabella/e7_a_no] No.
 [es/isabella/e7_a_kind] Más o menos.
+[es/isabella/e7_a_where_park] En el parque. El césped estaba mojado.
+[es/isabella/e7_a_where_garden] En mi jardín. Me tropecé con una maceta.
+[es/isabella/e7_a_where_stand] En el puesto de frutas. Había una cáscara de plátano.
+[es/isabella/e7_a_where_post] En la oficina de correos. El piso estaba mojado.
+[es/isabella/e7_a_where_bakery] En la panadería. Había harina en el piso.
+[es/isabella/e7_a_where_cafe] En el café. Había leche en el piso.
+[es/isabella/e7_a_where_clothing] En la tienda de ropa. Me tropecé con un zapato.
+[es/isabella/e7_a_where_drinks] En la tienda de bebidas. Había jugo en el piso.
+[es/isabella/e7_argument] Tuve una discusión muy fuerte.
+[es/isabella/e7_a_had1] Desde hace un año.
+[es/isabella/e7_a_had2] Desde hace dos años.
+[es/isabella/e7_a_had5] Desde hace cinco años.
+[es/isabella/e7_a_pets_many] Sí. ¡Demasiadas!
+[es/isabella/e7_a_pets_cat] Sí. Tengo un mono y una ardilla.
+[es/isabella/e7_a_pets_monkey] Sí. Tengo una gata y una ardilla.
+[es/isabella/e7_a_pets_squirrel] Sí. Tengo una gata y un mono.
 [es/lucia/e7_there] Sí, ahí.
 [es/lucia/e7_me] ¿Yo? No, no.
 [es/lucia/e7_yes_doc] Sí, doctor.
@@ -1603,6 +1631,14 @@
 [es/lucia/e7_a_yes] Sí.
 [es/lucia/e7_a_no] No.
 [es/lucia/e7_a_kind] Más o menos.
+[es/lucia/e7_a_where_park] En el parque. El césped estaba mojado.
+[es/lucia/e7_a_where_office] En la oficina. Me tropecé con una silla.
+[es/lucia/e7_a_where_stand] En el puesto de frutas. Había una cáscara de plátano.
+[es/lucia/e7_a_where_post] En la oficina de correos. El piso estaba mojado.
+[es/lucia/e7_a_where_bakery] En la panadería. Había harina en el piso.
+[es/lucia/e7_a_where_cafe] En el café. Había leche en el piso.
+[es/lucia/e7_a_where_clothing] En la tienda de ropa. Me tropecé con un zapato.
+[es/lucia/e7_a_where_drinks] En la tienda de bebidas. Había jugo en el piso.
 [es/baker/e7_there] Sí, ahí.
 [es/baker/e6_nono] No, no.
 [es/baker/e7_me] ¿Yo? No, no.
@@ -1679,6 +1715,13 @@
 [es/baker/e7_a_yes] Sí.
 [es/baker/e7_a_no] No.
 [es/baker/e7_a_kind] Más o menos.
+[es/baker/e7_a_where_park] En el parque. El césped estaba mojado.
+[es/baker/e7_a_where_bakery] En la panadería. Había harina en el piso.
+[es/baker/e7_a_where_cafe] En el café. Había leche en el piso.
+[es/baker/e7_a_where_stand] En el puesto de frutas. Había una cáscara de plátano.
+[es/baker/e7_a_where_post] En la oficina de correos. El piso estaba mojado.
+[es/baker/e7_a_where_clothing] En la tienda de ropa. Me tropecé con un zapato.
+[es/baker/e7_a_where_drinks] En la tienda de bebidas. Había jugo en el piso.
 [es/dress_owner/e7_there] Sí, ahí.
 [es/dress_owner/e6_nono] No, no.
 [es/dress_owner/e7_me] ¿Yo? No, no.
@@ -1740,6 +1783,14 @@
 [es/dress_owner/e7_a_yes] Sí.
 [es/dress_owner/e7_a_no] No.
 [es/dress_owner/e7_a_kind] Más o menos.
+[es/dress_owner/e7_a_where_park] En el parque. El césped estaba mojado.
+[es/dress_owner/e7_a_where_clothing] En la tienda de ropa. Me tropecé con un zapato.
+[es/dress_owner/e7_a_where_cafe] En el café. Había leche en el piso.
+[es/dress_owner/e7_a_where_stand] En el puesto de frutas. Había una cáscara de plátano.
+[es/dress_owner/e7_a_where_post] En la oficina de correos. El piso estaba mojado.
+[es/dress_owner/e7_a_where_bakery] En la panadería. Había harina en el piso.
+[es/dress_owner/e7_a_where_drinks] En la tienda de bebidas. Había jugo en el piso.
+[es/dress_owner/e7_argument] Tuve una discusión muy fuerte.
 [es/manuel/e7_there] Sí, ahí.
 [es/manuel/e6_nono] No, no.
 [es/manuel/e7_me] ¿Yo? No, no.
@@ -1799,6 +1850,13 @@
 [es/manuel/e7_a_yes] Sí.
 [es/manuel/e7_a_no] No.
 [es/manuel/e7_a_kind] Más o menos.
+[es/manuel/e7_a_where_park] En el parque. El césped estaba mojado.
+[es/manuel/e7_a_where_post] En la oficina de correos. El piso estaba mojado.
+[es/manuel/e7_a_where_stand] En el puesto de frutas. Había una cáscara de plátano.
+[es/manuel/e7_a_where_bakery] En la panadería. Había harina en el piso.
+[es/manuel/e7_a_where_cafe] En el café. Había leche en el piso.
+[es/manuel/e7_a_where_clothing] En la tienda de ropa. Me tropecé con un zapato.
+[es/manuel/e7_a_where_drinks] En la tienda de bebidas. Había jugo en el piso.
 [es/rosa/e7_bt] Buenas tardes.
 [es/rosa/e7_r_paw] A Canela le duele la pata.
 [es/rosa/e7_thanks_doc] ¡Gracias, doctor!
@@ -3008,6 +3066,11 @@
 [en/juan/e7_q_long] How long have you felt bad?
 [en/juan/e7_q_sleep] Are you sleeping well?
 [en/juan/e7_q_exercise] Do you exercise?
+[en/juan/e7_q_where] Where did you fall?
+[en/juan/e7_q_pets] Do you have any other pets?
+[en/juan/e7_q_had_cat] How long have you had your cat?
+[en/juan/e7_q_had_monkey] How long have you had your monkey?
+[en/juan/e7_q_had_squirrel] How long have you had your squirrel?
 [en/juan/e7_rx_soccer] Less soccer.
 [en/juan/e7_rx_baseball] Less baseball.
 [en/juan/e7_rx_medicine] Take your medicine.
@@ -3270,6 +3333,13 @@
 [en/jorge/e7_a_yes] Yes.
 [en/jorge/e7_a_no] No.
 [en/jorge/e7_a_kind] Kind of.
+[en/jorge/e7_a_where_park] At the park. The grass was wet.
+[en/jorge/e7_a_where_stand] At the produce stand. There was a banana peel.
+[en/jorge/e7_a_where_post] At the post office. The floor was wet.
+[en/jorge/e7_a_where_bakery] At the bakery. There was flour on the floor.
+[en/jorge/e7_a_where_cafe] At the café. There was milk on the floor.
+[en/jorge/e7_a_where_clothing] At the clothing store. I tripped over a shoe.
+[en/jorge/e7_a_where_drinks] At the beverage store. There was juice on the floor.
 [en/isabella/e7_there] Yes, there.
 [en/isabella/e7_me] Me? No, no.
 [en/isabella/e7_yes_doc] Yes, doctor.
@@ -3345,6 +3415,22 @@
 [en/isabella/e7_a_yes] Yes.
 [en/isabella/e7_a_no] No.
 [en/isabella/e7_a_kind] Kind of.
+[en/isabella/e7_a_where_park] At the park. The grass was wet.
+[en/isabella/e7_a_where_garden] In my garden. I tripped over a flowerpot.
+[en/isabella/e7_a_where_stand] At the produce stand. There was a banana peel.
+[en/isabella/e7_a_where_post] At the post office. The floor was wet.
+[en/isabella/e7_a_where_bakery] At the bakery. There was flour on the floor.
+[en/isabella/e7_a_where_cafe] At the café. There was milk on the floor.
+[en/isabella/e7_a_where_clothing] At the clothing store. I tripped over a shoe.
+[en/isabella/e7_a_where_drinks] At the beverage store. There was juice on the floor.
+[en/isabella/e7_argument] I had a bad argument.
+[en/isabella/e7_a_had1] For a year.
+[en/isabella/e7_a_had2] For two years.
+[en/isabella/e7_a_had5] For five years.
+[en/isabella/e7_a_pets_many] Yes. Too many!
+[en/isabella/e7_a_pets_cat] Yes. I have a monkey and a squirrel.
+[en/isabella/e7_a_pets_monkey] Yes. I have a cat and a squirrel.
+[en/isabella/e7_a_pets_squirrel] Yes. I have a cat and a monkey.
 [en/lucia/e7_there] Yes, there.
 [en/lucia/e7_me] Me? No, no.
 [en/lucia/e7_yes_doc] Yes, doctor.
@@ -3415,6 +3501,14 @@
 [en/lucia/e7_a_yes] Yes.
 [en/lucia/e7_a_no] No.
 [en/lucia/e7_a_kind] Kind of.
+[en/lucia/e7_a_where_park] At the park. The grass was wet.
+[en/lucia/e7_a_where_office] At the office. I tripped over a chair.
+[en/lucia/e7_a_where_stand] At the produce stand. There was a banana peel.
+[en/lucia/e7_a_where_post] At the post office. The floor was wet.
+[en/lucia/e7_a_where_bakery] At the bakery. There was flour on the floor.
+[en/lucia/e7_a_where_cafe] At the café. There was milk on the floor.
+[en/lucia/e7_a_where_clothing] At the clothing store. I tripped over a shoe.
+[en/lucia/e7_a_where_drinks] At the beverage store. There was juice on the floor.
 [en/baker/e7_there] Yes, there.
 [en/baker/e6_nono] No, no.
 [en/baker/e7_me] Me? No, no.
@@ -3491,6 +3585,13 @@
 [en/baker/e7_a_yes] Yes.
 [en/baker/e7_a_no] No.
 [en/baker/e7_a_kind] Kind of.
+[en/baker/e7_a_where_park] At the park. The grass was wet.
+[en/baker/e7_a_where_bakery] At the bakery. There was flour on the floor.
+[en/baker/e7_a_where_cafe] At the café. There was milk on the floor.
+[en/baker/e7_a_where_stand] At the produce stand. There was a banana peel.
+[en/baker/e7_a_where_post] At the post office. The floor was wet.
+[en/baker/e7_a_where_clothing] At the clothing store. I tripped over a shoe.
+[en/baker/e7_a_where_drinks] At the beverage store. There was juice on the floor.
 [en/dress_owner/e7_there] Yes, there.
 [en/dress_owner/e6_nono] No, no.
 [en/dress_owner/e7_me] Me? No, no.
@@ -3552,6 +3653,14 @@
 [en/dress_owner/e7_a_yes] Yes.
 [en/dress_owner/e7_a_no] No.
 [en/dress_owner/e7_a_kind] Kind of.
+[en/dress_owner/e7_a_where_park] At the park. The grass was wet.
+[en/dress_owner/e7_a_where_clothing] At the clothing store. I tripped over a shoe.
+[en/dress_owner/e7_a_where_cafe] At the café. There was milk on the floor.
+[en/dress_owner/e7_a_where_stand] At the produce stand. There was a banana peel.
+[en/dress_owner/e7_a_where_post] At the post office. The floor was wet.
+[en/dress_owner/e7_a_where_bakery] At the bakery. There was flour on the floor.
+[en/dress_owner/e7_a_where_drinks] At the beverage store. There was juice on the floor.
+[en/dress_owner/e7_argument] I had a bad argument.
 [en/manuel/e7_there] Yes, there.
 [en/manuel/e6_nono] No, no.
 [en/manuel/e7_me] Me? No, no.
@@ -3611,6 +3720,13 @@
 [en/manuel/e7_a_yes] Yes.
 [en/manuel/e7_a_no] No.
 [en/manuel/e7_a_kind] Kind of.
+[en/manuel/e7_a_where_park] At the park. The grass was wet.
+[en/manuel/e7_a_where_post] At the post office. The floor was wet.
+[en/manuel/e7_a_where_stand] At the produce stand. There was a banana peel.
+[en/manuel/e7_a_where_bakery] At the bakery. There was flour on the floor.
+[en/manuel/e7_a_where_cafe] At the café. There was milk on the floor.
+[en/manuel/e7_a_where_clothing] At the clothing store. I tripped over a shoe.
+[en/manuel/e7_a_where_drinks] At the beverage store. There was juice on the floor.
 [en/rosa/e7_bt] Good afternoon.
 [en/rosa/e7_r_paw] Canela's paw hurts.
 [en/rosa/e7_thanks_doc] Thank you, doctor!
