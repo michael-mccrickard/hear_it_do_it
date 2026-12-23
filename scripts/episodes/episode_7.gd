@@ -79,11 +79,14 @@ const CAUSES_LUNGS_F := {"cold": 1, "allergy": 1}
 const CAUSES_OF := {
 	"ojo": {"cold": 1, "allergy": 1},
 	"oido": {"cold": 1, "idk": 1},
-	"nariz": {"fall": 1, "cold": 1, "allergy": 1, "idk": 1},
+	"nariz": {"cold": 1, "allergy": 1, "idk": 1},
 }
 ## Jorge and Gabriel play sports together (nobody else does): soccer for the
 ## legs, baseball for the arms, the back and the neck.
 const SPORTS_BUDDY := {"jorge": "baker", "baker": "jorge"}
+## Who only hurts these parts in a fall, to match their photo (Manuel is
+## holding his leg).
+const FALL_PARTS := {"manuel": ["rodilla", "pierna", "pie"]}
 const SOCCER_PARTS := ["rodilla", "pierna", "pie"]
 ## Where each works (ClinicPhrases.PLACES), for overwork and falls. A fall is
 ## as likely there as in the park or in one of the town's other places.
@@ -195,11 +198,12 @@ const HABIT_RX := {"e7_q_sleep": "e7_rx_sleep", "e7_q_exercise": "e7_rx_exercise
 ## prescribes for it is one of these.
 const PET_RX := ["e7_rx_petrest_", "e7_rx_peteasy_", "e7_rx_petlove_"]
 const RX_YOGA := "e7_rx_yoga"          # Pruebe el yoga.
-const RX_MEDICINE := "e7_rx_medicine"  # Tome su medicina. (only if they've been given one of MEDICINES)
+## The last thing he says, whenever they've been given one of these.
+const RX_MEDICINE := "e7_rx_medicine"  # Tome su medicina.
 const MEDICINES := ["medicina", "aspirina"]
-## How often he prescribes a second thing, and adds RX_MEDICINE when he can.
+const RX_DROPS := "e7_rx_drops"        # Use sus gotas.
+## How often he prescribes a second thing.
 const SECOND_RX_CHANCE := 0.4
-const MEDICINE_CHANCE := 0.7
 ## After the thermometer: fever, a little, none. How likely each is, by where
 ## the complaint came from (allergies don't give one).
 const FEVERS := ["e7_fever", "e7_fever_slight", "e7_fever_none"]  # Tiene fiebre. / Tiene un poco de fiebre. / No tiene fiebre.
@@ -222,7 +226,6 @@ const J_COME_IN := "e7_j_pase"         # Pase, por favor.
 const J_SIT := "e7_j_sit"              # Siéntese, por favor. (heard through the door)
 const J_PLEASE := "e7_j_please"        # Por favor, (before a list of remedies, joined to it)
 const J_LAST := "e7_j_last"            # Haz pasar a la última persona. (the call for the wave's last patient)
-const J_BREATHE := "e7_j_breathe"      # Respire hondo. (for the lungs)
 const J_MORE := ["e7_j_more1", "e7_j_more2", "e7_j_more3"]  # ¿Alguna otra molestia? / ¿Algún otro problema? / ¿Algún otro síntoma?
 const J_NOT_THAT := "e7_j_no"          # No, eso no.
 const J_LUNCH := "e7_j_lunch"          # ¡Qué día! Vamos a comer.
@@ -251,7 +254,22 @@ const LAUGH := "e7_laugh"              # ¡Ja, ja, ja!
 const ROSA_PAW := "e7_r_paw"           # A Canela le duele la pata.
 const CARLOS_HEART := "e7_ca_heart"    # Me duele... el corazón.
 const CARLOS_LOVE := "e7_ca_love"      # No, doctor. Estoy enamorado.
-const CARLOS_JULIA := "e7_ca_julia"    # De Julia.
+const CARLOS_PHOTOS := "e7_ca_photos"  # Tengo fotos.
+## Then his story, a line and its photo (art/patient_photos/carlos/) at a time,
+## and the lines about Gabriel, which he says angrily.
+const CARLOS_STORY := [
+	["e7_ca_s1", "carlos_1_julia"],        # Se llama Julia.
+	["e7_ca_s2", "carlos_2_beautiful"],    # Es hermosa.
+	["e7_ca_s3", "carlos_3_hair"],         # Tiene el pelo largo y oscuro.
+	["e7_ca_s4", "carlos_4_store"],        # Es la dueña de la tienda de ropa.
+	["e7_ca_s5", "carlos_5_met"],          # Conoció al panadero, Gabriel.
+	["e7_ca_s6", "carlos_6_friends"],      # Se hicieron amigos.
+	["e7_ca_s7", "carlos_7_love"],         # Se enamoraron.
+	["e7_ca_s8", "carlos_8_cafe"],         # Abrieron un café juntos.
+	["e7_ca_s9", "carlos_9_i_love_her"],   # La amo.
+	["e7_ca_s10", "carlos_10_sad"],        # Estoy muy triste.
+]
+const CARLOS_ANGRY := ["e7_ca_s5", "e7_ca_s6", "e7_ca_s7", "e7_ca_s8"]
 
 ## Help ladder: seconds with no action before the next cue.
 @export var response_window_s := 8.0
@@ -328,8 +346,8 @@ func place_component(place_id: String, place: Node) -> Node:
 func speaker_lines() -> Dictionary:
 	var juan: Array = [NOTE_LINE, J_HELLO, J_CLINIC, J_HELP, WHATS_WRONG, J_LOOK, J_GOOD, J_YOU,
 		J_COME_IN, J_NOT_THAT, J_LUNCH, J_VET, J_ROSA, J_CLOSE, J_HMM, J_HEART_OK, J_LOVE, J_AYAY,
-		MORNING_HI, AFTERNOON_HI, LAUGH, J_SIT, J_BREATHE, J_PLEASE, J_LAST] + J_MORE + J_SEE
-	juan.append_array(ANSWERS.keys() + [Q_WHERE, Q_PETS] + PETS.keys().map(func(x): return Q_HAD + pet_of(x)) + SPORT_RX.values() + [RX_MEDICINE])
+		MORNING_HI, AFTERNOON_HI, LAUGH, J_SIT, J_PLEASE, J_LAST] + J_MORE + J_SEE
+	juan.append_array(ANSWERS.keys() + [Q_WHERE, Q_PETS] + PETS.keys().map(func(x): return Q_HAD + pet_of(x)) + SPORT_RX.values() + [RX_MEDICINE, RX_DROPS])
 	for kind in EXCHANGE:
 		juan.append_array(EXCHANGE[kind]["rx"].filter(func(x): return x != ""))
 	juan.append_array(ClinicPhrases.give_ids() + FEVERS + [Q_PHOTO])
@@ -362,11 +380,12 @@ func speaker_lines() -> Dictionary:
 			asked[ClinicPhrases.question_id(c)] = true
 			asked[ClinicPhrases.call_id(c)] = true
 			questions[ClinicPhrases.more_id("more", c)] = true
+			questions[ClinicPhrases.us_id(ClinicPhrases.more_id("more", c))] = true
 			questions[ClinicPhrases.more_id("why", c)] = true
 	juan.append_array(asked.keys())
 	out[YOU] = out[YOU] + questions.keys()
 	out["rosa"] = [AFTERNOON_HI, ROSA_PAW, THANKS_DOC, LAUGH]
-	out["wine_seller"] = [AFTERNOON_HI, CARLOS_HEART, CARLOS_LOVE, CARLOS_JULIA]
+	out["wine_seller"] = [AFTERNOON_HI, CARLOS_HEART, CARLOS_LOVE, CARLOS_PHOTOS] + CARLOS_STORY.map(func(x): return x[0])
 	return out
 
 
@@ -395,9 +414,10 @@ static func _complaints(part: String, afternoon_: bool) -> Array:
 	return out
 
 
-## Every prescription patient `who` can get (Juan's recordings, by name).
+## Every prescription patient `who` can get (Juan's recordings, by name)
+## RX_MEDICINE and RX_DROPS always come after one of these, so never by name.
 static func rx_for_anyone(who: String) -> Array:
-	var out: Array = [RX_MEDICINE]
+	var out: Array = []
 	for kind in ["fall", "cold"]:
 		out.append_array(EXCHANGE[kind]["rx"])
 	out.append_array(["e7_rx_sleep", RX_YOGA])
@@ -603,8 +623,10 @@ func _draw_exchanges(p: Dictionary) -> void:
 	var given: Array = []
 	for r in rs:
 		given.append_array(r["items"])
-	if given.any(func(x): return x in MEDICINES) and rng.randf() < MEDICINE_CHANCE:
+	if given.any(func(x): return x in MEDICINES):
 		rs[-1]["rx"].append(RX_MEDICINE)
+	if "gotas" in given:
+		rs[-1]["rx"].append(RX_DROPS)
 
 
 ## [question, answer] for `question` about the complaint that came from `answer`.
@@ -760,6 +782,13 @@ func _draw_items(part: String, answer: String, given: Array, count: Dictionary) 
 
 ## The kinds of cause for this patient and part, and how likely each is.
 static func causes_for(who: String, part: String) -> Dictionary:
+	var out := _causes(who, part)
+	if not part in FALL_PARTS.get(who, [part]):
+		out.erase("fall")
+	return out
+
+
+static func _causes(who: String, part: String) -> Dictionary:
 	var man: bool = GENDER[who] == "m"
 	if part in BONES:
 		var bone: Dictionary = (CAUSES_BONE_M if man else CAUSES_BONE_F).duplicate()

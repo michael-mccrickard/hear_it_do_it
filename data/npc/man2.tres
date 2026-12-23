@@ -61,6 +61,7 @@ head_offsets = {
 "Shrug": Vector2(0, -600),
 "SideNeutral": Vector2(0, -600),
 "SidePoint": Vector2(0, -600),
+"SitFacing": Vector2(-10, -564),
 "Wave": Vector2(0, -600)
 },
 "Angry": {
@@ -76,6 +77,7 @@ head_offsets = {
 "Shrug": Vector2(0, -600),
 "SideNeutral": Vector2(0, -600),
 "SidePoint": Vector2(0, -600),
+"SitFacing": Vector2(-10, -564),
 "Wave": Vector2(0, -600)
 },
 "Asleep": {
@@ -91,6 +93,7 @@ head_offsets = {
 "Shrug": Vector2(0, -600),
 "SideNeutral": Vector2(0, -600),
 "SidePoint": Vector2(0, -600),
+"SitFacing": Vector2(-10, -564),
 "Wave": Vector2(0, -600)
 },
 "Happy": {
@@ -106,6 +109,7 @@ head_offsets = {
 "Shrug": Vector2(0, -600),
 "SideNeutral": Vector2(0, -600),
 "SidePoint": Vector2(0, -600),
+"SitFacing": Vector2(-10, -564),
 "Wave": Vector2(0, -600)
 },
 "Laughing": {
@@ -121,6 +125,7 @@ head_offsets = {
 "Shrug": Vector2(0, -600),
 "SideNeutral": Vector2(0, -600),
 "SidePoint": Vector2(0, -600),
+"SitFacing": Vector2(-10, -564),
 "Wave": Vector2(0, -600)
 },
 "Mad": {
@@ -136,6 +141,7 @@ head_offsets = {
 "Shrug": Vector2(0, -600),
 "SideNeutral": Vector2(0, -600),
 "SidePoint": Vector2(0, -600),
+"SitFacing": Vector2(-10, -564),
 "Wave": Vector2(0, -600)
 },
 "Mischief": {
@@ -151,6 +157,7 @@ head_offsets = {
 "Shrug": Vector2(0, -600),
 "SideNeutral": Vector2(0, -600),
 "SidePoint": Vector2(0, -600),
+"SitFacing": Vector2(-10, -564),
 "Wave": Vector2(0, -600)
 },
 "Neutral": {
@@ -166,7 +173,7 @@ head_offsets = {
 "Shrug": Vector2(0, -600),
 "SideNeutral": Vector2(0, -600),
 "SidePoint": Vector2(0, -600),
-"SitFacing": Vector2(-10, -604),
+"SitFacing": Vector2(-10, -564),
 "SitIsometric": Vector2(3, -517),
 "SitProfile": Vector2(43, -548),
 "Wave": Vector2(0, -600)
@@ -184,7 +191,7 @@ head_offsets = {
 "Shrug": Vector2(0, -600),
 "SideNeutral": Vector2(0, -600),
 "SidePoint": Vector2(0, -600),
-"SitFacing": Vector2(-10, -604),
+"SitFacing": Vector2(-10, -564),
 "SitIsometric": Vector2(3, -517),
 "SitProfile": Vector2(43, -548),
 "Wave": Vector2(0, -600)
@@ -202,6 +209,7 @@ head_offsets = {
 "Shrug": Vector2(0, -600),
 "SideNeutral": Vector2(52, -573),
 "SidePoint": Vector2(0, -600),
+"SitFacing": Vector2(-10, -564),
 "SitProfile": Vector2(47, -541),
 "Wave": Vector2(0, -600)
 },
@@ -218,6 +226,7 @@ head_offsets = {
 "Shrug": Vector2(0, -600),
 "SideNeutral": Vector2(52, -573),
 "SidePoint": Vector2(0, -600),
+"SitFacing": Vector2(-10, -564),
 "SitProfile": Vector2(47, -541),
 "Wave": Vector2(0, -600)
 },
@@ -234,6 +243,7 @@ head_offsets = {
 "Shrug": Vector2(0, -600),
 "SideNeutral": Vector2(0, -600),
 "SidePoint": Vector2(0, -600),
+"SitFacing": Vector2(-10, -564),
 "Wave": Vector2(0, -600)
 },
 "Sick": {
@@ -249,6 +259,7 @@ head_offsets = {
 "Shrug": Vector2(0, -600),
 "SideNeutral": Vector2(0, -600),
 "SidePoint": Vector2(0, -600),
+"SitFacing": Vector2(-10, -564),
 "Wave": Vector2(0, -600)
 },
 "Startled": {
@@ -264,6 +275,7 @@ head_offsets = {
 "Shrug": Vector2(0, -600),
 "SideNeutral": Vector2(0, -600),
 "SidePoint": Vector2(0, -600),
+"SitFacing": Vector2(-10, -564),
 "Wave": Vector2(0, -600)
 },
 "TalkHappy": {
@@ -279,6 +291,7 @@ head_offsets = {
 "Shrug": Vector2(0, -600),
 "SideNeutral": Vector2(0, -600),
 "SidePoint": Vector2(0, -600),
+"SitFacing": Vector2(-10, -564),
 "Wave": Vector2(0, -600)
 },
 "TalkMad": {
@@ -294,6 +307,7 @@ head_offsets = {
 "Shrug": Vector2(0, -600),
 "SideNeutral": Vector2(0, -600),
 "SidePoint": Vector2(0, -600),
+"SitFacing": Vector2(-10, -564),
 "Wave": Vector2(0, -600)
 },
 "TalkNeutral": {
@@ -309,6 +323,7 @@ head_offsets = {
 "Shrug": Vector2(0, -600),
 "SideNeutral": Vector2(0, -600),
 "SidePoint": Vector2(0, -600),
+"SitFacing": Vector2(-10, -564),
 "Wave": Vector2(0, -600)
 },
 "TalkSad": {
@@ -324,6 +339,7 @@ head_offsets = {
 "Shrug": Vector2(0, -600),
 "SideNeutral": Vector2(0, -600),
 "SidePoint": Vector2(0, -600),
+"SitFacing": Vector2(-10, -564),
 "Wave": Vector2(0, -600)
 },
 "Tired": {
@@ -339,6 +355,7 @@ head_offsets = {
 "Shrug": Vector2(0, -600),
 "SideNeutral": Vector2(0, -600),
 "SidePoint": Vector2(0, -600),
+"SitFacing": Vector2(-10, -564),
 "Wave": Vector2(0, -600)
 },
 "Worried": {
@@ -354,6 +371,7 @@ head_offsets = {
 "Shrug": Vector2(0, -600),
 "SideNeutral": Vector2(0, -600),
 "SidePoint": Vector2(0, -600),
+"SitFacing": Vector2(-10, -564),
 "Wave": Vector2(0, -600)
 }
 }
@@ -371,6 +389,7 @@ head_scales = {
 "Shrug": 1.0,
 "SideNeutral": 1.0,
 "SidePoint": 1.0,
+"SitFacing": 0.8989,
 "Wave": 1.0
 },
 "Angry": {
@@ -386,6 +405,7 @@ head_scales = {
 "Shrug": 1.0,
 "SideNeutral": 1.0,
 "SidePoint": 1.0,
+"SitFacing": 0.8989,
 "Wave": 1.0
 },
 "Asleep": {
@@ -401,6 +421,7 @@ head_scales = {
 "Shrug": 1.0,
 "SideNeutral": 1.0,
 "SidePoint": 1.0,
+"SitFacing": 0.8989,
 "Wave": 1.0
 },
 "Happy": {
@@ -416,6 +437,7 @@ head_scales = {
 "Shrug": 1.0,
 "SideNeutral": 1.0,
 "SidePoint": 1.0,
+"SitFacing": 0.8989,
 "Wave": 1.0
 },
 "Laughing": {
@@ -431,6 +453,7 @@ head_scales = {
 "Shrug": 1.0,
 "SideNeutral": 1.0,
 "SidePoint": 1.0,
+"SitFacing": 0.8989,
 "Wave": 1.0
 },
 "Mad": {
@@ -446,6 +469,7 @@ head_scales = {
 "Shrug": 1.0,
 "SideNeutral": 1.0,
 "SidePoint": 1.0,
+"SitFacing": 0.8989,
 "Wave": 1.0
 },
 "Mischief": {
@@ -461,6 +485,7 @@ head_scales = {
 "Shrug": 1.0,
 "SideNeutral": 1.0,
 "SidePoint": 1.0,
+"SitFacing": 0.8989,
 "Wave": 1.0
 },
 "Neutral": {
@@ -512,6 +537,7 @@ head_scales = {
 "Shrug": 1.0,
 "SideNeutral": 0.868,
 "SidePoint": 1.0,
+"SitFacing": 0.8989,
 "SitProfile": 0.8322064829344796,
 "Wave": 1.0
 },
@@ -528,6 +554,7 @@ head_scales = {
 "Shrug": 1.0,
 "SideNeutral": 0.868,
 "SidePoint": 1.0,
+"SitFacing": 0.8989,
 "SitProfile": 0.8322064829344796,
 "Wave": 1.0
 },
@@ -544,6 +571,7 @@ head_scales = {
 "Shrug": 1.0,
 "SideNeutral": 1.0,
 "SidePoint": 1.0,
+"SitFacing": 0.8989,
 "Wave": 1.0
 },
 "Sick": {
@@ -559,6 +587,7 @@ head_scales = {
 "Shrug": 1.0,
 "SideNeutral": 1.0,
 "SidePoint": 1.0,
+"SitFacing": 0.8989,
 "Wave": 1.0
 },
 "Startled": {
@@ -574,6 +603,7 @@ head_scales = {
 "Shrug": 1.0,
 "SideNeutral": 1.0,
 "SidePoint": 1.0,
+"SitFacing": 0.8989,
 "Wave": 1.0
 },
 "TalkHappy": {
@@ -589,6 +619,7 @@ head_scales = {
 "Shrug": 1.0,
 "SideNeutral": 1.0,
 "SidePoint": 1.0,
+"SitFacing": 0.8989,
 "Wave": 1.0
 },
 "TalkMad": {
@@ -604,6 +635,7 @@ head_scales = {
 "Shrug": 1.0,
 "SideNeutral": 1.0,
 "SidePoint": 1.0,
+"SitFacing": 0.8989,
 "Wave": 1.0
 },
 "TalkNeutral": {
@@ -619,6 +651,7 @@ head_scales = {
 "Shrug": 1.0,
 "SideNeutral": 1.0,
 "SidePoint": 1.0,
+"SitFacing": 0.8989,
 "Wave": 1.0
 },
 "TalkSad": {
@@ -634,6 +667,7 @@ head_scales = {
 "Shrug": 1.0,
 "SideNeutral": 1.0,
 "SidePoint": 1.0,
+"SitFacing": 0.8989,
 "Wave": 1.0
 },
 "Tired": {
@@ -649,6 +683,7 @@ head_scales = {
 "Shrug": 1.0,
 "SideNeutral": 1.0,
 "SidePoint": 1.0,
+"SitFacing": 0.8989,
 "Wave": 1.0
 },
 "Worried": {
@@ -664,6 +699,7 @@ head_scales = {
 "Shrug": 1.0,
 "SideNeutral": 1.0,
 "SidePoint": 1.0,
+"SitFacing": 0.8989,
 "Wave": 1.0
 }
 }

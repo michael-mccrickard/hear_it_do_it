@@ -79,6 +79,8 @@ signal _solved
 ## how long it stays after that if he has no questions.
 @export var photo_turn_s := 0.5
 @export var photo_hold_s := 1.4
+## How long each of Carlos's photos stays after its line.
+@export var carlos_photo_s := 2.0
 ## The pause between one line and the next, whoever says them, and around a
 ## change of pose (Juan turning, a patient sitting down): _settle.
 @export var beat_s := 1.0
@@ -355,8 +357,9 @@ func _locate(who: String, r: Dictionary, turns: Array = []) -> bool:
 
 
 ## The player asks about complaint `r`, and the patient says where it came from.
-func _ask_more(who: String, r: Dictionary) -> bool:
-	if not await _ask(r["question"], who, [ClinicPhrases.hurt_id(r["c"])]):
+## `with_juan`: in the exam room, "Cuéntenos" instead of "Cuénteme".
+func _ask_more(who: String, r: Dictionary, with_juan := false) -> bool:
+	if not await _ask(ClinicPhrases.us_id(r["question"]) if with_juan else r["question"], who, [ClinicPhrases.hurt_id(r["c"])]):
 		return false
 	if not await _say(who, [[r["answer"]]]):
 		return false
@@ -484,9 +487,10 @@ func _call(p: Dictionary, last := false) -> bool:
 	if not await _settle():
 		return false
 	room.set_door(false)
-	# A step forward, then straight out to the left, behind the chairs.
-	var ahead := pt.position + Vector2(-20, 64)
-	if not await _walk(pt, ahead):
+	# A step forward, staying the size they are, then straight out to the left,
+	# behind the chairs.
+	var ahead := pt.position + Vector2(-10, 32)
+	if not await _walk(pt, ahead, pt.size * height_at(pt.position.y) / height_at(ahead.y)):
 		return false
 	if not await _set_off(pt, Vector2(ClinicRoom.ENTRANCE.x - 60, ahead.y), true):
 		return false
@@ -553,7 +557,7 @@ func _examine(p: Dictionary) -> bool:
 			return false
 		if not await _locate(who, r, [[ClinicPhrases.hurt_id(r["c"])]]):
 			return false
-		if not await _ask_more(who, r):
+		if not await _ask_more(who, r, true):
 			return false
 		if not await _consult(who, r):
 			return false
@@ -580,11 +584,6 @@ func _examine(p: Dictionary) -> bool:
 ## then his questions, facing the board all along (with no photo he stays facing
 ## the patient). _treat turns him straight to the player from there.
 func _consult(who: String, r: Dictionary) -> bool:
-	if r["c"]["part"] == "pulmones":
-		if not await _say(e7.JUAN, [[e7.J_BREATHE]]):
-			return false
-		if not await _wait(0.8):
-			return false
 	if not await _show_photo(who, r):
 		return false
 	for ask in r["asks"]:
@@ -978,6 +977,7 @@ func _carlos() -> bool:
 	_chart.clear()
 	if not await _open_exam("wine_seller", right, ache):
 		return false
+	var carlos_exam: _Patient = _patients["wine_seller"]
 	# Juan turns to the chart, and it scans his heart.
 	if not await _settle():
 		return false
@@ -1000,7 +1000,7 @@ func _carlos() -> bool:
 		return false
 	if not await _say(e7.JUAN, [[e7.J_LOVE]]):
 		return false
-	if not await _say("wine_seller", [[e7.CARLOS_JULIA]]):
+	if not await _carlos_photos(carlos_exam):
 		return false
 	# To the player, startled.
 	if not await _settle():
@@ -1015,6 +1015,36 @@ func _carlos() -> bool:
 		return false
 	e7.phase = "done"
 	e7.changed.emit()
+	return true
+
+
+## Carlos's story: "Tengo fotos.", and a photo on the board for each line of it,
+## which stays up carlos_photo_s after the line. He's sad, and angry while it's
+## about Gabriel. The last photo stays.
+func _carlos_photos(carlos: _Patient) -> bool:
+	if not await _say("wine_seller", [[e7.CARLOS_PHOTOS]]):
+		return false
+	_chart.show_status(UiText.t("e7_chart_photo", Episode.language), UiText.t("e7_chart_photo", Episode.l1()))
+	_chart.lit = true
+	Sfx.play(self, Sfx.ACTIVATE)
+	for i in e7.CARLOS_STORY.size():
+		var line: String = e7.CARLOS_STORY[i][0]
+		var mood: String = "angry" if line in e7.CARLOS_ANGRY else "sad"
+		if carlos.mood != mood:
+			carlos.set_mood(mood)
+		await _chart.show_photo({"whole": "carlos/" + e7.CARLOS_STORY[i][1]})
+		if not is_inside_tree():
+			return false
+		if i == 0:
+			if not await _wait(photo_turn_s):
+				return false
+			_exam.face_board(true)
+			_mark()
+		if not await _say("wine_seller", [[line]]):
+			return false
+		if not await _wait(carlos_photo_s):
+			return false
+	_chart.lit = false
 	return true
 
 
@@ -1512,7 +1542,7 @@ class _Patient:
 			return
 		_figure.set_pose(p)
 
-	## Their face, on whatever pose they're in: "sad" (UNWELL), "happy",
+	## Their face, on whatever pose they're in: "sad" (UNWELL), "angry", "happy",
 	## "laughing", or "" for the pose's own.
 	func set_mood(m: String, instant := false) -> void:
 		mood = m
@@ -1523,6 +1553,8 @@ class _Patient:
 				_figure.set_face("Happy", "TalkHappy", instant)
 			"laughing":
 				_figure.set_face("Laughing", "Laughing", instant)
+			"angry":
+				_figure.set_face("Mad", "TalkMad", instant)
 			"sad":
 				_figure.set_face("Sad", "TalkSad", instant)
 

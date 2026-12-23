@@ -1182,7 +1182,6 @@
 [es/juan/e7_bt] Buenas tardes.
 [es/juan/e7_laugh] ¡Ja, ja, ja!
 [es/juan/e7_j_sit] Siéntese, por favor.
-[es/juan/e7_j_breathe] Respire hondo.
 [es/juan/e7_j_please] Por favor,
 [es/juan/e7_j_last] Haz pasar a la última persona.
 [es/juan/e7_j_more1] ¿Alguna otra molestia?
@@ -1204,6 +1203,7 @@
 [es/juan/e7_rx_soccer] Menos fútbol.
 [es/juan/e7_rx_baseball] Menos béisbol.
 [es/juan/e7_rx_medicine] Tome su medicina.
+[es/juan/e7_rx_drops] Use sus gotas.
 [es/juan/e7_rx_stretch] Estírese antes de jugar.
 [es/juan/e7_rx_floors] Tenga cuidado con los pisos resbalosos.
 [es/juan/e7_rx_shoes] Use zapatos con buen agarre.
@@ -1297,7 +1297,6 @@
 [es/juan/e7_rx_petrest_squirrel] Asegúrese de que su ardilla descanse lo suficiente.
 [es/juan/e7_rx_peteasy_squirrel] No sea tan dura con su ardilla.
 [es/juan/e7_rx_petlove_squirrel] Dele más cariño a su ardilla.
-[es/juan/e7p_rx_jorge_medicine] OK, Jorge. Tome su medicina.
 [es/juan/e7p_rx_jorge_floors] OK, Jorge. Tenga cuidado con los pisos resbalosos.
 [es/juan/e7p_rx_jorge_shoes] OK, Jorge. Use zapatos con buen agarre.
 [es/juan/e7p_rx_jorge_fluids] OK, Jorge. Beba muchos líquidos.
@@ -1307,7 +1306,6 @@
 [es/juan/e7p_rx_jorge_soccer] OK, Jorge. Menos fútbol.
 [es/juan/e7p_rx_jorge_baseball] OK, Jorge. Menos béisbol.
 [es/juan/e7p_rx_jorge_stretch] OK, Jorge. Estírese antes de jugar.
-[es/juan/e7p_rx_isabella_medicine] OK, Isabella. Tome su medicina.
 [es/juan/e7p_rx_isabella_floors] OK, Isabella. Tenga cuidado con los pisos resbalosos.
 [es/juan/e7p_rx_isabella_shoes] OK, Isabella. Use zapatos con buen agarre.
 [es/juan/e7p_rx_isabella_fluids] OK, Isabella. Beba muchos líquidos.
@@ -1324,7 +1322,6 @@
 [es/juan/e7p_rx_isabella_petrest_squirrel] OK, Isabella. Asegúrese de que su ardilla descanse lo suficiente.
 [es/juan/e7p_rx_isabella_peteasy_squirrel] OK, Isabella. No sea tan dura con su ardilla.
 [es/juan/e7p_rx_isabella_petlove_squirrel] OK, Isabella. Dele más cariño a su ardilla.
-[es/juan/e7p_rx_lucia_medicine] OK, Lucía. Tome su medicina.
 [es/juan/e7p_rx_lucia_floors] OK, Lucía. Tenga cuidado con los pisos resbalosos.
 [es/juan/e7p_rx_lucia_shoes] OK, Lucía. Use zapatos con buen agarre.
 [es/juan/e7p_rx_lucia_fluids] OK, Lucía. Beba muchos líquidos.
@@ -1332,7 +1329,6 @@
 [es/juan/e7p_rx_lucia_sleep] OK, Lucía. Descanse más.
 [es/juan/e7p_rx_lucia_yoga] OK, Lucía. Pruebe el yoga.
 [es/juan/e7p_rx_lucia_exercise] OK, Lucía. Haga más ejercicio.
-[es/juan/e7p_rx_baker_medicine] OK, Gabriel. Tome su medicina.
 [es/juan/e7p_rx_baker_floors] OK, Gabriel. Tenga cuidado con los pisos resbalosos.
 [es/juan/e7p_rx_baker_shoes] OK, Gabriel. Use zapatos con buen agarre.
 [es/juan/e7p_rx_baker_fluids] OK, Gabriel. Beba muchos líquidos.
@@ -1342,7 +1338,6 @@
 [es/juan/e7p_rx_baker_soccer] OK, Gabriel. Menos fútbol.
 [es/juan/e7p_rx_baker_baseball] OK, Gabriel. Menos béisbol.
 [es/juan/e7p_rx_baker_stretch] OK, Gabriel. Estírese antes de jugar.
-[es/juan/e7p_rx_dress_owner_medicine] OK, Julia. Tome su medicina.
 [es/juan/e7p_rx_dress_owner_floors] OK, Julia. Tenga cuidado con los pisos resbalosos.
 [es/juan/e7p_rx_dress_owner_shoes] OK, Julia. Use zapatos con buen agarre.
 [es/juan/e7p_rx_dress_owner_fluids] OK, Julia. Beba muchos líquidos.
@@ -1350,7 +1345,6 @@
 [es/juan/e7p_rx_dress_owner_sleep] OK, Julia. Descanse más.
 [es/juan/e7p_rx_dress_owner_yoga] OK, Julia. Pruebe el yoga.
 [es/juan/e7p_rx_dress_owner_exercise] OK, Julia. Haga más ejercicio.
-[es/juan/e7p_rx_manuel_medicine] OK, Manuel. Tome su medicina.
 [es/juan/e7p_rx_manuel_floors] OK, Manuel. Tenga cuidado con los pisos resbalosos.
 [es/juan/e7p_rx_manuel_shoes] OK, Manuel. Use zapatos con buen agarre.
 [es/juan/e7p_rx_manuel_fluids] OK, Manuel. Beba muchos líquidos.
@@ -1430,38 +1424,55 @@
 [es/you/e7_you_monkey] ¿Discutió con su mono?
 [es/you/e7_you_squirrel] ¿Discutió con su ardilla?
 [es/you/e7p_more_rodilla] Cuénteme más sobre su rodilla.
+[es/you/e7p_usmore_rodilla] Cuéntenos más sobre su rodilla.
 [es/you/e7p_why_rodilla] ¿Sabe por qué le duele la rodilla?
 [es/you/e7p_mores_rodilla] Cuénteme más sobre sus rodillas.
+[es/you/e7p_usmores_rodilla] Cuéntenos más sobre sus rodillas.
 [es/you/e7p_whys_rodilla] ¿Sabe por qué le duelen las rodillas?
 [es/you/e7p_more_hombro] Cuénteme más sobre su hombro.
+[es/you/e7p_usmore_hombro] Cuéntenos más sobre su hombro.
 [es/you/e7p_why_hombro] ¿Sabe por qué le duele el hombro?
 [es/you/e7p_more_codo] Cuénteme más sobre su codo.
+[es/you/e7p_usmore_codo] Cuéntenos más sobre su codo.
 [es/you/e7p_why_codo] ¿Sabe por qué le duele el codo?
 [es/you/e7p_more_mano] Cuénteme más sobre su mano.
+[es/you/e7p_usmore_mano] Cuéntenos más sobre su mano.
 [es/you/e7p_why_mano] ¿Sabe por qué le duele la mano?
 [es/you/e7p_more_brazo] Cuénteme más sobre su brazo.
+[es/you/e7p_usmore_brazo] Cuéntenos más sobre su brazo.
 [es/you/e7p_why_brazo] ¿Sabe por qué le duele el brazo?
 [es/you/e7p_more_pie] Cuénteme más sobre su pie.
+[es/you/e7p_usmore_pie] Cuéntenos más sobre su pie.
 [es/you/e7p_why_pie] ¿Sabe por qué le duele el pie?
 [es/you/e7p_mores_pie] Cuénteme más sobre sus pies.
+[es/you/e7p_usmores_pie] Cuéntenos más sobre sus pies.
 [es/you/e7p_whys_pie] ¿Sabe por qué le duelen los pies?
 [es/you/e7p_more_pierna] Cuénteme más sobre su pierna.
+[es/you/e7p_usmore_pierna] Cuéntenos más sobre su pierna.
 [es/you/e7p_why_pierna] ¿Sabe por qué le duele la pierna?
 [es/you/e7p_more_espalda] Cuénteme más sobre su espalda.
+[es/you/e7p_usmore_espalda] Cuéntenos más sobre su espalda.
 [es/you/e7p_why_espalda] ¿Sabe por qué le duele la espalda?
 [es/you/e7p_more_cuello] Cuénteme más sobre su cuello.
+[es/you/e7p_usmore_cuello] Cuéntenos más sobre su cuello.
 [es/you/e7p_why_cuello] ¿Sabe por qué le duele el cuello?
 [es/you/e7p_more_cabeza] Cuénteme más sobre su cabeza.
+[es/you/e7p_usmore_cabeza] Cuéntenos más sobre su cabeza.
 [es/you/e7p_why_cabeza] ¿Sabe por qué le duele la cabeza?
 [es/you/e7p_more_estomago] Cuénteme más sobre su estómago.
+[es/you/e7p_usmore_estomago] Cuéntenos más sobre su estómago.
 [es/you/e7p_why_estomago] ¿Sabe por qué le duele el estómago?
 [es/you/e7p_mores_pulmones] Cuénteme más sobre sus pulmones.
+[es/you/e7p_usmores_pulmones] Cuéntenos más sobre sus pulmones.
 [es/you/e7p_whys_pulmones] ¿Sabe por qué le duelen los pulmones?
 [es/you/e7p_moreitch_ojo] Cuénteme más sobre sus ojos.
+[es/you/e7p_usmoreitch_ojo] Cuéntenos más sobre sus ojos.
 [es/you/e7p_whyitch_ojo] ¿Sabe por qué le pican los ojos?
 [es/you/e7p_more_oido] Cuénteme más sobre su oído.
+[es/you/e7p_usmore_oido] Cuéntenos más sobre su oído.
 [es/you/e7p_why_oido] ¿Sabe por qué le duele el oído?
 [es/you/e7p_more_nariz] Cuénteme más sobre su nariz.
+[es/you/e7p_usmore_nariz] Cuéntenos más sobre su nariz.
 [es/you/e7p_why_nariz] ¿Sabe por qué le duele la nariz?
 [es/jorge/e7_there] Sí, ahí.
 [es/jorge/e7_me] ¿Yo? No, no.
@@ -1982,7 +1993,17 @@
 [es/wine_seller/e7_bt] Buenas tardes.
 [es/wine_seller/e7_ca_heart] Me duele... el corazón.
 [es/wine_seller/e7_ca_love] No, doctor. Estoy enamorado.
-[es/wine_seller/e7_ca_julia] De Julia.
+[es/wine_seller/e7_ca_photos] Tengo fotos.
+[es/wine_seller/e7_ca_s1] Se llama Julia.
+[es/wine_seller/e7_ca_s2] Es hermosa.
+[es/wine_seller/e7_ca_s3] Tiene el pelo largo y oscuro.
+[es/wine_seller/e7_ca_s4] Es la dueña de la tienda de ropa.
+[es/wine_seller/e7_ca_s5] Conoció al panadero, Gabriel.
+[es/wine_seller/e7_ca_s6] Se hicieron amigos.
+[es/wine_seller/e7_ca_s7] Se enamoraron.
+[es/wine_seller/e7_ca_s8] Abrieron un café juntos.
+[es/wine_seller/e7_ca_s9] La amo.
+[es/wine_seller/e7_ca_s10] Estoy muy triste.
 [es/baker/e2_x1] ¡Dios mío! ¡Alto!
 [es/dress_owner/e2_x2] ¡No, no! ¡Perro malo!
 [es/wine_seller/e2_x3] ¡Fuera de aquí! ¡Ya!
@@ -3170,7 +3191,6 @@
 [en/juan/e7_bt] Good afternoon.
 [en/juan/e7_laugh] Ha, ha, ha!
 [en/juan/e7_j_sit] Have a seat, please.
-[en/juan/e7_j_breathe] Take a deep breath.
 [en/juan/e7_j_please] Please
 [en/juan/e7_j_last] Send the last person in.
 [en/juan/e7_j_more1] Any other complaints?
@@ -3192,6 +3212,7 @@
 [en/juan/e7_rx_soccer] Less soccer.
 [en/juan/e7_rx_baseball] Less baseball.
 [en/juan/e7_rx_medicine] Take your medicine.
+[en/juan/e7_rx_drops] Use your drops.
 [en/juan/e7_rx_stretch] Stretch before you play.
 [en/juan/e7_rx_floors] Be careful on slippery floors.
 [en/juan/e7_rx_shoes] Wear shoes with plenty of traction.
@@ -3285,7 +3306,6 @@
 [en/juan/e7_rx_petrest_squirrel] Make sure your squirrel gets enough rest.
 [en/juan/e7_rx_peteasy_squirrel] Go easy on your squirrel.
 [en/juan/e7_rx_petlove_squirrel] Give your squirrel more affection.
-[en/juan/e7p_rx_jorge_medicine] OK, Jorge. Take your medicine.
 [en/juan/e7p_rx_jorge_floors] OK, Jorge. Be careful on slippery floors.
 [en/juan/e7p_rx_jorge_shoes] OK, Jorge. Wear shoes with plenty of traction.
 [en/juan/e7p_rx_jorge_fluids] OK, Jorge. Drink plenty of fluids.
@@ -3295,7 +3315,6 @@
 [en/juan/e7p_rx_jorge_soccer] OK, Jorge. Less soccer.
 [en/juan/e7p_rx_jorge_baseball] OK, Jorge. Less baseball.
 [en/juan/e7p_rx_jorge_stretch] OK, Jorge. Stretch before you play.
-[en/juan/e7p_rx_isabella_medicine] OK, Elizabeth. Take your medicine.
 [en/juan/e7p_rx_isabella_floors] OK, Elizabeth. Be careful on slippery floors.
 [en/juan/e7p_rx_isabella_shoes] OK, Elizabeth. Wear shoes with plenty of traction.
 [en/juan/e7p_rx_isabella_fluids] OK, Elizabeth. Drink plenty of fluids.
@@ -3312,7 +3331,6 @@
 [en/juan/e7p_rx_isabella_petrest_squirrel] OK, Elizabeth. Make sure your squirrel gets enough rest.
 [en/juan/e7p_rx_isabella_peteasy_squirrel] OK, Elizabeth. Go easy on your squirrel.
 [en/juan/e7p_rx_isabella_petlove_squirrel] OK, Elizabeth. Give your squirrel more affection.
-[en/juan/e7p_rx_lucia_medicine] OK, Lucy. Take your medicine.
 [en/juan/e7p_rx_lucia_floors] OK, Lucy. Be careful on slippery floors.
 [en/juan/e7p_rx_lucia_shoes] OK, Lucy. Wear shoes with plenty of traction.
 [en/juan/e7p_rx_lucia_fluids] OK, Lucy. Drink plenty of fluids.
@@ -3320,7 +3338,6 @@
 [en/juan/e7p_rx_lucia_sleep] OK, Lucy. Get more rest.
 [en/juan/e7p_rx_lucia_yoga] OK, Lucy. Try some yoga.
 [en/juan/e7p_rx_lucia_exercise] OK, Lucy. Exercise more.
-[en/juan/e7p_rx_baker_medicine] OK, Gabriel. Take your medicine.
 [en/juan/e7p_rx_baker_floors] OK, Gabriel. Be careful on slippery floors.
 [en/juan/e7p_rx_baker_shoes] OK, Gabriel. Wear shoes with plenty of traction.
 [en/juan/e7p_rx_baker_fluids] OK, Gabriel. Drink plenty of fluids.
@@ -3330,7 +3347,6 @@
 [en/juan/e7p_rx_baker_soccer] OK, Gabriel. Less soccer.
 [en/juan/e7p_rx_baker_baseball] OK, Gabriel. Less baseball.
 [en/juan/e7p_rx_baker_stretch] OK, Gabriel. Stretch before you play.
-[en/juan/e7p_rx_dress_owner_medicine] OK, Julia. Take your medicine.
 [en/juan/e7p_rx_dress_owner_floors] OK, Julia. Be careful on slippery floors.
 [en/juan/e7p_rx_dress_owner_shoes] OK, Julia. Wear shoes with plenty of traction.
 [en/juan/e7p_rx_dress_owner_fluids] OK, Julia. Drink plenty of fluids.
@@ -3338,7 +3354,6 @@
 [en/juan/e7p_rx_dress_owner_sleep] OK, Julia. Get more rest.
 [en/juan/e7p_rx_dress_owner_yoga] OK, Julia. Try some yoga.
 [en/juan/e7p_rx_dress_owner_exercise] OK, Julia. Exercise more.
-[en/juan/e7p_rx_manuel_medicine] OK, Manny. Take your medicine.
 [en/juan/e7p_rx_manuel_floors] OK, Manny. Be careful on slippery floors.
 [en/juan/e7p_rx_manuel_shoes] OK, Manny. Wear shoes with plenty of traction.
 [en/juan/e7p_rx_manuel_fluids] OK, Manny. Drink plenty of fluids.
@@ -3418,38 +3433,55 @@
 [en/you/e7_you_monkey] You had a fight with your monkey?
 [en/you/e7_you_squirrel] You had a fight with your squirrel?
 [en/you/e7p_more_rodilla] Tell me more about your knee.
+[en/you/e7p_usmore_rodilla] Tell us more about your knee.
 [en/you/e7p_why_rodilla] Do you know why your knee hurts?
 [en/you/e7p_mores_rodilla] Tell me more about your knees.
+[en/you/e7p_usmores_rodilla] Tell us more about your knees.
 [en/you/e7p_whys_rodilla] Do you know why your knees hurt?
 [en/you/e7p_more_hombro] Tell me more about your shoulder.
+[en/you/e7p_usmore_hombro] Tell us more about your shoulder.
 [en/you/e7p_why_hombro] Do you know why your shoulder hurts?
 [en/you/e7p_more_codo] Tell me more about your elbow.
+[en/you/e7p_usmore_codo] Tell us more about your elbow.
 [en/you/e7p_why_codo] Do you know why your elbow hurts?
 [en/you/e7p_more_mano] Tell me more about your hand.
+[en/you/e7p_usmore_mano] Tell us more about your hand.
 [en/you/e7p_why_mano] Do you know why your hand hurts?
 [en/you/e7p_more_brazo] Tell me more about your arm.
+[en/you/e7p_usmore_brazo] Tell us more about your arm.
 [en/you/e7p_why_brazo] Do you know why your arm hurts?
 [en/you/e7p_more_pie] Tell me more about your foot.
+[en/you/e7p_usmore_pie] Tell us more about your foot.
 [en/you/e7p_why_pie] Do you know why your foot hurts?
 [en/you/e7p_mores_pie] Tell me more about your feet.
+[en/you/e7p_usmores_pie] Tell us more about your feet.
 [en/you/e7p_whys_pie] Do you know why your feet hurt?
 [en/you/e7p_more_pierna] Tell me more about your leg.
+[en/you/e7p_usmore_pierna] Tell us more about your leg.
 [en/you/e7p_why_pierna] Do you know why your leg hurts?
 [en/you/e7p_more_espalda] Tell me more about your back.
+[en/you/e7p_usmore_espalda] Tell us more about your back.
 [en/you/e7p_why_espalda] Do you know why your back hurts?
 [en/you/e7p_more_cuello] Tell me more about your neck.
+[en/you/e7p_usmore_cuello] Tell us more about your neck.
 [en/you/e7p_why_cuello] Do you know why your neck hurts?
 [en/you/e7p_more_cabeza] Tell me more about your head.
+[en/you/e7p_usmore_cabeza] Tell us more about your head.
 [en/you/e7p_why_cabeza] Do you know why your head hurts?
 [en/you/e7p_more_estomago] Tell me more about your stomach.
+[en/you/e7p_usmore_estomago] Tell us more about your stomach.
 [en/you/e7p_why_estomago] Do you know why your stomach hurts?
 [en/you/e7p_mores_pulmones] Tell me more about your lungs.
+[en/you/e7p_usmores_pulmones] Tell us more about your lungs.
 [en/you/e7p_whys_pulmones] Do you know why your lungs hurt?
 [en/you/e7p_moreitch_ojo] Tell me more about your eyes.
+[en/you/e7p_usmoreitch_ojo] Tell us more about your eyes.
 [en/you/e7p_whyitch_ojo] Do you know why your eyes itch?
 [en/you/e7p_more_oido] Tell me more about your ear.
+[en/you/e7p_usmore_oido] Tell us more about your ear.
 [en/you/e7p_why_oido] Do you know why your ear hurts?
 [en/you/e7p_more_nariz] Tell me more about your nose.
+[en/you/e7p_usmore_nariz] Tell us more about your nose.
 [en/you/e7p_why_nariz] Do you know why your nose hurts?
 [en/jorge/e7_there] Yes, there.
 [en/jorge/e7_me] Me? No, no.
@@ -3970,7 +4002,17 @@
 [en/wine_seller/e7_bt] Good afternoon.
 [en/wine_seller/e7_ca_heart] My... heart hurts.
 [en/wine_seller/e7_ca_love] No, doctor. I'm in love.
-[en/wine_seller/e7_ca_julia] With Julia.
+[en/wine_seller/e7_ca_photos] I have photos.
+[en/wine_seller/e7_ca_s1] Her name is Julia.
+[en/wine_seller/e7_ca_s2] She is beautiful.
+[en/wine_seller/e7_ca_s3] She has long, dark hair.
+[en/wine_seller/e7_ca_s4] She owns the clothing store.
+[en/wine_seller/e7_ca_s5] She met the baker, Gabriel.
+[en/wine_seller/e7_ca_s6] They became friends.
+[en/wine_seller/e7_ca_s7] They fell in love.
+[en/wine_seller/e7_ca_s8] They opened a café together.
+[en/wine_seller/e7_ca_s9] I love her.
+[en/wine_seller/e7_ca_s10] I am very sad.
 [en/baker/e2_x1] Oh my god! Stop!
 [en/dress_owner/e2_x2] No, no! Bad dog!
 [en/wine_seller/e2_x3] Get out of here! Now!

@@ -18,6 +18,7 @@ extends RefCounted
 ##   e7p_baseball_manuel   "Jugué al béisbol con Manuel."
 ## The player, asking for more (no sides):
 ##   e7p_more_rodilla      "Cuénteme más sobre su rodilla."       (_mores_, _moreitch_)
+##   e7p_usmore_rodilla    "Cuéntenos más sobre su rodilla."     in the exam room, with Juan (us_id)
 ##   e7p_why_rodilla       "¿Sabe por qué le duele la rodilla?"   (_whys_, _whyitch_)
 ## Juan:
 ##   e7p_q_rodilla_r       "¿Le duele la rodilla derecha?"  checking with the patient (usted)
@@ -188,6 +189,12 @@ static func _complaint_id(c: Dictionary, one: String, many: String, itch: String
 	return "e7p_%s_%s" % [one, c["part"]] + ("_" + c["side"] if c.get("side", "") != "" else "")
 
 
+## A question of the player's as asked in the exam room, for Juan too:
+## "Cuéntenos más..." for "Cuénteme más...". The others don't change.
+static func us_id(question: String) -> String:
+	return question.replace("e7p_more", "e7p_usmore")
+
+
 static func text(lang: String, id: String) -> String:
 	if not id.begins_with("e7p_"):
 		return ""
@@ -234,14 +241,16 @@ static func text(lang: String, id: String) -> String:
 				"qitch":
 					return ("¿Le pican %s?" % it[0]) if es else ("Do your %s itch?" % it[1])
 			return ("Llama a la persona que tiene picazón en %s." % it[0]) if es else ("Call the person whose %s itch." % it[1])
-		"more", "mores", "moreitch":
+		"more", "mores", "moreitch", "usmore", "usmores", "usmoreitch":
+			var us := kind.begins_with("us")
+			kind = kind.trim_prefix("us")
 			var table: Dictionary = {"more": PARTS, "mores": PLURAL, "moreitch": ITCHY}[kind]
 			if not table.has(bits[1]):
 				return ""
 			if not es:
-				return "Tell me more about your %s." % table[bits[1]][1]
+				return "Tell %s more about your %s." % ["us" if us else "me", table[bits[1]][1]]
 			var noun: String = table[bits[1]][0].get_slice(" ", 1)
-			return "Cuénteme más sobre %s %s." % ["su" if kind == "more" else "sus", noun]
+			return "%s más sobre %s %s." % ["Cuéntenos" if us else "Cuénteme", "su" if kind == "more" else "sus", noun]
 		"why":
 			if not PARTS.has(bits[1]):
 				return ""

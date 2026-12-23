@@ -249,11 +249,20 @@ func _draw_scan(pts: PackedVector2Array) -> void:
 			draw_colored_polygon(piece, Color(scan_color, band[1]))
 
 
+## With a photo up already, the new one fades in over it.
 func show_photo(p: Dictionary, secs := 0.35) -> void:
+	var old: Photo = null
+	if _photo.modulate.a > 0.0:
+		old = _photo
+		_photo = Photo.new()
+		_photo.modulate.a = 0.0
+		old.add_sibling(_photo)
 	_photo.show_picture(p)
 	var t := create_tween()
 	t.tween_property(_photo, "modulate:a", 1.0, secs)
 	await t.finished
+	if old:
+		old.queue_free()
 
 
 func hide_photo(secs := 0.35) -> void:
@@ -363,13 +372,19 @@ class Photo:
 	var _place: Texture2D
 	var _figure: Texture2D
 	var _wide := 0.0  # how much of the picture's width shows
+	var _whole: Texture2D  # a finished picture, the paper's shape, instead of the two
 
 	func _ready() -> void:
 		texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
 
 	## p: {place, figure, wide (a figure too wide for the paper's shape: this
-	## much of the picture shows, so the photo is less tall; 0: fills the paper)}
+	## much of the picture shows, so the photo is less tall; 0: fills the paper)},
+	## or {whole: a finished picture's path under DIR} (Carlos's).
 	func show_picture(p: Dictionary) -> void:
+		_whole = load(DIR + p["whole"] + ".png") if p.has("whole") else null
+		if _whole:
+			queue_redraw()
+			return
 		_place = load(DIR + "places/%s.png" % p["place"])
 		_figure = load(DIR + "figures/%s.png" % p["figure"])
 		var inner := PHOTO.size - Vector2.ONE * PHOTO_BORDER * 2.0
@@ -377,6 +392,13 @@ class Photo:
 		queue_redraw()
 
 	func _draw() -> void:
+		if _whole:
+			draw_rect(Rect2(14, 38, BOARD.x - 28, BOARD.y - 52), Color.WHITE)
+			draw_rect(Rect2(PHOTO.position + Vector2(3, 4), PHOTO.size), Color(0, 0, 0, 0.25))
+			draw_rect(PHOTO, Color(0.99, 0.99, 0.97))
+			draw_rect(PHOTO, Color(0.55, 0.55, 0.55), false, 1.5)
+			draw_texture_rect(_whole, PHOTO.grow(-PHOTO_BORDER), false)
+			return
 		if _place == null:
 			return
 		draw_rect(Rect2(14, 38, BOARD.x - 28, BOARD.y - 52), Color.WHITE)  # over the bodies
