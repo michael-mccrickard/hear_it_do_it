@@ -1180,7 +1180,6 @@
 [es/juan/e7_j_ayay] ¡Ay, ay, ay!
 [es/juan/e7_bd] Buenos días.
 [es/juan/e7_bt] Buenas tardes.
-[es/juan/e7_laugh] ¡Ja, ja, ja!
 [es/juan/e7_j_sit] Siéntese, por favor.
 [es/juan/e7_j_please] Por favor,
 [es/juan/e7_j_last] Haz pasar a la última persona.
@@ -3189,7 +3188,6 @@
 [en/juan/e7_j_ayay] Oh, dear, oh, dear!
 [en/juan/e7_bd] Good morning.
 [en/juan/e7_bt] Good afternoon.
-[en/juan/e7_laugh] Ha, ha, ha!
 [en/juan/e7_j_sit] Have a seat, please.
 [en/juan/e7_j_please] Please
 [en/juan/e7_j_last] Send the last person in.

@@ -315,6 +315,17 @@ func drawn_height(pose_id: String) -> float:
 	return h
 
 
+## How tall `head` on `body` is drawn, feet to the top of the head, in body
+## canvas px (0 if the NPC doesn't have them).
+func head_height(head: String, body := "Neutral") -> float:
+	var tex := head_texture(head)
+	var b := pose_texture(body, false)
+	if tex == null or b == null:
+		return 0.0
+	return feet_y() - (b.get_height() / 2.0 + head_offset(head, body).y \
+		+ (_used(tex).position.y - tex.get_height() / 2.0) * head_scale(head, body))
+
+
 ## How tall a pose looks, the top of the head to the bottom of the pose's
 ## own art, in body canvas px (drawn_height measures to the standing feet,
 ## which a seated pose doesn't reach on every NPC's canvas).

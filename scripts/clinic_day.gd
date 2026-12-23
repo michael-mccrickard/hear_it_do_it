@@ -81,6 +81,9 @@ signal _solved
 @export var photo_hold_s := 1.4
 ## How long each of Carlos's photos stays after its line.
 @export var carlos_photo_s := 2.0
+## How loud the guitar under Carlos's story is, and its fade at the very end.
+@export var guitar_db := -20.0
+@export var guitar_fade_s := 3.0
 ## The pause between one line and the next, whoever says them, and around a
 ## change of pose (Juan turning, a patient sitting down): _settle.
 @export var beat_s := 1.0
@@ -99,11 +102,15 @@ const BESIDE_JUAN := ClinicRoom.JUAN_SPOT + Vector2(285, 22)
 ## How tall each patient is next to the others and Juan, standing and seated,
 ## in both rooms (1 if not listed: as tall as Juan).
 const STATURE := {"jorge": 0.93, "rosa": 0.95}
-## Their standing poses stay within these heights, times the standing-still one
-## (NpcFigure.even).
+## Their standing poses stay within these heights, times the standing-still one,
+## and the walking profile is exactly as tall as that (NpcFigure.even).
 const EVEN := [0.96, 1.0]
 ## Every patient's face until they've been seen (_Patient.set_mood).
 const UNWELL := "sad"
+## The scanner over Carlos's heart: idle_3 over the first half, idle_2 the second.
+const SCAN_S := 2.8
+## The music under Carlos's story.
+const GUITAR := "res://audio/music/spanish_guitar.mp3"
 ## Supply tiles in the bar.
 const TILE := Vector2(96, 84)
 
@@ -121,6 +128,7 @@ var _wants := Callable()   # (who) -> whether a click on them is an answer in th
 var _seats: Array = []     # seat index -> who ("" = free)
 var _canela: Sprite2D
 var _exam: ClinicExam     # the exam room, while a patient is in it
+var _guitar: AudioStreamPlayer
 var _doorway: Node2D      # whoever is inside the exam-room door (ClinicRoom.DOORWAY)
 var _now := 0.0           # this act's clock (s)
 var _still_since := -10.0 # when the last line or change of pose ended (_mark)
@@ -226,6 +234,7 @@ func _run() -> void:
 		if not ok or not is_inside_tree():
 			return
 	if is_inside_tree() and e7.phase == "done":
+		_stop_guitar()
 		await Episode.end_episode(_dialog)
 
 
@@ -240,6 +249,7 @@ func _wave() -> bool:
 		_juan.set_pose("waving")
 		if not await _say(e7.JUAN, [[e7.J_HELLO]], "introducing"):
 			return false
+		_juan.set_pose("happy")
 		if not await _say(e7.JUAN, [[e7.J_CLINIC], [e7.J_HELP]]):
 			return false
 		_juan.set_pose("waiting")
@@ -290,10 +300,9 @@ func _intake(p: Dictionary, seat: int) -> bool:
 	if not await _locate(who, p["first"], turns):
 		return false
 	if demo:
-		_juan.set_pose("happy")
+		_juan.set_pose("waiting")
 		if not await _say(e7.JUAN, [[e7.J_GOOD], [e7.J_YOU]]):
 			return false
-		_juan.set_pose("waiting")
 		e7.shown = true
 	if not await _ask_more(who, p["first"]):
 		return false
@@ -615,6 +624,9 @@ func _show_photo(who: String, r: Dictionary) -> bool:
 	_chart.lit = true
 	Sfx.play(self, Sfx.ACTIVATE)
 	await _chart.show_photo(r["photo"])
+	# Stress or overwork: they say it again, about the photo.
+	if Episode7Story.from_work(r["answer"]) and not await _say(who, [[r["answer"]]]):
+		return false
 	if not await _wait(photo_turn_s):
 		return false
 	_exam.face_board(true)
@@ -895,15 +907,13 @@ func _rosa_and_canela() -> bool:
 	if not await _say(e7.JUAN, [[e7.J_VET]]):
 		return false
 	rosa.set_mood("laughing")
-	_juan.set_pose("laughing")
+	_juan.set_pose("happy")
 	if not await _say("rosa", [[e7.LAUGH]]):
 		return false
-	if not await _say(e7.JUAN, [[e7.LAUGH]]):
-		return false
-	_juan.set_pose("waiting")
 	rosa.set_mood("happy")
 	if not await _give(["venda"], [e7.J_ROSA], rosa.hold):
 		return false
+	_juan.set_pose("waiting")
 	if not await _say("rosa", [[e7.THANKS_DOC]]):
 		return false
 	if not await _wait(desk_pause_s):
@@ -921,16 +931,21 @@ func _rosa_and_canela() -> bool:
 
 func _carlos() -> bool:
 	room.clock_minutes = Episode7Story.clock_at("close")
+	# Tired at the end of the day, until Carlos gets to the desk.
+	_juan.set_face("Tired", "TalkTired")
 	await _wait(0.5)
 	_juan.set_pose("waving")
+	_juan.set_face("Tired", "TalkTired")
 	if not await _say(e7.JUAN, [[e7.J_CLOSE]]):
 		return false
 	_juan.set_pose("waiting")
+	_juan.set_face("Tired", "TalkTired")
 	await _wait(1.2)
 	var carlos := _add_patient("wine_seller")
 	carlos.set_mood("sad")
 	if not await _come_in(carlos):
 		return false
+	_juan.set_pose("waiting")
 	_light_chart("wine_seller")
 	if not await _wait(desk_pause_s):
 		return false
@@ -985,7 +1000,9 @@ func _carlos() -> bool:
 	_mark()
 	if not await _say(e7.JUAN, [[e7.J_HMM]]):
 		return false
-	await _chart.scan("pecho")
+	Sfx.play(self, Sfx.IDLE_3)
+	get_tree().create_timer(SCAN_S / 2.0).timeout.connect(func(): Sfx.play(self, Sfx.IDLE_2))
+	await _chart.scan("pecho", SCAN_S)
 	if not is_inside_tree():
 		return false
 	_chart.show_status(UiText.t("e7_chart_heart_ok", Episode.language), UiText.t("e7_chart_heart_ok", Episode.l1()))
@@ -1010,6 +1027,12 @@ func _carlos() -> bool:
 	_mark()
 	if not await _say(e7.JUAN, [[e7.J_AYAY]]):
 		return false
+	# Back to Carlos, as his heart breaks.
+	if not await _settle():
+		return false
+	_exam.face_player(false)
+	if not await _wait(beat_s):
+		return false
 	_broken_heart(ClinicExam.PATIENT_FEET + Vector2(10, -ClinicExam.PATIENT_HEIGHT - 85))
 	if not await _wait(2.4):
 		return false
@@ -1022,6 +1045,9 @@ func _carlos() -> bool:
 ## which stays up carlos_photo_s after the line. He's sad, and angry while it's
 ## about Gabriel. The last photo stays.
 func _carlos_photos(carlos: _Patient) -> bool:
+	if not await _settle():
+		return false
+	_play_guitar()
 	if not await _say("wine_seller", [[e7.CARLOS_PHOTOS]]):
 		return false
 	_chart.show_status(UiText.t("e7_chart_photo", Episode.language), UiText.t("e7_chart_photo", Episode.l1()))
@@ -1046,6 +1072,27 @@ func _carlos_photos(carlos: _Patient) -> bool:
 			return false
 	_chart.lit = false
 	return true
+
+
+## Plays until the episode's end (_run fades it out), or until the player leaves.
+func _play_guitar() -> void:
+	if not ResourceLoader.exists(GUITAR):
+		push_warning("Missing music: " + GUITAR)
+		return
+	_guitar = AudioStreamPlayer.new()
+	_guitar.stream = load(GUITAR)
+	_guitar.volume_db = guitar_db
+	_guitar.finished.connect(_guitar.play)  # again, if the story outlasts it
+	add_child(_guitar)
+	_guitar.play()
+
+
+func _stop_guitar() -> void:
+	if _guitar:
+		var t := create_tween()
+		t.tween_property(_guitar, "volume_db", -60.0, guitar_fade_s).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+		t.tween_callback(_guitar.queue_free)
+		_guitar = null
 
 
 ## A heart with its middle at `top` that cracks in two and falls apart.
@@ -1075,6 +1122,8 @@ func _broken_heart(top: Vector2) -> void:
 		var t := poly.create_tween()
 		t.tween_property(poly, "scale", Vector2.ONE * s, 0.3).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 		t.tween_interval(0.6)
+		if i == 0:
+			t.tween_callback(Sfx.play.bind(self, Sfx.BREAK))
 		var dir := -1.0 if i == 0 else 1.0
 		t.set_parallel()
 		t.tween_property(poly, "position", top + Vector2(dir * 12, 10), 1.0).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
@@ -1520,6 +1569,7 @@ class _Patient:
 		under.queue_free()
 
 	func _pose_figure(p: String, left: bool) -> void:
+		_figure.even_face = "Sad" if mood == "sad" else ""
 		_figure.set_flipped(left, true)
 		_figure.set_pose(p, true)
 		if p != "reading":  # the moods are front faces

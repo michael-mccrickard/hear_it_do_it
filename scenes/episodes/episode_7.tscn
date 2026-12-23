@@ -1,8 +1,8 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://b3iw8sf01ap6u"]
 
-[ext_resource type="Script" path="res://scripts/episodes/episode_7.gd" id="1_story"]
+[ext_resource type="Script" uid="uid://dtxjby2t66mlf" path="res://scripts/episodes/episode_7.gd" id="1_story"]
 
-[node name="Ep7" type="Node"]
+[node name="Ep7" type="Node" unique_id=2011175226]
 script = ExtResource("1_story")
 debug_commands = "EPISODE 7 debug keys (the clinic)
 1  the morning, from Juan's hello

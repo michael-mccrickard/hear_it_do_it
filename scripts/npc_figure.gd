@@ -63,6 +63,10 @@ signal _talking_stopped
 ## 5% taller than his front). []: every pose as its art is. Set it before the
 ## figure is added to the tree.
 var even: Array = []
+## With `even`: the standing profile ("reading") is drawn exactly as tall as the
+## front view with this head ("Sad"; "": the "waiting" pose's own), so turning to
+## walk and back doesn't change their height. Set it before the pose.
+var even_face := ""
 
 var pose := ""
 ## True while facing left, mirrored from the art (see set_flipped).
@@ -389,6 +393,9 @@ func _even_scale() -> float:
 	var full := _data.drawn_height("waiting")
 	if h <= 0.0 or full <= 0.0:
 		return 1.0
+	if pose == "reading":
+		var front := _data.head_height(even_face) if even_face != "" else 0.0
+		return (front if front > 0.0 else full) / h
 	return clampf(h / full, even[0], even[1]) * full / h
 
 

@@ -1820,5 +1820,285 @@
   "voice_settings": {
    "stability": 0.0
   }
+ },
+ "es/you/e7_que": {
+  "voice_settings": {
+   "speed": 0.88
+  }
+ },
+ "es/you/e7_que_paso": {
+  "voice_settings": {
+   "speed": 0.88
+  }
+ },
+ "es/you/e7_you_cat": {
+  "voice_settings": {
+   "speed": 0.88
+  }
+ },
+ "es/you/e7_you_monkey": {
+  "voice_settings": {
+   "speed": 0.88
+  }
+ },
+ "es/you/e7_you_squirrel": {
+  "voice_settings": {
+   "speed": 0.88
+  }
+ },
+ "es/you/e7p_more_brazo": {
+  "voice_settings": {
+   "speed": 0.88
+  }
+ },
+ "es/you/e7p_more_cabeza": {
+  "voice_settings": {
+   "speed": 0.88
+  }
+ },
+ "es/you/e7p_more_codo": {
+  "voice_settings": {
+   "speed": 0.88
+  }
+ },
+ "es/you/e7p_more_cuello": {
+  "voice_settings": {
+   "speed": 0.88
+  }
+ },
+ "es/you/e7p_more_espalda": {
+  "voice_settings": {
+   "speed": 0.88
+  }
+ },
+ "es/you/e7p_more_estomago": {
+  "voice_settings": {
+   "speed": 0.88
+  }
+ },
+ "es/you/e7p_more_hombro": {
+  "voice_settings": {
+   "speed": 0.88
+  }
+ },
+ "es/you/e7p_more_mano": {
+  "voice_settings": {
+   "speed": 0.88
+  }
+ },
+ "es/you/e7p_more_nariz": {
+  "voice_settings": {
+   "speed": 0.88
+  }
+ },
+ "es/you/e7p_more_oido": {
+  "voice_settings": {
+   "speed": 0.88
+  }
+ },
+ "es/you/e7p_more_pie": {
+  "voice_settings": {
+   "speed": 0.88
+  }
+ },
+ "es/you/e7p_more_pierna": {
+  "voice_settings": {
+   "speed": 0.88
+  }
+ },
+ "es/you/e7p_more_rodilla": {
+  "voice_settings": {
+   "speed": 0.88
+  }
+ },
+ "es/you/e7p_moreitch_ojo": {
+  "voice_settings": {
+   "speed": 0.88
+  }
+ },
+ "es/you/e7p_mores_pie": {
+  "voice_settings": {
+   "speed": 0.88
+  }
+ },
+ "es/you/e7p_mores_pulmones": {
+  "voice_settings": {
+   "speed": 0.88
+  }
+ },
+ "es/you/e7p_mores_rodilla": {
+  "voice_settings": {
+   "speed": 0.88
+  }
+ },
+ "es/you/e7p_usmore_brazo": {
+  "voice_settings": {
+   "speed": 0.88
+  }
+ },
+ "es/you/e7p_usmore_cabeza": {
+  "voice_settings": {
+   "speed": 0.88
+  }
+ },
+ "es/you/e7p_usmore_codo": {
+  "voice_settings": {
+   "speed": 0.88
+  }
+ },
+ "es/you/e7p_usmore_cuello": {
+  "voice_settings": {
+   "speed": 0.88
+  }
+ },
+ "es/you/e7p_usmore_espalda": {
+  "voice_settings": {
+   "speed": 0.88
+  }
+ },
+ "es/you/e7p_usmore_estomago": {
+  "voice_settings": {
+   "speed": 0.88
+  }
+ },
+ "es/you/e7p_usmore_hombro": {
+  "voice_settings": {
+   "speed": 0.88
+  }
+ },
+ "es/you/e7p_usmore_mano": {
+  "voice_settings": {
+   "speed": 0.88
+  }
+ },
+ "es/you/e7p_usmore_nariz": {
+  "voice_settings": {
+   "speed": 0.88
+  }
+ },
+ "es/you/e7p_usmore_oido": {
+  "voice_settings": {
+   "speed": 0.88
+  }
+ },
+ "es/you/e7p_usmore_pie": {
+  "voice_settings": {
+   "speed": 0.88
+  }
+ },
+ "es/you/e7p_usmore_pierna": {
+  "voice_settings": {
+   "speed": 0.88
+  }
+ },
+ "es/you/e7p_usmore_rodilla": {
+  "voice_settings": {
+   "speed": 0.88
+  }
+ },
+ "es/you/e7p_usmoreitch_ojo": {
+  "voice_settings": {
+   "speed": 0.88
+  }
+ },
+ "es/you/e7p_usmores_pie": {
+  "voice_settings": {
+   "speed": 0.88
+  }
+ },
+ "es/you/e7p_usmores_pulmones": {
+  "voice_settings": {
+   "speed": 0.88
+  }
+ },
+ "es/you/e7p_usmores_rodilla": {
+  "voice_settings": {
+   "speed": 0.88
+  }
+ },
+ "es/you/e7p_why_brazo": {
+  "voice_settings": {
+   "speed": 0.88
+  }
+ },
+ "es/you/e7p_why_cabeza": {
+  "voice_settings": {
+   "speed": 0.88
+  }
+ },
+ "es/you/e7p_why_codo": {
+  "voice_settings": {
+   "speed": 0.88
+  }
+ },
+ "es/you/e7p_why_cuello": {
+  "voice_settings": {
+   "speed": 0.88
+  }
+ },
+ "es/you/e7p_why_espalda": {
+  "voice_settings": {
+   "speed": 0.88
+  }
+ },
+ "es/you/e7p_why_estomago": {
+  "voice_settings": {
+   "speed": 0.88
+  }
+ },
+ "es/you/e7p_why_hombro": {
+  "voice_settings": {
+   "speed": 0.88
+  }
+ },
+ "es/you/e7p_why_mano": {
+  "voice_settings": {
+   "speed": 0.88
+  }
+ },
+ "es/you/e7p_why_nariz": {
+  "voice_settings": {
+   "speed": 0.88
+  }
+ },
+ "es/you/e7p_why_oido": {
+  "voice_settings": {
+   "speed": 0.88
+  }
+ },
+ "es/you/e7p_why_pie": {
+  "voice_settings": {
+   "speed": 0.88
+  }
+ },
+ "es/you/e7p_why_pierna": {
+  "voice_settings": {
+   "speed": 0.88
+  }
+ },
+ "es/you/e7p_why_rodilla": {
+  "voice_settings": {
+   "speed": 0.88
+  }
+ },
+ "es/you/e7p_whyitch_ojo": {
+  "voice_settings": {
+   "speed": 0.88
+  }
+ },
+ "es/you/e7p_whys_pie": {
+  "voice_settings": {
+   "speed": 0.88
+  }
+ },
+ "es/you/e7p_whys_pulmones": {
+  "voice_settings": {
+   "speed": 0.88
+  }
+ },
+ "es/you/e7p_whys_rodilla": {
+  "voice_settings": {
+   "speed": 0.88
+  }
  }
 }

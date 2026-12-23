@@ -346,7 +346,7 @@ func place_component(place_id: String, place: Node) -> Node:
 func speaker_lines() -> Dictionary:
 	var juan: Array = [NOTE_LINE, J_HELLO, J_CLINIC, J_HELP, WHATS_WRONG, J_LOOK, J_GOOD, J_YOU,
 		J_COME_IN, J_NOT_THAT, J_LUNCH, J_VET, J_ROSA, J_CLOSE, J_HMM, J_HEART_OK, J_LOVE, J_AYAY,
-		MORNING_HI, AFTERNOON_HI, LAUGH, J_SIT, J_PLEASE, J_LAST] + J_MORE + J_SEE
+		MORNING_HI, AFTERNOON_HI, J_SIT, J_PLEASE, J_LAST] + J_MORE + J_SEE
 	juan.append_array(ANSWERS.keys() + [Q_WHERE, Q_PETS] + PETS.keys().map(func(x): return Q_HAD + pet_of(x)) + SPORT_RX.values() + [RX_MEDICINE, RX_DROPS])
 	for kind in EXCHANGE:
 		juan.append_array(EXCHANGE[kind]["rx"].filter(func(x): return x != ""))
@@ -553,6 +553,12 @@ func _draw_fever(answer: String) -> String:
 		for n in chances[i]:
 			bag.append(FEVERS[i])
 	return pick(bag)
+
+
+## Whether a complaint came from stress or overwork: the patient says so again
+## when they show its photo.
+static func from_work(answer: String) -> bool:
+	return answer.begins_with("e7p_work_") or answer.begins_with("e7_stress_")
 
 
 ## The place in the photo of complaint `r`, if the patient hasn't said it: only
