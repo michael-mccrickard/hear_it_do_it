@@ -11,20 +11,28 @@ extends Node2D
 ##   SEATS        each chair's spot: the seated patient's feet
 ##   DESK_SPOT    the feet of whoever stands at the desk (behind it)
 ##   DOOR_SPOT    the exam-room door, where patients go in and come out
+##   INSIDE_SPOT  just inside it, out of sight
 ##   JUAN_SPOT    where Juan waits, beside the door
 ##   ENTRANCE     off the left edge, where patients come in and leave
 
 const WALL_BOTTOM := 452.0
-const SEAT_XS := [20.0, 220.0, 420.0, 620.0]
+const SEAT_XS := [0.0, 200.0, 400.0, 600.0]
 const SEAT_FEET_Y := 690.0
 const CHAIR_SCALE := 1.875
-const DESK_SPOT := Vector2(834, 712)
-const DOOR_SPOT := Vector2(680, 454)
-const JUAN_SPOT := Vector2(520, 470)
-const ENTRANCE := Vector2(-140, 700)
+const DESK_SPOT := Vector2(834, 735)
+## The floor's front edge, for how big people are drawn (ClinicDay.height_at).
+const FRONT_Y := 712.0
+const DOOR_SPOT := Vector2(672, 454)
+## Out of sight inside the exam room, past the door frame's right side.
+const INSIDE_SPOT := Vector2(790, 448)
+const JUAN_SPOT := Vector2(500, 470)
+const ENTRANCE := Vector2(-140, 723)
 ## The exam-room door, in its frame; open, it's a picture over the closed one.
 const DOOR_RECT := Rect2(592, 150, 126, WALL_BOTTOM - 150)
 const DOOR_OPEN_ART := "res://art/Buildings/clinic_exam_door.png"
+## What shows through the open door: whoever is inside it is cut off at the
+## frame (ClinicDay's doorway).
+const DOORWAY := Rect2(500, 142, 218, 318)
 ## The desk's front panel (Desk draws it).
 const DESK_RECT := Rect2(730, 575, 562, 160)
 

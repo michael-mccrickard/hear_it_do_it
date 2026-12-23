@@ -1284,6 +1284,80 @@
 [es/juan/e7p_givecomma_f_gotas] Dale las gotas,
 [es/juan/e7p_item_gotas] las gotas
 [es/juan/e7p_itemfin_gotas] y las gotas.
+[es/juan/e7_fever] Tiene fiebre.
+[es/juan/e7_fever_slight] Tiene un poco de fiebre.
+[es/juan/e7_fever_none] No tiene fiebre.
+[es/juan/e7_q_photo] ¿Dónde fue esto?
+[es/juan/e7_rx_petrest_cat] Asegúrese de que su gata descanse lo suficiente.
+[es/juan/e7_rx_peteasy_cat] No sea tan dura con su gata.
+[es/juan/e7_rx_petlove_cat] Dele más cariño a su gata.
+[es/juan/e7_rx_petrest_monkey] Asegúrese de que su mono descanse lo suficiente.
+[es/juan/e7_rx_peteasy_monkey] No sea tan dura con su mono.
+[es/juan/e7_rx_petlove_monkey] Dele más cariño a su mono.
+[es/juan/e7_rx_petrest_squirrel] Asegúrese de que su ardilla descanse lo suficiente.
+[es/juan/e7_rx_peteasy_squirrel] No sea tan dura con su ardilla.
+[es/juan/e7_rx_petlove_squirrel] Dele más cariño a su ardilla.
+[es/juan/e7p_rx_jorge_medicine] OK, Jorge. Tome su medicina.
+[es/juan/e7p_rx_jorge_floors] OK, Jorge. Tenga cuidado con los pisos resbalosos.
+[es/juan/e7p_rx_jorge_shoes] OK, Jorge. Use zapatos con buen agarre.
+[es/juan/e7p_rx_jorge_fluids] OK, Jorge. Beba muchos líquidos.
+[es/juan/e7p_rx_jorge_rest] OK, Jorge. Descanse mucho.
+[es/juan/e7p_rx_jorge_sleep] OK, Jorge. Descanse más.
+[es/juan/e7p_rx_jorge_yoga] OK, Jorge. Pruebe el yoga.
+[es/juan/e7p_rx_jorge_soccer] OK, Jorge. Menos fútbol.
+[es/juan/e7p_rx_jorge_baseball] OK, Jorge. Menos béisbol.
+[es/juan/e7p_rx_jorge_stretch] OK, Jorge. Estírese antes de jugar.
+[es/juan/e7p_rx_isabella_medicine] OK, Isabella. Tome su medicina.
+[es/juan/e7p_rx_isabella_floors] OK, Isabella. Tenga cuidado con los pisos resbalosos.
+[es/juan/e7p_rx_isabella_shoes] OK, Isabella. Use zapatos con buen agarre.
+[es/juan/e7p_rx_isabella_fluids] OK, Isabella. Beba muchos líquidos.
+[es/juan/e7p_rx_isabella_rest] OK, Isabella. Descanse mucho.
+[es/juan/e7p_rx_isabella_sleep] OK, Isabella. Descanse más.
+[es/juan/e7p_rx_isabella_yoga] OK, Isabella. Pruebe el yoga.
+[es/juan/e7p_rx_isabella_exercise] OK, Isabella. Haga más ejercicio.
+[es/juan/e7p_rx_isabella_petrest_cat] OK, Isabella. Asegúrese de que su gata descanse lo suficiente.
+[es/juan/e7p_rx_isabella_peteasy_cat] OK, Isabella. No sea tan dura con su gata.
+[es/juan/e7p_rx_isabella_petlove_cat] OK, Isabella. Dele más cariño a su gata.
+[es/juan/e7p_rx_isabella_petrest_monkey] OK, Isabella. Asegúrese de que su mono descanse lo suficiente.
+[es/juan/e7p_rx_isabella_peteasy_monkey] OK, Isabella. No sea tan dura con su mono.
+[es/juan/e7p_rx_isabella_petlove_monkey] OK, Isabella. Dele más cariño a su mono.
+[es/juan/e7p_rx_isabella_petrest_squirrel] OK, Isabella. Asegúrese de que su ardilla descanse lo suficiente.
+[es/juan/e7p_rx_isabella_peteasy_squirrel] OK, Isabella. No sea tan dura con su ardilla.
+[es/juan/e7p_rx_isabella_petlove_squirrel] OK, Isabella. Dele más cariño a su ardilla.
+[es/juan/e7p_rx_lucia_medicine] OK, Lucía. Tome su medicina.
+[es/juan/e7p_rx_lucia_floors] OK, Lucía. Tenga cuidado con los pisos resbalosos.
+[es/juan/e7p_rx_lucia_shoes] OK, Lucía. Use zapatos con buen agarre.
+[es/juan/e7p_rx_lucia_fluids] OK, Lucía. Beba muchos líquidos.
+[es/juan/e7p_rx_lucia_rest] OK, Lucía. Descanse mucho.
+[es/juan/e7p_rx_lucia_sleep] OK, Lucía. Descanse más.
+[es/juan/e7p_rx_lucia_yoga] OK, Lucía. Pruebe el yoga.
+[es/juan/e7p_rx_lucia_exercise] OK, Lucía. Haga más ejercicio.
+[es/juan/e7p_rx_baker_medicine] OK, Gabriel. Tome su medicina.
+[es/juan/e7p_rx_baker_floors] OK, Gabriel. Tenga cuidado con los pisos resbalosos.
+[es/juan/e7p_rx_baker_shoes] OK, Gabriel. Use zapatos con buen agarre.
+[es/juan/e7p_rx_baker_fluids] OK, Gabriel. Beba muchos líquidos.
+[es/juan/e7p_rx_baker_rest] OK, Gabriel. Descanse mucho.
+[es/juan/e7p_rx_baker_sleep] OK, Gabriel. Descanse más.
+[es/juan/e7p_rx_baker_yoga] OK, Gabriel. Pruebe el yoga.
+[es/juan/e7p_rx_baker_soccer] OK, Gabriel. Menos fútbol.
+[es/juan/e7p_rx_baker_baseball] OK, Gabriel. Menos béisbol.
+[es/juan/e7p_rx_baker_stretch] OK, Gabriel. Estírese antes de jugar.
+[es/juan/e7p_rx_dress_owner_medicine] OK, Julia. Tome su medicina.
+[es/juan/e7p_rx_dress_owner_floors] OK, Julia. Tenga cuidado con los pisos resbalosos.
+[es/juan/e7p_rx_dress_owner_shoes] OK, Julia. Use zapatos con buen agarre.
+[es/juan/e7p_rx_dress_owner_fluids] OK, Julia. Beba muchos líquidos.
+[es/juan/e7p_rx_dress_owner_rest] OK, Julia. Descanse mucho.
+[es/juan/e7p_rx_dress_owner_sleep] OK, Julia. Descanse más.
+[es/juan/e7p_rx_dress_owner_yoga] OK, Julia. Pruebe el yoga.
+[es/juan/e7p_rx_dress_owner_exercise] OK, Julia. Haga más ejercicio.
+[es/juan/e7p_rx_manuel_medicine] OK, Manuel. Tome su medicina.
+[es/juan/e7p_rx_manuel_floors] OK, Manuel. Tenga cuidado con los pisos resbalosos.
+[es/juan/e7p_rx_manuel_shoes] OK, Manuel. Use zapatos con buen agarre.
+[es/juan/e7p_rx_manuel_fluids] OK, Manuel. Beba muchos líquidos.
+[es/juan/e7p_rx_manuel_rest] OK, Manuel. Descanse mucho.
+[es/juan/e7p_rx_manuel_sleep] OK, Manuel. Descanse más.
+[es/juan/e7p_rx_manuel_yoga] OK, Manuel. Pruebe el yoga.
+[es/juan/e7p_rx_manuel_exercise] OK, Manuel. Haga más ejercicio.
 [es/juan/e7p_q_rodilla] ¿Le duele la rodilla?
 [es/juan/e7p_who_rodilla] Llama a la persona que tiene dolor en la rodilla.
 [es/juan/e7p_q_rodilla_r] ¿Le duele la rodilla derecha?
@@ -1463,6 +1537,13 @@
 [es/jorge/e7_a_yes] Sí.
 [es/jorge/e7_a_no] No.
 [es/jorge/e7_a_kind] Más o menos.
+[es/jorge/e7p_at_stand] En el puesto de frutas.
+[es/jorge/e7p_at_post] En la oficina de correos.
+[es/jorge/e7p_at_bakery] En la panadería.
+[es/jorge/e7p_at_cafe] En el café.
+[es/jorge/e7p_at_clothing] En la tienda de ropa.
+[es/jorge/e7p_at_drinks] En la tienda de bebidas.
+[es/jorge/e7p_at_park] En el parque.
 [es/jorge/e7_a_where_park] En el parque. El césped estaba mojado.
 [es/jorge/e7_a_where_stand] En el puesto de frutas. Había una cáscara de plátano.
 [es/jorge/e7_a_where_post] En la oficina de correos. El piso estaba mojado.
@@ -1545,6 +1626,14 @@
 [es/isabella/e7_a_yes] Sí.
 [es/isabella/e7_a_no] No.
 [es/isabella/e7_a_kind] Más o menos.
+[es/isabella/e7p_at_stand] En el puesto de frutas.
+[es/isabella/e7p_at_post] En la oficina de correos.
+[es/isabella/e7p_at_bakery] En la panadería.
+[es/isabella/e7p_at_cafe] En el café.
+[es/isabella/e7p_at_clothing] En la tienda de ropa.
+[es/isabella/e7p_at_drinks] En la tienda de bebidas.
+[es/isabella/e7p_at_park] En el parque.
+[es/isabella/e7p_at_garden] En mi jardín.
 [es/isabella/e7_a_where_park] En el parque. El césped estaba mojado.
 [es/isabella/e7_a_where_garden] En mi jardín. Me tropecé con una maceta.
 [es/isabella/e7_a_where_stand] En el puesto de frutas. Había una cáscara de plátano.
@@ -1631,6 +1720,14 @@
 [es/lucia/e7_a_yes] Sí.
 [es/lucia/e7_a_no] No.
 [es/lucia/e7_a_kind] Más o menos.
+[es/lucia/e7p_at_stand] En el puesto de frutas.
+[es/lucia/e7p_at_post] En la oficina de correos.
+[es/lucia/e7p_at_bakery] En la panadería.
+[es/lucia/e7p_at_cafe] En el café.
+[es/lucia/e7p_at_clothing] En la tienda de ropa.
+[es/lucia/e7p_at_drinks] En la tienda de bebidas.
+[es/lucia/e7p_at_park] En el parque.
+[es/lucia/e7p_at_office] En la oficina.
 [es/lucia/e7_a_where_park] En el parque. El césped estaba mojado.
 [es/lucia/e7_a_where_office] En la oficina. Me tropecé con una silla.
 [es/lucia/e7_a_where_stand] En el puesto de frutas. Había una cáscara de plátano.
@@ -1715,6 +1812,13 @@
 [es/baker/e7_a_yes] Sí.
 [es/baker/e7_a_no] No.
 [es/baker/e7_a_kind] Más o menos.
+[es/baker/e7p_at_stand] En el puesto de frutas.
+[es/baker/e7p_at_post] En la oficina de correos.
+[es/baker/e7p_at_bakery] En la panadería.
+[es/baker/e7p_at_cafe] En el café.
+[es/baker/e7p_at_clothing] En la tienda de ropa.
+[es/baker/e7p_at_drinks] En la tienda de bebidas.
+[es/baker/e7p_at_park] En el parque.
 [es/baker/e7_a_where_park] En el parque. El césped estaba mojado.
 [es/baker/e7_a_where_bakery] En la panadería. Había harina en el piso.
 [es/baker/e7_a_where_cafe] En el café. Había leche en el piso.
@@ -1783,6 +1887,13 @@
 [es/dress_owner/e7_a_yes] Sí.
 [es/dress_owner/e7_a_no] No.
 [es/dress_owner/e7_a_kind] Más o menos.
+[es/dress_owner/e7p_at_stand] En el puesto de frutas.
+[es/dress_owner/e7p_at_post] En la oficina de correos.
+[es/dress_owner/e7p_at_bakery] En la panadería.
+[es/dress_owner/e7p_at_cafe] En el café.
+[es/dress_owner/e7p_at_clothing] En la tienda de ropa.
+[es/dress_owner/e7p_at_drinks] En la tienda de bebidas.
+[es/dress_owner/e7p_at_park] En el parque.
 [es/dress_owner/e7_a_where_park] En el parque. El césped estaba mojado.
 [es/dress_owner/e7_a_where_clothing] En la tienda de ropa. Me tropecé con un zapato.
 [es/dress_owner/e7_a_where_cafe] En el café. Había leche en el piso.
@@ -1850,6 +1961,13 @@
 [es/manuel/e7_a_yes] Sí.
 [es/manuel/e7_a_no] No.
 [es/manuel/e7_a_kind] Más o menos.
+[es/manuel/e7p_at_stand] En el puesto de frutas.
+[es/manuel/e7p_at_post] En la oficina de correos.
+[es/manuel/e7p_at_bakery] En la panadería.
+[es/manuel/e7p_at_cafe] En el café.
+[es/manuel/e7p_at_clothing] En la tienda de ropa.
+[es/manuel/e7p_at_drinks] En la tienda de bebidas.
+[es/manuel/e7p_at_park] En el parque.
 [es/manuel/e7_a_where_park] En el parque. El césped estaba mojado.
 [es/manuel/e7_a_where_post] En la oficina de correos. El piso estaba mojado.
 [es/manuel/e7_a_where_stand] En el puesto de frutas. Había una cáscara de plátano.
@@ -3154,6 +3272,80 @@
 [en/juan/e7p_givecomma_f_gotas] Give her the drops,
 [en/juan/e7p_item_gotas] the drops
 [en/juan/e7p_itemfin_gotas] and the drops.
+[en/juan/e7_fever] You have a fever.
+[en/juan/e7_fever_slight] You have a slight fever.
+[en/juan/e7_fever_none] You don't have a fever.
+[en/juan/e7_q_photo] Where was this?
+[en/juan/e7_rx_petrest_cat] Make sure your cat gets enough rest.
+[en/juan/e7_rx_peteasy_cat] Go easy on your cat.
+[en/juan/e7_rx_petlove_cat] Give your cat more affection.
+[en/juan/e7_rx_petrest_monkey] Make sure your monkey gets enough rest.
+[en/juan/e7_rx_peteasy_monkey] Go easy on your monkey.
+[en/juan/e7_rx_petlove_monkey] Give your monkey more affection.
+[en/juan/e7_rx_petrest_squirrel] Make sure your squirrel gets enough rest.
+[en/juan/e7_rx_peteasy_squirrel] Go easy on your squirrel.
+[en/juan/e7_rx_petlove_squirrel] Give your squirrel more affection.
+[en/juan/e7p_rx_jorge_medicine] OK, Jorge. Take your medicine.
+[en/juan/e7p_rx_jorge_floors] OK, Jorge. Be careful on slippery floors.
+[en/juan/e7p_rx_jorge_shoes] OK, Jorge. Wear shoes with plenty of traction.
+[en/juan/e7p_rx_jorge_fluids] OK, Jorge. Drink plenty of fluids.
+[en/juan/e7p_rx_jorge_rest] OK, Jorge. Get lots of rest.
+[en/juan/e7p_rx_jorge_sleep] OK, Jorge. Get more rest.
+[en/juan/e7p_rx_jorge_yoga] OK, Jorge. Try some yoga.
+[en/juan/e7p_rx_jorge_soccer] OK, Jorge. Less soccer.
+[en/juan/e7p_rx_jorge_baseball] OK, Jorge. Less baseball.
+[en/juan/e7p_rx_jorge_stretch] OK, Jorge. Stretch before you play.
+[en/juan/e7p_rx_isabella_medicine] OK, Elizabeth. Take your medicine.
+[en/juan/e7p_rx_isabella_floors] OK, Elizabeth. Be careful on slippery floors.
+[en/juan/e7p_rx_isabella_shoes] OK, Elizabeth. Wear shoes with plenty of traction.
+[en/juan/e7p_rx_isabella_fluids] OK, Elizabeth. Drink plenty of fluids.
+[en/juan/e7p_rx_isabella_rest] OK, Elizabeth. Get lots of rest.
+[en/juan/e7p_rx_isabella_sleep] OK, Elizabeth. Get more rest.
+[en/juan/e7p_rx_isabella_yoga] OK, Elizabeth. Try some yoga.
+[en/juan/e7p_rx_isabella_exercise] OK, Elizabeth. Exercise more.
+[en/juan/e7p_rx_isabella_petrest_cat] OK, Elizabeth. Make sure your cat gets enough rest.
+[en/juan/e7p_rx_isabella_peteasy_cat] OK, Elizabeth. Go easy on your cat.
+[en/juan/e7p_rx_isabella_petlove_cat] OK, Elizabeth. Give your cat more affection.
+[en/juan/e7p_rx_isabella_petrest_monkey] OK, Elizabeth. Make sure your monkey gets enough rest.
+[en/juan/e7p_rx_isabella_peteasy_monkey] OK, Elizabeth. Go easy on your monkey.
+[en/juan/e7p_rx_isabella_petlove_monkey] OK, Elizabeth. Give your monkey more affection.
+[en/juan/e7p_rx_isabella_petrest_squirrel] OK, Elizabeth. Make sure your squirrel gets enough rest.
+[en/juan/e7p_rx_isabella_peteasy_squirrel] OK, Elizabeth. Go easy on your squirrel.
+[en/juan/e7p_rx_isabella_petlove_squirrel] OK, Elizabeth. Give your squirrel more affection.
+[en/juan/e7p_rx_lucia_medicine] OK, Lucy. Take your medicine.
+[en/juan/e7p_rx_lucia_floors] OK, Lucy. Be careful on slippery floors.
+[en/juan/e7p_rx_lucia_shoes] OK, Lucy. Wear shoes with plenty of traction.
+[en/juan/e7p_rx_lucia_fluids] OK, Lucy. Drink plenty of fluids.
+[en/juan/e7p_rx_lucia_rest] OK, Lucy. Get lots of rest.
+[en/juan/e7p_rx_lucia_sleep] OK, Lucy. Get more rest.
+[en/juan/e7p_rx_lucia_yoga] OK, Lucy. Try some yoga.
+[en/juan/e7p_rx_lucia_exercise] OK, Lucy. Exercise more.
+[en/juan/e7p_rx_baker_medicine] OK, Gabriel. Take your medicine.
+[en/juan/e7p_rx_baker_floors] OK, Gabriel. Be careful on slippery floors.
+[en/juan/e7p_rx_baker_shoes] OK, Gabriel. Wear shoes with plenty of traction.
+[en/juan/e7p_rx_baker_fluids] OK, Gabriel. Drink plenty of fluids.
+[en/juan/e7p_rx_baker_rest] OK, Gabriel. Get lots of rest.
+[en/juan/e7p_rx_baker_sleep] OK, Gabriel. Get more rest.
+[en/juan/e7p_rx_baker_yoga] OK, Gabriel. Try some yoga.
+[en/juan/e7p_rx_baker_soccer] OK, Gabriel. Less soccer.
+[en/juan/e7p_rx_baker_baseball] OK, Gabriel. Less baseball.
+[en/juan/e7p_rx_baker_stretch] OK, Gabriel. Stretch before you play.
+[en/juan/e7p_rx_dress_owner_medicine] OK, Julia. Take your medicine.
+[en/juan/e7p_rx_dress_owner_floors] OK, Julia. Be careful on slippery floors.
+[en/juan/e7p_rx_dress_owner_shoes] OK, Julia. Wear shoes with plenty of traction.
+[en/juan/e7p_rx_dress_owner_fluids] OK, Julia. Drink plenty of fluids.
+[en/juan/e7p_rx_dress_owner_rest] OK, Julia. Get lots of rest.
+[en/juan/e7p_rx_dress_owner_sleep] OK, Julia. Get more rest.
+[en/juan/e7p_rx_dress_owner_yoga] OK, Julia. Try some yoga.
+[en/juan/e7p_rx_dress_owner_exercise] OK, Julia. Exercise more.
+[en/juan/e7p_rx_manuel_medicine] OK, Manny. Take your medicine.
+[en/juan/e7p_rx_manuel_floors] OK, Manny. Be careful on slippery floors.
+[en/juan/e7p_rx_manuel_shoes] OK, Manny. Wear shoes with plenty of traction.
+[en/juan/e7p_rx_manuel_fluids] OK, Manny. Drink plenty of fluids.
+[en/juan/e7p_rx_manuel_rest] OK, Manny. Get lots of rest.
+[en/juan/e7p_rx_manuel_sleep] OK, Manny. Get more rest.
+[en/juan/e7p_rx_manuel_yoga] OK, Manny. Try some yoga.
+[en/juan/e7p_rx_manuel_exercise] OK, Manny. Exercise more.
 [en/juan/e7p_q_rodilla] Does your knee hurt?
 [en/juan/e7p_who_rodilla] Call the person whose knee hurts.
 [en/juan/e7p_q_rodilla_r] Does your right knee hurt?
@@ -3333,6 +3525,13 @@
 [en/jorge/e7_a_yes] Yes.
 [en/jorge/e7_a_no] No.
 [en/jorge/e7_a_kind] Kind of.
+[en/jorge/e7p_at_stand] At the produce stand.
+[en/jorge/e7p_at_post] At the post office.
+[en/jorge/e7p_at_bakery] At the bakery.
+[en/jorge/e7p_at_cafe] At the café.
+[en/jorge/e7p_at_clothing] At the clothing store.
+[en/jorge/e7p_at_drinks] At the beverage store.
+[en/jorge/e7p_at_park] At the park.
 [en/jorge/e7_a_where_park] At the park. The grass was wet.
 [en/jorge/e7_a_where_stand] At the produce stand. There was a banana peel.
 [en/jorge/e7_a_where_post] At the post office. The floor was wet.
@@ -3415,6 +3614,14 @@
 [en/isabella/e7_a_yes] Yes.
 [en/isabella/e7_a_no] No.
 [en/isabella/e7_a_kind] Kind of.
+[en/isabella/e7p_at_stand] At the produce stand.
+[en/isabella/e7p_at_post] At the post office.
+[en/isabella/e7p_at_bakery] At the bakery.
+[en/isabella/e7p_at_cafe] At the café.
+[en/isabella/e7p_at_clothing] At the clothing store.
+[en/isabella/e7p_at_drinks] At the beverage store.
+[en/isabella/e7p_at_park] At the park.
+[en/isabella/e7p_at_garden] In my garden.
 [en/isabella/e7_a_where_park] At the park. The grass was wet.
 [en/isabella/e7_a_where_garden] In my garden. I tripped over a flowerpot.
 [en/isabella/e7_a_where_stand] At the produce stand. There was a banana peel.
@@ -3501,6 +3708,14 @@
 [en/lucia/e7_a_yes] Yes.
 [en/lucia/e7_a_no] No.
 [en/lucia/e7_a_kind] Kind of.
+[en/lucia/e7p_at_stand] At the produce stand.
+[en/lucia/e7p_at_post] At the post office.
+[en/lucia/e7p_at_bakery] At the bakery.
+[en/lucia/e7p_at_cafe] At the café.
+[en/lucia/e7p_at_clothing] At the clothing store.
+[en/lucia/e7p_at_drinks] At the beverage store.
+[en/lucia/e7p_at_park] At the park.
+[en/lucia/e7p_at_office] At the office.
 [en/lucia/e7_a_where_park] At the park. The grass was wet.
 [en/lucia/e7_a_where_office] At the office. I tripped over a chair.
 [en/lucia/e7_a_where_stand] At the produce stand. There was a banana peel.
@@ -3585,6 +3800,13 @@
 [en/baker/e7_a_yes] Yes.
 [en/baker/e7_a_no] No.
 [en/baker/e7_a_kind] Kind of.
+[en/baker/e7p_at_stand] At the produce stand.
+[en/baker/e7p_at_post] At the post office.
+[en/baker/e7p_at_bakery] At the bakery.
+[en/baker/e7p_at_cafe] At the café.
+[en/baker/e7p_at_clothing] At the clothing store.
+[en/baker/e7p_at_drinks] At the beverage store.
+[en/baker/e7p_at_park] At the park.
 [en/baker/e7_a_where_park] At the park. The grass was wet.
 [en/baker/e7_a_where_bakery] At the bakery. There was flour on the floor.
 [en/baker/e7_a_where_cafe] At the café. There was milk on the floor.
@@ -3653,6 +3875,13 @@
 [en/dress_owner/e7_a_yes] Yes.
 [en/dress_owner/e7_a_no] No.
 [en/dress_owner/e7_a_kind] Kind of.
+[en/dress_owner/e7p_at_stand] At the produce stand.
+[en/dress_owner/e7p_at_post] At the post office.
+[en/dress_owner/e7p_at_bakery] At the bakery.
+[en/dress_owner/e7p_at_cafe] At the café.
+[en/dress_owner/e7p_at_clothing] At the clothing store.
+[en/dress_owner/e7p_at_drinks] At the beverage store.
+[en/dress_owner/e7p_at_park] At the park.
 [en/dress_owner/e7_a_where_park] At the park. The grass was wet.
 [en/dress_owner/e7_a_where_clothing] At the clothing store. I tripped over a shoe.
 [en/dress_owner/e7_a_where_cafe] At the café. There was milk on the floor.
@@ -3720,6 +3949,13 @@
 [en/manuel/e7_a_yes] Yes.
 [en/manuel/e7_a_no] No.
 [en/manuel/e7_a_kind] Kind of.
+[en/manuel/e7p_at_stand] At the produce stand.
+[en/manuel/e7p_at_post] At the post office.
+[en/manuel/e7p_at_bakery] At the bakery.
+[en/manuel/e7p_at_cafe] At the café.
+[en/manuel/e7p_at_clothing] At the clothing store.
+[en/manuel/e7p_at_drinks] At the beverage store.
+[en/manuel/e7p_at_park] At the park.
 [en/manuel/e7_a_where_park] At the park. The grass was wet.
 [en/manuel/e7_a_where_post] At the post office. The floor was wet.
 [en/manuel/e7_a_where_stand] At the produce stand. There was a banana peel.

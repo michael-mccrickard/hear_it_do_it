@@ -28,7 +28,7 @@ const ITEM_GAP := 62.0
 ## turned, and where each patient's mouth is on the exam table (place
 ## coordinates, from PATIENT_FEET, at PATIENT_HEIGHT; a new patient needs an
 ## entry).
-const THERMOMETER_SIZE := 84.0
+const THERMOMETER_SIZE := 50.0
 const THERMOMETER_TURN := 0.35
 const MOUTH := {
 	"man1": Vector2(3, -298), "granny": Vector2(24, -299), "wom2": Vector2(13, -312),

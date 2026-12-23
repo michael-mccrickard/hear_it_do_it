@@ -34,6 +34,10 @@ extends RefCounted
 ##   e7p_givecomma_m_hielo "Dale el hielo,"   the first of three
 ##   e7p_item_venda        "la venda"         the middle one
 ##   e7p_itemfin_aspirina  "y la aspirina."   the last one
+##   e7p_rx_jorge_sleep    "OK, Jorge. Descanse más."  what he prescribes (the
+##                         line e7_rx_sleep), to a patient by name (rx_id)
+## Patients, about a photo that doesn't say where it is ("¿Dónde fue esto?"):
+##   e7p_at_park           "En el parque."          PLACES
 
 ## Body parts: [Spanish with its article, English]. Sided parts also take
 ## derecho / izquierdo (agreeing with FEMININE).
@@ -171,6 +175,11 @@ static func diagnosis(lang: String, c: Dictionary) -> String:
 	return out[0].to_upper() + out.substr(1)
 
 
+## The prescription `rx` ("e7_rx_sleep") said to `who` by name.
+static func rx_id(who: String, rx: String) -> String:
+	return "e7p_rx_%s_%s" % [who, rx.trim_prefix("e7_rx_")]
+
+
 static func _complaint_id(c: Dictionary, one: String, many: String, itch: String) -> String:
 	if ITCHY.has(c["part"]):
 		return "e7p_%s_%s" % [itch, c["part"]]
@@ -186,6 +195,18 @@ static func text(lang: String, id: String) -> String:
 	var bits := id.trim_prefix("e7p_").split("_")
 	var kind := bits[0]
 	match kind:
+		"rx":
+			for who: String in Episode7Story.PATIENTS:
+				if id.begins_with("e7p_rx_%s_" % who):
+					var rx := Phrases.text(lang, "e7_rx_" + id.trim_prefix("e7p_rx_%s_" % who))
+					return "OK, %s. %s" % [Cafe6Phrases.name_of(who, lang), rx] if rx != "" else ""
+			return ""
+		"at":
+			var at: Array = PLACES.get(bits[1], [])
+			if at.is_empty():
+				return ""
+			var where: String = at[0] if es else at[1]
+			return where[0].to_upper() + where.substr(1) + "."
 		"hurt", "q":
 			var part := bits[1]
 			if not PARTS.has(part):

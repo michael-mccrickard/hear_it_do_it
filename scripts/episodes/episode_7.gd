@@ -185,17 +185,27 @@ const Q_HAD := "e7_q_had_"             # + pet: ¿Desde hace cuánto tiene a su 
 const HAD := ["e7_a_had1", "e7_a_had2", "e7_a_had5"]  # Desde hace un año. / dos / cinco años.
 const Q_PETS := "e7_q_pets"            # ¿Tiene otras mascotas? ("e7_a_pets_" + pet: the other two, or PETS_MANY)
 const PETS_MANY := "e7_a_pets_many"    # Sí. ¡Demasiadas!
-## Never told to exercise more, whatever they answer: Jorge does too much already.
-const NO_EXERCISE_RX := ["jorge"]
+## They exercise too much already, and that's why they keep getting hurt: asked
+## whether they exercise, they always say yes, and they're never told to do more.
+const EXERCISERS := ["jorge", "baker"]
 const SPORT_RX := {"soccer": "e7_rx_soccer", "baseball": "e7_rx_baseball"}  # Menos fútbol. / Menos béisbol.
 ## What each habits question leads to, unless the answer was yes.
 const HABIT_RX := {"e7_q_sleep": "e7_rx_sleep", "e7_q_exercise": "e7_rx_exercise"}  # Descanse más. / Haga más ejercicio.
+## Isabella's, about the pet she argued with (+ pet): the first thing he
+## prescribes for it is one of these.
+const PET_RX := ["e7_rx_petrest_", "e7_rx_peteasy_", "e7_rx_petlove_"]
 const RX_YOGA := "e7_rx_yoga"          # Pruebe el yoga.
 const RX_MEDICINE := "e7_rx_medicine"  # Tome su medicina. (only if they've been given one of MEDICINES)
 const MEDICINES := ["medicina", "aspirina"]
 ## How often he prescribes a second thing, and adds RX_MEDICINE when he can.
 const SECOND_RX_CHANCE := 0.4
 const MEDICINE_CHANCE := 0.7
+## After the thermometer: fever, a little, none. How likely each is, by where
+## the complaint came from (allergies don't give one).
+const FEVERS := ["e7_fever", "e7_fever_slight", "e7_fever_none"]  # Tiene fiebre. / Tiene un poco de fiebre. / No tiene fiebre.
+const FEVER_CHANCES := {"cold": [2, 2, 1], "allergy": [0, 0, 1], "other": [1, 1, 2]}
+## About a photo of somewhere the patient hasn't named (unnamed_place).
+const Q_PHOTO := "e7_q_photo"          # ¿Dónde fue esto? ("e7p_at_" + place: En el parque.)
 const DONT_KNOW := ["e7_idk1", "e7_idk2", "e7_idk3"]  # No sé. / No sé cómo pasó. / No me preguntes por qué.
 
 # The story lines (Phrases).
@@ -246,7 +256,7 @@ const CARLOS_JULIA := "e7_ca_julia"    # De Julia.
 ## Help ladder: seconds with no action before the next cue.
 @export var response_window_s := 8.0
 ## Pause between one line and the next in a turn (s).
-@export_range(0.0, 1.5, 0.05) var line_gap_s := 0.35
+@export_range(0.0, 1.5, 0.05) var line_gap_s := 1.0
 
 ## "arrive", "morning", "lunch", "afternoon", "canela", "carlos", "done".
 var phase := "arrive"
@@ -257,7 +267,8 @@ var phase := "arrive"
 ## player's, about it), answer (where it came from), ask and reply (the player
 ## and the patient once more: PETS; or ""), photo (photo_for's, or {}), see
 ## (Juan's line about it), asks (Juan's questions in the exam room: [question,
-## answer] each), items (the remedies, in order), rx (what he prescribes),
+## answer] each), items (the remedies, in order), fever (what he says after the
+## thermometer), rx (what he prescribes: the first is said by name, ClinicPhrases.rx_id),
 ## hurts (the chart regions, once the player has clicked)}.
 var morning: Array = []
 var afternoon: Array = []
@@ -321,7 +332,11 @@ func speaker_lines() -> Dictionary:
 	juan.append_array(ANSWERS.keys() + [Q_WHERE, Q_PETS] + PETS.keys().map(func(x): return Q_HAD + pet_of(x)) + SPORT_RX.values() + [RX_MEDICINE])
 	for kind in EXCHANGE:
 		juan.append_array(EXCHANGE[kind]["rx"].filter(func(x): return x != ""))
-	juan.append_array(ClinicPhrases.give_ids())
+	juan.append_array(ClinicPhrases.give_ids() + FEVERS + [Q_PHOTO])
+	for line in PETS:
+		juan.append_array(PET_RX.map(func(x): return x + pet_of(line)))
+	for p in PATIENTS:
+		juan.append_array(rx_for_anyone(p).map(func(x): return ClinicPhrases.rx_id(p, x)))
 	var out := {JUAN: juan, YOU: [WHATS_WRONG, WHAT_HAPPENED] + PETS.values().map(func(x): return x[0])}
 	for p in PATIENTS:
 		var lines: Array = [THERE, NO_NO, NOT_ME, YES_DOC, NO_MORE, BYE, AFTERNOON_HI, PHOTO]
@@ -332,6 +347,7 @@ func speaker_lines() -> Dictionary:
 		for q in ANSWERS:
 			if q != "e7_q_often" or SPORTS_BUDDY.has(p):
 				lines.append_array(ANSWERS[q].filter(func(x): return not x in lines))
+		lines.append_array(photo_places(p).map(func(x): return "e7p_at_" + x))
 		lines.append_array(cause_lines_for(p).filter(func(x): return x.begins_with("e7p_fall_")).map(where_line))
 		if FIGHTS.has(p):
 			lines.append(ARGUMENT)
@@ -377,6 +393,28 @@ static func _complaints(part: String, afternoon_: bool) -> Array:
 	if part in PAIRS:
 		out.append({"part": part, "side": "", "plural": true})
 	return out
+
+
+## Every prescription patient `who` can get (Juan's recordings, by name).
+static func rx_for_anyone(who: String) -> Array:
+	var out: Array = [RX_MEDICINE]
+	for kind in ["fall", "cold"]:
+		out.append_array(EXCHANGE[kind]["rx"])
+	out.append_array(["e7_rx_sleep", RX_YOGA])
+	if not who in EXERCISERS:
+		out.append("e7_rx_exercise")
+	if SPORTS_BUDDY.has(who):
+		out.append_array(SPORT_RX.values() + ["e7_rx_stretch"])
+	for line in FIGHTS.get(who, []):
+		if PETS.has(line):
+			out.append_array(PET_RX.map(func(x): return x + pet_of(line)))
+	return out
+
+
+## Where a photo of `who` with a cold or allergies can be: anywhere in town, and
+## their own garden or office, not somebody else's.
+static func photo_places(who: String) -> Array:
+	return PHOTO_PLACES.filter(func(x): return not x in ["garden", "office"] or x in WORKPLACES[who])
 
 
 ## Every line a patient can say about where it came from.
@@ -473,17 +511,39 @@ func _draw_complaint(who: String, parts: Array, afternoon_: bool, seen: Dictiona
 		seen["questions"] = shuffled(["more", "why", "what"])
 	var q: String = seen["questions"].pop_back()
 	var out := {"c": c, "question": WHAT_HAPPENED if q == "what" else ClinicPhrases.more_id(q, c),
-		"answer": _draw_answer(who, part, seen["lines"], cause), "ask": "", "reply": "", "photo": {}, "see": "", "asks": [], "rx": [], "items": [], "hurts": []}
+		"answer": _draw_answer(who, part, seen["lines"], cause), "ask": "", "reply": "", "photo": {}, "see": "", "asks": [], "rx": [], "fever": "", "items": [], "hurts": []}
 	seen["lines"].append(out["answer"])
 	if PETS.has(out["answer"]):
 		out["ask"] = PETS[out["answer"]][0]
 		out["reply"] = PETS[out["answer"]][1]
 	out["items"] = _draw_items(part, out["answer"], given, seen["items"])
-	out["photo"] = photo_for(who, out["answer"], pick(PHOTO_PLACES))
+	if "termometro" in out["items"]:
+		out["fever"] = _draw_fever(out["answer"])
+	out["photo"] = photo_for(who, out["answer"], pick(photo_places(who)))
 	if seen["sees"].is_empty():
 		seen["sees"] = shuffled(J_SEE)
 	out["see"] = seen["sees"].pop_back()
 	return out
+
+
+func _draw_fever(answer: String) -> String:
+	var chances: Array = FEVER_CHANCES["cold" if answer == COLD else ("allergy" if answer == ALLERGY else "other")]
+	var bag: Array = []
+	for i in FEVERS.size():
+		for n in chances[i]:
+			bag.append(FEVERS[i])
+	return pick(bag)
+
+
+## The place in the photo of complaint `r`, if the patient hasn't said it: only
+## a fall, overwork, and stress at the café or the office name theirs. "" if they
+## have, or there's no photo.
+static func unnamed_place(r: Dictionary) -> String:
+	var a: String = r["answer"]
+	if r["photo"].is_empty() or a.begins_with("e7p_fall_") or a.begins_with("e7p_work_") \
+			or a in ["e7_stress_cafe", "e7_stress_lucia"]:
+		return ""
+	return r["photo"]["place"]
 
 
 ## Which EXCHANGE goes with where it came from (`answer`).
@@ -537,6 +597,9 @@ func _draw_exchanges(p: Dictionary) -> void:
 		var n := 2 if not share and rng.randf() < SECOND_RX_CHANCE else 1
 		r["rx"] = rx.slice(0, n)
 		issued.append_array(r["rx"])
+		var place := unnamed_place(r)
+		if place != "":
+			r["asks"].push_front([Q_PHOTO, "e7p_at_" + place])
 	var given: Array = []
 	for r in rs:
 		given.append_array(r["items"])
@@ -566,7 +629,7 @@ func _draw_reply(who: String, question: String) -> String:
 	if not _habits.has(key):
 		_habits[key] = {}
 	if not _habits[key].has(question):
-		_habits[key][question] = pick(ANSWERS[question])
+		_habits[key][question] = "e7_a_yes" if question == "e7_q_exercise" and who in EXERCISERS else pick(ANSWERS[question])
 	return _habits[key][question]
 
 
@@ -574,10 +637,17 @@ func _draw_reply(who: String, question: String) -> String:
 func _rx_for(who: String, kind: String, r: Dictionary) -> Array:
 	if kind == "sport":
 		return shuffled([SPORT_RX[r["answer"].trim_prefix("e7p_").get_slice("_", 0)], "e7_rx_stretch"])
+	if kind == "pet":
+		# One about the pet (not one she's had today, about another), then the rest.
+		var had: Array = _habits.get(who, {}).get("pet_rx", [])
+		var line: String = pick(PET_RX.filter(func(x): return not x in had))
+		_habits[who] = _habits.get(who, {})
+		_habits[who]["pet_rx"] = had + [line]
+		return [line + pet_of(r["answer"])] + shuffled(EXCHANGE[kind]["rx"])
 	if kind != "habits":
 		return shuffled(EXCHANGE[kind]["rx"])
 	var needs: Array = r["asks"].filter(func(a): return a[1] != "e7_a_yes").map(func(a): return HABIT_RX[a[0]])
-	if who in NO_EXERCISE_RX:
+	if who in EXERCISERS:
 		return ["e7_rx_sleep", RX_YOGA]
 	# Yoga does for anyone; what they said they do already is the last resort.
 	return shuffled(needs) + [RX_YOGA] + HABIT_RX.values().filter(func(x): return not x in needs)

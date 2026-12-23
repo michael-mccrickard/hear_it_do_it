@@ -34,6 +34,8 @@ const PHOTO := Rect2(22, 44, 296, 424)
 const PHOTO_BORDER := 8.0
 const NAME_FONT := 60
 const NAME_HEIGHT := 60.0
+## How far the name is above the sign.
+const NAME_GAP := 31.0
 ## The front figure: its middle and top (it's FRONT_H tall), and the back one.
 const FRONT_ORIGIN := Vector2(112, 44)
 const FRONT_SCALE := 1.04
@@ -295,7 +297,7 @@ func _draw() -> void:
 	draw_rect(SIGN, Color(0.4, 0.42, 0.45), false, 3.0)
 	_draw_sign(status if status != "" else UiText.t("e7_chart_sign", Episode.language))
 	if patient != "":
-		_draw_text(patient.to_upper(), Rect2(0, SIGN.position.y - NAME_HEIGHT - 2, BOARD.x, NAME_HEIGHT), NAME_FONT, true)
+		_draw_text(patient.to_upper(), Rect2(0, SIGN.position.y - NAME_HEIGHT - NAME_GAP, BOARD.x, NAME_HEIGHT), NAME_FONT, true)
 	for pts in _plain:
 		draw_colored_polygon(pts, skin)
 		draw_polyline(_closed(pts), line, 2.0, true)
