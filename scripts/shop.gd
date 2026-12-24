@@ -142,7 +142,7 @@ func _ready() -> void:
 		await _e3_after_hello()
 	_shopping = Shopping.IDLE
 	if searching:
-		await get_tree().create_timer(0.3).timeout
+		await get_tree().create_timer(0.3, false).timeout
 		_ask_about_dog()
 
 
@@ -158,7 +158,7 @@ func _introduce() -> void:
 		line = story.hello_lines.get(speaker, line)
 		if get_node(owner_path) is StandingNpc:
 			face = "introducing"  # a hand to their chest: "Me llamo ..."
-	await get_tree().create_timer(0.5).timeout
+	await get_tree().create_timer(0.5, false).timeout
 	_hop(get_node(owner_path))
 	await _say(line, face)
 
@@ -194,17 +194,17 @@ func _on_crate_clicked() -> void:
 		await t.finished
 		Episode.set_down(crate, self, Layers.ITEMS)
 		_face_crate(npc)
-		await get_tree().create_timer(0.2).timeout
+		await get_tree().create_timer(0.2, false).timeout
 		_hop(npc)
 		_resting_face = "happy"  # stays happy after a delivery
 		if e3:
 			await _top_entry_cake(crate)
 		await _say(thanks)
 		if e3:
-			await get_tree().create_timer(0.3).timeout
+			await get_tree().create_timer(0.3, false).timeout
 			await e3.fly_money_in(get_viewport().get_canvas_transform() * npc.global_position \
 				+ Vector2(0, -150))
-			await get_tree().create_timer(0.3).timeout
+			await get_tree().create_timer(0.3, false).timeout
 			await _say(order["next"])
 			_next_line = order["next"]
 			_shopping = Shopping.IDLE  # click them to hear it again
@@ -396,11 +396,11 @@ func _ask_about_dog() -> void:
 		_resting_face = "distressed"
 		await _say_mess_line()
 		_mess_said = true
-		await get_tree().create_timer(0.3).timeout
+		await get_tree().create_timer(0.3, false).timeout
 		_shake(npc)
 		_resting_face = "neutral"
 		await _say(e2.BAD_DOG_LINE, "distressed")
-		await get_tree().create_timer(0.4).timeout
+		await get_tree().create_timer(0.4, false).timeout
 		e2.follow_trail(shop_id)
 		await _say_as(e2.last_clue)
 		Episode.pulse_map_button(true)
@@ -506,12 +506,12 @@ func _e3_after_hello() -> void:
 			e3.raise_help()  # not the owner whose list you need (and not the one who sent you)
 		Episode.pulse_map_button(true)
 		return
-	await get_tree().create_timer(0.3).timeout
+	await get_tree().create_timer(0.3, false).timeout
 	await _say(e3.CAKE_LINE)
-	await get_tree().create_timer(0.3).timeout
+	await get_tree().create_timer(0.3, false).timeout
 	var npc: Node2D = get_node(owner_path)
 	await e3.fly_list_in(get_viewport().get_canvas_transform() * npc.global_position + Vector2(0, -150))
-	await get_tree().create_timer(0.3).timeout
+	await get_tree().create_timer(0.3, false).timeout
 	await _read_list()
 	Episode.pulse_map_button(true)
 
@@ -529,7 +529,7 @@ func _read_list() -> void:
 func _top_entry_cake(crate: Node2D) -> void:
 	if _entry_cake == null:
 		return
-	await get_tree().create_timer(0.3).timeout
+	await get_tree().create_timer(0.3, false).timeout
 	var item: String = e3.TOPPING_ITEM[_entry_cake.info["topping"]]
 	var dest: Vector2 = _entry_cake.to_global(Vector2(0, -60))
 	var t := create_tween().set_parallel().set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN_OUT)
@@ -600,10 +600,10 @@ func _show_hiding_canela() -> void:
 	_hiding_cake = cake
 	# She barks (and hops) as you come in, and again every few seconds until
 	# she's clicked; after a few tries she keeps pulsing too.
-	await get_tree().create_timer(0.4).timeout
+	await get_tree().create_timer(0.4, false).timeout
 	_canela_bark()
 	for i in 6:
-		await get_tree().create_timer(hiding_canela_nudge_s).timeout
+		await get_tree().create_timer(hiding_canela_nudge_s, false).timeout
 		if not is_inside_tree() or _hiding_canela == null or not _hiding_canela.visible \
 				or _shopping != Shopping.IDLE:
 			return

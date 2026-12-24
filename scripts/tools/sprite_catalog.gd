@@ -8,7 +8,7 @@ extends Node
 ## aren't in the data file yet (open the NPC in the Sprite Manager and save). Esc goes back to the screen it was opened from (or quits).
 
 const THUMB := Vector2(96, 96)
-const LAYER := 9  # over the game's HUD and captions, under the dashboard (10)
+const LAYER := 9  # over the game's HUD and captions, under the dashboard (11)
 const MISSING := Color(0.75, 0.12, 0.1)
 
 

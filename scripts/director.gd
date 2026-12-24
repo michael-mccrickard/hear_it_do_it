@@ -153,7 +153,7 @@ func _ready() -> void:
 		stage.make_packed_crate(story.current_crate()["fruit"])
 		order_sign.show_order(story.order_number(story.round_idx, story.crate_idx), story.delivery_target(), story.total_orders())
 	_update_debug()
-	await get_tree().create_timer(start_delay_s).timeout
+	await get_tree().create_timer(start_delay_s, false).timeout
 	_run_packing()
 
 
@@ -246,19 +246,19 @@ func _run_packing() -> void:
 		if hello != "":
 			await _say_line(hello)
 		else:
-			await get_tree().create_timer(1.2).timeout  # a wave, no line
+			await get_tree().create_timer(1.2, false).timeout  # a wave, no line
 		if episode_start:
 			# The hello ends "¿Todo listo?": Sí starts the work, No goes to the
 			# map (and the hello comes again next time).
 			vendor.set_pose("waiting")
 			if not await _dialog().ask_yes_no():
 				story.met.erase(who)
-				await get_tree().create_timer(0.4).timeout
+				await get_tree().create_timer(0.4, false).timeout
 				Episode.go_to(Episode.TOWN_SCENE)
 				return
 		if e2 and who == "jorge":
 			await _introduce_canela()
-		await get_tree().create_timer(line_gap_s).timeout
+		await get_tree().create_timer(line_gap_s, false).timeout
 	vendor.set_pose("waiting")
 
 	var c := story.crate_idx
@@ -272,10 +272,10 @@ func _run_packing() -> void:
 	line_id = story.order_line(order)
 	_update_debug()
 	await _say_line(line_id)
-	await get_tree().create_timer(0.3).timeout
+	await get_tree().create_timer(0.3, false).timeout
 	line_id = story.handoff_lines[crate["shop"]]
 	await _say_line(line_id)
-	await get_tree().create_timer(0.5).timeout
+	await get_tree().create_timer(0.5, false).timeout
 	var requests := _requests(crate["fruit"])  # each request switches to the Accept pose (_speak_line)
 	for i in requests.size():
 		var kind: String = requests[i][0]
@@ -284,7 +284,7 @@ func _run_packing() -> void:
 		await _ask_until_correct(lid, kind, n)
 		if e2 and i == 0 and e2.is_slip_crate() and not e2.canela_gone:
 			_canela_slips()  # while the runner asks for the next one
-		await get_tree().create_timer(line_gap_s * 0.5).timeout
+		await get_tree().create_timer(line_gap_s * 0.5, false).timeout
 	logger.log_event(pass_num, "", 0, "packed")
 	story.crate_packed = true
 
@@ -394,7 +394,7 @@ func _speak_line() -> void:
 
 
 func _point_at(target: Node, my_token: int) -> void:
-	await get_tree().create_timer(point_delay_s).timeout
+	await get_tree().create_timer(point_delay_s, false).timeout
 	if my_token != _token:
 		return
 	vendor.set_pose("pointing")
@@ -458,13 +458,13 @@ func _on_picked(picked_fruit: Area2D) -> void:
 
 	vendor.set_pose("receiving")
 	await picked_fruit.fly_to(vendor.hand_position())
-	await get_tree().create_timer(reaction_delay_s).timeout
+	await get_tree().create_timer(reaction_delay_s, false).timeout
 
 	if correct:
 		_remaining -= 1
 		_last_ok = _pick_other(story.pack_ok, _last_ok)  # thanks once the whole request is in
 		await _say_line(_last_ok)
-		await get_tree().create_timer(crate_pause_s).timeout
+		await get_tree().create_timer(crate_pause_s, false).timeout
 		await stage.put_in_crate(picked_fruit)
 		await _landed()
 		vendor.set_pose("waiting")
@@ -518,7 +518,7 @@ func _run_carrying_at_stand() -> void:
 	state = State.DONE
 	_update_debug()
 	order_sign.show_order(story.order_number(story.round_idx, story.crate_idx), story.delivery_target(), story.total_orders())
-	await get_tree().create_timer(start_delay_s).timeout
+	await get_tree().create_timer(start_delay_s, false).timeout
 	vendor.set_flipped(true)
 	vendor.set_pose("asking")
 	await _say_line(story.delivery_line())
@@ -539,7 +539,7 @@ func _run_shopping_stand() -> void:
 	for shop in Ep1.LIST_ORDER:
 		if Ep1.confirmed.get(shop, false):
 			_place_gift(shop)
-	await get_tree().create_timer(start_delay_s).timeout
+	await get_tree().create_timer(start_delay_s, false).timeout
 
 	if not Ep1.errand_given:
 		await _give_errand()
@@ -560,7 +560,7 @@ func _run_shopping_stand() -> void:
 			vendor.set_pose("asking")
 			await Episode.play_line(Ep1.list_line(shop), "jorge")
 			vendor.set_talking(false)
-			await get_tree().create_timer(0.4).timeout
+			await get_tree().create_timer(0.4, false).timeout
 			vendor.set_pose("pleased")
 			vendor.set_talking(true)
 			await Episode.play_line("r2", "jorge")
@@ -573,7 +573,7 @@ func _run_shopping_stand() -> void:
 			t.tween_property(gift, "position:x", gift.position.x - 400.0, 0.5).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
 			t.tween_property(gift, "modulate:a", 0.0, 0.5)
 		vendor.set_talking(false)
-		await get_tree().create_timer(line_gap_s).timeout
+		await get_tree().create_timer(line_gap_s, false).timeout
 		vendor.set_pose("waiting")
 
 	if Ep1.all_confirmed():
@@ -589,7 +589,7 @@ func _give_errand() -> void:
 	vendor.set_talking(true)
 	await Episode.play_line("j9", "jorge")
 	vendor.set_talking(false)
-	await get_tree().create_timer(line_gap_s).timeout
+	await get_tree().create_timer(line_gap_s, false).timeout
 
 	var bills := _counter_sprite(preload("res://art/props/money.png"), Vector2(250, 462), 60.0)
 	var paper := _counter_sprite(preload("res://art/props/shopping_list.png"), Vector2(390, 470), 150.0)
@@ -618,18 +618,18 @@ func _give_errand() -> void:
 	# Back to face you: "Compra estas cosas para el cumpleaños.", then the list.
 	vendor.set_flipped(false)
 	vendor.set_pose("asking")
-	await get_tree().create_timer(0.3).timeout
+	await get_tree().create_timer(0.3, false).timeout
 	vendor.set_talking(true)
 	await Episode.play_line("j10b", "jorge")
 	vendor.set_talking(false)
 
-	await get_tree().create_timer(0.4).timeout
+	await get_tree().create_timer(0.4, false).timeout
 	for shop in Ep1.LIST_ORDER:
 		Ep1.hop_sketch(shop)
 		vendor.set_talking(true)
 		await Episode.play_line(Ep1.list_line(shop), "jorge")
 		vendor.set_talking(false)
-		await get_tree().create_timer(0.4).timeout
+		await get_tree().create_timer(0.4, false).timeout
 	vendor.set_pose("sad")  # he's told you what he needs
 
 
@@ -643,7 +643,7 @@ func _read_missing() -> void:
 		vendor.set_talking(true)
 		await Episode.play_line(Ep1.list_line(shop), "jorge")
 		vendor.set_talking(false)
-		await get_tree().create_timer(0.4).timeout
+		await get_tree().create_timer(0.4, false).timeout
 	vendor.set_pose("waiting")
 
 
@@ -681,26 +681,26 @@ func _place_gift(shop: String, from_list := false) -> Sprite2D:
 ## birthday, she thanks him, and the episode ends on his joy pose.
 func _run_party() -> void:
 	Ep1.finish_episode()
-	await get_tree().create_timer(0.6).timeout
+	await get_tree().create_timer(0.6, false).timeout
 	var rosa = _rosa
 	rosa.position = rosa_front_position
 	rosa.z_index = Layers.FRONT  # in front of the counter for the party
 	rosa.set_flipped(true, true)  # facing Jorge
 	rosa.set_pose("waving", true)
 	await rosa.appear()
-	await get_tree().create_timer(0.4).timeout
+	await get_tree().create_timer(0.4, false).timeout
 	vendor.set_pose("waving")
 	vendor.set_talking(true)
 	await Episode.play_line("j15", "jorge")
 	vendor.set_talking(false)
 	vendor.set_pose("pleased")
-	await get_tree().create_timer(0.3).timeout
+	await get_tree().create_timer(0.3, false).timeout
 	rosa.set_pose("laughing")
 	rosa.set_talking(true)
 	await Episode.play_line("r1", "rosa")
 	rosa.set_talking(false)
 	rosa.set_pose("joy")
-	await get_tree().create_timer(0.6).timeout
+	await get_tree().create_timer(0.6, false).timeout
 	_offer_continue()
 
 
@@ -809,12 +809,12 @@ func _say_as(who: Node, speaker: String, clip_id: String) -> void:
 ## First visit, after Jorge's hello: "Hola. Esta es Canela." (Episode 3:
 ## "¡Hoy es el concurso de pasteles!") and Canela's happy hop.
 func _introduce_canela() -> void:
-	await get_tree().create_timer(0.3).timeout
+	await get_tree().create_timer(0.3, false).timeout
 	_rosa.set_pose("presenting")  # pointing down at Canela
 	await _say_as(_rosa, "rosa", e2.CANELA_LINE)
 	_play_effect(DOG_BARK)
 	Fx.hop(_canela, 18.0, 2)
-	await get_tree().create_timer(0.5).timeout
+	await get_tree().create_timer(0.5, false).timeout
 	_rosa.set_pose("waiting")
 
 
@@ -843,7 +843,7 @@ func _run_search_stand() -> void:
 	state = State.DONE
 	_update_debug()
 	_jorge.set_pose("sad", true)  # sad the whole time Canela's missing
-	await get_tree().create_timer(start_delay_s).timeout
+	await get_tree().create_timer(start_delay_s, false).timeout
 	if not e2.poster_given:
 		await _search_begins()
 	elif e2.dog_carried != "":
@@ -862,21 +862,21 @@ func _search_begins() -> void:
 	_rosa.set_pose("distressed")  # her plight (K1): the full distressed sprite
 	await _say_as(_rosa, "rosa", e2.LOST_LINE)
 	_rosa.set_pose("pleading")  # the Sick face while she describes Canela
-	await get_tree().create_timer(line_gap_s * 0.6).timeout
+	await get_tree().create_timer(line_gap_s * 0.6, false).timeout
 	await _say_description()
-	await get_tree().create_timer(line_gap_s * 0.5).timeout
+	await get_tree().create_timer(line_gap_s * 0.5, false).timeout
 	# "Toma.", the poster flies from her hand to the inventory bar, then
 	# "¡Busca a Canela, por favor!", with the Sick face as she speaks.
 	_rosa.set_pose("giving_worried")
 	await _say_as(_rosa, "rosa", e2.POSTER_LINE_A)
-	await get_tree().create_timer(0.2).timeout
+	await get_tree().create_timer(0.2, false).timeout
 	await e2.fly_poster_in(get_viewport().get_canvas_transform() * _rosa.hand_position())
-	await get_tree().create_timer(0.2).timeout
+	await get_tree().create_timer(0.2, false).timeout
 	_rosa.set_pose("pleading")
 	await _say_as(_rosa, "rosa", e2.POSTER_LINE_B)
 	_rosa.set_pose("worried")  # she's told you what she needs
 	# A second's pause, then Jorge points: "Se fue a la tienda de bebidas."
-	await get_tree().create_timer(jorge_clue_pause_s).timeout
+	await get_tree().create_timer(jorge_clue_pause_s, false).timeout
 	_jorge.set_flipped(false)
 	_jorge.set_pose("sad_pointing")
 	var clue: Array = e2.clue_from("produce")
@@ -899,7 +899,7 @@ func _remind_search() -> void:
 		var clue: Array = e2.clue_from("produce")
 		await _say_as(_jorge, clue[1], clue[0])
 		_jorge.set_pose("sad")
-		await get_tree().create_timer(line_gap_s * 0.5).timeout
+		await get_tree().create_timer(line_gap_s * 0.5, false).timeout
 	_rosa.set_pose("pleading")  # the Sick face while she describes Canela
 	await _say_description()
 	_rosa.set_pose("worried")
@@ -925,7 +925,7 @@ func _check_dog() -> bool:
 	t.tween_property(d, "scale", full, 0.7)
 	await t.finished
 	Episode.set_down(d, self, Layers.FRONT)
-	await get_tree().create_timer(0.5).timeout
+	await get_tree().create_timer(0.5, false).timeout
 	if dog == "canela":
 		_canela.queue_free()
 		_canela = d
@@ -933,20 +933,20 @@ func _check_dog() -> bool:
 		_rosa.set_pose("found")  # pointing down at her, laughing
 		await _say_as(_rosa, "rosa", e2.FOUND_LINE)
 		Fx.hop(_canela, 18.0, 2)
-		await get_tree().create_timer(0.3).timeout
+		await get_tree().create_timer(0.3, false).timeout
 		await _say_as(_rosa, "rosa", "r1")
 		_rosa.set_pose("amused")
-		await get_tree().create_timer(0.3).timeout
+		await get_tree().create_timer(0.3, false).timeout
 		_jorge.set_pose("pleased")
 		await _say_as(_jorge, "jorge", "r2")
 		_jorge.set_pose("beaming")
 		e2.find_canela()
-		await get_tree().create_timer(0.6).timeout
+		await get_tree().create_timer(0.6, false).timeout
 		_offer_continue()
 		return true
 	_rosa.set_pose("worried_pointing_down")  # at the dog
 	await _say_as(_rosa, "rosa", e2.WRONG_DOG_LINE)
-	await get_tree().create_timer(0.4).timeout
+	await get_tree().create_timer(0.4, false).timeout
 	await _say_as(_rosa, "rosa", e2.fails_line(dog))
 	_rosa.set_pose("worried")
 	var back := create_tween().set_parallel()
@@ -1033,7 +1033,7 @@ func _on_self_picked(fruit: Area2D) -> void:
 	if e3.order_complete():
 		story.crate_packed = true
 		state = State.PICKUP
-		await get_tree().create_timer(0.4).timeout
+		await get_tree().create_timer(0.4, false).timeout
 		_start_pick_up()
 		while _carry_in_flight and is_inside_tree():
 			await get_tree().process_frame

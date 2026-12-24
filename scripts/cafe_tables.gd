@@ -354,7 +354,7 @@ func _murmur(who: Array, lines: Array, mood := "") -> bool:
 			d.set_mood(mood)
 		d.set_talking(true)
 		var secs = Episode.play_aside(said.pop_back(), e6.people[i]["who"], murmur_db)
-		get_tree().create_timer(maxf(secs, 0.6)).timeout.connect(func():
+		get_tree().create_timer(maxf(secs, 0.6), false).timeout.connect(func():
 			if is_instance_valid(d):
 				d.set_talking(false))
 		left = maxf(secs, 0.6)
@@ -416,7 +416,7 @@ func _show_trays(act: int) -> void:
 	_held = ""
 	for item in e6.serve_trays[act]:
 		var tray := _Tray.new()
-		tray.custom_minimum_size = Vector2(290, tray_size.y)
+		tray.custom_minimum_size = Vector2(268, tray_size.y)  # four of them clear the pause button
 		tray.items = []
 		for k in (3 if act == 0 else 1):
 			tray.items.append({"item": item, "size": ""})

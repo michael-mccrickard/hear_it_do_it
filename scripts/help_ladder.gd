@@ -68,7 +68,7 @@ func arm(node: Node, still_stuck: Callable, cue: Callable) -> void:
 	if not node.is_inside_tree():
 		return  # the place has already closed
 	var my := _token
-	await node.get_tree().create_timer(window_s).timeout
+	await node.get_tree().create_timer(window_s, false).timeout
 	if my != _token or not is_instance_valid(node) or not node.is_inside_tree():
 		return
 	if still_stuck.is_valid() and not still_stuck.call():

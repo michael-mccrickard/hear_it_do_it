@@ -94,14 +94,14 @@ func _julia_say(line: String) -> void:
 func _bakery() -> void:
 	_lovers = e4.note_read
 	if not _lovers:
-		await get_tree().create_timer(0.5).timeout
+		await get_tree().create_timer(0.5, false).timeout
 		shop._hop(_owner())
 		await shop._say("g1")
 		_busy = false
 		return
 	_show_lovers()
 	e4.wine_tapped.connect(_on_wine_tapped)
-	await get_tree().create_timer(0.5).timeout
+	await get_tree().create_timer(0.5, false).timeout
 	if e4.finished:
 		_busy = false
 		await Episode.end_episode(_dialog)
@@ -111,16 +111,16 @@ func _bakery() -> void:
 	shop._hop(_owner())
 	await shop._say("g1")
 	if not e4.wine_asked:
-		await get_tree().create_timer(0.3).timeout
+		await get_tree().create_timer(0.3, false).timeout
 		await _julia_say(e4.GLAD_LINE)
-		await get_tree().create_timer(0.3).timeout
+		await get_tree().create_timer(0.3, false).timeout
 		_start_hearts()
 		await _julia_say(e4.FRIENDS_LINE)
-		await get_tree().create_timer(0.2).timeout
+		await get_tree().create_timer(0.2, false).timeout
 		shop._hop(_owner())
 		await shop._say(e4.GOOD_FRIENDS_LINE)
 		_hearts_on = false
-		await get_tree().create_timer(0.4).timeout
+		await get_tree().create_timer(0.4, false).timeout
 		await _ask_wine()
 		return
 	_busy = false
@@ -156,7 +156,7 @@ func _start_hearts() -> void:
 	while _hearts_on and is_inside_tree():
 		_spawn_heart(_julia if i % 2 == 0 else _owner())
 		i += 1
-		await get_tree().create_timer(heart_every).timeout
+		await get_tree().create_timer(heart_every, false).timeout
 
 
 ## One heart over `who`'s head: pops in, drifts up with a little sway, fades.
@@ -245,23 +245,23 @@ func _on_wine_tapped() -> void:
 	Episode.set_down(b, shop, Layers.ITEMS)
 	if kind == "wine_red":
 		e4.finish()
-		await get_tree().create_timer(0.3).timeout
+		await get_tree().create_timer(0.3, false).timeout
 		shop._hop(_julia)
 		await _julia_say(e4.THANKS_LOTS_LINE)
 		shop._hop(_owner())
 		await shop._say(e4.THANKS_LOTS_LINE)
-		await get_tree().create_timer(0.4).timeout
+		await get_tree().create_timer(0.4, false).timeout
 		await shop._say(e4.CAFE_LINE)
 		shop._hop(_julia)
 		shop._hop(_owner())
-		await get_tree().create_timer(0.6).timeout
+		await get_tree().create_timer(0.6, false).timeout
 		_busy = false
 		await Episode.end_episode(_dialog)
 		return
 	# White: not what she asked for. It goes back to Carlos's.
 	shop._shake(_julia)
 	await _julia_say("r3")
-	await get_tree().create_timer(0.2).timeout
+	await get_tree().create_timer(0.2, false).timeout
 	await _julia_say(e4.WINE_LINE)
 	var back := create_tween().set_parallel()
 	back.tween_property(b, "position:y", b.position.y - 30.0, 0.4)
@@ -285,7 +285,7 @@ func _beverage() -> void:
 	_pay.blocked = true
 	add_child(_pay)
 	_pay.bill_spot = shop.to_global(bill_spot)
-	await get_tree().create_timer(0.5).timeout
+	await get_tree().create_timer(0.5, false).timeout
 	shop._hop(_owner())
 	await shop._say("g1")
 	_busy = false

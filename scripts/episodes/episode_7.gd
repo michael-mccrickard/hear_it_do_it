@@ -874,6 +874,7 @@ func play_turns(turns: Array, sp: String) -> bool:
 		if pieces.size() == 1:
 			ok = await Episode.play_line(pieces[0], sp)
 		else:
+			Episode.remember(pieces, sp)
 			Episode.captions.show_joined(pieces)
 			for id in pieces:
 				if not await Episode.play_line(id, sp, false):
@@ -884,7 +885,7 @@ func play_turns(turns: Array, sp: String) -> bool:
 			return false
 		if n < turns.size() - 1:
 			var serial: int = Episode._serial
-			await Episode.get_tree().create_timer(line_gap_s).timeout
+			await Episode.get_tree().create_timer(line_gap_s, false).timeout
 			if Episode._serial != serial:
 				return false
 	return true

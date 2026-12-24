@@ -3,7 +3,8 @@
 [ext_resource type="Script" uid="uid://cqljogahlf5qg" path="res://scripts/dashboard.gd" id="1_dash"]
 
 [node name="Dashboard" type="CanvasLayer"]
-layer = 10
+process_mode = 3
+layer = 11
 script = ExtResource("1_dash")
 
 [node name="Bar" type="PanelContainer" parent="."]

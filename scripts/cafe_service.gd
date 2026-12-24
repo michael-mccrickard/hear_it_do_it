@@ -697,7 +697,7 @@ func _style_button(b: Button, color: Color) -> void:
 
 
 func _wait(s: float) -> bool:
-	await get_tree().create_timer(s).timeout
+	await get_tree().create_timer(s, false).timeout
 	return is_inside_tree()
 
 

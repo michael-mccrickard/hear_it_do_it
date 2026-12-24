@@ -487,6 +487,6 @@ func tap_poster() -> void:
 func play_description() -> void:
 	for i in DESCRIPTION.size():
 		if i > 0:
-			await get_tree().create_timer(0.25).timeout
+			await get_tree().create_timer(0.25, false).timeout
 		if not await Episode.play_line(DESCRIPTION[i], "rosa"):
 			return  # another line cut in

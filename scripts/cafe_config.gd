@@ -221,7 +221,7 @@ func _on_ok() -> void:
 		for t in _size_tiles.values():
 			Fx.pulse_stop(t)
 			Cafe6Art.pulse(t, 0.15)
-		await get_tree().create_timer(0.45).timeout
+		await get_tree().create_timer(0.45, false).timeout
 		if is_inside_tree() and _size_missing():
 			for t in _size_tiles.values():
 				Cafe6Art.pulse(t, 0.06, true)

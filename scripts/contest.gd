@@ -113,19 +113,19 @@ func _ready() -> void:
 		_set_face("wine_seller", "worried")
 		_rosa.set_pose("worried", true)
 		if not e3.trail_told:
-			await get_tree().create_timer(0.8).timeout
+			await get_tree().create_timer(0.8, false).timeout
 			await _ask_gabriel()
 		else:
 			_gabriel_open = true
 			_busy = false
 			Episode.pulse_map_button(true)
 		return
-	await get_tree().create_timer(0.8).timeout
+	await get_tree().create_timer(0.8, false).timeout
 	if not e3.contest_begun:
 		e3.begin_contest()
 		_rosa.set_pose("pleased")
 		await _rosa_says(e3.ARRIVE_LINE)
-		await get_tree().create_timer(0.5).timeout
+		await get_tree().create_timer(0.5, false).timeout
 	_next_medal()
 
 
@@ -298,7 +298,7 @@ func _next_medal() -> void:
 		_rosa.set_pose("asking")
 		await _rosa_says(m["place_line"])
 		await _fly_medal_in()
-		await get_tree().create_timer(0.3).timeout
+		await get_tree().create_timer(0.3, false).timeout
 		_rosa.set_pose("waiting")
 		await _say_description(false)
 	else:
@@ -316,7 +316,7 @@ func _say_description(with_place: bool) -> void:
 	lines.append(e3.FIND_LINE)
 	for i in lines.size():
 		if i > 0:
-			await get_tree().create_timer(0.25).timeout
+			await get_tree().create_timer(0.25, false).timeout
 		# Points toward the table for the clues, palm up for "¿Cuál pastel es?".
 		if lines[i] == e3.FIND_LINE:
 			_rosa.set_pose("asking")
@@ -391,7 +391,7 @@ func _try_cake(id: int) -> void:
 	back.tween_property(node, "scale", Vector2.ONE, 0.4)
 	_rosa.set_pose("arms_crossed")
 	await _rosa_says(e3.WRONG_CAKE_LINE)
-	await get_tree().create_timer(0.3).timeout
+	await get_tree().create_timer(0.3, false).timeout
 	var fail := e3.fails_line(id)
 	_rosa.set_pose("asking")
 	await _rosa_says(fail)
@@ -410,22 +410,22 @@ func _right_cake(c: ContestCake, m: Dictionary) -> void:
 	Fx.pulse_once(c, 0.12)
 	_rosa.set_pose("pleased")
 	await _rosa_says(m["praise"])
-	await get_tree().create_timer(0.3).timeout
+	await get_tree().create_timer(0.3, false).timeout
 	if m["metal"] == "bronze":
 		# Third place for the baker: a moment of dismay first.
 		_set_face(baker, "distressed")
-		await get_tree().create_timer(0.9).timeout
+		await get_tree().create_timer(0.9, false).timeout
 	Fx.hop(_bakers[baker], 20.0, 2)
 	# First place: both arms in the air.
 	await _baker_says(baker, "r1", "pleased" if m["metal"] == "gold" else "happy", "happy")
-	await get_tree().create_timer(0.8).timeout
+	await get_tree().create_timer(0.8, false).timeout
 	if not e3.all_medals_pinned():
 		# These four go, the next medal's four come in.
 		await _clear_round()
 		for who in _bakers:
 			_set_face(who, "neutral")
 		await _show_round(e3.medal_idx, true)
-		await get_tree().create_timer(0.4).timeout
+		await get_tree().create_timer(0.4, false).timeout
 	_next_medal()
 
 
@@ -468,7 +468,7 @@ func _timeout_help(level: int) -> void:
 
 func _twist() -> void:
 	_busy = true
-	await get_tree().create_timer(0.6).timeout
+	await get_tree().create_timer(0.6, false).timeout
 	# Everyone cheers; Canela makes her move.
 	_rosa.set_pose("joy")
 	for who in _bakers:
@@ -484,7 +484,7 @@ func _twist() -> void:
 	to_cake.tween_property(_canela, "position", Vector2(gold.position.x + 40, canela_position.y), 1.2)
 	await to_cake.finished
 	Fx.hop(_canela, 26.0, 2)
-	await get_tree().create_timer(0.3).timeout
+	await get_tree().create_timer(0.3, false).timeout
 	# She takes it off the table (the plate stays) and runs off the left edge with it.
 	gold.visible = false
 	_show_empty_plate()
@@ -509,13 +509,13 @@ func _twist() -> void:
 	_set_face("wine_seller", "worried")
 	_set_face("baker", "neutral")
 	Fx.hop(_bakers["dress_owner"], 20.0, 2)
-	await get_tree().create_timer(reaction_s).timeout
+	await get_tree().create_timer(reaction_s, false).timeout
 	await _baker_says("dress_owner", e3.STOLEN_LINE, "outraged", "worried")
-	await get_tree().create_timer(0.3).timeout
+	await get_tree().create_timer(0.3, false).timeout
 	_rosa.set_pose("distressed")
 	await _rosa_says(e3.LOST_LINE)
 	_rosa.set_pose("worried")
-	await get_tree().create_timer(0.6).timeout
+	await get_tree().create_timer(0.6, false).timeout
 	await _ask_gabriel()
 
 
@@ -538,10 +538,10 @@ func _ask_gabriel() -> void:
 	Fx.hop(_bakers["baker"], 20.0, 2)
 	await _baker_says("baker", e3.ASK_LINE)
 	if await _dialog.ask_yes_no():
-		await get_tree().create_timer(0.2).timeout
+		await get_tree().create_timer(0.2, false).timeout
 		await _baker_says("baker", e3.trail_line()[0])
 		e3.tell_trail()
-		await get_tree().create_timer(0.3).timeout
+		await get_tree().create_timer(0.3, false).timeout
 		_rosa.set_pose("asking")
 		await _rosa_says(e3.BRING_BACK_LINE)
 		_rosa.set_pose("worried")
@@ -569,7 +569,7 @@ func _canela_returns() -> void:
 	var gold: ContestCake = _cakes[gold_id]
 	_rosa.set_pose("worried", true)
 	_canela.visible = false
-	await get_tree().create_timer(0.5).timeout
+	await get_tree().create_timer(0.5, false).timeout
 	# Out of the inventory bar (screen space) to Rosa's feet, the cake with her.
 	_show_empty_plate()
 	var rest := _canela.global_position
@@ -592,20 +592,20 @@ func _canela_returns() -> void:
 	_empty_plate.visible = false
 	Episode.set_down(_canela, self, 7)
 	_bakers["dress_owner"].flip_h = false  # Julia turns back as Canela comes home
-	await get_tree().create_timer(0.4).timeout
+	await get_tree().create_timer(0.4, false).timeout
 	_rosa.set_pose("joy")
 	await _rosa_says(e3.FOUND_LINE)
 	_play_effect(DOG_BARK)
 	Fx.hop(_canela, 20.0, 2)
-	await get_tree().create_timer(0.4).timeout
+	await get_tree().create_timer(0.4, false).timeout
 	await _baker_says("dress_owner", e3.BAD_DOG_LINE, "annoyed", "happy")
-	await get_tree().create_timer(0.3).timeout
+	await get_tree().create_timer(0.3, false).timeout
 	# Everyone laughs.
 	for who in _bakers:
 		_set_face(who, "laughing")
 		Fx.hop(_bakers[who], 14.0, 2)
 	_rosa.set_pose("laughing")
-	await get_tree().create_timer(1.4).timeout
+	await get_tree().create_timer(1.4, false).timeout
 	_rosa.set_pose("amused")
 	for who in _bakers:
 		_set_face(who, "happy")

@@ -20,7 +20,7 @@ func _ready() -> void:
 	e6 = Episode.story() as Episode6Story
 	_dialog = Dialog.new()
 	add_child(_dialog)
-	await get_tree().create_timer(0.3).timeout
+	await get_tree().create_timer(0.3, false).timeout
 	_run()
 
 

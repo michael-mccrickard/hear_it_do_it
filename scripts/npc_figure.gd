@@ -353,7 +353,7 @@ func _snapshot() -> void:
 ## After joy_hold_s and once any line has finished, back to neutral, unless
 ## the pose has changed since.
 func _settle_after_joy(serial: int) -> void:
-	await get_tree().create_timer(joy_hold_s).timeout
+	await get_tree().create_timer(joy_hold_s, false).timeout
 	while _talking and serial == _pose_serial:
 		await _talking_stopped
 	if serial == _pose_serial:

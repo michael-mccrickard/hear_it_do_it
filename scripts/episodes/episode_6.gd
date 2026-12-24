@@ -1125,6 +1125,7 @@ func bag_names() -> Array:
 func play_joined(pieces: Array, sp: String, phone := false) -> bool:
 	if phone:
 		Episode.voice_bus_override = Episode.PHONE_BUS
+	Episode.remember(pieces, sp)
 	Episode.captions.show_joined(pieces)
 	var ok := true
 	for n in pieces.size():
@@ -1133,7 +1134,7 @@ func play_joined(pieces: Array, sp: String, phone := false) -> bool:
 			break
 		if n < pieces.size() - 1 and join_gap_s > 0.0:
 			var serial: int = Episode._serial
-			await get_tree().create_timer(join_gap_s).timeout
+			await get_tree().create_timer(join_gap_s, false).timeout
 			if Episode._serial != serial:
 				ok = false
 				break
@@ -1150,7 +1151,7 @@ func play_turns(turns: Array, sp: String, phone := false) -> bool:
 			return false
 		if n < turns.size() - 1:
 			var serial: int = Episode._serial
-			await get_tree().create_timer(line_gap_s).timeout
+			await get_tree().create_timer(line_gap_s, false).timeout
 			if Episode._serial != serial:
 				return false
 	return true

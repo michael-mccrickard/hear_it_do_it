@@ -69,7 +69,7 @@ func _ready() -> void:
 		return
 	_target().set_pulsing(story.help.level >= 3)
 	if story.help.level >= 1:
-		await get_tree().create_timer(0.4).timeout
+		await get_tree().create_timer(0.4, false).timeout
 		await _speak()
 	_arm_timeout()
 
@@ -89,7 +89,7 @@ func _play_ruckus(e2: Episode2Story) -> void:
 	shield.mouse_default_cursor_shape = Control.CURSOR_WAIT
 	blocker.add_child(shield)
 	add_child(blocker)
-	await get_tree().create_timer(ruckus_delay_s).timeout
+	await get_tree().create_timer(ruckus_delay_s, false).timeout
 	Dashboard.note_clip(path)
 	var player := AudioStreamPlayer.new()
 	player.stream = load(path)

@@ -12880,11 +12880,11 @@
   "voice_name": "Brian"
  },
  "es/jorge/e6_ok_good": {
-  "bytes": 20105,
-  "created": "2026-12-17T13:28:14",
+  "bytes": 35569,
+  "created": "2026-12-24T11:27:55",
   "hash": "b28d5521c8de",
   "model_id": "eleven_v3",
-  "request_id": "lj4TKK7Y2YV9EtSPyeNT",
+  "request_id": "JZ3M4Dki7mjSJDvCp6gD",
   "text": "[calm and friendly, relieved] Bien, bien.",
   "voice_id": "PyiXdGfy8z7Qvqtx4ruL",
   "voice_name": "Brian"
@@ -12910,11 +12910,11 @@
   "voice_name": "Brian"
  },
  "es/jorge/e6_ok_yes": {
-  "bytes": 33061,
-  "created": "2026-12-17T13:28:15",
+  "bytes": 40585,
+  "created": "2026-12-24T11:27:55",
   "hash": "e6ccbf286d8d",
   "model_id": "eleven_v3",
-  "request_id": "fC0bO9CrjL2UFOuREHis",
+  "request_id": "kUjxxS0DExKOkR2tvn7l",
   "text": "[calm and friendly, relieved] Sí, sí.",
   "voice_id": "PyiXdGfy8z7Qvqtx4ruL",
   "voice_name": "Brian"
@@ -24030,11 +24030,11 @@
   "voice_name": "Jhenny"
  },
  "es/rosa/e6_ok_great": {
-  "bytes": 11327,
-  "created": "2026-12-17T13:28:23",
+  "bytes": 17597,
+  "created": "2026-12-24T11:27:56",
   "hash": "5bbf623c89f3",
   "model_id": "eleven_v3",
-  "request_id": "ragdBWWV6fYb4BSvKEps",
+  "request_id": "yKmImXAfmCoKG4ryXVtE",
   "text": "[calm and friendly, relieved] Qué bien.",
   "voice_id": "FXGrCtY3PEyfqczBAlqm",
   "voice_name": "Jhenny"
@@ -27590,11 +27590,11 @@
   "voice_name": "George"
  },
  "es/wine_seller/e7_ca_s3": {
-  "bytes": 28046,
-  "created": "2026-12-23T12:05:23",
+  "bytes": 39331,
+  "created": "2026-12-24T11:27:40",
   "hash": "30e381f40087",
   "model_id": "eleven_v3",
-  "request_id": "hieW270i5igGvtvJzgJN",
+  "request_id": "4Zf5foKhURpMoam8bCdb",
   "text": "[wistful, dreamy] Tiene el pelo largo y oscuro.",
   "voice_id": "vFfadXv092ei40kxCwlq",
   "voice_name": "George"

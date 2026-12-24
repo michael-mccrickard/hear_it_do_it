@@ -106,7 +106,7 @@ func _ready() -> void:
 	_place_cast()
 	_rebuild_tables()
 	_sync_carts()
-	await get_tree().create_timer(0.4).timeout
+	await get_tree().create_timer(0.4, false).timeout
 	_run()
 
 
@@ -286,7 +286,7 @@ func _finale() -> bool:
 		_spawn_heart(_npc[e5.JULIA] if i % 2 == 0 else _npc[e5.GABE])
 		i += 1
 		t += heart_every
-		await get_tree().create_timer(heart_every).timeout
+		await get_tree().create_timer(heart_every, false).timeout
 	if not is_inside_tree():
 		return false
 	await _wait(heart_life * 0.5)
@@ -754,5 +754,5 @@ func _say(sp: String, line: String, face := "happy") -> bool:
 
 
 func _wait(s: float) -> bool:
-	await get_tree().create_timer(s).timeout
+	await get_tree().create_timer(s, false).timeout
 	return is_inside_tree()

@@ -309,6 +309,7 @@ func clips(c: Dictionary) -> Array:
 ## Plays a command's pieces back to back in one voice, captioned as one
 ## line. False if cut off.
 func play_joined(pieces: Array, sp: String) -> bool:
+	Episode.remember(pieces, sp)
 	Episode.captions.show_joined(pieces)
 	var ok := await _play_pieces(pieces, sp)
 	Episode.captions.line_done()
@@ -323,7 +324,7 @@ func _play_pieces(pieces: Array, sp: String) -> bool:
 			var gap := lead_in_gap_s if pieces[n] == CafePhrases.NO else join_gap_s
 			if gap > 0.0:
 				var serial: int = Episode._serial
-				await get_tree().create_timer(gap).timeout
+				await get_tree().create_timer(gap, false).timeout
 				if Episode._serial != serial:
 					return false
 	return true

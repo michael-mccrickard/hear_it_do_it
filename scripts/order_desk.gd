@@ -123,7 +123,7 @@ func _ready() -> void:
 		e4.show_order_hud(e4.active)
 	else:
 		_show_rack(e4.idle_rack())
-	await get_tree().create_timer(0.5).timeout
+	await get_tree().create_timer(0.5, false).timeout
 	shop._hop(_owner())
 	await shop._say("g1")
 	await _after_hello()
@@ -149,7 +149,7 @@ func _away() -> void:
 		Episode.pulse_map_button(true)
 		return
 	_busy = true
-	await get_tree().create_timer(0.7).timeout
+	await get_tree().create_timer(0.7, false).timeout
 	var from := Rect2()
 	if _note_pin:
 		var xf := _note_pin.get_global_transform()
@@ -159,7 +159,7 @@ func _away() -> void:
 	# Julia at the bakery.
 	e4.read_note()
 	await e4.show_note(from)
-	await get_tree().create_timer(0.3).timeout
+	await get_tree().create_timer(0.3, false).timeout
 	await _read_note()
 	_busy = false
 	Episode.pulse_map_button(true)
@@ -359,23 +359,23 @@ func _after_hello() -> void:
 			_busy = false
 			await _box_done(e4.active)
 			return
-		await get_tree().create_timer(0.3).timeout
+		await get_tree().create_timer(0.3, false).timeout
 		await _read_then_arm(false)
 		return
 	if e4.all_packed():
-		await get_tree().create_timer(0.3).timeout
+		await get_tree().create_timer(0.3, false).timeout
 		await _mail_all_and_leave()
 		return
 	if e4.status(0) == "mailed" and not e4.board_posted:
-		await get_tree().create_timer(0.3).timeout
+		await get_tree().create_timer(0.3, false).timeout
 		await shop._say("r1")
-		await get_tree().create_timer(0.2).timeout
+		await get_tree().create_timer(0.2, false).timeout
 		shop._hop(_owner())
 		await shop._say(e4.MORE_LINE)
 		e4.post_board()
 		for i in e4.board_orders():
 			_pin_paper(i, i - 1, true)
-			await get_tree().create_timer(0.15).timeout
+			await get_tree().create_timer(0.15, false).timeout
 		_busy = false
 		return
 	_busy = false
@@ -386,7 +386,7 @@ func _after_hello() -> void:
 ## "¿Me ayudas con este pedido?" and Sí / No.
 func _ask_help() -> void:
 	_busy = true
-	await get_tree().create_timer(0.3).timeout
+	await get_tree().create_timer(0.3, false).timeout
 	await shop._say(e4.ASK_LINE)
 	if not await _dialog.ask_yes_no():
 		await shop._say("s11")
@@ -413,7 +413,7 @@ func _start_order(i: int) -> void:
 	create_tween().set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT) \
 		.tween_property(_parcel, "scale", Vector2.ONE * box_scale, 0.35)
 	await e4.show_order_hud(i, from)
-	await get_tree().create_timer(0.3).timeout
+	await get_tree().create_timer(0.3, false).timeout
 	await _read_then_arm(false)
 
 
@@ -551,11 +551,11 @@ func _box_done(i: int) -> void:
 	e4.help.cancel()
 	_stop_pulses()
 	if not _parcel.closed:
-		await get_tree().create_timer(0.2).timeout
+		await get_tree().create_timer(0.2, false).timeout
 		shop._hop(_owner())
 		await shop._say("r2")
 		_parcel.close()
-		await get_tree().create_timer(0.4).timeout
+		await get_tree().create_timer(0.4, false).timeout
 	if i == 0 and not e4.mail_agreed:
 		await shop._say(e4.MAIL_LINE)
 		if not await _dialog.ask_yes_no():
@@ -565,7 +565,7 @@ func _box_done(i: int) -> void:
 		e4.agree_to_mail()
 		e4.give_money(true)  # counts now, even if you leave before it flies over
 		await _send_to_bar(i)
-		await get_tree().create_timer(0.2).timeout
+		await get_tree().create_timer(0.2, false).timeout
 		var from := _owner().global_position + Vector2(0, -220)
 		e4.fly_money_in(from)
 		await shop._say(e4.MONEY_LINE)
@@ -576,7 +576,7 @@ func _box_done(i: int) -> void:
 	# The rack stays as it is; the next order changes only what it needs.
 	if e4.all_packed() and not e4.julia_away:
 		# The last box is packed: Julia asks you to mail them, then goes out.
-		await get_tree().create_timer(0.4).timeout
+		await get_tree().create_timer(0.4, false).timeout
 		await _mail_all_and_leave()
 		return
 	_busy = false
@@ -596,7 +596,7 @@ func _mail_all_and_leave() -> void:
 		_busy = false
 		return
 	e4.julia_leaves()
-	await get_tree().create_timer(0.4).timeout
+	await get_tree().create_timer(0.4, false).timeout
 	await shop._say(e4.LEAVE_LINE)
 	await _julia_exit()
 	_busy = false

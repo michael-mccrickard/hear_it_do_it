@@ -806,7 +806,7 @@ func _set_julia(face: String) -> void:
 
 
 func _wait(s: float) -> bool:
-	await get_tree().create_timer(s).timeout
+	await get_tree().create_timer(s, false).timeout
 	return is_inside_tree()
 
 

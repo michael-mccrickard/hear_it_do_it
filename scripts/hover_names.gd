@@ -128,7 +128,7 @@ var _order := 0
 
 
 func _ready() -> void:
-	layer = 11  # over everything, the dashboard (10) included
+	layer = 12  # over everything, the dashboard (11) included
 	_panel = Panel.new()
 	var sb := StyleBoxFlat.new()
 	sb.bg_color = bg
@@ -189,6 +189,11 @@ func _process(delta: float) -> void:
 
 
 var _log_what := ""
+
+
+## Takes the popup away (the game is being paused, which stops _process).
+func clear() -> void:
+	_hide()
 
 
 func _hide() -> void:

@@ -170,6 +170,8 @@ var _caption: Label  # the "[no audio]" fallback and show_note(), above the bar
 var captions: Captions
 ## The mouseover popups (hover_names.gd).
 var hover: HoverNames
+## The pause button and the review list (pause_menu.gd).
+var pause_menu: PauseMenu
 var _cursor: CursorReset
 var _serial := 0
 
@@ -208,6 +210,8 @@ func _ready() -> void:
 	episode_changed.connect(_update_title)
 	_build_carry()
 	_build_intro()
+	pause_menu = PauseMenu.new()
+	add_child(pause_menu)
 
 
 ## L1: the language the learner already knows.
@@ -313,6 +317,7 @@ func all_stories() -> Array:
 func reset() -> void:
 	reset_serial += 1
 	intro_shown = false
+	history.clear()
 	hide_intro()
 	clear_carried()
 	for s in all_stories():
@@ -363,6 +368,7 @@ func debug_enter(n: int) -> void:
 
 
 func go_to(scene_path: String) -> void:
+	pause_menu.resume()
 	stop_voice()
 	clear_last_lines()
 	_cursor.refresh()
@@ -393,11 +399,13 @@ func item_texture(item_id: String) -> Texture2D:
 ## stopped). With no recording, shows the text as a caption for a reading-length pause.
 ## Returns true if the line played to the end, false if something cut it off.
 ## caption = false: the caller captions it (a piece of a joined command:
-## Captions.show_joined) and it isn't remembered for replay_last.
+## Captions.show_joined, with remember()) and it isn't remembered for replay_last.
 func play_line(clip_id: String, speaker: String, caption := true) -> bool:
 	stop_voice()
 	_serial += 1
 	var serial := _serial
+	if caption:
+		remember([clip_id], speaker)
 	if speaker != "you" and caption:
 		captions.show_line(clip_id)
 		_last_line[speaker] = clip_id
@@ -420,7 +428,7 @@ func play_line(clip_id: String, speaker: String, caption := true) -> bool:
 	_caption.text = "[no audio] %s: %s" % [UiText.t("speaker_" + speaker, l1()), text]
 	_caption.visible = true
 	var secs := 0.6 + 0.3 * text.split(" ").size()
-	get_tree().create_timer(secs).timeout.connect(func():
+	get_tree().create_timer(secs, false).timeout.connect(func():
 		if serial == _serial:
 			_line_done.emit()
 	)
@@ -431,6 +439,27 @@ func play_line(clip_id: String, speaker: String, caption := true) -> bool:
 			captions.line_done()
 		return true
 	return false
+
+
+## Everything said so far in this episode, for the pause menu's review list,
+## oldest first: {ids: the clips (several for a joined line), speaker, bus:
+## the audio bus it played on (the phone filter's), visit: which visit to a
+## place it was said in}. Cleared by reset().
+var history: Array = []
+
+
+## Adds a speech to the history: play_line does, and so does whoever captions
+## a joined line. The same speech twice running (the help ladder repeating it)
+## is kept once.
+func remember(ids: Array, speaker: String) -> void:
+	var scene := get_tree().current_scene
+	var visit := scene.get_instance_id() if scene else 0
+	if not history.is_empty():
+		var last: Dictionary = history[-1]
+		if last["ids"] == ids and last["speaker"] == speaker and last["visit"] == visit:
+			return
+	history.append({"ids": ids.duplicate(), "speaker": speaker, "visit": visit,
+			"bus": voice_bus_override if voice_bus_override != "" else VOICE_BUS})
 
 
 ## Each speaker's last line in this place (speaker → clip id), for an NPC
@@ -696,7 +725,7 @@ func show_intro() -> void:
 	t.tween_property(_intro, "modulate:a", 1.0, 0.35)
 	if note != "" and not story().intro_note_line().is_empty():
 		await t.finished
-		await get_tree().create_timer(0.3).timeout
+		await get_tree().create_timer(0.3, false).timeout
 		_read_intro_note()
 
 
@@ -706,6 +735,7 @@ func _read_intro_note() -> void:
 	var line := story().intro_note_line()
 	if line.is_empty() or _intro == null or not _intro.visible:
 		return
+	remember([line[0]], line[1])
 	await play_line(line[0], line[1], false)
 
 
@@ -713,6 +743,11 @@ func hide_intro() -> void:
 	intro_cc = false
 	if _intro:
 		_intro.visible = false
+
+
+## True while the opening card is up.
+func intro_up() -> bool:
+	return _intro != null and _intro.visible
 
 
 ## Mouseover popups are allowed. While the opening card is up only its own

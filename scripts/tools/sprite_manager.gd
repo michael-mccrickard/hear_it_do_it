@@ -41,7 +41,7 @@ extends Node
 
 const KINDS := ["head", "body", "full", "prop"]
 const KIND_TEXT := {"head": "HEADS", "body": "BODIES", "full": "FULL", "prop": "PROPS"}
-const LAYER := 9  # over the game's HUD and captions, under the dashboard (10)
+const LAYER := 9  # over the game's HUD and captions, under the dashboard (11)
 const PREVIEW := Rect2(390, 16, 874, 640)
 const MARGIN := 12.0
 const FIT := "fit"  # the HEAD ON BODY view (_kind)

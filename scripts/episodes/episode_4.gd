@@ -379,7 +379,7 @@ func play_order(i: int, remaining_only := false) -> bool:
 			return false
 		if m < clips.size() - 1:
 			var serial: int = Episode._serial
-			await get_tree().create_timer(item_gap_s).timeout
+			await get_tree().create_timer(item_gap_s, false).timeout
 			if Episode._serial != serial:
 				return false
 	return true
@@ -399,7 +399,7 @@ func play_seq(clips: Array, speaker: String, gap: float) -> bool:
 			return false
 		if n < clips.size() - 1 and gap > 0.0:
 			var serial: int = Episode._serial
-			await get_tree().create_timer(gap).timeout
+			await get_tree().create_timer(gap, false).timeout
 			if Episode._serial != serial:
 				return false
 	return true

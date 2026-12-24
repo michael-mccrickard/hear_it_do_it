@@ -231,7 +231,7 @@ func _run_queue() -> void:
 				_locked = false
 				await give_help()
 			"done":
-				await get_tree().create_timer(0.15).timeout
+				await get_tree().create_timer(0.15, false).timeout
 				await _say(["r1"])
 				await _paid()
 	counting = false

@@ -25,6 +25,7 @@ Open `project.godot` in Godot 4.7 and press F5. The game opens on the town map, 
 ` (backquote, or F1) toggles the debug line on the map and at the stand.
 
 - **Map:** click a building. During a delivery the crate you're carrying sits in the inventory bar at the bottom of the screen: click the shop it's for, then click the crate inside to deliver it. On the map, tap the crate or the produce store to hear the order again. **`** shows the episode state, **Esc** quits (debug jumps: see above). During Episode 2's search the poster sits in the inventory bar: tap it on the map to hear the last "Se fue a …", anywhere else to hear Rosa's description.
+- **Pause (any screen):** the button at the bottom right or the **space bar** freezes the game and shows everything said so far, to read, translate or hear again (see Pause and review). The same button, the space bar or **Esc** goes on.
 - **Any place:** the map icon or **M** goes back to the map. **TAB** toggles the dashboard (language buttons and audio).
 - **Produce store:** click a fruit to hand it over; click the person at the stand to hear the request again (while they're waiting). **`** shows the debug line, **R** restarts the scene, **Esc** quits.
 
@@ -57,6 +58,7 @@ Open `project.godot` in Godot 4.7 and press F5. The game opens on the town map, 
 - **`scripts/ui_text.gd`** (`class_name UiText`): every piece of on-screen text Godot draws, by id, then language (`UiText.t(id, lang)`): episode titles, opening cards, Episode 3's note, the dialog buttons, the order board, Episode 1's list words, Episode 4's "Nombre:" and country names (by flag code), caption speaker names and the dashboard's language buttons. Callers pass L1 (`Episode.l1()`) for text to the learner, L2 (`Episode.language`) for text in the story's world. A missing language falls back to English, then the id; `UiText.missing(lang)` lists the gaps. Text baked into art (the building signs) isn't here. With `phrases.gd` (speech) it's everything a translator needs.
 - **`scripts/phrases.gd`** (`class_name Phrases`): every line's text in both languages, one bank shared by all episodes. Ids are global: a line reused by a later episode keeps its id (and its recordings), and a new line gets a new id. `Phrases.translation(lang, id)` is a line's translation for the captions: the `TRANSLATION` overrides first, then the other language's text, keeping the currency the player heard (pesos stay pesos, dollars stay dollars).
 - **`scripts/captions.gd`** (`class_name Captions`, `Episode.captions`): the NPC captions along the top of the screen and the CC button beside the map button (see Captions).
+- **`scripts/pause_menu.gd`** (`class_name PauseMenu`, `Episode.pause_menu`): the pause button and the review list (see Pause and review).
 - **`scripts/hover_names.gd`** (`class_name HoverNames`, `Episode.hover`): the mouseover popups, with captions on: names of NPCs, things and buildings, and translations of text on screen (see Captions).
 
 The place scripts run whichever episode is playing (`Episode.story()`): packing and delivering are shared, and each episode's own act has its own section, used when the story is that episode (`e1` / `e2` in `director.gd` and `shop.gd`). `park.gd` is Episode 2's; in Episode 3 the park's Contest node (`contest.gd`) runs instead, and the shops use their `e3` section (owners away at the contest).
@@ -271,6 +273,20 @@ Captions and translations are the learner's own crutch, not part of the help lad
 - **Clicks:** the panel takes clicks only on itself, and they don't touch the voice or the help ladder.
 - **Playtest log:** at the stand, `captions_on` / `captions_off` / `translate` / `untranslate` rows, with the line's id.
 - Layout, colors and timings are vars at the top of `captions.gd`. The old caption above the bar is still the `[no audio]` fallback (and `show_note`).
+
+### Pause and review
+
+The pause button (`pause_menu.gd`, bottom right, on every screen except the opening card and the sprite tools) uses Godot's own pause: places, tweens, timers, sounds and voices all stop and go on from the same spot. Only the pause menu and the dashboard keep running (`PROCESS_MODE_ALWAYS`).
+
+- **Waits in scripts must be `get_tree().create_timer(seconds, false)`.** Without the `false`, a timer keeps counting while the game is paused and the scene moves on behind the pause.
+- **Keep the right end of the inventory bar free:** the button starts at x = 1200.
+- **The review list** grows down from the captions' spot and then scrolls, newest at the bottom: every speech since the episode started, the player's own included (tinted green, a plain figure). Each row has the speaker's head, a play button (it plays while the game stays frozen; press again to stop) and the text; click the text for its L1 translation. A thin line separates one visit to a place from the next.
+- **With captions off** the rows are heads and play buttons only, to review by ear. The CC button and **C** work while paused.
+- **Where it comes from:** `Episode.history`, filled by `Episode.remember(ids, speaker)`: `play_line` calls it, and whatever captions a joined line calls it with all the pieces, next to `Captions.show_joined`. The same line twice running (the help ladder) is kept once. `Episode.reset()` clears it. Background murmurs (`play_aside`) and replays of an NPC's last line aren't added.
+- **Playtest log** (at the stand): `pause`, `resume` and `review` (a speech played again) rows.
+- Layout and colors are vars at the top of `pause_menu.gd`.
+
+Next steps, not built: rewinding to a checkpoint (the start of a scene), then an episode menu and Exit above the pause button.
 
 **Mouseover popups** (`scripts/hover_names.gd`, `HoverNames`, `Episode.hover`): only while captions are on, since they're part of the same crutch. A small popup by the cursor, by what's under it:
 

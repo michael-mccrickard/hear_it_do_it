@@ -1001,7 +1001,7 @@ func _carlos() -> bool:
 	if not await _say(e7.JUAN, [[e7.J_HMM]]):
 		return false
 	Sfx.play(self, Sfx.IDLE_3)
-	get_tree().create_timer(SCAN_S / 2.0).timeout.connect(func(): Sfx.play(self, Sfx.IDLE_2))
+	get_tree().create_timer(SCAN_S / 2.0, false).timeout.connect(func(): Sfx.play(self, Sfx.IDLE_2))
 	await _chart.scan("pecho", SCAN_S)
 	if not is_inside_tree():
 		return false
@@ -1270,7 +1270,7 @@ func _wait(s: float) -> bool:
 		return false
 	if s <= 0.0:
 		return true
-	await get_tree().create_timer(s).timeout
+	await get_tree().create_timer(s, false).timeout
 	return is_inside_tree()
 
 

@@ -136,7 +136,7 @@ func _ready() -> void:
 	_player.stream = _load_music()
 	_player.volume_db = music_db
 	add_child(_player)
-	await get_tree().create_timer(start_delay_s).timeout
+	await get_tree().create_timer(start_delay_s, false).timeout
 	if _player.stream:
 		_player.play()
 	_clock = 0.0

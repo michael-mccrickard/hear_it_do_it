@@ -61,7 +61,7 @@ func _ready() -> void:
 	e4.box_tapped.connect(_on_box_tapped)
 	e4.paper_speaker_pressed.connect(_on_paper)
 	jorge.tapped.connect(_on_jorge)
-	await get_tree().create_timer(0.5).timeout
+	await get_tree().create_timer(0.5, false).timeout
 	await _say(["g1"])
 	_busy = false
 	if not e4.boxes_in_bar().is_empty():
@@ -141,10 +141,10 @@ func _on_box_tapped(i: int) -> void:
 	await t.finished
 	Episode.set_down(_box, self, Layers.ITEMS)
 	await e4.show_paper(i)
-	await get_tree().create_timer(0.3).timeout
+	await get_tree().create_timer(0.3, false).timeout
 	jorge.set_flipped(true)  # turns to the box on the scale to read its label
 	await _say([e4.label_line(i)])
-	await get_tree().create_timer(0.25).timeout
+	await get_tree().create_timer(0.25, false).timeout
 	_pay.start(e4.price(i), e4.price_line(i))
 	await _say([e4.price_line(i)])
 	jorge.set_flipped(false)  # back to you once he's named the price
