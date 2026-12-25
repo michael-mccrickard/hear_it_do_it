@@ -625,7 +625,8 @@ func _canela_bark() -> void:
 		p.finished.connect(p.queue_free)
 	else:
 		push_warning("Missing sound effect: " + path)
-	Fx.hop(_hiding_canela, 18.0)
+	if _shopping == Shopping.IDLE:  # not once she's clicked: it would cut short the hop _take_canela waits for
+		Fx.hop(_hiding_canela, 18.0)
 
 
 ## Canela hops and goes on her leash, the cake with her, into the inventory bar.

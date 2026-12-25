@@ -133,6 +133,21 @@ func help_line() -> Array:
 func state_vars() -> Array:
 	return ["phase", "round_idx", "crate_idx", "met", "crate_packed"]
 
+## Titles for the review list, for the packing and delivering; an episode
+## adds its own act's. Packing doesn't name the shop: that's what the player
+## is listening for. A shop is named once they've walked in.
+func scene_title(place_id: String) -> String:
+	var stand := place_id == "produce"
+	if is_packing() and stand:
+		return _title("scene_packing", place_id)
+	if is_delivering():
+		return _title("scene_order_stand" if stand else "scene_order_shop", place_id)
+	return _title("scene_at", place_id)
+
+## A title from UiText, with the place's name and the current order's number.
+func _title(id: String, place_id := "") -> String:
+	return UiText.scene(id, Episode.l1(), place_id, order_number(round_idx, crate_idx))
+
 
 # --- queries --------------------------------------------------------------------
 

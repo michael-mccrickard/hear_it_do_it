@@ -146,7 +146,13 @@ func load_state(s: Dictionary) -> void:
 		set(v, value.duplicate(true) if value is Array or value is Dictionary else value)
 	help.level = s["help"]
 	rng.state = s["rng"]
+	settle_hud()
 	changed.emit()
+
+## Puts the episode's own HUD pieces where they belong, at once, if a rewind
+## (or leaving the place) caught one on its way.
+func settle_hud() -> void:
+	pass
 
 ## The episode's own act at a place, as a component: a node the place adds
 ## as its child in place of running its default. `place_id` is the shop's

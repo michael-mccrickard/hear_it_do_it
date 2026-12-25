@@ -182,6 +182,26 @@ func reset() -> void:
 	ruckus_heard_idx = -1
 	super()
 
+func state_vars() -> Array:
+	return super() + ["canela_gone", "poster_given", "trail_idx", "last_clue", "dog_carried", "found", "ruckus_heard_idx"]
+
+
+func scene_title(place_id: String) -> String:
+	if not is_searching():
+		return super(place_id)
+	if place_id != "produce":
+		return _title("scene_search", place_id)
+	if not poster_given:
+		return _title("ep2_scene_favor")
+	return _title("ep2_scene_dog" if dog_carried != "" else "ep2_scene_rosa")
+
+
+func settle_hud() -> void:
+	if _poster_tween:
+		_poster_tween.kill()
+	_poster.scale = Vector2.ONE
+
+
 ## After round 2: the search (it starts when you get back to the stand).
 func _rounds_done() -> void:
 	phase = Phase.SEARCHING
@@ -285,16 +305,18 @@ func give_poster() -> void:
 	changed.emit()
 
 
+var _poster_tween: Tween
+
 ## Gives the poster, flying it from `from` (screen pixels) into its inventory spot.
 func fly_poster_in(from: Vector2) -> void:
 	give_poster()
 	var dest := _poster.position
 	_poster.position = from - poster_size / 2.0
 	_poster.scale = Vector2.ONE * 0.6
-	var t := create_tween().set_parallel().set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN_OUT)
-	t.tween_property(_poster, "position", dest, 0.7)
-	t.tween_property(_poster, "scale", Vector2.ONE, 0.7)
-	await t.finished
+	_poster_tween = create_tween().set_parallel().set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN_OUT)
+	_poster_tween.tween_property(_poster, "position", dest, 0.7)
+	_poster_tween.tween_property(_poster, "scale", Vector2.ONE, 0.7)
+	await _poster_tween.finished
 	Fx.pulse_once(_poster, 0.2)
 
 
@@ -487,6 +509,9 @@ func tap_poster() -> void:
 func play_description() -> void:
 	for i in DESCRIPTION.size():
 		if i > 0:
+			var serial: int = Episode._serial
 			await get_tree().create_timer(0.25, false).timeout
+			if Episode._serial != serial:
+				return  # left the place, or another line started
 		if not await Episode.play_line(DESCRIPTION[i], "rosa"):
 			return  # another line cut in

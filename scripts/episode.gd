@@ -51,7 +51,7 @@ var language := "es"
 var episode_num := 1
 ## True once the player has pressed START on the opening card.
 var intro_shown := false
-## Goes up on every reset(), so work left over from before one can tell.
+## Goes up on every reset() and rewind(), so work left over from before one can tell.
 var reset_serial := 0
 
 # --- inventory bar and the world ------------------------------------------------
@@ -501,9 +501,13 @@ func rewind(i: int) -> void:
 	# Leaving first: the place's unfinished business (a crate still in the
 	# air) lands in the old state, which is then replaced. Whatever was waiting
 	# for the voice goes no further than its next line (_rewinding).
+	reset_serial += 1
 	_rewinding = true
+	var old := get_tree().current_scene
 	go_to(to["path"])
 	_rewinding = false
+	if is_instance_valid(old) and not old.is_inside_tree():
+		old.free()  # now, not at the end of the frame: one of its timers could still go off
 	voice_bus_override = ""
 	captions.clear()
 	history = history.filter(func(s): return s["scene"] < i)

@@ -40,6 +40,7 @@ func _ready() -> void:
 		if not Episode.story() is Episode3Story:
 			Episode.unused_place()
 		return  # Episode 3: the Contest node runs the park
+	Episode.checkpoint("park", scene_file_path)
 	e2.set_hud_mode("park")
 	if not e2.is_searching():
 		Episode.unused_place()  # nobody here until the search

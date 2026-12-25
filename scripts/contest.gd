@@ -82,6 +82,7 @@ func _ready() -> void:
 	_help.max_level = max_help_level
 	if e3 == null:
 		return  # another episode: the park is Episode 2's
+	Episode.checkpoint("park", get_parent().scene_file_path)
 	e3.set_hud_mode("park")
 	get_viewport().physics_object_picking = true
 	if not (e3.is_contest() or e3.is_done()):
@@ -127,6 +128,11 @@ func _ready() -> void:
 		await _rosa_says(e3.ARRIVE_LINE)
 		await get_tree().create_timer(0.5, false).timeout
 	_next_medal()
+
+
+func _exit_tree() -> void:
+	if e3:
+		e3.settle_hud()  # left while the medal was in the air
 
 
 # --- building ---------------------------------------------------------------------------
@@ -287,6 +293,7 @@ func _play_effect(path: String) -> void:
 
 ## Rosa gives the next medal (or, if it's already in hand, says it again).
 func _next_medal() -> void:
+	Episode.checkpoint("park", get_parent().scene_file_path)  # each medal, and the twist, is a scene
 	if e3.all_medals_pinned():
 		await _twist()
 		return

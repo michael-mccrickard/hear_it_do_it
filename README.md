@@ -281,7 +281,7 @@ The pause button (`pause_menu.gd`, bottom right, on every screen except the open
 - **Waits in scripts must be `get_tree().create_timer(seconds, false)`.** Without the `false`, a timer keeps counting while the game is paused and the scene moves on behind the pause.
 - **Keep the right end of the inventory bar free:** the button starts at x = 1200.
 - **The review list** grows down from the captions' spot and then scrolls, newest at the bottom: every speech since the episode started, the player's own included (tinted green, a plain figure). Each row has the speaker's head, a play button (it plays while the game stays frozen; press again to stop) and the text; click the text for its L1 translation.
-- **Scene headers:** each scene has a header with a short title in L1. Its play button goes back to the start of that scene and plays on from there; the rewind button, left of the pause button while paused, does the same for the scene going on now. What came after is dropped from the list, since it's about to be played again. Episodes without scenes yet (all but Episode 1) have a thin line between visits to places and no rewind button.
+- **Scene headers:** each scene has a header with a short title in L1. Its play button goes back to the start of that scene and plays on from there; the rewind button, left of the pause button while paused, does the same for the scene going on now. What came after is dropped from the list, since it's about to be played again. Episodes without scenes yet (4 to 7) have a thin line between visits to places and no rewind button.
 - **With captions off** the rows are heads and play buttons only, to review by ear. The CC button and **C** work while paused.
 - **Where it comes from:** `Episode.history`, filled by `Episode.remember(ids, speaker)`: `play_line` calls it, and whatever captions a joined line calls it with all the pieces, next to `Captions.show_joined`. The same line twice running (the help ladder) is kept once. `Episode.reset()` clears it. Background murmurs (`play_aside`) and replays of an NPC's last line aren't added.
 - **Playtest log** (at the stand): `pause`, `resume` and `review` (a speech played again) rows.
@@ -290,11 +290,12 @@ The pause button (`pause_menu.gd`, bottom right, on every screen except the open
 **Rewinding** goes to a checkpoint, never through a debug jump (those reset the episode, which draws new orders). `Episode.checkpoint(place_id, scene_path)` keeps the scene's title, the place, the carried crate and a copy of the episode's state in `Episode.scenes`; `Episode.rewind(i)` puts them back and reopens the place. To add it to an episode:
 
 - `Story.state_vars()`: the names of every var that changes during play (not what's drawn at reset, which stays the same). Forgetting one shows up as something still done after rewinding.
+- `Story.settle_hud()`: puts the episode's own HUD pieces (they outlive the place) where they belong if one was caught in flight. Anything the episode's autoload does after an `await` must check that `Episode.reset_serial` (or `Episode._serial`, for a line) hasn't moved on.
 - `Story.scene_title(place_id)`: the title of the scene that starts on arriving there now, "" for none. The player can read it mid-scene, so it mustn't give away what they're listening for: "Order 2: packing the crate", not which shop it's for. Titles are `scene_...` / `ep<n>_scene_...` in `ui_text.gd`, through `UiText.scene()`.
-- The place calls `Episode.checkpoint()` first thing in `_ready`, before it changes anything. (The stand and the three shops do.) A new scene that starts without leaving the place calls it again there, as Episode 1's party does; coming in with that state must lead to that scene.
+- The place calls `Episode.checkpoint()` first thing in `_ready`, before it changes anything. (The stand, the three shops and the park do.) A new scene that starts without leaving the place calls it again there, as Episode 1's party and each medal in Episode 3's contest do; coming in with that state must lead to that scene.
 - The map makes no checkpoint: help lines said there belong to the scene before.
 
-Next steps, not built: rewinding in Episodes 2 to 7 (Episode 7 needs a checkpoint per patient), then an episode menu and Exit above the pause button.
+Next steps, not built: rewinding in Episodes 4 to 7 (Episode 7 needs a checkpoint per patient), then an episode menu and Exit above the pause button.
 
 **Mouseover popups** (`scripts/hover_names.gd`, `HoverNames`, `Episode.hover`): only while captions are on, since they're part of the same crutch. A small popup by the cursor, by what's under it:
 

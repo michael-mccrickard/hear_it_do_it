@@ -252,10 +252,22 @@ const TEXT := {
 	"scene_order_stand": {"es": "Pedido {n}: de vuelta en el puesto", "en": "Order {n}: back at the stand"},
 	"scene_order_shop": {"es": "Pedido {n}: en {place}", "en": "Order {n}: at the {place}"},
 	"scene_at": {"es": "En {place}", "en": "At the {place}"},
+	"scene_search": {"es": "La búsqueda: en {place}", "en": "The search: at the {place}"},
 	"ep1_scene_errand": {"es": "Jorge necesita un favor", "en": "Jorge needs a favor"},
 	"ep1_scene_shopping": {"es": "De compras: en {place}", "en": "Shopping: at the {place}"},
 	"ep1_scene_check": {"es": "Jorge revisa las compras", "en": "Jorge checks the shopping"},
 	"ep1_scene_party": {"es": "La fiesta de Rosa", "en": "Rosa's party"},
+	"ep2_scene_favor": {"es": "Rosa necesita tu ayuda", "en": "Rosa needs your help"},
+	"ep2_scene_rosa": {"es": "De vuelta con Rosa", "en": "Back with Rosa"},
+	"ep2_scene_dog": {"es": "¿Es Canela?", "en": "Is this Canela?"},
+	"ep3_scene_list": {"es": "Pedido {n}: recibir la lista", "en": "Order {n}: getting the list"},
+	"ep3_scene_contest": {"es": "Empieza el concurso", "en": "The contest begins"},
+	"ep3_scene_bronze": {"es": "La medalla de bronce", "en": "The bronze medal"},
+	"ep3_scene_silver": {"es": "La medalla de plata", "en": "The silver medal"},
+	"ep3_scene_gold": {"es": "La medalla de oro", "en": "The gold medal"},
+	"ep3_scene_surprise": {"es": "Una sorpresa", "en": "A surprise"},
+	"ep3_scene_stolen": {"es": "¿Dónde está Canela?", "en": "Where's Canela?"},
+	"ep3_scene_back": {"es": "Canela vuelve", "en": "Canela comes back"},
 
 	# --- text baked into art, for its translation on mouseover ----------------------
 	"art_scale": {"es": "BÁSCULA", "en": "SCALE"},
@@ -289,7 +301,7 @@ static func t(id: String, lang: String, l2 := "") -> String:
 ## ("produce" for the stand).
 static func scene(id: String, lang: String, place_id := "", n := 0) -> String:
 	const PLACES := {"produce": "name_produce_stand", "bakery": "name_bakery",
-		"clothing": "name_clothing_store", "beverage": "name_beverage_store"}
+		"clothing": "name_clothing_store", "beverage": "name_beverage_store", "park": "name_park"}
 	return t(id, lang).replace("{n}", str(n)).replace("{place}", t(PLACES.get(place_id, ""), lang))
 
 

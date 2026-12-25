@@ -71,7 +71,7 @@ head_offsets = {
 "Handshake": Vector2(36, -49),
 "Joy": Vector2(1, -60),
 "Neutral": Vector2(2, -56),
-"Point": Vector2(4, -62),
+"Point": Vector2(2, -62),
 "PointAtSelf": Vector2(3, -62),
 "PointDown": Vector2(26, -54),
 "Shrug": Vector2(8, -59),
@@ -159,6 +159,25 @@ head_offsets = {
 "SitProfile": Vector2(-26, -59),
 "Wave": Vector2(1, -63)
 },
+"NeutralFacing": {
+"Accept": Vector2(-1, -61),
+"ArmsCrossed": Vector2(11, -68),
+"Give": Vector2(2, -65),
+"Handshake": Vector2(36, -49),
+"Joy": Vector2(-1, -54),
+"Neutral": Vector2(2, -56),
+"Point": Vector2(4, -62),
+"PointAtSelf": Vector2(3, -62),
+"PointDown": Vector2(26, -54),
+"Shrug": Vector2(11, -58),
+"SideNeutral": Vector2(-11, -67),
+"SidePoint": Vector2(-2, -58),
+"Sit": Vector2(-31, -60),
+"SitFacing": Vector2(3, -63),
+"SitIsometric": Vector2(-7, -56),
+"SitProfile": Vector2(-26, -59),
+"Wave": Vector2(1, -63)
+},
 "ProfileSilent": {
 "Accept": Vector2(-4, -63),
 "ArmsCrossed": Vector2(9, -70),
@@ -186,22 +205,7 @@ head_offsets = {
 "PointAtSelf": Vector2(3, -62),
 "Shrug": Vector2(9, -63),
 "SideNeutral": Vector2(-11, -67),
-"SidePoint": Vector2(-3, -66),
-"Sit": Vector2(-31, -60),
-"Wave": Vector2(1, -63)
-},
-"TalkSad": {
-"Accept": Vector2(-2, -62),
-"ArmsCrossed": Vector2(9, -72),
-"Give": Vector2(2, -65),
-"Handshake": Vector2(36, -49),
-"Joy": Vector2(1, -60),
-"Neutral": Vector2(2, -56),
-"Point": Vector2(4, -62),
-"PointAtSelf": Vector2(3, -62),
-"Shrug": Vector2(9, -63),
-"SideNeutral": Vector2(-11, -67),
-"SidePoint": Vector2(-3, -66),
+"SidePoint": Vector2(-3, -61),
 "Sit": Vector2(-31, -60),
 "Wave": Vector2(1, -63)
 },
@@ -227,7 +231,7 @@ head_offsets = {
 "Handshake": Vector2(36, -49),
 "Joy": Vector2(1, -60),
 "Neutral": Vector2(2, -56),
-"Point": Vector2(4, -62),
+"Point": Vector2(4, -60),
 "PointAtSelf": Vector2(3, -62),
 "PointDown": Vector2(26, -52),
 "Shrug": Vector2(10, -57),
@@ -281,6 +285,21 @@ head_offsets = {
 "Sit": Vector2(-31, -60),
 "Wave": Vector2(1, -63)
 },
+"TalkSad": {
+"Accept": Vector2(-2, -62),
+"ArmsCrossed": Vector2(9, -72),
+"Give": Vector2(2, -65),
+"Handshake": Vector2(36, -49),
+"Joy": Vector2(1, -60),
+"Neutral": Vector2(2, -56),
+"Point": Vector2(4, -62),
+"PointAtSelf": Vector2(3, -62),
+"Shrug": Vector2(9, -63),
+"SideNeutral": Vector2(-11, -67),
+"SidePoint": Vector2(-3, -66),
+"Sit": Vector2(-31, -60),
+"Wave": Vector2(1, -63)
+},
 "Tired": {
 "Accept": Vector2(-2, -62),
 "ArmsCrossed": Vector2(10, -71),
@@ -310,32 +329,10 @@ head_offsets = {
 "SidePoint": Vector2(-3, -66),
 "Sit": Vector2(-31, -60),
 "Wave": Vector2(1, -63)
-},
-"NeutralFacing": {
-"Accept": Vector2(-1, -61),
-"ArmsCrossed": Vector2(11, -68),
-"Give": Vector2(2, -65),
-"Handshake": Vector2(36, -49),
-"Joy": Vector2(-1, -54),
-"Neutral": Vector2(2, -56),
-"Point": Vector2(4, -62),
-"PointAtSelf": Vector2(3, -62),
-"PointDown": Vector2(26, -54),
-"Shrug": Vector2(11, -58),
-"SideNeutral": Vector2(-11, -67),
-"SidePoint": Vector2(-2, -58),
-"Sit": Vector2(-31, -60),
-"SitFacing": Vector2(3, -63),
-"SitIsometric": Vector2(-7, -56),
-"SitProfile": Vector2(-26, -59),
-"Wave": Vector2(1, -63)
 }
 }
 head_scales = {
 "Sad": {
-"Neutral": 0.9523809523809524
-},
-"TalkSad": {
 "Neutral": 0.9523809523809524
 },
 "Sick": {
@@ -343,6 +340,9 @@ head_scales = {
 },
 "Startled": {
 "Neutral": 1.0499999636695498
+},
+"TalkSad": {
+"Neutral": 0.9523809523809524
 }
 }
 prop_offsets = {
@@ -404,5 +404,5 @@ poses = {
 "waving": ["Wave", "Happy", "TalkHappy"],
 "worried": ["Neutral", "Worried", "TalkNeutral"]
 }
-size_by_canvas = true
 tier = "main"
+size_by_canvas = true

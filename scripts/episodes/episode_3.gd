@@ -230,6 +230,34 @@ func reset() -> void:
 	found = false
 	super()
 
+func state_vars() -> Array:
+	return super() + ["list_given", "packed", "money", "contest_begun", "medal_idx", "medal_in_hand",
+			"stolen", "trail_told", "canela_carried", "found"]
+
+
+func scene_title(place_id: String) -> String:
+	if is_packing() and place_id != "produce" and not list_given and delivery_target() == place_id:
+		return _title("ep3_scene_list")
+	if not is_contest():
+		return super(place_id)
+	if place_id != "park":
+		var hunting := stolen and trail_told and not canela_carried
+		return _title("scene_search" if hunting else "scene_at", place_id)
+	if canela_carried:
+		return _title("ep3_scene_back")
+	if stolen:
+		return _title("ep3_scene_stolen")
+	if not contest_begun:
+		return _title("ep3_scene_contest")
+	return _title("ep3_scene_surprise" if all_medals_pinned() else "ep3_scene_" + current_medal()["metal"])
+
+
+func settle_hud() -> void:
+	_medal.scale = Vector2.ONE
+	_medal.position = medal_slot_position() - _medal.size / 2.0
+	_apply_list_layout(false)
+
+
 ## After round 2: the contest (it starts when you get back to the stand).
 func _rounds_done() -> void:
 	phase = Phase.CONTEST
@@ -772,6 +800,7 @@ func fly_list_in(from: Vector2) -> void:
 
 ## Money flies from `from` (screen) into the HUD, and the total goes up.
 func fly_money_in(from: Vector2) -> void:
+	var serial: int = Episode.reset_serial
 	var bills := TextureRect.new()
 	bills.texture = MONEY_TEXTURE
 	bills.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
@@ -784,7 +813,8 @@ func fly_money_in(from: Vector2) -> void:
 	t.tween_property(bills, "position", money_position() - bills.size / 2.0, 0.6)
 	await t.finished
 	bills.queue_free()
-	pay()
+	if serial == Episode.reset_serial:  # not if the episode was reset or rewound meanwhile
+		pay()
 
 
 ## One hop of the list's speaker button (as the order is heard).
