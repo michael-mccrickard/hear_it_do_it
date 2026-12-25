@@ -25,7 +25,7 @@ Open `project.godot` in Godot 4.7 and press F5. The game opens on the town map, 
 ` (backquote, or F1) toggles the debug line on the map and at the stand.
 
 - **Map:** click a building. During a delivery the crate you're carrying sits in the inventory bar at the bottom of the screen: click the shop it's for, then click the crate inside to deliver it. On the map, tap the crate or the produce store to hear the order again. **`** shows the episode state, **Esc** quits (debug jumps: see above). During Episode 2's search the poster sits in the inventory bar: tap it on the map to hear the last "Se fue a …", anywhere else to hear Rosa's description.
-- **Pause (any screen):** the button at the bottom right or the **space bar** freezes the game and shows everything said so far, to read, translate or hear again (see Pause and review). The same button, the space bar or **Esc** goes on.
+- **Pause (any screen):** the button at the bottom right or the **space bar** freezes the game and shows everything said so far, to read, translate or hear again (see Pause and review). The same button, the space bar, **Esc** or a click anywhere outside the list goes on.
 - **Any place:** the map icon or **M** goes back to the map. **TAB** toggles the dashboard (language buttons and audio).
 - **Produce store:** click a fruit to hand it over; click the person at the stand to hear the request again (while they're waiting). **`** shows the debug line, **R** restarts the scene, **Esc** quits.
 
@@ -280,13 +280,21 @@ The pause button (`pause_menu.gd`, bottom right, on every screen except the open
 
 - **Waits in scripts must be `get_tree().create_timer(seconds, false)`.** Without the `false`, a timer keeps counting while the game is paused and the scene moves on behind the pause.
 - **Keep the right end of the inventory bar free:** the button starts at x = 1200.
-- **The review list** grows down from the captions' spot and then scrolls, newest at the bottom: every speech since the episode started, the player's own included (tinted green, a plain figure). Each row has the speaker's head, a play button (it plays while the game stays frozen; press again to stop) and the text; click the text for its L1 translation. A thin line separates one visit to a place from the next.
+- **The review list** grows down from the captions' spot and then scrolls, newest at the bottom: every speech since the episode started, the player's own included (tinted green, a plain figure). Each row has the speaker's head, a play button (it plays while the game stays frozen; press again to stop) and the text; click the text for its L1 translation.
+- **Scene headers:** each scene has a header with a short title in L1. Its play button goes back to the start of that scene and plays on from there; the rewind button, left of the pause button while paused, does the same for the scene going on now. What came after is dropped from the list, since it's about to be played again. Episodes without scenes yet (all but Episode 1) have a thin line between visits to places and no rewind button.
 - **With captions off** the rows are heads and play buttons only, to review by ear. The CC button and **C** work while paused.
 - **Where it comes from:** `Episode.history`, filled by `Episode.remember(ids, speaker)`: `play_line` calls it, and whatever captions a joined line calls it with all the pieces, next to `Captions.show_joined`. The same line twice running (the help ladder) is kept once. `Episode.reset()` clears it. Background murmurs (`play_aside`) and replays of an NPC's last line aren't added.
 - **Playtest log** (at the stand): `pause`, `resume` and `review` (a speech played again) rows.
 - Layout and colors are vars at the top of `pause_menu.gd`.
 
-Next steps, not built: rewinding to a checkpoint (the start of a scene), then an episode menu and Exit above the pause button.
+**Rewinding** goes to a checkpoint, never through a debug jump (those reset the episode, which draws new orders). `Episode.checkpoint(place_id, scene_path)` keeps the scene's title, the place, the carried crate and a copy of the episode's state in `Episode.scenes`; `Episode.rewind(i)` puts them back and reopens the place. To add it to an episode:
+
+- `Story.state_vars()`: the names of every var that changes during play (not what's drawn at reset, which stays the same). Forgetting one shows up as something still done after rewinding.
+- `Story.scene_title(place_id)`: the title of the scene that starts on arriving there now, "" for none. The player can read it mid-scene, so it mustn't give away what they're listening for: "Order 2: packing the crate", not which shop it's for. Titles are `scene_...` / `ep<n>_scene_...` in `ui_text.gd`, through `UiText.scene()`.
+- The place calls `Episode.checkpoint()` first thing in `_ready`, before it changes anything. (The stand and the three shops do.) A new scene that starts without leaving the place calls it again there, as Episode 1's party does; coming in with that state must lead to that scene.
+- The map makes no checkpoint: help lines said there belong to the scene before.
+
+Next steps, not built: rewinding in Episodes 2 to 7 (Episode 7 needs a checkpoint per patient), then an episode menu and Exit above the pause button.
 
 **Mouseover popups** (`scripts/hover_names.gd`, `HoverNames`, `Episode.hover`): only while captions are on, since they're part of the same crutch. A small popup by the cursor, by what's under it:
 

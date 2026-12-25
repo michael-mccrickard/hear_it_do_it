@@ -53,10 +53,10 @@ centered = false
 [node name="DressShopOwner" type="Node2D" parent="."]
 z_index = 2
 texture_filter = 4
-position = Vector2(588, 595)
+position = Vector2(588, 590)
 script = ExtResource("2_npc")
 speaker = "dress_owner"
-height = 401.7
+height = 430.0
 
 
 [node name="Front" type="Sprite2D" parent="."]

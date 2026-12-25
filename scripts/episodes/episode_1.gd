@@ -182,6 +182,28 @@ func reset() -> void:
 	confirmed = {}
 	super()
 
+func state_vars() -> Array:
+	return super() + ["errand_given", "money", "bag", "confirmed"]
+
+
+## Titles for the review list. Packing doesn't name the shop: that's what
+## the player is listening for. A shop is named once they've walked in.
+func scene_title(place_id: String) -> String:
+	var id := "scene_at"
+	var stand := place_id == "produce"
+	if is_packing():
+		id = "scene_packing" if stand else "scene_at"
+	elif is_delivering():
+		id = "scene_order_stand" if stand else "scene_order_shop"
+	elif is_shopping() and stand:
+		id = "ep1_scene_party" if all_confirmed() else ("ep1_scene_check" if errand_given else "ep1_scene_errand")
+	elif is_shopping():
+		id = "ep1_scene_shopping"
+	elif stand:
+		id = "ep1_scene_party"
+	return UiText.scene(id, Episode.l1(), place_id, order_number(round_idx, crate_idx))
+
+
 ## After round 2: the shopping act.
 func _rounds_done() -> void:
 	phase = Phase.SHOPPING

@@ -110,6 +110,7 @@ var _dialog: Dialog
 
 
 func _ready() -> void:
+	Episode.checkpoint(shop_id, scene_file_path)
 	Episode.fit_place(self)
 	var act := Episode.story().place_component(shop_id, self)
 	if act:

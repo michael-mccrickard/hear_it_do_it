@@ -118,6 +118,36 @@ func places() -> Array:
 ## places() once it exists.
 const MAP_PLACES := ["produce", "post_office", "bakery", "beverage", "park", "clothing"]
 
+## The title of the scene that opens on arriving at a place now, in L1, for
+## the pause menu's review list: Episode.checkpoint() asks it, and the scene
+## can then be played again from there. `place_id` is the shop's shop_id, or
+## "produce" for the stand. "" = no checkpoint (an episode without rewind).
+## The player can read it mid-scene, so it must not give away what they're
+## listening for (say "packing", not which shop the crate is for).
+func scene_title(_place_id: String) -> String:
+	return ""
+
+## The names of the vars that change as the episode is played, for rewinding.
+## Not the ones drawn once at reset (the orders): those stay as they are.
+func state_vars() -> Array:
+	return []
+
+## A copy of the episode's state, and putting one back (Episode.rewind).
+func save_state() -> Dictionary:
+	var out := {"help": help.level, "rng": rng.state, "vars": {}}
+	for v in state_vars():
+		var value: Variant = get(v)
+		out["vars"][v] = value.duplicate(true) if value is Array or value is Dictionary else value
+	return out
+
+func load_state(s: Dictionary) -> void:
+	for v in s["vars"]:
+		var value: Variant = s["vars"][v]
+		set(v, value.duplicate(true) if value is Array or value is Dictionary else value)
+	help.level = s["help"]
+	rng.state = s["rng"]
+	changed.emit()
+
 ## The episode's own act at a place, as a component: a node the place adds
 ## as its child in place of running its default. `place_id` is the shop's
 ## shop_id, or "produce" for the stand; `place` is the shop (shop.gd) or the

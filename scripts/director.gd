@@ -96,6 +96,7 @@ func _ready() -> void:
 	_pack_help.max_level = max_help_level
 	_self_help.window_s = response_window_s
 	_self_help.max_level = max_help_level
+	Episode.checkpoint("produce", get_parent().scene_file_path)
 	Episode.fit_place(get_parent())
 	Episode.captions.logged.connect(_log_caption)
 	Episode.hover.logged.connect(_log_caption)
@@ -359,6 +360,8 @@ func _finish_pick_up() -> void:
 
 func _exit_tree() -> void:
 	_finish_pick_up()
+	if e1:
+		e1._hud.modulate.a = 1.0  # left while the list was still flying in
 
 
 ## The runner says a line in their own voice, mouth moving. Awaitable.
@@ -680,6 +683,7 @@ func _place_gift(shop: String, from_list := false) -> Sprite2D:
 ## All three presents are right: Rosa arrives, Jorge wishes her happy
 ## birthday, she thanks him, and the episode ends on his joy pose.
 func _run_party() -> void:
+	Episode.checkpoint("produce", get_parent().scene_file_path)  # the party can be played again by itself
 	Ep1.finish_episode()
 	await get_tree().create_timer(0.6, false).timeout
 	var rosa = _rosa

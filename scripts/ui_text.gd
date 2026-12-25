@@ -246,6 +246,17 @@ const TEXT := {
 	"name_note": {"es": "la nota", "en": "note"},
 	"name_poster": {"es": "el cartel", "en": "poster"},
 
+	# --- scene titles in the pause menu's review list (L1; see UiText.scene) ------------
+	# {place} is a "name_..." of a place, {n} the order's number.
+	"scene_packing": {"es": "Pedido {n}: preparar la caja", "en": "Order {n}: packing the crate"},
+	"scene_order_stand": {"es": "Pedido {n}: de vuelta en el puesto", "en": "Order {n}: back at the stand"},
+	"scene_order_shop": {"es": "Pedido {n}: en {place}", "en": "Order {n}: at the {place}"},
+	"scene_at": {"es": "En {place}", "en": "At the {place}"},
+	"ep1_scene_errand": {"es": "Jorge necesita un favor", "en": "Jorge needs a favor"},
+	"ep1_scene_shopping": {"es": "De compras: en {place}", "en": "Shopping: at the {place}"},
+	"ep1_scene_check": {"es": "Jorge revisa las compras", "en": "Jorge checks the shopping"},
+	"ep1_scene_party": {"es": "La fiesta de Rosa", "en": "Rosa's party"},
+
 	# --- text baked into art, for its translation on mouseover ----------------------
 	"art_scale": {"es": "BÁSCULA", "en": "SCALE"},
 
@@ -272,6 +283,14 @@ static func t(id: String, lang: String, l2 := "") -> String:
 	if l2 != "" and s.contains("{l2}"):
 		s = s.replace("{l2}", lang_name(l2, lang))
 	return s
+
+
+## A scene title: {n} is `n`, {place} the name of a place, by shop_id
+## ("produce" for the stand).
+static func scene(id: String, lang: String, place_id := "", n := 0) -> String:
+	const PLACES := {"produce": "name_produce_stand", "bakery": "name_bakery",
+		"clothing": "name_clothing_store", "beverage": "name_beverage_store"}
+	return t(id, lang).replace("{n}", str(n)).replace("{place}", t(PLACES.get(place_id, ""), lang))
 
 
 ## The name of a language (`of`), written in another (`in_lang`).

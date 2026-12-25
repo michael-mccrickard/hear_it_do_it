@@ -130,6 +130,10 @@ func help_line() -> Array:
 	return [delivery_line(), runner()]
 
 
+func state_vars() -> Array:
+	return ["phase", "round_idx", "crate_idx", "met", "crate_packed"]
+
+
 # --- queries --------------------------------------------------------------------
 
 func is_packing() -> bool:

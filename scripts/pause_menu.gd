@@ -14,14 +14,20 @@ extends CanvasLayer
 ## a plain figure and a tinted row), a button that plays it again, and its
 ## text in L2. Click the text for its translation into L1, again for L2, as
 ## with the captions. With captions off (CC button, or C) the rows are heads
-## and play buttons only, to review by ear. A thin line separates one visit
-## to a place from the next.
+## and play buttons only, to review by ear.
+##
+## Each scene (Episode.scenes) has a header with its title in L1; its play
+## button goes back to the start of the scene and plays on from there. The
+## rewind button, left of the pause button while paused, does the same for
+## the scene going on now. In an episode without scenes yet, a thin line
+## separates one visit to a place from the next.
 ##
 ## Playing a row uses this layer's own audio player, so the line that was cut
 ## short by the pause isn't touched. Episode makes this (Episode.pause_menu).
 
 ## Layout (screen pixels).
 var button_rect := Rect2(1280.0 - 16.0 - 64.0, Episode.BAR_TOP + 18.0, 64, 64)
+var rewind_gap := 12.0  # between the rewind and pause buttons
 var list_position := Vector2(174, 16)  # beside the CC button, like the captions
 var max_list_width := 1090.0  # as wide as its longest speech needs, up to this
 var min_list_width := 420.0
@@ -35,6 +41,9 @@ var play_size := 36.0
 var column_gap := 10.0
 var divider_height := 13.0
 var font_size := 24
+var header_height := 40.0
+var header_font_size := 21
+var header_play_size := 30.0
 
 var dim_color := Color(0.1, 0.08, 0.06, 0.35)
 var list_color := Color(1.0, 1.0, 1.0, 0.94)
@@ -42,10 +51,13 @@ var npc_row_color := Color(0.95, 0.94, 0.91)
 var you_row_color := Color(0.86, 0.94, 0.84)
 var l1_row_color := Color(0.82, 0.9, 1.0)  # a translated row, as in the captions
 var playing_edge_color := Color(0.9, 0.55, 0.15)
+var header_color := Color(0.24, 0.36, 0.52)
+var header_ink := Color.WHITE
 var divider_color := Color(0.6, 0.55, 0.48)
 var ink := Color(0.15, 0.12, 0.1)
 
 var _button: _Icon
+var _rewind: _Icon
 var _screen: Control  # everything that shows only while paused
 var _cc: TextureButton
 var _list: Panel
@@ -118,6 +130,7 @@ func pause() -> void:
 	_translated.clear()
 	_screen.visible = true
 	_button.kind = "play"
+	_rewind.visible = not Episode.scenes.is_empty()
 	Episode.captions.style_cc_button(_cc, Episode.captions.on)
 	_rebuild()
 	_scroll_to_end()
@@ -144,13 +157,21 @@ func _build_screen() -> void:
 	_screen.size = Vector2(1280, 720)
 	_screen.visible = false
 	add_child(_screen)
-	var dim := ColorRect.new()  # and it takes every click meant for the game
+	var dim := ColorRect.new()  # takes every click meant for the game: a click on it goes on
 	dim.color = dim_color
 	dim.size = _screen.size
+	dim.gui_input.connect(func(e: InputEvent):
+		if e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_LEFT:
+			resume())
 	_screen.add_child(dim)
 	_cc = Episode.captions.make_cc_button(Episode.captions.button_rect)
 	_cc.pressed.connect(_toggle_captions)
 	_screen.add_child(_cc)
+	_rewind = _Icon.new("rewind")
+	_rewind.position = button_rect.position - Vector2(button_rect.size.x + rewind_gap, 0)
+	_rewind.size = button_rect.size
+	_rewind.pressed.connect(func(): _play_from(Episode.scenes.size() - 1))
+	_screen.add_child(_rewind)
 	_list = Panel.new()
 	_list.position = list_position
 	var sb := StyleBoxFlat.new()
@@ -187,10 +208,19 @@ func _rebuild() -> void:
 	var row_w := row_pad.x * 2.0 + head_size + column_gap + play_size
 	if text_on:
 		row_w = _text_row_width()
+	else:
+		for i in _titled_scenes():
+			row_w = maxf(row_w, _header_width(i))
 	var y := 0.0
 	for i in history.size():
 		if i > 0:
 			y += row_gap
+		var scene: int = history[i]["scene"]
+		if scene >= 0:
+			if i == 0 or history[i - 1]["scene"] != scene:
+				_add_header(scene, y, row_w)
+				y += header_height + row_gap
+		elif i > 0:
 			if history[i]["visit"] != history[i - 1]["visit"]:
 				_add_divider(y, row_w)
 				y += divider_height
@@ -211,6 +241,8 @@ func _text_row_width() -> float:
 			var text := Phrases.joined(Episode.l1() if in_l1 else Episode.language, speech["ids"], in_l1)
 			w = maxf(w, font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size).x)
 	w += _text_x() + row_pad.x + 4.0
+	for i in _titled_scenes():
+		w = maxf(w, _header_width(i))
 	var frame := list_pad * 2.0 + scrollbar_width
 	return clampf(w, min_list_width - frame, max_list_width - frame)
 
@@ -218,6 +250,54 @@ func _text_row_width() -> float:
 ## Where a row's text starts.
 func _text_x() -> float:
 	return row_pad.x + head_size + column_gap + play_size + column_gap
+
+
+## The scenes with something said in them: the ones the list has headers for.
+func _titled_scenes() -> Array:
+	var out: Array = []
+	for speech in Episode.history:
+		if speech["scene"] >= 0 and not speech["scene"] in out:
+			out.append(speech["scene"])
+	return out
+
+
+func _header_width(scene: int) -> float:
+	var font := _list.get_theme_default_font()
+	return ceilf(font.get_string_size(Episode.scenes[scene]["title"], HORIZONTAL_ALIGNMENT_LEFT, -1, header_font_size).x) \
+			+ header_play_size + column_gap + row_pad.x * 2.0 + 6.0
+
+
+## A scene's title and the button that plays from there.
+func _add_header(scene: int, y: float, w: float) -> void:
+	var bar := Panel.new()
+	bar.position = Vector2(0, y)
+	bar.size = Vector2(w, header_height)
+	bar.mouse_filter = Control.MOUSE_FILTER_PASS
+	var sb := StyleBoxFlat.new()
+	sb.bg_color = header_color
+	sb.set_corner_radius_all(8)
+	bar.add_theme_stylebox_override("panel", sb)
+	_content.add_child(bar)
+	var play := _Icon.new("play")
+	play.position = Vector2(row_pad.x, (header_height - header_play_size) / 2.0)
+	play.size = Vector2(header_play_size, header_play_size)
+	play.pressed.connect(_play_from.bind(scene))
+	bar.add_child(play)
+	var title := Label.new()
+	title.text = Episode.scenes[scene]["title"]
+	title.add_theme_font_size_override("font_size", header_font_size)
+	title.add_theme_color_override("font_color", header_ink)
+	title.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	title.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	title.position = Vector2(row_pad.x + header_play_size + column_gap, 0)
+	title.size = Vector2(w - title.position.x - row_pad.x, header_height)
+	bar.add_child(title)
+
+
+## Back to the start of a scene, and on from there (unpaused).
+func _play_from(scene: int) -> void:
+	Episode.captions.logged.emit("rewind", Episode.scenes[scene]["title"])
+	Episode.rewind.call_deferred(scene)  # not while its button is still handling the click
 
 
 func _add_divider(y: float, w: float) -> void:
@@ -381,7 +461,7 @@ func _mark_row(i: int) -> void:
 # --- drawn in code ---------------------------------------------------------------------
 
 ## A button in the CC button's style (white, thick black outline): "pause",
-## "play" or "stop".
+## "play", "stop" or "rewind" (back to the start).
 class _Icon:
 	extends BaseButton
 	var kind: String:
@@ -412,6 +492,10 @@ class _Icon:
 						Vector2(s * 0.76, s * 0.5), Vector2(s * 0.34, s * 0.76)]), black)
 			"stop":
 				draw_rect(Rect2(s * 0.31, s * 0.31, s * 0.38, s * 0.38), black)
+			"rewind":
+				draw_rect(Rect2(s * 0.25, s * 0.27, s * 0.09, s * 0.46), black)
+				draw_colored_polygon(PackedVector2Array([Vector2(s * 0.74, s * 0.25),
+						Vector2(s * 0.38, s * 0.5), Vector2(s * 0.74, s * 0.75)]), black)
 
 
 ## The player: a plain head and shoulders.

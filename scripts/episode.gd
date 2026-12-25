@@ -318,6 +318,7 @@ func reset() -> void:
 	reset_serial += 1
 	intro_shown = false
 	history.clear()
+	scenes.clear()
 	hide_intro()
 	clear_carried()
 	for s in all_stories():
@@ -401,6 +402,8 @@ func item_texture(item_id: String) -> Texture2D:
 ## caption = false: the caller captions it (a piece of a joined command:
 ## Captions.show_joined, with remember()) and it isn't remembered for replay_last.
 func play_line(clip_id: String, speaker: String, caption := true) -> bool:
+	if _rewinding:
+		await _never  # said by a place that's closing
 	stop_voice()
 	_serial += 1
 	var serial := _serial
@@ -444,7 +447,8 @@ func play_line(clip_id: String, speaker: String, caption := true) -> bool:
 ## Everything said so far in this episode, for the pause menu's review list,
 ## oldest first: {ids: the clips (several for a joined line), speaker, bus:
 ## the audio bus it played on (the phone filter's), visit: which visit to a
-## place it was said in}. Cleared by reset().
+## place it was said in, scene: its index in `scenes`, -1 for none}. Cleared by
+## reset().
 var history: Array = []
 
 
@@ -459,7 +463,56 @@ func remember(ids: Array, speaker: String) -> void:
 		if last["ids"] == ids and last["speaker"] == speaker and last["visit"] == visit:
 			return
 	history.append({"ids": ids.duplicate(), "speaker": speaker, "visit": visit,
+			"scene": scenes.size() - 1,
 			"bus": voice_bus_override if voice_bus_override != "" else VOICE_BUS})
+
+
+# --- scenes to go back to -------------------------------------------------------------
+
+## The scenes played so far, oldest first, each with what it takes to play it
+## again: {title (L1), path (the place's scene file), carried (the crate's
+## contents, [] for none), state (Story.save_state)}. Cleared by reset().
+var scenes: Array = []
+var _rewinding := false
+signal _never
+
+
+## A scene starts here: the state now is kept, so the pause menu can go back
+## to it. Each place calls it first thing in _ready, before it changes
+## anything, and a place may call it again where a new scene starts without
+## leaving (Episode 1's party): coming in with the same state must then lead
+## to the same scene. Does nothing if the episode has no title for it.
+func checkpoint(place_id: String, scene_path: String) -> void:
+	var title := story().scene_title(place_id)
+	if title == "":
+		return
+	var i := scenes.size() - 1
+	# Nothing said yet since the last one, in the same place: this replaces it.
+	if i >= 0 and scenes[i]["path"] == scene_path and (history.is_empty() or history[-1]["scene"] != i):
+		scenes.remove_at(i)
+	scenes.append({"title": title, "path": scene_path,
+			"carried": _carried_contents.duplicate(), "state": story().save_state()})
+
+
+## Back to the start of scenes[i], to play on from there. What came after it
+## is forgotten (the place adds the scene itself again as it opens).
+func rewind(i: int) -> void:
+	var to: Dictionary = scenes[i]
+	# Leaving first: the place's unfinished business (a crate still in the
+	# air) lands in the old state, which is then replaced. Whatever was waiting
+	# for the voice goes no further than its next line (_rewinding).
+	_rewinding = true
+	go_to(to["path"])
+	_rewinding = false
+	voice_bus_override = ""
+	captions.clear()
+	history = history.filter(func(s): return s["scene"] < i)
+	scenes.resize(i)
+	if to["carried"].is_empty():
+		clear_carried()
+	else:
+		set_carried(to["carried"])
+	story().load_state(to["state"])
 
 
 ## Each speaker's last line in this place (speaker → clip id), for an NPC

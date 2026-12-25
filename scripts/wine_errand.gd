@@ -30,7 +30,7 @@ var shop: Node2D
 ## Gabriel's spot while she's there, and whether each sprite is flipped so
 ## they face each other.
 @export var julia_position := Vector2(390, 595)
-@export var julia_height := 400.0
+@export var julia_height := 430.0
 @export var gabriel_position := Vector2(225, 586)
 @export var julia_flip := true
 @export var gabriel_flip := false

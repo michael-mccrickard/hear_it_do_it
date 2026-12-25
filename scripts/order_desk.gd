@@ -75,7 +75,7 @@ const DRESS_BARS := [
 ## How far below the rod's center a hanging item's top sits.
 @export var hang_drop := 3.0
 ## Julia's spot (bottom center; the counter hides her from the waist down).
-@export var julia_position := Vector2(600, 600)
+@export var julia_position := Vector2(600, 616)
 ## The small counter: bottom center and width.
 @export var counter_bottom := Vector2(640, 680)
 @export var counter_width := 260.0
