@@ -121,6 +121,9 @@ var board_posted := false
 var active := -1
 ## The order whose box is on the post office counter (-1): hidden from the bar.
 var on_counter := -1
+## The order to put straight on the post office counter on arriving there
+## (-1: the player picks one). Set only in a rewind's state (PostOffice).
+var next_box := -1
 ## The episode is over (the lovers have their wine).
 var finished := false
 ## The twist: Julia has gone out (after the fourth box), you've read her note,
@@ -174,6 +177,7 @@ func reset() -> void:
 	board_posted = false
 	active = -1
 	on_counter = -1
+	next_box = -1
 	finished = false
 	julia_away = false
 	note_read = false
@@ -184,6 +188,58 @@ func reset() -> void:
 	_draw_orders()
 	wine_price = rng.randi_range(WINE_PRICE[0], WINE_PRICE[1])
 	changed.emit()
+
+
+func state_vars() -> Array:
+	return ["orders", "julia_asked", "mail_agreed", "money_given", "board_posted", "active", "on_counter",
+			"next_box", "finished", "julia_away", "note_read", "wine_asked", "wine_carried"]
+
+
+## The customers' names are on the papers and lists, so a title can use them;
+## what's in the order, where a box goes and what Julia wants it can't.
+func scene_title(place_id: String) -> String:
+	match place_id:
+		"clothing":
+			if not julia_asked:
+				return _title("scene_julia_help")
+			if active >= 0:
+				return _order_title("ep4_scene_pack", active)
+			if note_waiting() and not note_read:
+				return _title("ep4_scene_note")
+			if all_packed() and not julia_away:
+				return _title("ep4_scene_packed")
+			if status(0) == "mailed" and not board_posted:
+				return _title("ep4_scene_more")
+		"post_office":
+			if next_box >= 0:
+				return _order_title("ep4_scene_mail", next_box)
+		"bakery":
+			if note_read and not wine_asked:
+				return _title("ep4_scene_lovers")
+			if wine_carried != "":
+				return _title("ep4_scene_wine")
+		"beverage":
+			if wine_asked and wine_carried == "" and not finished:
+				return _title("ep4_scene_buying")
+		"produce":
+			return ""  # closed
+	return _title("scene_at", place_id)
+
+
+func _order_title(id: String, i: int) -> String:
+	return _title(id).replace("{who}", customer_name(CUSTOMERS[i], Episode.language))
+
+
+func settle_hud() -> void:
+	if _wine_tween:
+		_wine_tween.kill()
+	_wine.scale = Vector2.ONE
+	if _wine.has_meta("flying"):
+		_wine.remove_meta("flying")
+	land_money()
+	for i in _box_icons:
+		_box_icons[i].queue_free()  # made again by _update_hud
+	_box_icons.clear()
 
 
 # --- drawing the orders -----------------------------------------------------------
@@ -787,6 +843,7 @@ var _list: OrderList
 var _list_order := -1
 var _note: NoteCard
 var _wine: TextureRect
+var _wine_tween: Tween
 ## Julia's note when it's shown (screen rect), its text size.
 var note_rect := Rect2(330, 60, 620, 270)
 var note_font_size := 38
@@ -1160,10 +1217,10 @@ func fly_wine_in(from: Vector2, from_height: float) -> void:
 	_wine.visible = true
 	_wine.position = from - _wine.size / 2.0
 	_wine.scale = Vector2.ONE * (from_height / wine_bar_height)
-	var t := create_tween().set_parallel().set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN_OUT)
-	t.tween_property(_wine, "position", wine_slot() - _wine.size / 2.0, 0.6)
-	t.tween_property(_wine, "scale", Vector2.ONE, 0.6)
-	await t.finished
+	_wine_tween = create_tween().set_parallel().set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN_OUT)
+	_wine_tween.tween_property(_wine, "position", wine_slot() - _wine.size / 2.0, 0.6)
+	_wine_tween.tween_property(_wine, "scale", Vector2.ONE, 0.6)
+	await _wine_tween.finished
 	_wine.remove_meta("flying")
 	_update_hud()
 

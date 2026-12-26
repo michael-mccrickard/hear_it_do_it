@@ -29,7 +29,8 @@ extends Story
 ##   "canela"     Rosa brings Canela: "A Canela le duele la pata."
 ##   "carlos"     After hours, Carlos: "Me duele... el corazón." In the exam
 ##                room Juan finds nothing wrong; Carlos is in love with Julia.
-## Leaving the clinic partway starts the current phase over on the way back.
+## Leaving the clinic partway comes back to the same patient (at_desk, called,
+## in_exam); lunch and Canela's visit start over.
 ##
 ## Left and right are the patient's own: on the chart (which faces the
 ## player) the patient's right is on the viewer's left.
@@ -298,6 +299,14 @@ var afternoon_calls: Array = []
 var _habits := {}
 ## Juan has shown how the chart works (the first patient of the day).
 var shown := false
+## Where the wave is, for coming back to it: Juan has said hello, how many
+## patients have been to the desk, how many have been seen by Juan.
+var welcomed := false
+var at_desk := 0
+var called := 0
+## 1 while the patient Juan has called is in the exam room (Carlos too), 2 from
+## Carlos's photos on; 0 in the waiting room.
+var in_exam := 0
 
 
 func built() -> bool:
@@ -319,9 +328,45 @@ func reset() -> void:
 	reseed()
 	phase = "arrive"
 	shown = false
+	welcomed = false
+	at_desk = 0
+	called = 0
+	in_exam = 0
 	help.level = 0
 	_draw_day()
 	changed.emit()
+
+
+## `morning` and `afternoon` too: what hurts is written into them (`hurts`).
+func state_vars() -> Array:
+	return ["phase", "morning", "afternoon", "shown", "welcomed", "at_desk", "called", "in_exam"]
+
+
+## By the patient's name, the one Juan is calling too: it gives away who he
+## means, but the list is for reviewing, so being easy to find matters more.
+func scene_title(place_id: String) -> String:
+	if place_id != "clinic":
+		return ""
+	match phase:
+		"arrive", "morning", "afternoon":
+			if phase != "afternoon" and not welcomed:
+				return _title("ep7_scene_welcome")
+			if at_desk < wave().size():
+				return _patient_title("ep7_scene_desk", wave()[at_desk]["who"])
+			return _patient_title("ep7_scene_exam" if in_exam > 0 else "ep7_scene_next", wave()[wave_calls()[called]]["who"])
+		"lunch":
+			return _title("ep7_scene_lunch")
+		"canela":
+			return _title("ep7_scene_canela")
+		"carlos":
+			if in_exam == 2:
+				return _title("ep7_scene_story")
+			return _patient_title("ep7_scene_exam", "wine_seller") if in_exam == 1 else _title("ep7_scene_last")
+	return ""
+
+
+func _patient_title(id: String, who: String) -> String:
+	return _title(id).replace("{who}", Cafe6Phrases.name_of(who, Episode.language))
 
 
 func places() -> Array:
@@ -555,10 +600,13 @@ func _draw_fever(answer: String) -> String:
 	return pick(bag)
 
 
-## Whether a complaint came from stress or overwork: the patient says so again
-## when they show its photo.
-static func from_work(answer: String) -> bool:
-	return answer.begins_with("e7p_work_") or answer.begins_with("e7_stress_")
+## Whether the patient says where complaint `r` came from again (its `answer`)
+## when they show its photo: always, unless they have something else to say
+## about it. That's a quarrel ("Tuve una discusión muy fuerte.", as they bring
+## it out) and a fall Juan asks the place of ("Había harina en el piso.").
+static func says_again(r: Dictionary) -> bool:
+	return not r["photo"].is_empty() and not r["answer"].begins_with("e7_fight_") \
+			and not r["asks"].any(func(ask): return ask[0] == Q_WHERE)
 
 
 ## The place in the photo of complaint `r`, if the patient hasn't said it: only

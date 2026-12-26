@@ -127,6 +127,10 @@ const MAP_PLACES := ["produce", "post_office", "bakery", "beverage", "park", "cl
 func scene_title(_place_id: String) -> String:
 	return ""
 
+## A title from UiText in L1, with the place's name.
+func _title(id: String, place_id := "") -> String:
+	return UiText.scene(id, Episode.l1(), place_id)
+
 ## The names of the vars that change as the episode is played, for rewinding.
 ## Not the ones drawn once at reset (the orders): those stay as they are.
 func state_vars() -> Array:

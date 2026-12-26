@@ -165,8 +165,6 @@ func _unhandled_input(event: InputEvent) -> void:
 				debug_label.visible = not debug_label.visible
 			KEY_R:
 				get_tree().reload_current_scene()
-			KEY_ESCAPE:
-				get_tree().quit()
 
 
 # --- packing ----------------------------------------------------------------

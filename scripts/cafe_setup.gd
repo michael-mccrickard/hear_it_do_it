@@ -89,6 +89,7 @@ var _pulsing: Array = []
 
 func _ready() -> void:
 	e5 = Episode.story() as Episode5Story
+	_checkpoint()
 	room = place.room
 	_help.window_s = e5.response_window_s
 	_dialog = Dialog.new()
@@ -127,6 +128,7 @@ func _process(_delta: float) -> void:
 
 func _run() -> void:
 	while is_inside_tree():
+		_checkpoint()  # each phase is a scene, and each part of a round
 		var ok := true
 		match e5.phase:
 			"arrive":
@@ -151,6 +153,10 @@ func _run() -> void:
 			return
 
 
+func _checkpoint() -> void:
+	Episode.checkpoint("cafe", place.scene_file_path)
+
+
 func _arrive() -> bool:
 	_busy = true
 	if not await _say(e5.JULIA, "g1"):
@@ -167,10 +173,14 @@ func _arrive() -> bool:
 
 func _round() -> bool:
 	_sync_carts()
+	var part := e5.round_part()
 	while not e5.round_done():
 		var c := e5.current_cmd()
 		if c.is_empty():
 			break
+		if e5.round_part() != part:
+			part = e5.round_part()
+			_checkpoint()
 		await _wait(0.3)
 		if not await _give(c):
 			return false
@@ -468,8 +478,10 @@ func _item_for(c: Dictionary) -> Dictionary:
 # --- clicks -----------------------------------------------------------------------------------
 
 func _unhandled_input(event: InputEvent) -> void:
-	if event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_ESCAPE:
+	if event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_ESCAPE \
+			and (_moving != null or not carts.held.is_empty()):  # with nothing in hand, Esc pauses
 		_put_down()
+		get_viewport().set_input_as_handled()
 		get_viewport().set_input_as_handled()
 		return
 	if not (event is InputEventMouseButton and event.pressed):

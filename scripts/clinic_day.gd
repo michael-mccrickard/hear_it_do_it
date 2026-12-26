@@ -2,7 +2,8 @@ class_name ClinicDay
 extends Node2D
 ## Episode 7's act in the clinic (Episode7Story.place_component): the whole
 ## day at the front desk, phase by phase (Episode7Story.phase). Leaving the
-## clinic partway starts the current phase over when the player comes back.
+## clinic partway comes back to the same patient: at the desk, being called, or
+## in the exam room (Episode7Story.at_desk, called, in_exam).
 ##
 ## At the desk (_intake): a patient comes in and stands behind the desk,
 ## looking unwell. "Buenos días." / "Buenas tardes." (a returning patient:
@@ -86,7 +87,7 @@ signal _solved
 @export var guitar_fade_s := 3.0
 ## The pause between one line and the next, whoever says them, and around a
 ## change of pose (Juan turning, a patient sitting down): _settle.
-@export var beat_s := 1.0
+@export var beat_s := 0.5
 ## Canela beside the desk, and her height.
 @export var canela_position := Vector2(682, 720)
 @export var canela_height := 135.0
@@ -196,6 +197,7 @@ func _ready() -> void:
 	_build_bar()
 	_dialog = Dialog.new()
 	add_child(_dialog)
+	_checkpoint()
 	_run.call_deferred()
 
 
@@ -219,6 +221,7 @@ func _run() -> void:
 		e7.phase = "morning"
 		e7.changed.emit()
 	while is_inside_tree() and e7.phase != "done":
+		_checkpoint()
 		var ok := false
 		match e7.phase:
 			"morning", "afternoon":
@@ -238,14 +241,25 @@ func _run() -> void:
 		await Episode.end_episode(_dialog)
 
 
+## A scene of the story starts here: each phase, each patient at the desk, each
+## call, each patient in the exam room, and Carlos's story.
+func _checkpoint() -> void:
+	Episode.checkpoint("clinic", place.scene_file_path)
+
+
 # --- a wave of patients --------------------------------------------------------------------
+
+## The wave, from wherever it is: leaving the clinic (or rewinding) comes back
+## to the patient who was at the desk, being called or in the exam room.
 
 func _wave() -> bool:
 	var afternoon := e7.phase == "afternoon"
 	var wave := e7.wave()
-	room.clock_minutes = Episode7Story.clock_at(e7.phase, 0)
+	var calls := e7.wave_calls()
+	room.clock_minutes = Episode7Story.clock_at(e7.phase, e7.at_desk + e7.called)
+	_seat_again(wave, calls)
 	await _wait(0.5)
-	if not afternoon and not e7.shown:
+	if not afternoon and not e7.welcomed:
 		_juan.set_pose("waving")
 		if not await _say(e7.JUAN, [[e7.J_HELLO]], "introducing"):
 			return false
@@ -253,20 +267,56 @@ func _wave() -> bool:
 		if not await _say(e7.JUAN, [[e7.J_CLINIC], [e7.J_HELP]]):
 			return false
 		_juan.set_pose("waiting")
+		e7.welcomed = true
 		await _wait(0.4)
-	for i in wave.size():
+	while e7.at_desk < wave.size():
+		var i := e7.at_desk
+		_checkpoint()
 		room.clock_minutes = Episode7Story.clock_at(e7.phase, i)
 		if not await _intake(wave[i], i):
 			return false
-	await _wait(0.6)
-	var calls := e7.wave_calls()
-	for n in calls.size():
+		e7.at_desk += 1
+	if e7.in_exam == 0:
+		await _wait(0.6)
+	while e7.called < calls.size():
+		var n := e7.called
+		_checkpoint()
 		room.clock_minutes = Episode7Story.clock_at(e7.phase, wave.size() + n)
 		if not await _call(wave[calls[n]], n == calls.size() - 1):
 			return false
+	e7.at_desk = 0
+	e7.called = 0
 	e7.phase = "canela" if afternoon else "lunch"
 	e7.changed.emit()
 	return true
+
+
+## Coming back to a wave: whoever has been to the desk and not been seen yet is
+## in their chair, hurting where they said.
+func _seat_again(wave: Array, calls: Array) -> void:
+	for i in e7.at_desk:
+		if calls.find(i) < e7.called:
+			continue
+		var p: Dictionary = wave[i]
+		var pt := _add_patient(p["who"])
+		pt.place_at(ClinicRoom.seat(i))
+		pt.set_mood(UNWELL, true)
+		pt.sit("sit_facing")
+		pt.show_pain(p["first"]["hurts"])
+		_seats[i] = p["who"]
+		_said[p["who"]] = ClinicPhrases.hurt_id(p["first"]["c"])
+
+
+## Coming back to the exam room: `pt` and Juan are through its door already.
+func _put_inside(pt: _Patient) -> void:
+	if _seats.has(pt.who):
+		_seats[_seats.find(pt.who)] = ""
+	pt.turn("waiting", false)
+	pt.size = 0.8
+	pt.place_at(ClinicRoom.INSIDE_SPOT)
+	pt.visible = false
+	_place_juan(ClinicRoom.INSIDE_SPOT, 0.8)
+	_juan.visible = false
 
 
 ## One patient at the desk, then to a seat.
@@ -410,9 +460,25 @@ func _ask(question: String, who: String, cue: Array) -> bool:
 ## Juan calls a patient; they go in, and come back out when he's done.
 func _call(p: Dictionary, last := false) -> bool:
 	var who: String = p["who"]
-	var pt: _Patient = _patients.get(who)
-	if pt == null:
-		return true
+	var pt: _Patient = _patients[who]
+	if e7.in_exam > 0:
+		_put_inside(pt)
+	else:
+		if not await _find(p, last):
+			return false
+		e7.in_exam = 1
+		_checkpoint()
+	if not await _examine(p):
+		return false
+	e7.in_exam = 0
+	e7.called += 1  # from here on they've been seen, even if you leave before the goodbye
+	return await _come_out(pt)
+
+
+## Juan's call, the player finding who he means, and the two of them going in.
+func _find(p: Dictionary, last: bool) -> bool:
+	var who: String = p["who"]
+	var pt: _Patient = _patients[who]
 	var call := e7.J_LAST if last else Episode7Story.call_line(p)
 	var again := func(_l):
 		await _say(e7.JUAN, [[call]])
@@ -463,11 +529,12 @@ func _call(p: Dictionary, last := false) -> bool:
 	_mark()
 	if not await _say(e7.JUAN, [[e7.J_COME_IN]]):
 		return false
-	if not await _go_in(pt):
-		return false
-	if not await _examine(p):
-		return false
-	# Out again: the door opens, the patient comes out, then Juan.
+	return await _go_in(pt)
+
+
+## Out again: the door opens, the patient comes out, then Juan; the goodbye.
+func _come_out(pt: _Patient) -> bool:
+	var who := pt.who
 	await _wait(0.4)
 	await room.set_door(true)
 	if not is_inside_tree():
@@ -624,8 +691,8 @@ func _show_photo(who: String, r: Dictionary) -> bool:
 	_chart.lit = true
 	Sfx.play(self, Sfx.ACTIVATE)
 	await _chart.show_photo(r["photo"])
-	# Stress or overwork: they say it again, about the photo.
-	if Episode7Story.from_work(r["answer"]) and not await _say(who, [[r["answer"]]]):
+	# With nothing else to say about it, they say again where it came from.
+	if Episode7Story.says_again(r) and not await _say(who, [[r["answer"]]]):
 		return false
 	if not await _wait(photo_turn_s):
 		return false
@@ -929,8 +996,8 @@ func _rosa_and_canela() -> bool:
 	return true
 
 
-func _carlos() -> bool:
-	room.clock_minutes = Episode7Story.clock_at("close")
+## Carlos comes in as Juan is closing, and says what hurts.
+func _carlos_at_desk(right: Array, ache: Array) -> bool:
 	# Tired at the end of the day, until Carlos gets to the desk.
 	_juan.set_face("Tired", "TalkTired")
 	await _wait(0.5)
@@ -953,8 +1020,6 @@ func _carlos() -> bool:
 		return false
 	if not await _ask(e7.WHATS_WRONG, "wine_seller", [e7.AFTERNOON_HI]):
 		return false
-	var right := ["pecho"]
-	var ache := [UiText.t("e7_chart_heart", Episode.language), UiText.t("e7_chart_heart", Episode.l1())]
 	_open_chart(right, right, ache)
 	if not await _say("wine_seller", [[e7.CARLOS_HEART]]):
 		return false
@@ -987,12 +1052,58 @@ func _carlos() -> bool:
 		return false
 	if not await _glide(carlos, BESIDE_JUAN, 1.0):
 		return false
-	if not await _go_in(carlos):
-		return false
+	return await _go_in(carlos)
+
+
+func _carlos() -> bool:
+	room.clock_minutes = Episode7Story.clock_at("close")
+	var right := ["pecho"]
+	var ache := [UiText.t("e7_chart_heart", Episode.language), UiText.t("e7_chart_heart", Episode.l1())]
+	if e7.in_exam > 0:
+		_put_inside(_add_patient("wine_seller"))
+	else:
+		if not await _carlos_at_desk(right, ache):
+			return false
+		e7.in_exam = 1
+		_checkpoint()
 	_chart.clear()
 	if not await _open_exam("wine_seller", right, ache):
 		return false
 	var carlos_exam: _Patient = _patients["wine_seller"]
+	if e7.in_exam == 1:
+		if not await _scan_heart():
+			return false
+		e7.in_exam = 2
+		_checkpoint()
+	else:
+		_chart.show_status(UiText.t("e7_chart_heart_ok", Episode.language), UiText.t("e7_chart_heart_ok", Episode.l1()))
+	if not await _carlos_photos(carlos_exam):
+		return false
+	# To the player, startled.
+	if not await _settle():
+		return false
+	_exam.face_player(true)
+	_exam.juan.set_face("Startled", "Startled", true)
+	_mark()
+	if not await _say(e7.JUAN, [[e7.J_AYAY]]):
+		return false
+	# Back to Carlos, as his heart breaks.
+	if not await _settle():
+		return false
+	_exam.face_player(false)
+	if not await _wait(beat_s):
+		return false
+	_broken_heart(ClinicExam.PATIENT_FEET + Vector2(10, -ClinicExam.PATIENT_HEIGHT - 85))
+	if not await _wait(2.4):
+		return false
+	e7.phase = "done"
+	e7.changed.emit()
+	return true
+
+
+## The board scans Carlos's heart; there's nothing wrong with it, and he tells
+## Juan what it is.
+func _scan_heart() -> bool:
 	# Juan turns to the chart, and it scans his heart.
 	if not await _settle():
 		return false
@@ -1017,27 +1128,6 @@ func _carlos() -> bool:
 		return false
 	if not await _say(e7.JUAN, [[e7.J_LOVE]]):
 		return false
-	if not await _carlos_photos(carlos_exam):
-		return false
-	# To the player, startled.
-	if not await _settle():
-		return false
-	_exam.face_player(true)
-	_exam.juan.set_face("Startled", "Startled", true)
-	_mark()
-	if not await _say(e7.JUAN, [[e7.J_AYAY]]):
-		return false
-	# Back to Carlos, as his heart breaks.
-	if not await _settle():
-		return false
-	_exam.face_player(false)
-	if not await _wait(beat_s):
-		return false
-	_broken_heart(ClinicExam.PATIENT_FEET + Vector2(10, -ClinicExam.PATIENT_HEIGHT - 85))
-	if not await _wait(2.4):
-		return false
-	e7.phase = "done"
-	e7.changed.emit()
 	return true
 
 
@@ -1217,15 +1307,19 @@ func _set_off(pt: _Patient, to: Vector2, leaving := false,
 	return await _glide(pt, to, -1.0, leaving, beside, beside_to)
 
 
+## Juan at `to` at once, `k` times his usual size there.
+func _place_juan(to: Vector2, k: float) -> void:
+	_juan_k = k
+	_juan.position = to
+	_juan.scale = Vector2.ONE * (k * height_at(to.y) / height_at(ClinicRoom.JUAN_SPOT.y))
+
+
 ## Juan walks to `to`, changing to `k` times his usual size there.
 func _move_juan(to: Vector2, k := 1.0, secs := 0.0) -> bool:
 	var from := _juan.position
 	var k0 := _juan_k
 	var t := create_tween()
-	t.tween_method(func(f: float):
-		_juan_k = lerpf(k0, k, f)
-		_juan.position = from.lerp(to, f)
-		_juan.scale = Vector2.ONE * (_juan_k * height_at(_juan.position.y) / height_at(ClinicRoom.JUAN_SPOT.y)),
+	t.tween_method(func(f: float): _place_juan(from.lerp(to, f), lerpf(k0, k, f)),
 		0.0, 1.0, secs if secs > 0.0 else maxf(0.2, from.distance_to(to) / walk_speed))
 	await t.finished
 	return is_inside_tree()

@@ -253,6 +253,7 @@ const TEXT := {
 	"scene_order_shop": {"es": "Pedido {n}: en {place}", "en": "Order {n}: at the {place}"},
 	"scene_at": {"es": "En {place}", "en": "At the {place}"},
 	"scene_search": {"es": "La búsqueda: en {place}", "en": "The search: at the {place}"},
+	"scene_julia_help": {"es": "Julia necesita tu ayuda", "en": "Julia needs your help"},
 	"ep1_scene_errand": {"es": "Jorge necesita un favor", "en": "Jorge needs a favor"},
 	"ep1_scene_shopping": {"es": "De compras: en {place}", "en": "Shopping: at the {place}"},
 	"ep1_scene_check": {"es": "Jorge revisa las compras", "en": "Jorge checks the shopping"},
@@ -268,6 +269,43 @@ const TEXT := {
 	"ep3_scene_surprise": {"es": "Una sorpresa", "en": "A surprise"},
 	"ep3_scene_stolen": {"es": "¿Dónde está Canela?", "en": "Where's Canela?"},
 	"ep3_scene_back": {"es": "Canela vuelve", "en": "Canela comes back"},
+	# {who}: the customer, as the player hears their name.
+	"ep4_scene_pack": {"es": "Pedido de {who}: preparar la caja", "en": "{who}'s order: packing the box"},
+	"ep4_scene_mail": {"es": "Pedido de {who}: en el correo", "en": "{who}'s order: at the post office"},
+	"ep4_scene_more": {"es": "Más pedidos", "en": "More orders"},
+	"ep4_scene_packed": {"es": "Todas las cajas están listas", "en": "All the boxes are ready"},
+	"ep4_scene_note": {"es": "Una nota de Julia", "en": "A note from Julia"},
+	"ep4_scene_lovers": {"es": "Julia y Gabriel", "en": "Julia and Gabriel"},
+	"ep4_scene_buying": {"es": "Comprar el vino", "en": "Buying the wine"},
+	"ep4_scene_wine": {"es": "El vino", "en": "The wine"},
+	# {part}: the part of the round (tables, flowers, chairs: not said, since
+	# that's what the player is listening for).
+	"ep5_scene_r1": {"es": "Con Julia: parte {part}", "en": "With Julia: part {part}"},
+	"ep5_scene_r2": {"es": "Con Gabriel: parte {part}", "en": "With Gabriel: part {part}"},
+	"ep5_scene_r3": {"es": "Los tres juntos: parte {part}", "en": "All together: part {part}"},
+	"ep5_scene_julia_done": {"es": "El café de Julia está listo", "en": "Julia's café is ready"},
+	"ep5_scene_gabe": {"es": "Llega Gabriel", "en": "Gabriel arrives"},
+	"ep5_scene_conflict": {"es": "Vuelve Julia", "en": "Julia comes back"},
+	"ep5_scene_finale": {"es": "El café está listo", "en": "The café is ready"},
+	"ep6_scene_kitchen": {"es": "En la cocina: pedido {n}", "en": "In the kitchen: order {n}"},
+	"ep6_scene_serve_0": {"es": "Servir con Julia: parte {part}", "en": "Serving with Julia: part {part}"},
+	"ep6_scene_serve_1": {"es": "Servir con Gabriel: parte {part}", "en": "Serving with Gabriel: part {part}"},
+	"ep6_scene_end": {"es": "El final del día", "en": "The end of the day"},
+	"ep7_scene_welcome": {"es": "Bienvenido a la clínica", "en": "Welcome to the clinic"},
+	"ep7_scene_desk": {"es": "Llega {who}", "en": "{who} arrives"},
+	"ep7_scene_next": {"es": "El turno de {who}", "en": "{who}'s turn"},
+	"ep7_scene_exam": {"es": "{who} en el consultorio", "en": "{who} in the exam room"},
+	"ep7_scene_lunch": {"es": "Se acabó la mañana", "en": "The morning is over"},
+	"ep7_scene_canela": {"es": "Rosa y Canela", "en": "Rosa and Canela"},
+	"ep7_scene_last": {"es": "La última visita", "en": "The last visit"},
+	"ep7_scene_story": {"es": "La historia de Carlos", "en": "Carlos's story"},
+
+	# --- the pause menu (L1) ------------------------------------------------------------
+	"pause_episodes": {"es": "Episodios", "en": "Episodes"},
+	"pause_exit_title": {"es": "¿Salir del juego?", "en": "Exit the game?"},
+	"pause_exit_note": {"es": "La próxima vez, este episodio empezará desde el principio.", "en": "This episode will start over next time."},
+	"pause_exit": {"es": "SALIR", "en": "EXIT"},
+	"pause_cancel": {"es": "CANCELAR", "en": "CANCEL"},
 
 	# --- text baked into art, for its translation on mouseover ----------------------
 	"art_scale": {"es": "BÁSCULA", "en": "SCALE"},
@@ -297,12 +335,13 @@ static func t(id: String, lang: String, l2 := "") -> String:
 	return s
 
 
-## A scene title: {n} is `n`, {place} the name of a place, by shop_id
-## ("produce" for the stand).
+## A scene title: {n} is `n` (left for the caller if 0), {place} the name of a
+## place, by shop_id ("produce" for the stand).
 static func scene(id: String, lang: String, place_id := "", n := 0) -> String:
 	const PLACES := {"produce": "name_produce_stand", "bakery": "name_bakery",
-		"clothing": "name_clothing_store", "beverage": "name_beverage_store", "park": "name_park"}
-	return t(id, lang).replace("{n}", str(n)).replace("{place}", t(PLACES.get(place_id, ""), lang))
+		"clothing": "name_clothing_store", "beverage": "name_beverage_store", "park": "name_park",
+		"post_office": "name_post_office", "cafe": "name_cafe"}
+	return t(id, lang).replace("{n}", str(n) if n > 0 else "{n}").replace("{place}", t(PLACES.get(place_id, ""), lang))
 
 
 ## The name of a language (`of`), written in another (`in_lang`).

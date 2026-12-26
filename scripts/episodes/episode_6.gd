@@ -268,6 +268,30 @@ func reset() -> void:
 	changed.emit()
 
 
+func state_vars() -> Array:
+	return ["phase", "orders", "call_index", "kitchen_index", "service_index", "complained",
+			"dining_index", "serve_round", "people", "steps", "serve_trays"]
+
+
+## Which part of the scene in the dining room is on (its steps' act), from 1.
+func serve_part() -> int:
+	return int(steps[mini(dining_index, steps.size() - 1)]["act"]) + 1
+
+
+## The kitchen's orders, then each scene in the dining room in its three
+## parts. (The phone orders and pickups, parked, have no scenes yet.)
+func scene_title(place_id: String) -> String:
+	if place_id != "cafe" or PHONE_ORDERS or DINING_ORDERS:
+		return ""
+	if phase == "kitchen":
+		return _title("ep6_scene_kitchen").replace("{n}", str(kitchen_index + 1))
+	if phase == "dining":
+		if serve_round == serve_rounds.size() - 1 and dining_index >= steps.size():
+			return _title("ep6_scene_end")
+		return _title("ep6_scene_serve_%d" % serve_round).replace("{part}", str(serve_part()))
+	return ""
+
+
 func places() -> Array:
 	return MAP_PLACES + ["cafe"]
 

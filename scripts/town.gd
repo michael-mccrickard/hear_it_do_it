@@ -104,8 +104,6 @@ func _unhandled_input(event: InputEvent) -> void:
 	if not (event is InputEventKey and event.pressed and not event.echo):
 		return
 	match event.keycode:
-		KEY_ESCAPE:
-			get_tree().quit()
 		KEY_QUOTELEFT, KEY_F1:
 			_debug.visible = not _debug.visible
 

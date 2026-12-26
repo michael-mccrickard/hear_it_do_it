@@ -20,8 +20,15 @@ func _ready() -> void:
 	e6 = Episode.story() as Episode6Story
 	_dialog = Dialog.new()
 	add_child(_dialog)
+	checkpoint()
 	await get_tree().create_timer(0.3, false).timeout
 	_run()
+
+
+## A scene of the story starts here (the kitchen's orders and the dining room's
+## parts call it too).
+func checkpoint() -> void:
+	Episode.checkpoint("cafe", place.scene_file_path)
 
 
 func _dining_act() -> CafeDining:
@@ -30,6 +37,7 @@ func _dining_act() -> CafeDining:
 
 func _run() -> void:
 	while is_inside_tree():
+		checkpoint()
 		var ok := true
 		match e6.phase:
 			"arrive", "calls", "to_kitchen":

@@ -49,6 +49,9 @@ func _ready() -> void:
 		jorge.visible = false  # only Episode 4 uses the post office
 		Episode.unused_place()
 		return
+	Episode.checkpoint("post_office", scene_file_path)
+	var again := e4.next_box  # rewound to a box's scene: straight onto the counter
+	e4.next_box = -1
 	_pay = Payment.new()
 	_pay.speaker = "jorge"
 	_pay.say = _say
@@ -62,6 +65,10 @@ func _ready() -> void:
 	e4.paper_speaker_pressed.connect(_on_paper)
 	jorge.tapped.connect(_on_jorge)
 	await get_tree().create_timer(0.5, false).timeout
+	if again >= 0:
+		_busy = false
+		_on_box_tapped(again)
+		return
 	await _say(["g1"])
 	_busy = false
 	if not e4.boxes_in_bar().is_empty():
@@ -124,6 +131,9 @@ func _on_box_tapped(i: int) -> void:
 	if _busy or _order >= 0 or not is_inside_tree():
 		return
 	_busy = true
+	e4.next_box = i  # each box is a scene of its own
+	Episode.checkpoint("post_office", scene_file_path)
+	e4.next_box = -1
 	var icon := e4.box_icon(i)
 	var from: Vector2 = icon.position + icon.size / 2.0 if icon else Vector2(640, Episode.bar_center_y())
 	e4.set_on_counter(i)
@@ -176,15 +186,18 @@ func _on_paper() -> void:
 ## Paid: the box goes behind the counter (the bills fade with it).
 func _mailed() -> void:
 	var i := _order
+	var box := _box  # the next one may be on its way before this one has gone
+	_box = null
 	e4.mail(i)
 	_order = -1
 	e4.hide_paper()
 	var t := create_tween().set_parallel().set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
-	t.tween_property(_box, "position:y", _box.position.y - 40, 0.45)
-	t.tween_property(_box, "modulate:a", 0.0, 0.45)
+	t.tween_property(box, "position:y", box.position.y - 40, 0.45)
+	t.tween_property(box, "modulate:a", 0.0, 0.45)
 	await t.finished
-	_box.queue_free()
-	_box = null
+	box.queue_free()
+	if _order >= 0:
+		return  # another box is on the counter already
 	jorge.set_pose("waiting")
 	if e4.boxes_in_bar().is_empty():
 		Episode.pulse_map_button(true)  # back to Julia's

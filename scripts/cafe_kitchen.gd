@@ -98,6 +98,8 @@ func run() -> bool:
 		if not await _order(e6.current_kitchen()):
 			return false
 		e6.next_kitchen()
+		if e6.phase == "kitchen":
+			(get_parent() as CafeShift).checkpoint()  # each order is a scene
 		await _wait(0.5)
 	if not is_inside_tree():
 		return false

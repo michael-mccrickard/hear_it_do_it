@@ -408,6 +408,7 @@ func _start_order(i: int) -> void:
 		_board_papers.erase(i)
 	e4.start_order(i)
 	_show_rack(e4.rack_for(i, _rack_keys))
+	Episode.checkpoint("clothing", shop.scene_file_path)  # each order is a scene: coming back in reads it
 	_show_parcel(i)
 	_parcel.scale = Vector2.ONE * 0.2
 	create_tween().set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT) \
@@ -577,6 +578,7 @@ func _box_done(i: int) -> void:
 	if e4.all_packed() and not e4.julia_away:
 		# The last box is packed: Julia asks you to mail them, then goes out.
 		await get_tree().create_timer(0.4, false).timeout
+		Episode.checkpoint("clothing", shop.scene_file_path)
 		await _mail_all_and_leave()
 		return
 	_busy = false

@@ -113,6 +113,35 @@ func reset() -> void:
 	super.reset()
 
 
+func state_vars() -> Array:
+	return ["phase", "round_num", "layout", "plan", "cmd", "turn", "overrule_after", "tables_done", "_chair_bag"]
+
+
+## Which part of the round is on: 1 the tables, 2 the flowers, 3 the chairs.
+func round_part() -> int:
+	var kind: String = "table" if cmd.get("kind", "") == "move" else (plan[0] if not plan.is_empty() else "chairs")
+	return ["table", "flowers", "chairs"].find(kind) + 1
+
+
+func scene_title(place_id: String) -> String:
+	if place_id != "cafe":
+		return ""  # the shops are empty
+	match phase:
+		"arrive":
+			return _title("scene_julia_help")
+		"r1", "r2", "r3":
+			return _title("ep5_scene_" + phase).replace("{part}", str(round_part()))
+		"julia_leaves":
+			return _title("ep5_scene_julia_done")
+		"gabe_arrives":
+			return _title("ep5_scene_gabe")
+		"conflict":
+			return _title("ep5_scene_conflict")
+		"finale":
+			return _title("ep5_scene_finale")
+	return ""  # done: nothing more happens
+
+
 func places() -> Array:
 	return MAP_PLACES + ["cafe"]
 

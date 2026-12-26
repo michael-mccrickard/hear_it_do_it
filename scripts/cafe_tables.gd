@@ -130,8 +130,10 @@ func _serve_round() -> bool:
 	while is_inside_tree() and e6.dining_index < e6.steps.size():
 		_step = e6.steps[e6.dining_index]
 		if _step["act"] != act:
-			if act != -1 and not await _wait(act_gap_s):
-				return false
+			if act != -1:
+				(get_parent() as CafeShift).checkpoint()  # each part is a scene
+				if not await _wait(act_gap_s):
+					return false
 			act = _step["act"]
 			_show_trays(act)
 		if not await _serve_step():
@@ -151,6 +153,7 @@ func _change_over() -> bool:
 		return false
 	e6.set_serve_round(e6.serve_round + 1)  # leaving now comes back to Gabriel's
 	e6.changed.emit()
+	(get_parent() as CafeShift).checkpoint()
 	_walk(_host, offstage_x)
 	for d: CafeDiner in _people:
 		d.fade(0.0, fade_s)
@@ -180,6 +183,7 @@ func _change_over() -> bool:
 ## Julia comes back in beside Gabriel, and they thank the player.
 func _ending() -> bool:
 	_busy = true
+	(get_parent() as CafeShift).checkpoint()
 	var gabe := _host
 	var julia := _make_host(e6.JULIA, npc_height)
 	julia.position.x = offstage_x
